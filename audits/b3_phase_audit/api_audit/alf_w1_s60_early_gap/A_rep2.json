@@ -1,0 +1,15 @@
+{
+  "window": "alf_w1_s60_early_gap",
+  "step": 60,
+  "version": "A",
+  "replicate": 2,
+  "elapsed_s": 9.93,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 85681,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_and_place_simple\",\"trigger\":\"The goal requires two copies of an object and the first copy has already been placed in the destination.\",\"recommended_action\":\"Leave the first placed copy in the destination and search for a different matching copy. Place only the newly acquired copy there.\",\"avoid_action\":\"Taking the first placed copy back out while searching\"},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"phase_scope\":\"pick\",\"trigger\":\"The target is held and the lamp has already been turned on, but the agent is not yet at the lamp.\",\"recommended_action\":\"Go to the lamp, then move the target to the lamp's location. Do not substitute examining the target for bringing it to the lamp.\",\"avoid_action\":\"Examining the target while away from the lamp\"},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"place\",\"trigger\":\"The first matching object is already placed, and a second matching object is held while the destination contains a look-alike object.\",\"recommended_action\":\"Keep the held target identified by its current source and inventory state, and move it directly to the goal destination. Do not select a look-alike already at the destination as the held target.\",\"avoid_action\":\"Confusing a destination look-alike with the held target\"}]}",
+  "parsed_count": 0,
+  "parsed": [],
+  "postprocessed_count": 0,
+  "postprocessed": []
+}

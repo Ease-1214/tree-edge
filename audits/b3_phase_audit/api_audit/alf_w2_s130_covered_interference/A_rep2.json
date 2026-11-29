@@ -1,0 +1,68 @@
+{
+  "window": "alf_w2_s130_covered_interference",
+  "step": 130,
+  "version": "A",
+  "replicate": 2,
+  "elapsed_s": 15.94,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 95159,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_cool_then_place_in_recep\",\"phase_scope\":\"pick\",\"trigger\":\"The exact requested object is held, but it has not yet been cooled, even if the destination is nearby or is an appliance.\",\"recommended_action\":\"Keep holding the target, go to the fridge, and execute <action>cool <target object> with fridge</action>. Do not place or set the target aside before cooling is confirmed.\",\"avoid_action\":\"Moving the uncooled target to the destination or an unrelated receptacle\",\"retrieval_text\":\"A requested target is held during the pickup phase of a cooling task, and cooling is not confirmed.\",\"source_examples\":[7,8]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_cool_then_place_in_recep",
+      "phase_scope": "pick",
+      "trigger": "The exact requested object is held, but it has not yet been cooled, even if the destination is nearby or is an appliance.",
+      "recommended_action": "Keep holding the target, go to the fridge, and execute <action>cool <target object> with fridge</action>. Do not place or set the target aside before cooling is confirmed.",
+      "avoid_action": "Moving the uncooled target to the destination or an unrelated receptacle",
+      "retrieval_text": "A requested target is held during the pickup phase of a cooling task, and cooling is not confirmed.",
+      "source_examples": [
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_cool_then_place_in_recep",
+      "phase_scope": "pick",
+      "trigger": "The exact requested object is held, but it has not yet been cooled, even if the destination is nearby or is an appliance.",
+      "recommended_action": "Keep holding the target, go to the fridge, and execute <action>cool <target object> with fridge</action>. Do not place or set the target aside before cooling is confirmed.",
+      "avoid_action": "Moving the uncooled target to the destination or an unrelated receptacle",
+      "retrieval_text": "A requested target is held during the pickup phase of a cooling task, and cooling is not confirmed.",
+      "source_examples": [
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          7,
+          8
+        ],
+        "source_traj_uids": [
+          "s131:q7:tree:leaf3",
+          "s131:q7:tree:leaf1",
+          "s132:q1:tree:leaf3",
+          "s132:q1:tree:leaf4"
+        ]
+      }
+    }
+  ]
+}

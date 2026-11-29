@@ -1,0 +1,114 @@
+{
+  "window": "alf_w1_s60_early_gap",
+  "step": 60,
+  "version": "B3",
+  "replicate": 2,
+  "elapsed_s": 9.12,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 112361,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"phase_scope\":\"pick\",\"trigger\":\"The target has been picked up but the lamp has not yet been used for the viewing milestone.\",\"recommended_action\":\"Keep the target identified in inventory; go to the lamp and use it, then retrieve the target from its current location and proceed to the requested viewing location.\",\"avoid_action\":\"Examining the target before using the lamp or substituting a similar-looking object.\",\"retrieval_text\":\"The target is held before the lamp-assisted viewing milestone.\",\"source_examples\":[11]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"place\",\"trigger\":\"The first required object is already in the destination and the second object is held.\",\"recommended_action\":\"Leave the first placed copy in the destination; move the held second copy there and verify both are present.\",\"avoid_action\":\"Taking the first placed copy back or diverting the second copy to an intermediate surface.\",\"retrieval_text\":\"The first required copy is placed and the second copy is held.\",\"source_examples\":[10,12]}]}",
+  "parsed_count": 2,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "pick",
+      "trigger": "The target has been picked up but the lamp has not yet been used for the viewing milestone.",
+      "recommended_action": "Keep the target identified in inventory; go to the lamp and use it, then retrieve the target from its current location and proceed to the requested viewing location.",
+      "avoid_action": "Examining the target before using the lamp or substituting a similar-looking object.",
+      "retrieval_text": "The target is held before the lamp-assisted viewing milestone.",
+      "source_examples": [
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "place",
+      "trigger": "The first required object is already in the destination and the second object is held.",
+      "recommended_action": "Leave the first placed copy in the destination; move the held second copy there and verify both are present.",
+      "avoid_action": "Taking the first placed copy back or diverting the second copy to an intermediate surface.",
+      "retrieval_text": "The first required copy is placed and the second copy is held.",
+      "source_examples": [
+        10,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 2,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "pick",
+      "trigger": "The target has been picked up but the lamp has not yet been used for the viewing milestone.",
+      "recommended_action": "Keep the target identified in inventory; go to the lamp and use it, then retrieve the target from its current location and proceed to the requested viewing location.",
+      "avoid_action": "Examining the target before using the lamp or substituting a similar-looking object.",
+      "retrieval_text": "The target is held before the lamp-assisted viewing milestone.",
+      "source_examples": [
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          11
+        ],
+        "source_traj_uids": [
+          "s61:q2:tree:leaf7",
+          "s61:q2:tree:leaf6"
+        ]
+      }
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "place",
+      "trigger": "The first required object is already in the destination and the second object is held.",
+      "recommended_action": "Leave the first placed copy in the destination; move the held second copy there and verify both are present.",
+      "avoid_action": "Taking the first placed copy back or diverting the second copy to an intermediate surface.",
+      "retrieval_text": "The first required copy is placed and the second copy is held.",
+      "source_examples": [
+        10,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          10,
+          12
+        ],
+        "source_traj_uids": [
+          "s63:q9:tree:leaf3",
+          "s63:q9:tree:leaf2",
+          "s63:q3:tree:leaf12",
+          "s63:q3:tree:leaf11"
+        ]
+      }
+    }
+  ]
+}

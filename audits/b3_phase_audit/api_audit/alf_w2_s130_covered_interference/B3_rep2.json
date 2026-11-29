@@ -1,0 +1,63 @@
+{
+  "window": "alf_w2_s130_covered_interference",
+  "step": 130,
+  "version": "B3",
+  "replicate": 2,
+  "elapsed_s": 17.36,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 131377,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_cool_then_place_in_recep\",\"phase_scope\":\"pick\",\"trigger\":\"The exact target is held, and the requested destination is a microwave that must also be visited before cooling.\",\"recommended_action\":\"Go to the microwave and, if needed to continue, place the target there and take that same target back; then go to the fridge and cool it with the fridge.\",\"avoid_action\":\"Heating the target or substituting another object for the requested target.\",\"retrieval_text\":\"The exact target is held for cooling and the requested placement destination is a microwave.\",\"source_examples\":[8]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_cool_then_place_in_recep",
+      "phase_scope": "pick",
+      "trigger": "The exact target is held, and the requested destination is a microwave that must also be visited before cooling.",
+      "recommended_action": "Go to the microwave and, if needed to continue, place the target there and take that same target back; then go to the fridge and cool it with the fridge.",
+      "avoid_action": "Heating the target or substituting another object for the requested target.",
+      "retrieval_text": "The exact target is held for cooling and the requested placement destination is a microwave.",
+      "source_examples": [
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_cool_then_place_in_recep",
+      "phase_scope": "pick",
+      "trigger": "The exact target is held, and the requested destination is a microwave that must also be visited before cooling.",
+      "recommended_action": "Go to the microwave and, if needed to continue, place the target there and take that same target back; then go to the fridge and cool it with the fridge.",
+      "avoid_action": "Heating the target or substituting another object for the requested target.",
+      "retrieval_text": "The exact target is held for cooling and the requested placement destination is a microwave.",
+      "source_examples": [
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          8
+        ],
+        "source_traj_uids": [
+          "s132:q1:tree:leaf3",
+          "s132:q1:tree:leaf4"
+        ]
+      }
+    }
+  ]
+}

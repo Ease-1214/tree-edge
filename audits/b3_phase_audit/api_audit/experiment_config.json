@@ -1,10 +1,8 @@
 {
-  "domain": "webshop",
-  "archive_source": "/home/zehao/echo-collab/T079/webshop-phase-tree-1.5b-binary-unified-150s-2x3090-251-20261129/checkpoints",
   "model": "gpt-6.1-sol",
   "token_limit_param": "max_tokens",
   "max_completion_tokens": 2048,
-  "temperature": "model_default (omitted, identical to ExperienceUpdater._completion_with_deadline)",
+  "temperature": "model_default (identical to ExperienceUpdater._completion_with_deadline)",
   "max_new_experiences_per_update": 3,
   "max_new_task_experiences": 1,
   "max_new_step_experiences": 2,
@@ -13,9 +11,19 @@
     "A",
     "B3"
   ],
-  "windows": [
-    "ws_step5_early_gap",
-    "ws_step70_covered_interference"
-  ],
-  "alfworld_api_status": "BLOCKED: 0/253 D>=2 archived ALFWorld contrasts contain local_phase metadata or 0:0 terminal-both-failed phase-win forks; per Section 9, no fabricated or terminal-substituted ALFWorld calls were executed."
+  "total_api_calls": 16,
+  "webshop": {
+    "archive_source": "/home/zehao/echo-collab/T079/webshop-phase-tree-1.5b-binary-unified-150s-2x3090-251-20261129/checkpoints",
+    "windows": [
+      "ws_step5_early_gap",
+      "ws_step70_covered_interference"
+    ]
+  },
+  "alfworld": {
+    "rollout_source": "248 GPUs 0-3 no-update vLLM phase-tree rollouts using formal checkpoints global_step_60 (empty bank, 28 train games) and global_step_130 (experience_bank_step130.json 13T+18S, 36 train games)",
+    "windows": [
+      "alf_w1_s60_early_gap",
+      "alf_w2_s130_covered_interference"
+    ]
+  }
 }

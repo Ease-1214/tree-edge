@@ -1,0 +1,63 @@
+{
+  "window": "alf_w2_s130_covered_interference",
+  "step": 130,
+  "version": "B3",
+  "replicate": 1,
+  "elapsed_s": 14.5,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 131377,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"pick\",\"trigger\":\"A second distinct exact-type object has just been picked up after the first has already been placed.\",\"recommended_action\":\"Keep holding the second object and carry it directly to the remembered destination; move it there without relocating the first object.\",\"avoid_action\":\"Returning the second object to its source or disturbing the first placement.\",\"retrieval_text\":\"The first requested object is placed, and a second distinct exact-type object is held.\",\"source_examples\":[12]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A second distinct exact-type object has just been picked up after the first has already been placed.",
+      "recommended_action": "Keep holding the second object and carry it directly to the remembered destination; move it there without relocating the first object.",
+      "avoid_action": "Returning the second object to its source or disturbing the first placement.",
+      "retrieval_text": "The first requested object is placed, and a second distinct exact-type object is held.",
+      "source_examples": [
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A second distinct exact-type object has just been picked up after the first has already been placed.",
+      "recommended_action": "Keep holding the second object and carry it directly to the remembered destination; move it there without relocating the first object.",
+      "avoid_action": "Returning the second object to its source or disturbing the first placement.",
+      "retrieval_text": "The first requested object is placed, and a second distinct exact-type object is held.",
+      "source_examples": [
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          12
+        ],
+        "source_traj_uids": [
+          "s131:q3:tree:leaf15",
+          "s131:q3:tree:leaf3"
+        ]
+      }
+    }
+  ]
+}

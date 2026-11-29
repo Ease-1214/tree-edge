@@ -1,0 +1,50 @@
+{
+  "window": "alf_w1_s60_early_gap",
+  "checkpoint_step": 60,
+  "bank_source": "empty",
+  "total_games": 28,
+  "wall_elapsed_s": 1357.0,
+  "shards": [
+    {
+      "shard": 0,
+      "elapsed_s": 809.82,
+      "tree_audits": 30,
+      "tree_leaves": 68
+    },
+    {
+      "shard": 1,
+      "elapsed_s": 774.28,
+      "tree_audits": 32,
+      "tree_leaves": 70
+    },
+    {
+      "shard": 2,
+      "elapsed_s": 1196.01,
+      "tree_audits": 53,
+      "tree_leaves": 111
+    }
+  ],
+  "all_candidates_count": 18,
+  "all_stats": {
+    "D1": 7,
+    "src_noexp_fork": 16,
+    "D2": 7,
+    "local_phase": 11,
+    "one_phase_done_one_fail": 7,
+    "D3": 3,
+    "both_phase_done_ge2_step_margin": 4,
+    "src_zero_success_failure": 2,
+    "D4": 1
+  },
+  "selected_count": 12,
+  "selected_stats": {
+    "D1": 4,
+    "src_noexp_fork": 12,
+    "D2": 4,
+    "local_phase": 8,
+    "one_phase_done_one_fail": 6,
+    "both_phase_done_ge2_step_margin": 2,
+    "D3": 3,
+    "D4": 1
+  }
+}

@@ -1,0 +1,1229 @@
+{
+  "version": 3,
+  "metadata": {
+    "source": "empty",
+    "experience_id_high_watermarks": {
+      "task": 21,
+      "step": 36,
+      "exp": 0
+    }
+  },
+  "task_experiences": [
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The goal requires a cool object of a specified type placed in a destination receptacle",
+      "principle": "Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Avoid Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling.",
+      "when_to_apply": "The goal requires a cool object of a specified type placed in a destination receptacle.",
+      "retrieval_obs": "A household task requiring finding an object of the requested type, cooling it with the fridge, and placing that same cooled object in a specified receptacle.",
+      "trigger": "The goal requires a cool object of a specified type placed in a destination receptacle.",
+      "recommended_action": "Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>.",
+      "avoid_action": "Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.015426579873609694,
+      "retrieval_count": 193,
+      "last_retrieval_step": 115,
+      "created_at_step": 20,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s16:q11:tree:leaf2",
+          "s16:q11:tree:leaf1",
+          "s18:q15:natural:0:leaf",
+          "s19:q11:natural:0:leaf"
+        ],
+        "last_updated_step": 115,
+        "tree_question_statistics": {
+          "n": 85,
+          "mean": 0.04305322128851541,
+          "sample_std": 0.3632529859301356,
+          "standard_error": 0.0394003182709091,
+          "upper_2se": 0.1218538578303336
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 115,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000004"
+    },
+    {
+      "task_type": "pick_clean_then_place_in_recep",
+      "title": "The goal requires cleaning a target object and placing it in or on a destination receptacle",
+      "principle": "Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination.",
+      "when_to_apply": "The goal requires cleaning a target object and placing it in or on a destination receptacle.",
+      "retrieval_obs": "A household task requiring cleaning an exact target object with sinkbasin and then placing that same cleaned object in a specified receptacle.",
+      "trigger": "The goal requires cleaning a target object and placing it in or on a destination receptacle.",
+      "recommended_action": "Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.",
+      "avoid_action": "Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.01880532502837753,
+      "retrieval_count": 108,
+      "last_retrieval_step": 85,
+      "created_at_step": 30,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s30:q8:tree:leaf7",
+          "s30:q8:tree:leaf1",
+          "s27:q8:tree:leaf6",
+          "s27:q8:tree:leaf3",
+          "s27:q14:tree:leaf3",
+          "s27:q14:tree:leaf2",
+          "s28:q4:natural:0:leaf"
+        ],
+        "last_updated_step": 85,
+        "tree_question_statistics": {
+          "n": 69,
+          "mean": 0.03894927536231884,
+          "sample_std": 0.41660405539809664,
+          "standard_error": 0.050153234608090916,
+          "upper_2se": 0.13925574457850068
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "task_000006"
+    },
+    {
+      "task_type": "pick_and_place_simple",
+      "title": "The goal requires placing one object of a requested type in a destination receptacle",
+      "principle": "Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Avoid Taking unrelated objects, returning a matching target to its source, or continuing exploration after acquiring the target.",
+      "when_to_apply": "The goal requires placing one object of a requested type in a destination receptacle.",
+      "retrieval_obs": "A household task requiring finding one object of the requested type and placing it in or on a destination receptacle.",
+      "trigger": "The goal requires placing one object of a requested type in a destination receptacle.",
+      "recommended_action": "Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>.",
+      "avoid_action": "Taking unrelated objects, returning a matching target to its source, or continuing exploration after acquiring the target.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.01749770297575,
+      "retrieval_count": 53,
+      "last_retrieval_step": 90,
+      "created_at_step": 55,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s51:q1:tree:leaf3",
+          "s51:q1:tree:leaf1",
+          "s55:q3:tree:leaf4",
+          "s55:q3:tree:leaf2"
+        ],
+        "last_updated_step": 90,
+        "tree_question_statistics": {
+          "n": 49,
+          "mean": 0.0,
+          "sample_std": 0.48947250518628044,
+          "standard_error": 0.06992464359804006,
+          "upper_2se": 0.1398492871960801
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 90,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000009"
+    },
+    {
+      "task_type": "pick_clean_then_place_in_recep",
+      "title": "The goal is to clean a specific object type and place that same object in the requested receptacle",
+      "principle": "Search for an exact match to the requested type, opening closed search receptacles to check contents. Take the target, go to sinkbasin, and clean it with sinkbasin. Then carry the same cleaned object directly to the requested receptacle, open it if closed, and move the object into it. Avoid clean or move unrelated objects. Do not treat cleaning alone or placement before cleaning as task completion; do not leave the cleaned target at sinkbasin.",
+      "when_to_apply": "The goal is to clean a specific object type and place that same object in the requested receptacle.",
+      "retrieval_obs": "A household task requiring cleaning a target object and placing that same object in a specified receptacle.",
+      "trigger": "The goal is to clean a specific object type and place that same object in the requested receptacle.",
+      "recommended_action": "Search for an exact match to the requested type, opening closed search receptacles to check contents. Take the target, go to sinkbasin, and clean it with sinkbasin. Then carry the same cleaned object directly to the requested receptacle, open it if closed, and move the object into it.",
+      "avoid_action": "Do not clean or move unrelated objects. Do not treat cleaning alone or placement before cleaning as task completion; do not leave the cleaned target at sinkbasin.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.008721318464883703,
+      "retrieval_count": 76,
+      "last_retrieval_step": 130,
+      "created_at_step": 85,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s83:q6:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 56,
+          "mean": 0.005952380952380952,
+          "sample_std": 0.4529942868887244,
+          "standard_error": 0.060533907846556774,
+          "upper_2se": 0.1270201966454945
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000012"
+    },
+    {
+      "task_type": "pick_and_place_simple",
+      "title": "The goal requires placing one object of a requested type in a destination receptacle",
+      "principle": "Inspect plausible sources and open closed containers before checking contents. Take only an exact type match, carry it directly to the specified destination, open the destination if closed, and move the target there. Stop when placement is confirmed. Avoid take or move unrelated objects, relocate the target to intermediate receptacles, or repeat actions after confirmed placement.",
+      "when_to_apply": "The goal requires placing one object of a requested type in a destination receptacle.",
+      "retrieval_obs": "A household task requiring one exact-type object to be placed in a specified receptacle.",
+      "trigger": "The goal requires placing one object of a requested type in a destination receptacle.",
+      "recommended_action": "Inspect plausible sources and open closed containers before checking contents. Take only an exact type match, carry it directly to the specified destination, open the destination if closed, and move the target there. Stop when placement is confirmed.",
+      "avoid_action": "Do not take or move unrelated objects, relocate the target to intermediate receptacles, or repeat actions after confirmed placement.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.02942612457375,
+      "retrieval_count": 18,
+      "last_retrieval_step": 130,
+      "created_at_step": 90,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s87:q7:tree:leaf3",
+          "s87:q7:tree:leaf1",
+          "s90:q1:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 17,
+          "mean": -0.08823529411764706,
+          "sample_std": 0.5655554271479238,
+          "standard_error": 0.137167339016012,
+          "upper_2se": 0.18609938391437691
+        },
+        "consecutive_negative_windows": 3,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000013"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "The goal requires placing two objects of an exact requested type in one destination receptacle",
+      "principle": "Track each distinct matching object and the destination. After placing the first, leave it there, find a different exact-type match, and move it directly to the same destination. Confirm both placements. Avoid count unrelated objects, retrieve the first deposited object instead of finding a second, or move matching objects away from the destination.",
+      "when_to_apply": "The goal requires placing two objects of an exact requested type in one destination receptacle.",
+      "retrieval_obs": "A household task requiring two distinct objects of a specified type placed in one receptacle.",
+      "trigger": "The goal requires placing two objects of an exact requested type in one destination receptacle.",
+      "recommended_action": "Track each distinct matching object and the destination. After placing the first, leave it there, find a different exact-type match, and move it directly to the same destination. Confirm both placements.",
+      "avoid_action": "Do not count unrelated objects, retrieve the first deposited object instead of finding a second, or move matching objects away from the destination.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.005419875,
+      "retrieval_count": 43,
+      "last_retrieval_step": 125,
+      "created_at_step": 95,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s91:q1:tree:leaf12",
+          "s91:q1:tree:leaf1",
+          "s92:q9:tree:leaf8",
+          "s92:q9:tree:leaf2",
+          "s91:q7:tree:leaf13",
+          "s91:q7:tree:leaf2",
+          "s95:q15:tree:leaf4",
+          "s95:q15:tree:leaf2",
+          "s92:q15:tree:leaf7",
+          "s92:q15:tree:leaf1",
+          "s94:q7:tree:leaf15",
+          "s94:q7:tree:leaf7",
+          "s91:q13:tree:leaf11",
+          "s91:q13:tree:leaf7",
+          "s93:q11:natural:0:leaf"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 36,
+          "mean": -0.023726851851851853,
+          "sample_std": 0.17936400938190478,
+          "standard_error": 0.029894001563650796,
+          "upper_2se": 0.03606115127544974
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000014"
+    },
+    {
+      "task_type": "pick_and_place_simple",
+      "title": "The goal is to place an object of a requested type in a destination receptacle",
+      "principle": "Search plausible receptacles and open closed containers before checking contents. Take only an exact type match, carry it directly to the requested destination, open the destination if closed, and move the object there. Track inspected sources and stop when placement is confirmed. Avoid take or move unrelated objects, revisit inspected sources without new evidence, or treat moving an object to the destination as success unless it matches the requested type.",
+      "when_to_apply": "The goal is to place an object of a requested type in a destination receptacle.",
+      "retrieval_obs": "A household task requiring one object of a specified type to be placed in a destination receptacle.",
+      "trigger": "The goal is to place an object of a requested type in a destination receptacle.",
+      "recommended_action": "Search plausible receptacles and open closed containers before checking contents. Take only an exact type match, carry it directly to the requested destination, open the destination if closed, and move the object there. Track inspected sources and stop when placement is confirmed.",
+      "avoid_action": "Do not take or move unrelated objects, revisit inspected sources without new evidence, or treat moving an object to the destination as success unless it matches the requested type.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.043663499999999994,
+      "retrieval_count": 11,
+      "last_retrieval_step": 124,
+      "created_at_step": 100,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s100:q15:natural:0:leaf"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 11,
+          "mean": -0.2727272727272727,
+          "sample_std": 0.4670993664969138,
+          "standard_error": 0.14083575804390608,
+          "upper_2se": 0.00894424336053945
+        },
+        "consecutive_negative_windows": 3,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000015"
+    },
+    {
+      "task_type": "pick_and_place_simple",
+      "title": "The goal requires placing a requested object type in a receptacle, especially when similarly named objects or fixtures are nearby",
+      "principle": "Inspect plausible sources and take only an exact match for the requested object type. Keep it held, go directly to the specified receptacle, and move it there. For a toiletpaper goal, toiletpaperhanger is not the requested object or destination unless the goal names it. Avoid substitute a tissuebox, soapbar, or other distractor for toiletpaper, and do not repeatedly visit an empty toiletpaperhanger while carrying an unrelated object.",
+      "when_to_apply": "The goal requires placing a requested object type in a receptacle, especially when similarly named objects or fixtures are nearby.",
+      "retrieval_obs": "A simple placement task requiring an exact object-type match and placement in the specified receptacle.",
+      "trigger": "The goal requires placing a requested object type in a receptacle, especially when similarly named objects or fixtures are nearby.",
+      "recommended_action": "Inspect plausible sources and take only an exact match for the requested object type. Keep it held, go directly to the specified receptacle, and move it there. For a toiletpaper goal, toiletpaperhanger is not the requested object or destination unless the goal names it.",
+      "avoid_action": "Do not substitute a tissuebox, soapbar, or other distractor for toiletpaper, and do not repeatedly visit an empty toiletpaperhanger while carrying an unrelated object.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.02133795,
+      "retrieval_count": 20,
+      "last_retrieval_step": 130,
+      "created_at_step": 105,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s104:q5:natural:0:leaf",
+          "s104:q11:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 20,
+          "mean": -0.0625,
+          "sample_std": 0.41258970316513566,
+          "standard_error": 0.09225786230937034,
+          "upper_2se": 0.12201572461874069
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000016"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "The goal requires placing two objects of an exact requested type in one receptacle",
+      "principle": "Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal.",
+      "when_to_apply": "The goal requires placing two objects of an exact requested type in one receptacle.",
+      "retrieval_obs": "A household task requiring two distinct objects of the requested type to be placed in one destination receptacle.",
+      "trigger": "The goal requires placing two objects of an exact requested type in one receptacle.",
+      "recommended_action": "Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement.",
+      "avoid_action": "Do not retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.023713437499999997,
+      "retrieval_count": 48,
+      "last_retrieval_step": 130,
+      "created_at_step": 110,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s110:q3:natural:0:leaf",
+          "s109:q1:natural:0:leaf",
+          "s109:q13:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 38,
+          "mean": -0.06414473684210527,
+          "sample_std": 0.2875098566558253,
+          "standard_error": 0.04664025753580981,
+          "upper_2se": 0.029135778229514353
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000017"
+    },
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The goal requires cooling an exact object type and placing it in a specified receptacle",
+      "principle": "Search plausible sources and take only an exact match for <target object>. Keep it held, go to fridge, execute <action>cool <target object> with fridge</action>, then go directly to <target receptacle> and execute <action>move <target object> to <target receptacle></action>. Confirm each milestone before proceeding. Avoid cool or place a different object type, and do not treat an object already in the destination as satisfying the cooling requirement.",
+      "when_to_apply": "The goal requires cooling an exact object type and placing it in a specified receptacle.",
+      "retrieval_obs": "A household task requiring cooling a target object and placing it in a specified receptacle.",
+      "trigger": "The goal requires cooling an exact object type and placing it in a specified receptacle.",
+      "recommended_action": "Search plausible sources and take only an exact match for <target object>. Keep it held, go to fridge, execute <action>cool <target object> with fridge</action>, then go directly to <target receptacle> and execute <action>move <target object> to <target receptacle></action>. Confirm each milestone before proceeding.",
+      "avoid_action": "Do not cool or place a different object type, and do not treat an object already in the destination as satisfying the cooling requirement.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.0022312500000000006,
+      "retrieval_count": 20,
+      "last_retrieval_step": 125,
+      "created_at_step": 115,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s111:q15:tree:leaf7",
+          "s111:q15:tree:leaf4",
+          "s115:q5:tree:leaf5",
+          "s115:q5:tree:leaf1",
+          "s113:q13:natural:0:leaf",
+          "s111:q3:natural:0:leaf"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 16,
+          "mean": 0.0,
+          "sample_std": 0.362284418654736,
+          "standard_error": 0.090571104663684,
+          "upper_2se": 0.181142209327368
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "task_000018"
+    },
+    {
+      "task_type": "pick_heat_then_place_in_recep",
+      "title": "The goal requires heating a specified object type and placing it in a specified receptacle",
+      "principle": "Find and take an exact-type match, heat that same held object with microwave, then carry it directly to the specified receptacle, open it if closed, and move the object there. Confirm heating and placement. Avoid cool the heated object, process a different object, or treat the destination as a substitute for the microwave.",
+      "when_to_apply": "The goal requires heating a specified object type and placing it in a specified receptacle.",
+      "retrieval_obs": "A household task requiring heating a target object and placing that same object in a receptacle.",
+      "trigger": "The goal requires heating a specified object type and placing it in a specified receptacle.",
+      "recommended_action": "Find and take an exact-type match, heat that same held object with microwave, then carry it directly to the specified receptacle, open it if closed, and move the object there. Confirm heating and placement.",
+      "avoid_action": "Do not cool the heated object, process a different object, or treat the destination as a substitute for the microwave.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.006398601398601399,
+      "retrieval_count": 25,
+      "last_retrieval_step": 130,
+      "created_at_step": 120,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s118:q3:tree:leaf7",
+          "s118:q3:tree:leaf3",
+          "s119:q2:tree:leaf8",
+          "s119:q2:tree:leaf1"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 17,
+          "mean": 0.058823529411764705,
+          "sample_std": 0.46748877166621544,
+          "standard_error": 0.11338268143353311,
+          "upper_2se": 0.28558889227883094
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "task_000019"
+    },
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The task requires cooling a named object type and placing it in a named receptacle, especially when similar object names are present",
+      "principle": "Find and take an exact match for the named type: a mug is not a cup. Cool that same object with fridge, then carry it to the specified destination and move it there, even if the destination appears empty. Confirm cooling and placement. Avoid process a near-match or substitute a different receptacle for the named destination; do not stop after cooling or place the object on a nearby surface.",
+      "when_to_apply": "The task requires cooling a named object type and placing it in a named receptacle, especially when similar object names are present.",
+      "retrieval_obs": "A household task requiring cooling a target object and placing that same object in the specified receptacle.",
+      "trigger": "The task requires cooling a named object type and placing it in a named receptacle, especially when similar object names are present.",
+      "recommended_action": "Find and take an exact match for the named type: a mug is not a cup. Cool that same object with fridge, then carry it to the specified destination and move it there, even if the destination appears empty. Confirm cooling and placement.",
+      "avoid_action": "Do not process a near-match or substitute a different receptacle for the named destination; do not stop after cooling or place the object on a nearby surface.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.0,
+      "retrieval_count": 4,
+      "last_retrieval_step": 130,
+      "created_at_step": 125,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s124:q6:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_std": 0.0,
+          "standard_error": 0.0,
+          "upper_2se": 0.0
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null
+      },
+      "experience_id": "task_000020"
+    },
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The goal requires cooling a named object type and placing that same object in a receptacle",
+      "principle": "Find and take an exact match for <target object>; if none is visible, inspect unchecked plausible sources. Keep that object held, cool it with fridge, then carry it to <target receptacle>, open it if closed, and move it there. Confirm each milestone. Avoid cool or place a different object type as a substitute, and do not repeat inspected sources without new evidence.",
+      "when_to_apply": "The goal requires cooling a named object type and placing that same object in a receptacle.",
+      "retrieval_obs": "A task requiring cooling an exact target object and placing that same object in a specified receptacle.",
+      "trigger": "The goal requires cooling a named object type and placing that same object in a receptacle.",
+      "recommended_action": "Find and take an exact match for <target object>; if none is visible, inspect unchecked plausible sources. Keep that object held, cool it with fridge, then carry it to <target receptacle>, open it if closed, and move it there. Confirm each milestone.",
+      "avoid_action": "Do not cool or place a different object type as a substitute, and do not repeat inspected sources without new evidence.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.0,
+      "retrieval_count": 0,
+      "last_retrieval_step": 0,
+      "created_at_step": 130,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s127:q3:natural:0:leaf",
+          "s126:q9:natural:0:leaf"
+        ],
+        "last_updated_step": 130
+      },
+      "experience_id": "task_000021"
+    }
+  ],
+  "step_experiences": [
+    {
+      "task_type": "pick_clean_then_place_in_recep",
+      "title": "The requested object has been picked up, but successful cleaning of that same object has not been confirmed",
+      "principle": "Keep the same target object, go to sinkbasin, and execute `clean <target object> with sinkbasin`. After confirmed cleaning, go to the destination, open it if closed, and execute `move <target object> to <target receptacle>`. Avoid substitute cooling for cleaning because the destination is a fridge, repeatedly clean after success, switch object instances, or place the object before cleaning.",
+      "when_to_apply": "The requested object has been picked up, but successful cleaning of that same object has not been confirmed.",
+      "retrieval_obs": "After picking up the requested object for a cleaning task, the object is held and its clean state is still unconfirmed; clean it with sinkbasin before delivery.",
+      "trigger": "The requested object has been picked up, but successful cleaning of that same object has not been confirmed.",
+      "recommended_action": "Keep the same target object, go to sinkbasin, and execute `clean <target object> with sinkbasin`. After confirmed cleaning, go to the destination, open it if closed, and execute `move <target object> to <target receptacle>`.",
+      "avoid_action": "Do not substitute cooling for cleaning because the destination is a fridge, repeatedly clean after success, switch object instances, or place the object before cleaning.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.039424100000000004,
+      "retrieval_count": 103,
+      "last_retrieval_step": 40,
+      "created_at_step": 10,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s6:q8:tree:leaf4",
+          "s6:q8:tree:leaf3",
+          "s10:q10:tree:leaf4",
+          "s10:q10:tree:leaf2",
+          "s9:q2:natural:0:leaf"
+        ],
+        "last_updated_step": 40,
+        "tree_question_statistics": {
+          "n": 29,
+          "mean": -0.14597701149425288,
+          "sample_std": 0.453155934574354,
+          "standard_error": 0.08414894451772266,
+          "upper_2se": 0.02232087754119244
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 40,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000003"
+    },
+    {
+      "task_type": "pick_heat_then_place_in_recep",
+      "title": "The environment has confirmed heating the carried target object, and destination placement remains",
+      "principle": "Keep carrying the same heated object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful heating completes the heating phase and leaves the object carried. Avoid Putting the heated object into the microwave for further processing, repeating confirmed heating, or cooling it before placement. If the destination is a fridge, use move rather than cool.",
+      "when_to_apply": "The environment has confirmed heating the carried target object, and destination placement remains.",
+      "retrieval_obs": "After confirmed successful heating with the microwave, the heated target remains carried and must now be placed in the requested destination.",
+      "trigger": "The environment has confirmed heating the carried target object, and destination placement remains.",
+      "recommended_action": "Keep carrying the same heated object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful heating completes the heating phase and leaves the object carried.",
+      "avoid_action": "Putting the heated object into the microwave for further processing, repeating confirmed heating, or cooling it before placement. If the destination is a fridge, use move rather than cool.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.017619127094804177,
+      "retrieval_count": 441,
+      "last_retrieval_step": 130,
+      "created_at_step": 20,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s16:q12:tree:leaf3",
+          "s16:q12:tree:leaf2",
+          "s20:q2:tree:leaf3",
+          "s20:q2:tree:leaf2",
+          "s19:q0:tree:leaf7",
+          "s19:q0:tree:leaf4",
+          "s16:q0:tree:leaf6",
+          "s16:q0:tree:leaf1"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 56,
+          "mean": 0.008655072605965463,
+          "sample_std": 0.23156387925844196,
+          "standard_error": 0.030944024976334944,
+          "upper_2se": 0.07054312255863535
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000007"
+    },
+    {
+      "task_type": "pick_heat_then_place_in_recep",
+      "title": "The requested target has just been picked up for a hot-object task, and successful heating of that object has not been confirmed, including when the destination is a fridge",
+      "principle": "Keep holding the target and execute <action>go to microwave</action>, then <action>heat <target object> with microwave</action>. The microwave can perform heating while closed. After confirmed heating, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If the destination is a fridge, use it only for placement. Avoid Choosing cooling because the destination is a fridge, placing the target before heating, or opening the microwave as a substitute for the heating command.",
+      "when_to_apply": "The requested target has just been picked up for a hot-object task, and successful heating of that object has not been confirmed, including when the destination is a fridge.",
+      "retrieval_obs": "After picking up the requested object for a heating task, it is carried but heating remains unconfirmed; the destination may be a fridge, which does not change the required heating operation.",
+      "trigger": "The requested target has just been picked up for a hot-object task, and successful heating of that object has not been confirmed, including when the destination is a fridge.",
+      "recommended_action": "Keep holding the target and execute <action>go to microwave</action>, then <action>heat <target object> with microwave</action>. The microwave can perform heating while closed. After confirmed heating, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If the destination is a fridge, use it only for placement.",
+      "avoid_action": "Choosing cooling because the destination is a fridge, placing the target before heating, or opening the microwave as a substitute for the heating command.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.02898704893822946,
+      "retrieval_count": 97,
+      "last_retrieval_step": 128,
+      "created_at_step": 25,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s22:q0:tree:leaf4",
+          "s22:q0:tree:leaf2",
+          "s23:q14:tree:leaf7",
+          "s23:q14:tree:leaf3",
+          "s23:q2:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 33,
+          "mean": -0.022727272727272728,
+          "sample_std": 0.3646147172639285,
+          "standard_error": 0.0634712753082542,
+          "upper_2se": 0.10421527788923565
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000010"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "A matching object has been placed in a destination, and a second distinct matching object is still required",
+      "principle": "Remember the deposited object's identity and exact destination, and leave it there. Return to a known source containing another matching object; otherwise inspect unchecked receptacles, opening closed containers. Take a different matching object, carry it directly to the remembered destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If already holding the second matching object, proceed directly to that destination. Avoid Repeatedly taking and replacing the first object, searching after acquiring the second, or placing the two objects in different receptacles of the requested type.",
+      "when_to_apply": "A matching object has been placed in a destination, and a second distinct matching object is still required.",
+      "retrieval_obs": "After confirmed placement of the first matching object in a two-object task, preserve that placement and deliver a second distinct matching object to the same exact receptacle.",
+      "trigger": "A matching object has been placed in a destination, and a second distinct matching object is still required.",
+      "recommended_action": "Remember the deposited object's identity and exact destination, and leave it there. Return to a known source containing another matching object; otherwise inspect unchecked receptacles, opening closed containers. Take a different matching object, carry it directly to the remembered destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If already holding the second matching object, proceed directly to that destination.",
+      "avoid_action": "Repeatedly taking and replacing the first object, searching after acquiring the second, or placing the two objects in different receptacles of the requested type.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.0029996570468824035,
+      "retrieval_count": 716,
+      "last_retrieval_step": 125,
+      "created_at_step": 40,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s37:q1:tree:leaf8",
+          "s37:q1:tree:leaf5",
+          "s39:q11:tree:leaf8",
+          "s39:q11:tree:leaf3",
+          "s38:q9:tree:leaf8",
+          "s38:q9:tree:leaf3",
+          "s40:q7:tree:leaf4",
+          "s40:q7:tree:leaf3",
+          "s36:q5:tree:leaf6",
+          "s36:q5:tree:leaf1",
+          "s38:q3:tree:leaf10",
+          "s38:q3:tree:leaf3",
+          "s39:q5:tree:leaf10",
+          "s39:q5:tree:leaf5"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 90,
+          "mean": -0.008255019671686339,
+          "sample_std": 0.21098565725142435,
+          "standard_error": 0.02223984101807073,
+          "upper_2se": 0.03622466236445512
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000014"
+    },
+    {
+      "task_type": "pick_clean_then_place_in_recep",
+      "title": "The observation confirms successful cleaning of the requested target object, and destination placement remains unfinished",
+      "principle": "Keep holding the same cleaned object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful cleaning leaves the object carried and completes the cleaning phase, including when the object originally came from the destination. Avoid Leaving the cleaned target at sinkbasin, switching to another object, repeating cleaning, or resuming exploration before destination placement.",
+      "when_to_apply": "The observation confirms successful cleaning of the requested target object, and destination placement remains unfinished.",
+      "retrieval_obs": "After successful cleaning of the target object with sinkbasin, the same cleaned object remains carried and must be placed directly in the requested destination.",
+      "trigger": "The observation confirms successful cleaning of the requested target object, and destination placement remains unfinished.",
+      "recommended_action": "Keep holding the same cleaned object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful cleaning leaves the object carried and completes the cleaning phase, including when the object originally came from the destination.",
+      "avoid_action": "Leaving the cleaned target at sinkbasin, switching to another object, repeating cleaning, or resuming exploration before destination placement.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.007548030239551654,
+      "retrieval_count": 289,
+      "last_retrieval_step": 110,
+      "created_at_step": 40,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s39:q14:tree:leaf6",
+          "s39:q14:tree:leaf5",
+          "s38:q6:tree:leaf7",
+          "s38:q6:tree:leaf5",
+          "s37:q10:tree:leaf8",
+          "s37:q10:tree:leaf1"
+        ],
+        "last_updated_step": 110,
+        "tree_question_statistics": {
+          "n": 62,
+          "mean": -0.03054915514592934,
+          "sample_std": 0.27598354110995116,
+          "standard_error": 0.03504994477092609,
+          "upper_2se": 0.03955073439592285
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 105,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000015"
+    },
+    {
+      "task_type": "general",
+      "title": "A successful take observation confirms that the held object exactly matches the requested target type",
+      "principle": "Remember the held object's identity and select the next unfinished goal requirement. Retain that object while carrying out the requirement; release it only for a placement required by the goal. Use successful action observations to track progress. Avoid Returning a matching object to its source, swapping it for an unrelated object, or continuing exploration while its next goal requirement remains actionable.",
+      "when_to_apply": "A successful take observation confirms that the held object exactly matches the requested target type.",
+      "retrieval_obs": "After a successful pickup confirms an exact target-type match, the target is held and its next goal requirement remains unfinished.",
+      "trigger": "A successful take observation confirms that the held object exactly matches the requested target type.",
+      "recommended_action": "Remember the held object's identity and select the next unfinished goal requirement. Retain that object while carrying out the requirement; release it only for a placement required by the goal. Use successful action observations to track progress.",
+      "avoid_action": "Returning a matching object to its source, swapping it for an unrelated object, or continuing exploration while its next goal requirement remains actionable.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.023821442432333438,
+      "retrieval_count": 35,
+      "last_retrieval_step": 128,
+      "created_at_step": 60,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s56:q6:tree:leaf6",
+          "s56:q6:tree:leaf1",
+          "s59:q8:tree:leaf4",
+          "s59:q8:tree:leaf2",
+          "s58:q5:tree:leaf4",
+          "s58:q5:tree:leaf1",
+          "s59:q9:tree:leaf3",
+          "s59:q9:tree:leaf4",
+          "s60:q5:tree:leaf8",
+          "s60:q5:tree:leaf1"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 7,
+          "mean": 0.0,
+          "sample_std": 0.408248290463863,
+          "standard_error": 0.1543033499620919,
+          "upper_2se": 0.3086066999241838
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "replaced_from": "step_000011",
+      "replaced_old_utility": -0.022053,
+      "replaced_old_title": "A successful take observation confirms that the carried object exactly matches the requested target type",
+      "replaced_old_principle": "Remember the carried object's identity and advance to the next unfinished requirement of the goal while keeping it held. Resume searching only when another distinct object is still required after completing the held object's required placem",
+      "experience_id": "step_000020"
+    },
+    {
+      "task_type": "pick_and_place_simple",
+      "title": "An exact target object has just been picked up, and the destination placement is still unfinished",
+      "principle": "Keep holding the same target object, go directly to the target receptacle, open it if closed, and move the target object to it. Avoid move, examine, process, or replace the held target with unrelated objects before placing it.",
+      "when_to_apply": "An exact target object has just been picked up, and the destination placement is still unfinished.",
+      "retrieval_obs": "After picking up the exact target for a simple placement task, navigate directly to and place it in the target receptacle.",
+      "trigger": "An exact target object has just been picked up, and the destination placement is still unfinished.",
+      "recommended_action": "Keep holding the same target object, go directly to the target receptacle, open it if closed, and move the target object to it.",
+      "avoid_action": "Do not move, examine, process, or replace the held target with unrelated objects before placing it.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.01871489543051226,
+      "retrieval_count": 87,
+      "last_retrieval_step": 130,
+      "created_at_step": 65,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s63:q11:tree:leaf6",
+          "s63:q11:tree:leaf1"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 27,
+          "mean": 0.030864197530864196,
+          "sample_std": 0.22663007357824147,
+          "standard_error": 0.0436149779956208,
+          "upper_2se": 0.1180941535221058
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000022"
+    },
+    {
+      "task_type": "pick_heat_then_place_in_recep",
+      "title": "The exact requested object has been heated successfully and remains held; placement is unfinished",
+      "principle": "Keep holding that same target, go directly to the specified destination, open it if closed, and move the target into it. Confirm placement before taking any other object. Avoid substitute another object or leave the heated target at an unrelated countertop or receptacle.",
+      "when_to_apply": "The exact requested object has been heated successfully and remains held; placement is unfinished.",
+      "retrieval_obs": "After confirmed heating of the exact target object, carry it to the requested receptacle and complete placement.",
+      "trigger": "The exact requested object has been heated successfully and remains held; placement is unfinished.",
+      "recommended_action": "Keep holding that same target, go directly to the specified destination, open it if closed, and move the target into it. Confirm placement before taking any other object.",
+      "avoid_action": "Do not substitute another object or leave the heated target at an unrelated countertop or receptacle.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.04297774135417058,
+      "retrieval_count": 48,
+      "last_retrieval_step": 124,
+      "created_at_step": 70,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s66:q4:tree:leaf8",
+          "s66:q4:tree:leaf2",
+          "s67:q12:natural:0:leaf"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 20,
+          "mean": -0.09916666666666667,
+          "sample_std": 0.3707695095875146,
+          "standard_error": 0.08290658274219426,
+          "upper_2se": 0.06664649881772185
+        },
+        "consecutive_negative_windows": 3,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000023"
+    },
+    {
+      "task_type": "general",
+      "title": "After observing a receptacle's contents, or confirming a pickup, before acting on an object",
+      "principle": "Compare the exact object type and intended destination against the goal. Take or process only an exact match; keep a matching object held and carry it directly to the specified destination. If no match is visible, inspect an unchecked plausible source without moving unrelated objects. Avoid take, process, or relocate a merely similar or unrelated object, and do not substitute another receptacle for the specified destination.",
+      "when_to_apply": "After observing a receptacle's contents, or confirming a pickup, before acting on an object.",
+      "retrieval_obs": "After observing receptacle contents or confirming a pickup, verify the exact requested object type and destination before acting.",
+      "trigger": "After observing a receptacle's contents, or confirming a pickup, before acting on an object.",
+      "recommended_action": "Compare the exact object type and intended destination against the goal. Take or process only an exact match; keep a matching object held and carry it directly to the specified destination. If no match is visible, inspect an unchecked plausible source without moving unrelated objects.",
+      "avoid_action": "Do not take, process, or relocate a merely similar or unrelated object, and do not substitute another receptacle for the specified destination.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.018306892619874976,
+      "retrieval_count": 563,
+      "last_retrieval_step": 130,
+      "created_at_step": 80,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s76:q13:natural:0:leaf",
+          "s77:q14:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 116,
+          "mean": 0.03606834975369458,
+          "sample_std": 0.4075470111741332,
+          "standard_error": 0.037839790031513706,
+          "upper_2se": 0.11174792981672199
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000025"
+    },
+    {
+      "task_type": "look_at_obj_in_light",
+      "title": "The requested object has been picked up and remains held; it must be viewed under the desklamp",
+      "principle": "Keep holding the exact target. Go to the receptacle containing the desklamp, then use desklamp while holding the target. If the lamp is already on, still go to its location with the target held and use it. Avoid use desklamp while empty-handed or while holding an unrelated object; do not treat turning on the lamp before acquiring the target as task completion.",
+      "when_to_apply": "The requested object has been picked up and remains held; it must be viewed under the desklamp.",
+      "retrieval_obs": "After picking up the requested object for a look-at-under-desklamp task, the target is held and still needs to be illuminated.",
+      "trigger": "The requested object has been picked up and remains held; it must be viewed under the desklamp.",
+      "recommended_action": "Keep holding the exact target. Go to the receptacle containing the desklamp, then use desklamp while holding the target. If the lamp is already on, still go to its location with the target held and use it.",
+      "avoid_action": "Do not use desklamp while empty-handed or while holding an unrelated object; do not treat turning on the lamp before acquiring the target as task completion.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.02864151315789474,
+      "retrieval_count": 36,
+      "last_retrieval_step": 113,
+      "created_at_step": 90,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s89:q4:tree:leaf3",
+          "s89:q4:tree:leaf1",
+          "s88:q14:natural:0:leaf",
+          "s87:q0:natural:0:leaf"
+        ],
+        "last_updated_step": 115,
+        "tree_question_statistics": {
+          "n": 13,
+          "mean": -0.13717948717948716,
+          "sample_std": 0.3651581244344097,
+          "standard_error": 0.10127664163850185,
+          "upper_2se": 0.06537379609751653
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000027"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "One requested object has been placed in the destination, and a second distinct object of that type is still required",
+      "principle": "Leave the first object in the destination. Search an unchecked source for a different exact-type match, open closed containers as needed, then take it and move it directly to the same destination. Confirm the second placement. Avoid pick up the first deposited object again or count repeated placement of that same object as two objects.",
+      "when_to_apply": "One requested object has been placed in the destination, and a second distinct object of that type is still required.",
+      "retrieval_obs": "After placing the first requested object for a two-object placement task, with one distinct matching object still required.",
+      "trigger": "One requested object has been placed in the destination, and a second distinct object of that type is still required.",
+      "recommended_action": "Leave the first object in the destination. Search an unchecked source for a different exact-type match, open closed containers as needed, then take it and move it directly to the same destination. Confirm the second placement.",
+      "avoid_action": "Do not pick up the first deposited object again or count repeated placement of that same object as two objects.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.01733884892667173,
+      "retrieval_count": 163,
+      "last_retrieval_step": 130,
+      "created_at_step": 100,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s99:q5:tree:leaf2",
+          "s99:q5:tree:leaf1",
+          "s98:q15:tree:leaf7",
+          "s98:q15:tree:leaf5",
+          "s96:q5:tree:leaf16",
+          "s96:q5:tree:leaf6",
+          "s100:q7:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 30,
+          "mean": -0.010300925925925927,
+          "sample_std": 0.2617116323473691,
+          "standard_error": 0.04778178819938426,
+          "upper_2se": 0.0852626504728426
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000028"
+    },
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The goal names a target type for cooling, but the carried or processed object is a different type",
+      "principle": "Stop processing the distractor. Find and take an exact match for the requested type, cool that same object with fridge, then carry it to the specified destination and move it there. Avoid treat successful cooling of an object of the wrong type as task progress or place unrelated objects at the destination.",
+      "when_to_apply": "The goal names a target type for cooling, but the carried or processed object is a different type.",
+      "retrieval_obs": "During a cooling-and-placement task, after observing or cooling an object that may not match the requested target type.",
+      "trigger": "The goal names a target type for cooling, but the carried or processed object is a different type.",
+      "recommended_action": "Stop processing the distractor. Find and take an exact match for the requested type, cool that same object with fridge, then carry it to the specified destination and move it there.",
+      "avoid_action": "Do not treat successful cooling of an object of the wrong type as task progress or place unrelated objects at the destination.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.008927002232142859,
+      "retrieval_count": 98,
+      "last_retrieval_step": 129,
+      "created_at_step": 105,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s105:q3:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 21,
+          "mean": -0.05992063492063492,
+          "sample_std": 0.31795373361477725,
+          "standard_error": 0.06938319294207343,
+          "upper_2se": 0.07884575096351193
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000030"
+    },
+    {
+      "task_type": "general",
+      "title": "An action returns “Nothing happens,” or repeated observations show no target progress",
+      "principle": "Use the latest observation to update the held object and its location. Choose a valid next action that advances the exact goal; if the target is not visible, inspect an unchecked plausible source. Avoid repeat the same no-op, cycle between locations, or keep taking and replacing unrelated objects.",
+      "when_to_apply": "An action returns “Nothing happens,” or repeated observations show no target progress.",
+      "retrieval_obs": "After a no-op or repeated observation without progress, re-ground in the current state and select a goal-relevant action.",
+      "trigger": "An action returns “Nothing happens,” or repeated observations show no target progress.",
+      "recommended_action": "Use the latest observation to update the held object and its location. Choose a valid next action that advances the exact goal; if the target is not visible, inspect an unchecked plausible source.",
+      "avoid_action": "Do not repeat the same no-op, cycle between locations, or keep taking and replacing unrelated objects.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.0,
+      "retrieval_count": 0,
+      "last_retrieval_step": 0,
+      "created_at_step": 105,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s104:q5:natural:0:leaf",
+          "s104:q11:natural:0:leaf",
+          "s105:q3:natural:0:leaf"
+        ],
+        "last_updated_step": 105,
+        "tree_question_statistics": {
+          "n": 0,
+          "mean": 0.0,
+          "sample_std": 0.0,
+          "standard_error": null,
+          "upper_2se": null
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null
+      },
+      "experience_id": "step_000031"
+    },
+    {
+      "task_type": "pick_clean_then_place_in_recep",
+      "title": "The requested object has been cleaned successfully and remains held, but placement is unfinished",
+      "principle": "Keep holding the same cleaned object, go directly to the specified destination, and move it there. If it is a coffeemachine, place the object inside it even if it appears empty; confirm the move. Avoid clean a different object or divert to repeatedly inspect the empty coffeemachine instead of placing the held target.",
+      "when_to_apply": "The requested object has been cleaned successfully and remains held, but placement is unfinished.",
+      "retrieval_obs": "After cleaning the exact target object for a clean-and-place task, the observation confirms cleaning and the object remains held while destination placement is pending.",
+      "trigger": "The requested object has been cleaned successfully and remains held, but placement is unfinished.",
+      "recommended_action": "Keep holding the same cleaned object, go directly to the specified destination, and move it there. If it is a coffeemachine, place the object inside it even if it appears empty; confirm the move.",
+      "avoid_action": "Do not clean a different object or divert to repeatedly inspect the empty coffeemachine instead of placing the held target.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.004591412978468899,
+      "retrieval_count": 95,
+      "last_retrieval_step": 130,
+      "created_at_step": 110,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s107:q12:natural:0:leaf"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 24,
+          "mean": -0.059375,
+          "sample_std": 0.44162436562536905,
+          "standard_error": 0.09014619614687246,
+          "upper_2se": 0.12091739229374492
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000032"
+    },
+    {
+      "task_type": "general",
+      "title": "After a successful take or process action, the matching target is held and its required destination or next processing step is known",
+      "principle": "Keep the exact target held and proceed directly to its next required step or specified destination. Do not move it to an unrelated receptacle or take a distractor; confirm each milestone from the observation. Avoid set down, retrieve, or process unrelated objects when the held target can advance the goal.",
+      "when_to_apply": "After a successful take or process action, the matching target is held and its required destination or next processing step is known.",
+      "retrieval_obs": "After a target pickup or processing milestone, the exact target is held and the next goal-directed action is pending.",
+      "trigger": "After a successful take or process action, the matching target is held and its required destination or next processing step is known.",
+      "recommended_action": "Keep the exact target held and proceed directly to its next required step or specified destination. Do not move it to an unrelated receptacle or take a distractor; confirm each milestone from the observation.",
+      "avoid_action": "Do not set down, retrieve, or process unrelated objects when the held target can advance the goal.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.01875,
+      "retrieval_count": 33,
+      "last_retrieval_step": 125,
+      "created_at_step": 120,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s120:q7:tree:leaf6",
+          "s120:q7:tree:leaf4",
+          "s120:q10:tree:leaf7",
+          "s120:q10:tree:leaf3",
+          "s118:q3:tree:leaf7",
+          "s118:q3:tree:leaf3",
+          "s117:q2:tree:leaf8",
+          "s117:q2:tree:leaf7",
+          "s116:q4:tree:leaf7",
+          "s116:q4:tree:leaf5",
+          "s118:q1:tree:leaf6",
+          "s118:q1:tree:leaf5",
+          "s117:q12:tree:leaf5",
+          "s117:q12:tree:leaf3",
+          "s119:q3:tree:leaf8",
+          "s119:q3:tree:leaf1",
+          "s117:q8:tree:leaf8",
+          "s117:q8:tree:leaf5",
+          "s119:q2:tree:leaf8",
+          "s119:q2:tree:leaf1",
+          "s118:q9:tree:leaf14",
+          "s118:q9:tree:leaf7",
+          "s117:q0:tree:leaf8",
+          "s117:q0:tree:leaf2",
+          "s118:q14:tree:leaf13",
+          "s118:q14:tree:leaf11",
+          "s116:q6:tree:leaf14",
+          "s116:q6:tree:leaf7"
+        ],
+        "last_updated_step": 125,
+        "tree_question_statistics": {
+          "n": 10,
+          "mean": -0.20166666666666666,
+          "sample_std": 0.3308658674179345,
+          "standard_error": 0.10462897410479671,
+          "upper_2se": 0.007591281542926764
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 125,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000033"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "A matching object has just been successfully placed in the requested receptacle, and a second distinct matching object is still required",
+      "principle": "Leave the placed object in the destination. Go to a known source or inspect an unchecked plausible source, opening it if closed; take a different exact-type match and carry it directly to the same destination. Confirm the second move. Avoid take the deposited object back, transfer it elsewhere, or pick up a distractor instead of finding a distinct match.",
+      "when_to_apply": "A matching object has just been successfully placed in the requested receptacle, and a second distinct matching object is still required.",
+      "retrieval_obs": "After placing the first of two required matching objects, the first remains in the destination and another distinct match must be found and placed.",
+      "trigger": "A matching object has just been successfully placed in the requested receptacle, and a second distinct matching object is still required.",
+      "recommended_action": "Leave the placed object in the destination. Go to a known source or inspect an unchecked plausible source, opening it if closed; take a different exact-type match and carry it directly to the same destination. Confirm the second move.",
+      "avoid_action": "Do not take the deposited object back, transfer it elsewhere, or pick up a distractor instead of finding a distinct match.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.0199765625,
+      "retrieval_count": 78,
+      "last_retrieval_step": 127,
+      "created_at_step": 120,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s119:q8:tree:leaf11",
+          "s119:q8:tree:leaf3",
+          "s119:q3:tree:leaf8",
+          "s119:q3:tree:leaf1",
+          "s118:q9:tree:leaf14",
+          "s118:q9:tree:leaf7",
+          "s117:q0:tree:leaf8",
+          "s117:q0:tree:leaf2",
+          "s118:q14:tree:leaf13",
+          "s118:q14:tree:leaf11"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 14,
+          "mean": -0.03125,
+          "sample_std": 0.1846742193910463,
+          "standard_error": 0.04935626122365856,
+          "upper_2se": 0.06746252244731712
+        },
+        "consecutive_negative_windows": 2,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000034"
+    },
+    {
+      "task_type": "pick_two_obj_and_place",
+      "title": "After one exact-type object has been placed and a second distinct object is still required",
+      "principle": "Leave the first object in the destination. Find and take a different exact-type object, then move it directly to the same destination. Track object identity and confirm both placements. Avoid retake, shuttle, or count the already-placed instance as the second object; do not move either target to an unrelated receptacle.",
+      "when_to_apply": "After one exact-type object has been placed and a second distinct object is still required.",
+      "retrieval_obs": "After placing the first of two requested objects, with a distinct second object still required.",
+      "trigger": "After one exact-type object has been placed and a second distinct object is still required.",
+      "recommended_action": "Leave the first object in the destination. Find and take a different exact-type object, then move it directly to the same destination. Track object identity and confirm both placements.",
+      "avoid_action": "Do not retake, shuttle, or count the already-placed instance as the second object; do not move either target to an unrelated receptacle.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.00525,
+      "retrieval_count": 64,
+      "last_retrieval_step": 130,
+      "created_at_step": 125,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s125:q2:natural:0:leaf",
+          "s124:q8:tree:leaf9",
+          "s124:q8:tree:leaf1",
+          "s121:q6:tree:leaf13",
+          "s121:q6:tree:leaf3",
+          "s125:q7:tree:leaf9",
+          "s125:q7:tree:leaf5"
+        ],
+        "last_updated_step": 130,
+        "tree_question_statistics": {
+          "n": 11,
+          "mean": -0.005922865013774104,
+          "sample_std": 0.08922802925898822,
+          "standard_error": 0.026903263075901573,
+          "upper_2se": 0.04788366113802904
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 130,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "replaced_from": "step_000026",
+      "replaced_old_utility": -0.0157,
+      "replaced_old_title": "One exact-match target has been placed in the destination, and a second distinct matching object is still required",
+      "replaced_old_principle": "Leave the first target in the destination. Go to a known source or inspect an unchecked plausible source, opening closed search receptacles as needed. Take a different exact-match object and carry it directly to the destination; move it the",
+      "experience_id": "step_000035"
+    },
+    {
+      "task_type": "pick_cool_then_place_in_recep",
+      "title": "The exact requested object has been confirmed cooled and remains held; placement is unfinished",
+      "principle": "Keep holding the same cooled target. Go directly to <target receptacle>, open it if closed, move the target there, and confirm placement. Then stop; do not retrieve or reprocess it. Avoid take another object, return the target to the fridge, or move it to an unrelated receptacle.",
+      "when_to_apply": "The exact requested object has been confirmed cooled and remains held; placement is unfinished.",
+      "retrieval_obs": "After cooling the exact target object, while holding it and before placing it in the requested receptacle.",
+      "trigger": "The exact requested object has been confirmed cooled and remains held; placement is unfinished.",
+      "recommended_action": "Keep holding the same cooled target. Go directly to <target receptacle>, open it if closed, move the target there, and confirm placement. Then stop; do not retrieve or reprocess it.",
+      "avoid_action": "Do not take another object, return the target to the fridge, or move it to an unrelated receptacle.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.0,
+      "retrieval_count": 0,
+      "last_retrieval_step": 0,
+      "created_at_step": 130,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s126:q9:natural:0:leaf"
+        ],
+        "last_updated_step": 130
+      },
+      "replaced_from": "step_000024",
+      "replaced_old_utility": -0.025774,
+      "replaced_old_title": "The exact requested object has just been successfully cooled and remains held, while placement is unfinished",
+      "replaced_old_principle": "Keep holding the same cooled target object, go directly to the specified target receptacle, open it if closed, and move the cooled object into it. Confirm placement before taking or processing any other object. Avoid cool or carry a differe",
+      "experience_id": "step_000036"
+    }
+  ]
+}

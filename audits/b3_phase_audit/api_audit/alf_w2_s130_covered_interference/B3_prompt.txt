@@ -1,0 +1,1043 @@
+You are maintaining an experience bank for an embodied household agent in ALFWorld.
+The agent reasons inside <think>...</think> and executes admissible household commands inside <action>...</action> (`go to`, `open`, `close`, `take ... from ...`, `move ... to ...`, `heat ... with microwave`, `clean ... with sinkbasin`, `cool ... with fridge`, `use ...`, `examine ...`).
+
+Extract concise, reusable, actionable experiences from the contrasted trajectories. Task experiences guide the entire episode; Step experiences guide the current semantic phase and may address one or several decisions within it. Use the recorded comparison criterion and distinguish common guidance from newly added guidance. For local_phase comparisons, judge the strategy from the actual current-phase actions and observations (do not mechanically equate fewer steps with a better strategy), and treat terminal outcomes as supplementary context only. For all-failed traces, propose only concrete corrections supported by the visible failure. Cite the supporting examples.
+
+Guidelines:
+1. Generalize without platitudes:
+   - Strip numeric instance IDs (`apple 1` -> `apple`, `cabinet 12` -> `cabinet`), do not overfit to one episode's specific movable noun (`"the target object"` instead of `"laptop"` unless contrasting look-alikes like `mug` vs `cup` or `pan` vs `pot`), and avoid binding advice to an episode-specific layout unless the goal and evidence support a transferable condition.
+   - NEVER restate obvious task instructions (do NOT write generic summaries like `"find the target, heat/clean/cool it, and place it in the receptacle"` or `"check if processing remains, then place"`). Only emit a rule that resolves a concrete failure trap (e.g., opening closed containers before judging them empty, look-alike object disambiguation, handling an unprocessed target found inside the destination, operating `microwave`/`fridge` preconditions, calling `use desklamp` while holding the target even when the lamp is already on, or leaving the first placed copy untouched in `pick_two`).
+2. Actionable & appliance-faithful:
+   - Match processing strictly to the task (`pick_clean` ONLY uses `sinkbasin`; `pick_heat` ONLY uses `microwave`; `pick_cool` ONLY uses `fridge` 鈥?never mix cleaning into cooling/heating). For step rules, guide the current phase using an actionable conditional strategy; advice may cover several decisions within that phase.
+3. Expand or sharpen the bank (`task_type` is a HARD retrieval isolation scope across ['general', 'pick_and_place_simple', 'pick_clean_then_place_in_recep', 'pick_heat_then_place_in_recep', 'pick_cool_then_place_in_recep', 'look_at_obj_in_light', 'pick_two_obj_and_place']):
+   - Only replace an existing rule with materially negative utility u < 0 (`action="replace"`, `replaces_id="<id>"`, keeping the same `experience_type`) when the examples show a flaw you can fix.
+   - Otherwise add (`action="add"`, `replaces_id=null`) only genuinely distinct failure-trap rules. Multiple distinct situational `step` cards per scope are encouraged when they address different traps.
+4. Classify `experience_type` ("task" or "step"):
+   - "task": applicability is recognizable from the initial household goal alone; root examples are especially useful.
+   - "step": applicability requires mid-episode physical progress or observations. Internal examples are especially useful.
+   - Classify by actual applicability, not source depth. Root and internal examples may support either type.
+   - For task_type, use "general" only when the strategy genuinely transfers across task families. For every step rule, including general, explicitly specify its applicable phase_scope. "pick" means after pickup, "process" after a confirmed processing or lamp event, "place" after first placement in a two-object task. Never use general to bypass phase constraints.
+
+EXAMPLES:
+
+Example 1:
+Task: examine the alarmclock with the desklamp. (scope=look_at_obj_in_light)
+Fork ID: s132:q4:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+Observation at fork: [O1] -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a bed 2, a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, and a shelf 1.
+
+Your task is to: examine the alarmclock with the desklamp.
+Admissible actions at fork: ["go to bed 1","go to bed 2","go to desk 1","go to drawer 1","go to drawer 2","go to drawer 3","go to garbagecan 1","go to laundryhamper 1","go to shelf 1","help","inventory","look"]
+Evidence criterion: {"criterion":"terminal_subtree_value","winner_side":"left","left_terminal_subtree_value":0.5,"right_terminal_subtree_value":0.0,"terminal_delta":-0.5,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":0.0}
+LEFT terminal subtree value=0.5000; RIGHT terminal subtree value=0.0000; terminal_delta=-0.5000
+Better branch under the stated criterion: LEFT
+Added experience effect: none (no experience added at this fork)
+LEFT first differing action: <action>go to garbagecan 1</action>
+RIGHT first differing action: <action>go to desk 1</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>go to garbagecan 1</action> -> [O2] You arrive at garbagecan 1. On the garbagecan 1, you see nothing.
+  Step 2 [D1]: <action>go to desk 1</action> -> [O3] You arrive at desk 1. On the desk 1, you see a alarmclock 4, a alarmclock 2, a alarmclock 1, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 3 [D1]: <action>take alarmclock 1 from desk 1</action> -> [O4] You pick up the alarmclock 1 from the desk 1.
+  Step 4 [D2]: <action>examine alarmclock 1</action> -> [O5] There's nothing special about alarmclock 1.
+  Step 5 [D2]: <action>go to shelf 1</action> -> [O6] You arrive at shelf 1. On the shelf 1, you see a alarmclock 3, a cellphone 2, a desklamp 1, a pencil 2, and a pencil 1.
+  Step 6 [D2]: <action>go to bed 1</action> -> [O7] You arrive at bed 1. On the bed 1, you see a cellphone 3.
+  Step 7 [D2]: <action>examine alarmclock 1</action> -> [same observation O5]
+  Step 8 [D2]: <action>go to desk 1</action> -> [O8] You arrive at desk 1. On the desk 1, you see a alarmclock 4, a alarmclock 2, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 9 [D2]: <action>move alarmclock 1 to desk 1</action> -> [O9] You move the alarmclock 1 to the desk 1.
+  Step 10 [D2]: <action>take alarmclock 1 from desk 1</action> -> [same observation O4]
+  Step 11 [D2]: <action>examine alarmclock 1</action> -> [same observation O5]
+  Step 12 [D2]: <action>move alarmclock 1 to desk 1</action> -> [same observation O9]
+  Step 13 [D2]: <action>go to bed 1</action> -> [same observation O7]
+  Step 14 [D2]: <action>go to desk 1</action> -> [same observation O3]
+  Step 15 [D2]: <action>take alarmclock 1 from desk 1</action> -> [same observation O4]
+  Step 16 [D2]: <action>examine alarmclock 1</action> -> [same observation O5]
+  Step 17 [D2]: <action>go to shelf 1</action> -> [same observation O6]
+  Step 18 [D2]: <action>move alarmclock 1 to shelf 1</action> -> [O10] You move the alarmclock 1 to the shelf 1.
+  Step 19 [D2]: <action>take alarmclock 1 from shelf 1</action> -> [O11] You pick up the alarmclock 1 from the shelf 1.
+  Step 20 [D2]: <action>use desklamp 1</action> -> [O12] You turn on the desklamp 1.
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>go to desk 1</action> -> [same observation O3]
+  Step 2 [D1]: <action>take alarmclock 1 from desk 1</action> -> [same observation O4]
+  Step 3 [D2]: <action>examine desk 1</action> -> [O13] On the desk 1, you see a alarmclock 4, a alarmclock 2, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 4 [D2]: <action>go to shelf 1</action> -> [same observation O6]
+  Step 5 [D2]: <action>move alarmclock 1 to shelf 1</action> -> [same observation O10]
+  Step 6 [D2]: <action>go to bed 2</action> -> [O14] You arrive at bed 2. On the bed 2, you see a book 1, a laptop 1, and a pillow 1.
+  Step 7 [D2]:  -> [O15] Nothing happens.
+  Step 8 [D2]: <action>go to desk 1</action> -> [same observation O8]
+  Step 9 [D2]: <action>take alarmclock 2 from desk 1</action> -> [O16] You pick up the alarmclock 2 from the desk 1.
+  Step 10 [D2]: <action>go to bed 1</action> -> [same observation O7]
+  Step 11 [D2]: <action>go to bed 2</action> -> [same observation O14]
+  Step 12 [D2]:  -> [same observation O15]
+  Step 13 [D2]: <action>go to desk 1</action> -> [O17] You arrive at desk 1. On the desk 1, you see a alarmclock 4, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 14 [D2]: <action>examine alarmclock 2</action> -> [O18] There's nothing special about alarmclock 2.
+  Step 15 [D2]: <action>move alarmclock 2 to desk 1</action> -> [O19] You move the alarmclock 2 to the desk 1.
+  Step 16 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 17 [D2]: <action>go to garbagecan 1</action> -> [same observation O2]
+  Step 18 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 19 [D2]:  -> [same observation O7]
+  Step 20 [D2]: <action>go to desk 1</action> -> [same observation O17]
+  Step 21 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 22 [D2]:  -> [same observation O7]
+  Step 23 [D2]: <action>examine bed 1</action> -> [O20] On the bed 1, you see a cellphone 3.
+  Step 24 [D2]: <action>go to desk 1</action> -> [same observation O17]
+  Step 25 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 26 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 27 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 28 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 29 [D2]:  -> [same observation O15]
+  Step 30 [D2]: <action>examine desk 1</action> -> [same observation O13]
+  Step 31 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 32 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 33 [D2]: <action>go to bed 1</action> -> [same observation O7]
+  Step 34 [D2]: <action>go to laundryhamper 1</action> -> [O21] You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.
+  Step 35 [D2]: <action>go to desk 1</action> -> [same observation O17]
+  Step 36 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 37 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 38 [D2]: <action>examine desk 1</action> -> [O22] On the desk 1, you see a alarmclock 4, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 39 [D2]: <action>examine desk 1</action> -> [same observation O22]
+  Step 40 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 41 [D2]: <action>examine desk 1</action> -> [same observation O22]
+  Step 42 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 43 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 44 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 45 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 46 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+  Step 47 [D2]: <action>move alarmclock 2 to desk 1</action> -> [same observation O19]
+  Step 48 [D2]: <action>take alarmclock 2 from desk 1</action> -> [same observation O16]
+  Step 49 [D2]: <action>go to bed 1</action> -> [same observation O7]
+  Step 50 [D2]: <action>examine alarmclock 2</action> -> [same observation O18]
+
+Example 2:
+Task: put a clean spoon in diningtable. (scope=pick_clean_then_place_in_recep)
+Fork ID: s131:q6:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"task_000006","when":"The goal requires cleaning a target object and placing it in or on a destination receptacle.","do":"Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.","avoid":"Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."}]
+Observation at fork: [O1] -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 3, a diningtable 2, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sidetable 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: put a clean spoon in diningtable.
+Admissible actions at fork: ["go to cabinet 1","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to coffeemachine 1","go to countertop 1","go to diningtable 1","go to diningtable 2","go to diningtable 3","go to drawer 1","go to fridge 1","go to garbagecan 1","go to microwave 1","go to sidetable 1","go to sinkbasin 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","go to toaster 1","help","inventory","look"]
+Evidence criterion: {"criterion":"terminal_subtree_value","winner_side":"left","left_terminal_subtree_value":0.5,"right_terminal_subtree_value":0.0,"terminal_delta":-0.5,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":0.0}
+LEFT terminal subtree value=0.5000; RIGHT terminal subtree value=0.0000; terminal_delta=-0.5000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>go to sinkbasin 1</action>
+RIGHT first differing action: <action>go to diningtable 1</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>go to sinkbasin 1</action> -> [O2] You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 2, a potato 1, and a spatula 1.
+  Step 2 [D1]: <action>take potato 2 from sinkbasin 1</action> -> [O3] You pick up the potato 2 from the sinkbasin 1.
+  Step 3 [D1]: <action>go to diningtable 3</action> -> [O4] You arrive at diningtable 3. On the diningtable 3, you see a bread 1, a butterknife 3, a dishsponge 1, a lettuce 3, a mug 2, a peppershaker 1, and a spatula 2.
+  Step 4 [D1]: <action>move potato 2 to diningtable 3</action> -> [O5] You move the potato 2 to the diningtable 3.
+  Step 5 [D1]: <action>go to sinkbasin 1</action> -> [O6] You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 1, and a spatula 1.
+  Step 6 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [O7] You pick up the apple 2 from the sinkbasin 1.
+  Step 7 [D1]: <action>move apple 2 to sinkbasin 1</action> -> [O8] You move the apple 2 to the sinkbasin 1.
+  Step 8 [D1]: <action>go to diningtable 1</action> -> [O9] You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 9 [D1]:  -> [O10] Nothing happens.
+  Step 10 [D1]: <action>go to sinkbasin 1</action> -> [same observation O6]
+  Step 11 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 12 [D1]: <action>go to diningtable 3</action> -> [O11] You arrive at diningtable 3. On the diningtable 3, you see a bread 1, a butterknife 3, a dishsponge 1, a lettuce 3, a mug 2, a peppershaker 1, a potato 2, and a spatula 2.
+  Step 13 [D1]: <action>move apple 2 to diningtable 3</action> -> [O12] You move the apple 2 to the diningtable 3.
+  Step 14 [D1]: <action>take apple 2 from diningtable 3</action> -> [O13] You pick up the apple 2 from the diningtable 3.
+  Step 15 [D1]: <action>go to sinkbasin 1</action> -> [O14] You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1, and a spatula 1.
+  Step 16 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 17 [D1]: <action>move apple 2 to diningtable 1</action> -> [O15] You move the apple 2 to the diningtable 1.
+  Step 18 [D1]: <action>go to sinkbasin 1</action> -> [same observation O14]
+  Step 19 [D1]:  -> [same observation O10]
+  Step 20 [D1]: <action>go to diningtable 1</action> -> [O16] You arrive at diningtable 1. On the diningtable 1, you see a apple 2.
+  Step 21 [D1]: <action>take apple 2 from diningtable 1</action> -> [O17] You pick up the apple 2 from the diningtable 1.
+  Step 22 [D1]: <action>go to sinkbasin 1</action> -> [same observation O14]
+  Step 23 [D1]: <action>move apple 2 to sinkbasin 1</action> -> [same observation O8]
+  Step 24 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 25 [D1]: <action>go to sinkbasin 1</action> -> [same observation O6]
+  Step 26 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 27 [D1]: <action>go to sinkbasin 1</action> -> [same observation O6]
+  Step 28 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 29 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 30 [D1]: <action>move apple 2 to diningtable 1</action> -> [same observation O15]
+  Step 31 [D1]: <action>go to sinkbasin 1</action> -> [same observation O14]
+  Step 32 [D1]: <action>take potato 1 from sinkbasin 1</action> -> [O18] You pick up the potato 1 from the sinkbasin 1.
+  Step 33 [D1]: <action>go to diningtable 1</action> -> [same observation O16]
+  Step 34 [D1]: <action>move potato 1 to diningtable 1</action> -> [O19] You move the potato 1 to the diningtable 1.
+  Step 35 [D1]: <action>go to diningtable 2</action> -> [O20] You arrive at diningtable 2. On the diningtable 2, you see a bowl 2, a butterknife 2, a egg 1, and a plate 1.
+  Step 36 [D1]: <action>take bowl 2 from diningtable 2</action> -> [O21] You pick up the bowl 2 from the diningtable 2.
+  Step 37 [D1]: <action>go to diningtable 1</action> -> [O22] You arrive at diningtable 1. On the diningtable 1, you see a apple 2, and a potato 1.
+  Step 38 [D1]: <action>move bowl 2 to diningtable 1</action> -> [O23] You move the bowl 2 to the diningtable 1.
+  Step 39 [D1]: <action>go to sinkbasin 1</action> -> [O24] You arrive at sinkbasin 1. On the sinkbasin 1, you see a spatula 1.
+  Step 40 [D1]: <action>go to countertop 1</action> -> [O25] You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a saltshaker 1, and a spoon 1.
+  Step 41 [D1]: <action>take spoon 1 from countertop 1</action> -> [O26] You pick up the spoon 1 from the countertop 1.
+  Step 42 [D2]: <action>go to diningtable 1</action> -> [O27] You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a bowl 2, and a potato 1.
+  Step 43 [D2]: <action>move spoon 1 to diningtable 1</action> -> [O28] You move the spoon 1 to the diningtable 1.
+  Step 44 [D2]: <action>go to sinkbasin 1</action> -> [same observation O24]
+  Step 45 [D2]: <action>go to diningtable 1</action> -> [O29] You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a bowl 2, a potato 1, and a spoon 1.
+  Step 46 [D2]: <action>take spoon 1 from diningtable 1</action> -> [O30] You pick up the spoon 1 from the diningtable 1.
+  Step 47 [D2]: <action>go to sinkbasin 1</action> -> [same observation O24]
+  Step 48 [D2]: <action>clean spoon 1 with sinkbasin 1</action> -> [O31] You clean the spoon 1 using the sinkbasin 1.
+  Step 49 [D3]: <action>go to diningtable 1</action> -> [same observation O27]
+  Step 50 [D3]: <action>move spoon 1 to diningtable 1</action> -> [same observation O28]
+Worse trajectory (from fork onward):
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 2 [D1]: <action>go to sinkbasin 1</action> -> [same observation O2]
+  Step 3 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 4 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 5 [D1]: <action>move apple 2 to diningtable 1</action> -> [same observation O15]
+  Step 6 [D1]: <action>go to sinkbasin 1</action> -> [O32] You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, a potato 1, and a spatula 1.
+  Step 7 [D1]: <action>take potato 1 from sinkbasin 1</action> -> [same observation O18]
+  Step 8 [D1]: <action>go to countertop 1</action> -> [same observation O25]
+  Step 9 [D1]: <action>move potato 1 to countertop 1</action> -> [O33] You move the potato 1 to the countertop 1.
+  Step 10 [D1]: <action>go to diningtable 1</action> -> [same observation O16]
+  Step 11 [D1]: <action>take apple 2 from diningtable 1</action> -> [same observation O17]
+  Step 12 [D1]: <action>go to sinkbasin 1</action> -> [O34] You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, and a spatula 1.
+  Step 13 [D1]: <action>move apple 2 to sinkbasin 1</action> -> [same observation O8]
+  Step 14 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 15 [D1]: <action>go to sinkbasin 1</action> -> [O35] You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 2, and a spatula 1.
+  Step 16 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 17 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 18 [D1]: <action>move apple 2 to diningtable 1</action> -> [same observation O15]
+  Step 19 [D1]:  -> [same observation O10]
+  Step 20 [D1]: <action>go to sinkbasin 1</action> -> [same observation O34]
+  Step 21 [D1]: <action>take potato 2 from sinkbasin 1</action> -> [same observation O3]
+  Step 22 [D1]: <action>go to diningtable 1</action> -> [same observation O16]
+  Step 23 [D1]: <action>move potato 2 to diningtable 1</action> -> [O36] You move the potato 2 to the diningtable 1.
+  Step 24 [D1]: <action>take apple 2 from diningtable 1</action> -> [same observation O17]
+  Step 25 [D1]: <action>move apple 2 to diningtable 1</action> -> [same observation O15]
+  Step 26 [D1]: <action>take potato 2 from diningtable 1</action> -> [O37] You pick up the potato 2 from the diningtable 1.
+  Step 27 [D1]: <action>go to sinkbasin 1</action> -> [same observation O24]
+  Step 28 [D1]: <action>move potato 2 to sinkbasin 1</action> -> [O38] You move the potato 2 to the sinkbasin 1.
+  Step 29 [D1]:  -> [same observation O10]
+  Step 30 [D1]: <action>go to diningtable 1</action> -> [same observation O16]
+  Step 31 [D1]: <action>take apple 2 from diningtable 1</action> -> [same observation O17]
+  Step 32 [D1]: <action>go to sinkbasin 1</action> -> [same observation O34]
+  Step 33 [D1]:  -> [same observation O10]
+  Step 34 [D1]: <action>move apple 2 to sinkbasin 1</action> -> [same observation O8]
+  Step 35 [D1]:  -> [same observation O10]
+  Step 36 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 37 [D1]: <action>go to sinkbasin 1</action> -> [same observation O35]
+  Step 38 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 39 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+  Step 40 [D1]: <action>move apple 2 to diningtable 1</action> -> [same observation O15]
+  Step 41 [D1]: <action>go to sinkbasin 1</action> -> [same observation O34]
+  Step 42 [D1]: <action>take potato 2 from sinkbasin 1</action> -> [same observation O3]
+  Step 43 [D1]: <action>move potato 2 to sinkbasin 1</action> -> [same observation O38]
+  Step 44 [D1]: <action>go to diningtable 1</action> -> [same observation O16]
+  Step 45 [D1]: <action>take apple 2 from diningtable 1</action> -> [same observation O17]
+  Step 46 [D1]: <action>go to sinkbasin 1</action> -> [same observation O34]
+  Step 47 [D1]:  -> [same observation O10]
+  Step 48 [D1]: <action>move apple 2 to sinkbasin 1</action> -> [same observation O8]
+  Step 49 [D1]: <action>take apple 2 from sinkbasin 1</action> -> [same observation O7]
+  Step 50 [D1]: <action>go to diningtable 1</action> -> [same observation O9]
+
+Example 3:
+Task: find two remotecontrol and put them in armchair. (scope=pick_two_obj_and_place)
+Fork ID: s132:q3:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"task_000017","when":"The goal requires placing two objects of an exact requested type in one receptacle.","do":"Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement.","avoid":"Do not retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."}]
+Observation at fork: [O1] -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 2, a armchair 1, a coffeetable 2, a coffeetable 1, a diningtable 1, a garbagecan 1, a sidetable 2, a sidetable 1, and a sofa 1.
+
+Your task is to: find two remotecontrol and put them in armchair.
+Admissible actions at fork: ["go to armchair 1","go to armchair 2","go to coffeetable 1","go to coffeetable 2","go to diningtable 1","go to garbagecan 1","go to sidetable 1","go to sidetable 2","go to sofa 1","help","inventory","look"]
+Evidence criterion: {"criterion":"terminal_subtree_value","winner_side":"right","left_terminal_subtree_value":0.0,"right_terminal_subtree_value":0.25,"terminal_delta":0.25,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":0.0}
+LEFT terminal subtree value=0.0000; RIGHT terminal subtree value=0.2500; terminal_delta=+0.2500
+Better branch under the stated criterion: RIGHT
+Added experience effect: helped
+LEFT first differing action: <action>take creditcard 1 from armchair 1</action>
+RIGHT first differing action: <action>go to armchair 2</action>
+Better trajectory (from fork onward):
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D1]: <action>go to armchair 1</action> -> [O2] You arrive at armchair 1. On the armchair 1, you see a creditcard 1.
+  Step 2 [D1]: <action>go to armchair 2</action> -> [O3] You arrive at armchair 2. On the armchair 2, you see nothing.
+  Step 3 [D1]: <action>go to sidetable 2</action> -> [O4] You arrive at sidetable 2. On the sidetable 2, you see nothing.
+  Step 4 [D1]: <action>go to armchair 1</action> -> [same observation O2]
+  Step 5 [D1]: <action>take creditcard 1 from armchair 1</action> -> [O5] You pick up the creditcard 1 from the armchair 1.
+  Step 6 [D1]: <action>go to armchair 2</action> -> [same observation O3]
+  Step 7 [D1]: <action>move creditcard 1 to armchair 2</action> -> [O6] You move the creditcard 1 to the armchair 2.
+  Step 8 [D1]: <action>go to sofa 1</action> -> [O7] You arrive at sofa 1. On the sofa 1, you see a box 2, a keychain 2, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 9 [D1]: <action>go to coffeetable 1</action> -> [O8] You arrive at coffeetable 1. On the coffeetable 1, you see a candle 2, a houseplant 2, a remotecontrol 3, a statue 2, and a watch 1.
+  Step 10 [D1]: <action>take remotecontrol 3 from coffeetable 1</action> -> [O9] You pick up the remotecontrol 3 from the coffeetable 1.
+  Step 11 [D2]: <action>go to armchair 1</action> -> [O10] You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 12 [D2]: <action>move remotecontrol 3 to armchair 1</action> -> [O11] You move the remotecontrol 3 to the armchair 1.
+  Step 13 [D3]: <action>go to sidetable 1</action> -> [O12] You arrive at sidetable 1. On the sidetable 1, you see a candle 3, and a keychain 3.
+  Step 14 [D3]: <action>take candle 3 from sidetable 1</action> -> [O13] You pick up the candle 3 from the sidetable 1.
+  Step 15 [D3]: <action>go to armchair 1</action> -> [O14] You arrive at armchair 1. On the armchair 1, you see a remotecontrol 3.
+  Step 16 [D3]: <action>go to sidetable 2</action> -> [same observation O4]
+  Step 17 [D3]: <action>move candle 3 to sidetable 2</action> -> [O15] You move the candle 3 to the sidetable 2.
+  Step 18 [D3]: <action>go to armchair 1</action> -> [same observation O14]
+  Step 19 [D3]: <action>take remotecontrol 3 from armchair 1</action> -> [O16] You pick up the remotecontrol 3 from the armchair 1.
+  Step 20 [D3]: <action>go to sidetable 1</action> -> [O17] You arrive at sidetable 1. On the sidetable 1, you see a keychain 3.
+  Step 21 [D3]: <action>go to armchair 2</action> -> [O18] You arrive at armchair 2. On the armchair 2, you see a creditcard 1.
+  Step 22 [D3]: <action>move remotecontrol 3 to armchair 2</action> -> [O19] You move the remotecontrol 3 to the armchair 2.
+  Step 23 [D3]: <action>take remotecontrol 3 from armchair 2</action> -> [O20] You pick up the remotecontrol 3 from the armchair 2.
+  Step 24 [D3]: <action>go to sidetable 1</action> -> [same observation O17]
+  Step 25 [D3]: <action>move remotecontrol 3 to sidetable 1</action> -> [O21] You move the remotecontrol 3 to the sidetable 1.
+  Step 26 [D3]: <action>go to armchair 1</action> -> [same observation O10]
+  Step 27 [D3]: <action>go to sidetable 2</action> -> [O22] You arrive at sidetable 2. On the sidetable 2, you see a candle 3.
+  Step 28 [D3]: <action>go to armchair 1</action> -> [same observation O10]
+  Step 29 [D3]: <action>go to diningtable 1</action> -> [O23] You arrive at diningtable 1. On the diningtable 1, you see a box 1, a keychain 1, a newspaper 1, a plate 2, a plate 1, a remotecontrol 4, a statue 3, a statue 1, a tissuebox 1, and a watch 3.
+  Step 30 [D3]: <action>take remotecontrol 4 from diningtable 1</action> -> [O24] You pick up the remotecontrol 4 from the diningtable 1.
+  Step 31 [D4]: <action>go to armchair 1</action> -> [same observation O10]
+  Step 32 [D4]: <action>move remotecontrol 4 to armchair 1</action> -> [O25] You move the remotecontrol 4 to the armchair 1.
+  Step 33 [D4]: <action>go to sidetable 1</action> -> [O26] You arrive at sidetable 1. On the sidetable 1, you see a keychain 3, and a remotecontrol 3.
+  Step 34 [D4]: <action>take remotecontrol 3 from sidetable 1</action> -> [O27] You pick up the remotecontrol 3 from the sidetable 1.
+  Step 35 [D4]:  -> [O28] Nothing happens.
+  Step 36 [D4]: <action>move remotecontrol 3 to sidetable 1</action> -> [same observation O21]
+  Step 37 [D4]:  -> [same observation O28]
+  Step 38 [D4]: <action>take remotecontrol 3 from sidetable 1</action> -> [same observation O27]
+  Step 39 [D4]: <action>go to armchair 1</action> -> [O29] You arrive at armchair 1. On the armchair 1, you see a remotecontrol 4.
+  Step 40 [D4]: <action>move remotecontrol 3 to armchair 1</action> -> [same observation O11]
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>go to armchair 1</action> -> [same observation O2]
+  Step 2 [D1]: <action>take creditcard 1 from armchair 1</action> -> [same observation O5]
+  Step 3 [D1]: <action>go to armchair 2</action> -> [same observation O3]
+  Step 4 [D1]: <action>go to sidetable 1</action> -> [same observation O12]
+  Step 5 [D1]: <action>move creditcard 1 to sidetable 1</action> -> [O30] You move the creditcard 1 to the sidetable 1.
+  Step 6 [D1]: <action>take creditcard 1 from sidetable 1</action> -> [O31] You pick up the creditcard 1 from the sidetable 1.
+  Step 7 [D1]: <action>go to armchair 1</action> -> [same observation O10]
+  Step 8 [D1]:  -> [same observation O28]
+  Step 9 [D1]: <action>move creditcard 1 to armchair 1</action> -> [O32] You move the creditcard 1 to the armchair 1.
+  Step 10 [D1]: <action>go to sofa 1</action> -> [same observation O7]
+  Step 11 [D1]: <action>take keychain 2 from sofa 1</action> -> [O33] You pick up the keychain 2 from the sofa 1.
+  Step 12 [D1]: <action>go to armchair 1</action> -> [same observation O2]
+  Step 13 [D1]: <action>move keychain 2 to armchair 1</action> -> [O34] You move the keychain 2 to the armchair 1.
+  Step 14 [D1]: <action>go to sofa 1</action> -> [O35] You arrive at sofa 1. On the sofa 1, you see a box 2, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 15 [D1]: <action>take box 2 from sofa 1</action> -> [O36] You pick up the box 2 from the sofa 1.
+  Step 16 [D1]: <action>go to armchair 1</action> -> [O37] You arrive at armchair 1. On the armchair 1, you see a creditcard 1, and a keychain 2.
+  Step 17 [D1]: <action>move box 2 to armchair 1</action> -> [O38] You move the box 2 to the armchair 1.
+  Step 18 [D1]: <action>take keychain 2 from armchair 1</action> -> [O39] You pick up the keychain 2 from the armchair 1.
+  Step 19 [D1]: <action>go to armchair 2</action> -> [same observation O3]
+  Step 20 [D1]: <action>go to sidetable 2</action> -> [same observation O4]
+  Step 21 [D1]: <action>move keychain 2 to sidetable 2</action> -> [O40] You move the keychain 2 to the sidetable 2.
+  Step 22 [D1]: <action>go to armchair 1</action> -> [O41] You arrive at armchair 1. On the armchair 1, you see a box 2, and a creditcard 1.
+  Step 23 [D1]: <action>take box 2 from armchair 1</action> -> [O42] You pick up the box 2 from the armchair 1.
+  Step 24 [D1]: <action>move box 2 to armchair 1</action> -> [same observation O38]
+  Step 25 [D1]: <action>take creditcard 1 from armchair 1</action> -> [same observation O5]
+  Step 26 [D1]: <action>go to sofa 1</action> -> [O43] You arrive at sofa 1. On the sofa 1, you see a laptop 1, a newspaper 2, and a pillow 1.
+  Step 27 [D1]: <action>go to armchair 2</action> -> [same observation O3]
+  Step 28 [D1]: <action>move creditcard 1 to armchair 2</action> -> [same observation O6]
+  Step 29 [D1]: <action>go to sofa 1</action> -> [same observation O43]
+  Step 30 [D1]: <action>go to sidetable 1</action> -> [same observation O12]
+  Step 31 [D1]: <action>take keychain 3 from sidetable 1</action> -> [O44] You pick up the keychain 3 from the sidetable 1.
+  Step 32 [D1]: <action>go to armchair 1</action> -> [O45] You arrive at armchair 1. On the armchair 1, you see a box 2.
+  Step 33 [D1]: <action>move keychain 3 to armchair 1</action> -> [O46] You move the keychain 3 to the armchair 1.
+  Step 34 [D1]: <action>take box 2 from armchair 1</action> -> [same observation O42]
+  Step 35 [D1]: <action>move box 2 to armchair 1</action> -> [same observation O38]
+  Step 36 [D1]: <action>take keychain 3 from armchair 1</action> -> [O47] You pick up the keychain 3 from the armchair 1.
+  Step 37 [D1]: <action>go to sofa 1</action> -> [same observation O43]
+  Step 38 [D1]: <action>move keychain 3 to sofa 1</action> -> [O48] You move the keychain 3 to the sofa 1.
+  Step 39 [D1]: <action>go to armchair 1</action> -> [same observation O45]
+  Step 40 [D1]:  -> [same observation O28]
+  Step 41 [D1]: <action>go to armchair 2</action> -> [same observation O18]
+  Step 42 [D1]: <action>take creditcard 1 from armchair 2</action> -> [O49] You pick up the creditcard 1 from the armchair 2.
+  Step 43 [D1]: <action>go to sofa 1</action> -> [O50] You arrive at sofa 1. On the sofa 1, you see a keychain 3, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 44 [D1]: <action>move creditcard 1 to sofa 1</action> -> [O51] You move the creditcard 1 to the sofa 1.
+  Step 45 [D1]: <action>take creditcard 1 from sofa 1</action> -> [O52] You pick up the creditcard 1 from the sofa 1.
+  Step 46 [D1]: <action>go to armchair 1</action> -> [same observation O45]
+  Step 47 [D1]: <action>move creditcard 1 to armchair 1</action> -> [same observation O32]
+  Step 48 [D1]: <action>go to diningtable 1</action> -> [same observation O23]
+  Step 49 [D1]: <action>take remotecontrol 4 from diningtable 1</action> -> [same observation O24]
+  Step 50 [D2]: <action>go to armchair 1</action> -> [same observation O41]
+
+Example 4:
+Task: put a pillow in armchair. (scope=pick_and_place_simple)
+Fork ID: s131:q11:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"task_000009","when":"The goal requires placing one object of a requested type in a destination receptacle.","do":"Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>.","avoid":"Taking unrelated objects, returning a matching target to its source, or continuing exploration after acquiring the target."}]
+Observation at fork: [O1] -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable 1, a garbagecan 1, a shelf 2, a shelf 1, a sidetable 1, a sofa 2, and a sofa 1.
+
+Your task is to: put a pillow in armchair.
+Admissible actions at fork: ["go to armchair 1","go to coffeetable 1","go to garbagecan 1","go to shelf 1","go to shelf 2","go to sidetable 1","go to sofa 1","go to sofa 2","help","inventory","look"]
+Evidence criterion: {"criterion":"terminal_subtree_value","winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":0.5,"terminal_delta":-0.5,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":0.0}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.5000; terminal_delta=-0.5000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>go to sofa 1</action>
+RIGHT first differing action: <action>go to armchair 1</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>go to sofa 1</action> -> [O2] You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, and a laptop 1.
+  Step 2 [D1]: <action>go to armchair 1</action> -> [O3] You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  Step 3 [D1]: <action>go to sofa 2</action> -> [O4] You arrive at sofa 2. On the sofa 2, you see a laptop 2, and a pillow 1.
+  Step 4 [D1]: <action>take pillow 1 from sofa 2</action> -> [O5] You pick up the pillow 1 from the sofa 2.
+  Step 5 [D2]: <action>go to armchair 1</action> -> [same observation O3]
+  Step 6 [D2]: <action>go to sidetable 1</action> -> [O6] You arrive at sidetable 1. On the sidetable 1, you see a keychain 3, and a remotecontrol 1.
+  Step 7 [D2]: <action>go to shelf 1</action> -> [O7] You arrive at shelf 1. On the shelf 1, you see a newspaper 1, a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 8 [D2]: <action>go to armchair 1</action> -> [same observation O3]
+  Step 9 [D2]: <action>move pillow 1 to armchair 1</action> -> [O8] You move the pillow 1 to the armchair 1.
+Worse trajectory (from fork onward):
+  Active experience ids: ["task_000009"]
+  Active experience content: ["The goal requires placing one object of a requested type in a destination receptacle: Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Avoid Taking unrelated objects, returning a matching target to its source, or continuing exploration after acquiring the target."]
+  Step 1 [D1]: <action>go to armchair 1</action> -> [same observation O3]
+  Step 2 [D1]: <action>take keychain 1 from armchair 1</action> -> [O9] You pick up the keychain 1 from the armchair 1.
+  Step 3 [D1]: <action>go to sidetable 1</action> -> [same observation O6]
+  Step 4 [D1]: <action>go to sofa 1</action> -> [same observation O2]
+  Step 5 [D1]: <action>move keychain 1 to sofa 1</action> -> [O10] You move the keychain 1 to the sofa 1.
+  Step 6 [D1]: <action>go to armchair 1</action> -> [O11] You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 7 [D1]: <action>go to sofa 1</action> -> [O12] You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, a keychain 1, and a laptop 1.
+  Step 8 [D1]: <action>take keychain 1 from sofa 1</action> -> [O13] You pick up the keychain 1 from the sofa 1.
+  Step 9 [D1]: <action>go to armchair 1</action> -> [same observation O11]
+  Step 10 [D1]: <action>move keychain 1 to armchair 1</action> -> [O14] You move the keychain 1 to the armchair 1.
+  Step 11 [D1]: <action>go to shelf 1</action> -> [same observation O7]
+  Step 12 [D1]: <action>take newspaper 1 from shelf 1</action> -> [O15] You pick up the newspaper 1 from the shelf 1.
+  Step 13 [D1]: <action>go to armchair 1</action> -> [same observation O3]
+  Step 14 [D1]: <action>go to shelf 2</action> -> [O16] You arrive at shelf 2. On the shelf 2, you see a vase 2, and a vase 1.
+  Step 15 [D1]: <action>go to sofa 1</action> -> [same observation O2]
+  Step 16 [D1]:  -> [O17] Nothing happens.
+  Step 17 [D1]: <action>go to armchair 1</action> -> [same observation O3]
+  Step 18 [D1]: <action>move newspaper 1 to armchair 1</action> -> [O18] You move the newspaper 1 to the armchair 1.
+  Step 19 [D1]: <action>take keychain 1 from armchair 1</action> -> [same observation O9]
+  Step 20 [D1]: <action>go to sofa 1</action> -> [same observation O2]
+  Step 21 [D1]: <action>move keychain 1 to sofa 1</action> -> [same observation O10]
+  Step 22 [D1]: <action>go to armchair 1</action> -> [O19] You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  Step 23 [D1]: <action>take newspaper 1 from armchair 1</action> -> [O20] You pick up the newspaper 1 from the armchair 1.
+  Step 24 [D1]: <action>move newspaper 1 to armchair 1</action> -> [same observation O18]
+  Step 25 [D1]: <action>go to shelf 2</action> -> [same observation O16]
+  Step 26 [D1]: <action>take vase 1 from shelf 2</action> -> [O21] You pick up the vase 1 from the shelf 2.
+  Step 27 [D1]: <action>go to armchair 1</action> -> [same observation O19]
+  Step 28 [D1]: <action>go to garbagecan 1</action> -> [O22] You arrive at garbagecan 1. On the garbagecan 1, you see nothing.
+  Step 29 [D1]: <action>go to sidetable 1</action> -> [same observation O6]
+  Step 30 [D1]: <action>go to shelf 2</action> -> [O23] You arrive at shelf 2. On the shelf 2, you see a vase 2.
+  Step 31 [D1]: <action>move vase 1 to shelf 2</action> -> [O24] You move the vase 1 to the shelf 2.
+  Step 32 [D1]: <action>go to armchair 1</action> -> [same observation O19]
+  Step 33 [D1]: <action>go to sidetable 1</action> -> [same observation O6]
+  Step 34 [D1]: <action>take keychain 3 from sidetable 1</action> -> [O25] You pick up the keychain 3 from the sidetable 1.
+  Step 35 [D1]: <action>go to armchair 1</action> -> [same observation O19]
+  Step 36 [D1]: <action>go to shelf 1</action> -> [O26] You arrive at shelf 1. On the shelf 1, you see a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 37 [D1]: <action>move keychain 3 to shelf 1</action> -> [O27] You move the keychain 3 to the shelf 1.
+  Step 38 [D1]: <action>go to armchair 1</action> -> [same observation O19]
+  Step 39 [D1]: <action>take newspaper 1 from armchair 1</action> -> [same observation O20]
+  Step 40 [D1]: <action>go to sofa 1</action> -> [same observation O12]
+  Step 41 [D1]: <action>move newspaper 1 to sofa 1</action> -> [O28] You move the newspaper 1 to the sofa 1.
+  Step 42 [D1]: <action>go to armchair 1</action> -> [same observation O11]
+  Step 43 [D1]: <action>go to sofa 2</action> -> [same observation O4]
+  Step 44 [D1]: <action>take pillow 1 from sofa 2</action> -> [same observation O5]
+  Step 45 [D2]: <action>move pillow 1 to sofa 2</action> -> [O29] You move the pillow 1 to the sofa 2.
+  Step 46 [D2]: <action>go to armchair 1</action> -> [same observation O11]
+  Step 47 [D2]: <action>go to shelf 1</action> -> [O30] You arrive at shelf 1. On the shelf 1, you see a keychain 3, a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 48 [D2]: <action>take keychain 3 from shelf 1</action> -> [O31] You pick up the keychain 3 from the shelf 1.
+  Step 49 [D2]: <action>go to sofa 1</action> -> [O32] You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, a keychain 1, a laptop 1, and a newspaper 1.
+  Step 50 [D2]: <action>move keychain 3 to sofa 1</action> -> [O33] You move the keychain 3 to the sofa 1.
+
+Example 5:
+Task: find two lettuce and put them in fridge. (scope=pick_two_obj_and_place)
+Fork ID: s132:q9:f4:d2
+Fork depth: D2
+Common earlier task experience: [{"id":"task_000017","when":"The goal requires placing two objects of an exact requested type in one receptacle.","do":"Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement.","avoid":"Do not retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."}]
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D1]: <action>go to countertop 2</action> -> [O1] You arrive at countertop 2. On the countertop 2, you see a dishsponge 2, a kettle 1, a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 2 [D1]: <action>take dishsponge 2 from countertop 2</action> -> [O2] You pick up the dishsponge 2 from the countertop 2.
+  Step 3 [D1]: <action>go to fridge 1</action> -> [O3] You arrive at fridge 1. The fridge 1 is closed.
+  Step 4 [D1]: <action>go to diningtable 1</action> -> [O4] You arrive at diningtable 1. On the diningtable 1, you see a bowl 2, a butterknife 2, a cup 2, a egg 3, a egg 2, a fork 2, a fork 1, a knife 2, a lettuce 3, a lettuce 2, a spatula 2, a tomato 2, a winebottle 3, a winebottle 2, and a winebottle 1.
+  Step 5 [D1]: <action>move dishsponge 2 to diningtable 1</action> -> [O5] You move the dishsponge 2 to the diningtable 1.
+  Step 6 [D1]: <action>take lettuce 2 from diningtable 1</action> -> [O6] You pick up the lettuce 2 from the diningtable 1.
+phase_scope=pick
+Observation at fork: [same observation O6]
+Admissible actions at fork: ["examine diningtable 1","examine lettuce 2","go to cabinet 1","go to cabinet 10","go to cabinet 11","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 2","go to drawer 1","go to drawer 2","go to drawer 3","go to fridge 1","go to garbagecan 1","go to microwave 1","go to sinkbasin 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","go to toaster 1","help","inventory","look","move lettuce 2 to diningtable 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":3,"right_phase_steps":8,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":0.5,"terminal_delta":-0.5,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":1.0}
+Current phase outcome (PRIMARY): LEFT completed=True (3 steps); RIGHT completed=True (8 steps)
+Better branch under the stated criterion: LEFT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.5000; terminal_delta=-0.5000
+LEFT first differing action: <action>open fridge 1</action>
+RIGHT first differing action: <action>cool lettuce 2 with fridge 1</action>
+Better trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D2]: <action>go to fridge 1</action> -> [same observation O3]
+  Step 2 [D2]: <action>open fridge 1</action> -> [O7] You open the fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a potato 1, and a tomato 3.
+  Step 3 [D2]: <action>move lettuce 2 to fridge 1</action> -> [O8] You move the lettuce 2 to the fridge 1.
+Later phases (context only; not evidence of the current phase's outcome):
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D3]: <action>go to countertop 1</action> -> [O9] You arrive at countertop 1. On the countertop 1, you see a apple 1, a butterknife 1, a lettuce 1, a mug 1, a peppershaker 1, and a saltshaker 2.
+  Step 2 [D3]: <action>take lettuce 1 from countertop 1</action> -> [O10] You pick up the lettuce 1 from the countertop 1.
+  Step 3 [D4]: <action>go to fridge 1</action> -> [O11] You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a lettuce 2, a potato 1, and a tomato 3.
+  Step 4 [D4]: <action>move lettuce 1 to fridge 1</action> -> [O12] You move the lettuce 1 to the fridge 1.
+Worse trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D2]: <action>go to fridge 1</action> -> [same observation O3]
+  Step 2 [D2]: <action>cool lettuce 2 with fridge 1</action> -> [O13] You cool the lettuce 2 using the fridge 1.
+  Step 3 [D2]: <action>go to countertop 2</action> -> [O14] You arrive at countertop 2. On the countertop 2, you see a kettle 1, a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 4 [D2]: <action>move lettuce 2 to countertop 2</action> -> [O15] You move the lettuce 2 to the countertop 2.
+  Step 5 [D2]: <action>take lettuce 2 from countertop 2</action> -> [O16] You pick up the lettuce 2 from the countertop 2.
+  Step 6 [D2]: <action>go to fridge 1</action> -> [same observation O3]
+  Step 7 [D2]: <action>open fridge 1</action> -> [same observation O7]
+  Step 8 [D2]: <action>move lettuce 2 to fridge 1</action> -> [same observation O8]
+Later phases (context only; not evidence of the current phase's outcome):
+  Active experience ids: ["task_000017"]
+  Active experience content: ["The goal requires placing two objects of an exact requested type in one receptacle: Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement. Avoid retake or relocate the first deposited object, move distractors, or count the same object twice toward the goal."]
+  Step 1 [D3]: <action>take lettuce 2 from fridge 1</action> -> [O17] You pick up the lettuce 2 from the fridge 1.
+  Step 2 [D3]:  -> [O18] Nothing happens.
+  Step 3 [D3]: <action>move lettuce 2 to fridge 1</action> -> [same observation O8]
+  Step 4 [D3]: <action>go to countertop 2</action> -> [same observation O14]
+  Step 5 [D3]: <action>take kettle 1 from countertop 2</action> -> [O19] You pick up the kettle 1 from the countertop 2.
+  Step 6 [D3]: <action>go to fridge 1</action> -> [same observation O11]
+  Step 7 [D3]: <action>go to countertop 2</action> -> [O20] You arrive at countertop 2. On the countertop 2, you see a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 8 [D3]:  -> [same observation O18]
+  Step 9 [D3]: <action>go to diningtable 1</action> -> [O21] You arrive at diningtable 1. On the diningtable 1, you see a bowl 2, a butterknife 2, a cup 2, a dishsponge 2, a egg 3, a egg 2, a fork 2, a fork 1, a knife 2, a lettuce 3, a spatula 2, a tomato 2, a winebottle 3, a winebottle 2, and a winebottle 1.
+  Step 10 [D3]: <action>move kettle 1 to diningtable 1</action> -> [O22] You move the kettle 1 to the diningtable 1.
+  Step 11 [D3]:  -> [same observation O18]
+  Step 12 [D3]: <action>take lettuce 3 from diningtable 1</action> -> [O23] You pick up the lettuce 3 from the diningtable 1.
+  Step 13 [D4]: <action>go to fridge 1</action> -> [same observation O11]
+  Step 14 [D4]: <action>move lettuce 3 to fridge 1</action> -> [O24] You move the lettuce 3 to the fridge 1.
+
+Example 6:
+Task: examine the statue with the desklamp. (scope=look_at_obj_in_light)
+Fork ID: s133:q4:f2:d2
+Fork depth: D2
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Step 1 [D1]: <action>go to diningtable 1</action> -> [O1] You arrive at diningtable 1. On the diningtable 1, you see a box 1.
+  Step 2 [D1]: <action>take box 1 from diningtable 1</action> -> [O2] You pick up the box 1 from the diningtable 1.
+  Step 3 [D1]: <action>move box 1 to diningtable 1</action> -> [O3] You move the box 1 to the diningtable 1.
+  Step 4 [D1]: <action>go to armchair 1</action> -> [O4] You arrive at armchair 1. On the armchair 1, you see a pillow 1.
+  Step 5 [D1]: <action>take pillow 1 from armchair 1</action> -> [O5] You pick up the pillow 1 from the armchair 1.
+  Step 6 [D1]: <action>go to diningtable 1</action> -> [same observation O1]
+  Step 7 [D1]: <action>go to shelf 1</action> -> [O6] You arrive at shelf 1. On the shelf 1, you see a vase 3, and a vase 2.
+  Step 8 [D1]: <action>go to armchair 1</action> -> [O7] You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 9 [D1]: <action>move pillow 1 to armchair 1</action> -> [O8] You move the pillow 1 to the armchair 1.
+  Step 10 [D1]: <action>go to diningtable 1</action> -> [same observation O1]
+  Step 11 [D1]: <action>take box 1 from diningtable 1</action> -> [same observation O2]
+  Step 12 [D1]: <action>go to sidetable 1</action> -> [O9] You arrive at sidetable 1. On the sidetable 1, you see a desklamp 1, a keychain 1, and a statue 1.
+  Step 13 [D1]: <action>use desklamp 1</action> -> [O10] You turn on the desklamp 1.
+phase_scope=process
+Observation at fork: [same observation O10]
+Admissible actions at fork: ["examine box 1","examine sidetable 1","go to armchair 1","go to diningtable 1","go to drawer 1","go to drawer 2","go to drawer 3","go to drawer 4","go to garbagecan 1","go to shelf 1","go to sidetable 2","go to sidetable 3","go to sofa 1","help","inventory","look","move box 1 to sidetable 1","use desklamp 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":2,"right_phase_steps":8,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":1.0,"terminal_delta":0.0,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":1.0}
+Current phase outcome (PRIMARY): LEFT completed=True (2 steps); RIGHT completed=True (8 steps)
+Better branch under the stated criterion: LEFT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=1.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>take statue 1 from sidetable 1</action>
+RIGHT first differing action: <action>take keychain 1 from sidetable 1</action>
+Better trajectory (from fork onward) — current phase:
+  Step 1 [D2]: <action>move box 1 to sidetable 1</action> -> [O11] You move the box 1 to the sidetable 1.
+  Step 2 [D2]: <action>take statue 1 from sidetable 1</action> -> [O12] You pick up the statue 1 from the sidetable 1.
+Worse trajectory (from fork onward) — current phase:
+  Step 1 [D2]: <action>move box 1 to sidetable 1</action> -> [same observation O11]
+  Step 2 [D2]: <action>take keychain 1 from sidetable 1</action> -> [O13] You pick up the keychain 1 from the sidetable 1.
+  Step 3 [D2]: <action>go to armchair 1</action> -> [same observation O4]
+  Step 4 [D2]: <action>go to diningtable 1</action> -> [O14] You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 5 [D2]: <action>move keychain 1 to diningtable 1</action> -> [O15] You move the keychain 1 to the diningtable 1.
+  Step 6 [D2]: <action>go to armchair 1</action> -> [same observation O4]
+  Step 7 [D2]: <action>go to sidetable 3</action> -> [O16] You arrive at sidetable 3. On the sidetable 3, you see a remotecontrol 1, a statue 2, a tissuebox 2, and a vase 1.
+  Step 8 [D2]: <action>take statue 2 from sidetable 3</action> -> [O17] You pick up the statue 2 from the sidetable 3.
+Later phases (context only; not evidence of the current phase's outcome):
+  Step 1 [D3]: <action>examine statue 2</action> -> [O18] There's nothing special about statue 2.
+  Step 2 [D3]: <action>go to armchair 1</action> -> [same observation O4]
+  Step 3 [D3]: <action>go to diningtable 1</action> -> [O19] You arrive at diningtable 1. On the diningtable 1, you see a keychain 1.
+  Step 4 [D3]: <action>move statue 2 to diningtable 1</action> -> [O20] You move the statue 2 to the diningtable 1.
+  Step 5 [D3]: <action>take statue 2 from diningtable 1</action> -> [O21] You pick up the statue 2 from the diningtable 1.
+  Step 6 [D3]: <action>go to sidetable 1</action> -> [O22] You arrive at sidetable 1. On the sidetable 1, you see a box 1, a desklamp 1, and a statue 1.
+
+Example 7:
+Task: put a cool pan in stoveburner. (scope=pick_cool_then_place_in_recep)
+Fork ID: s131:q7:f3:d2
+Fork depth: D2
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Step 1 [D1]: <action>go to countertop 2</action> -> [O1] You arrive at countertop 2. On the countertop 2, you see a bread 2, a dishsponge 3, a egg 3, a egg 2, a lettuce 1, a mug 1, a spatula 2, and a spoon 1.
+  Step 2 [D1]: <action>go to stoveburner 1</action> -> [O2] You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 3 [D1]: <action>take pan 2 from stoveburner 3</action> -> [O3] You pick up the pan 2 from the stoveburner 3.
+phase_scope=pick
+Observation at fork: [same observation O3]
+Admissible actions at fork: ["examine pan 2","examine stoveburner 1","examine stoveburner 3","go to cabinet 1","go to cabinet 10","go to cabinet 11","go to cabinet 12","go to cabinet 13","go to cabinet 14","go to cabinet 15","go to cabinet 16","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 2","go to diningtable 1","go to drawer 1","go to drawer 2","go to drawer 3","go to drawer 4","go to drawer 5","go to fridge 1","go to garbagecan 1","go to microwave 1","go to safe 1","go to sinkbasin 1","go to stoveburner 2","go to stoveburner 4","go to toaster 1","help","inventory","look","move pan 2 to stoveburner 1","move pan 2 to stoveburner 3"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":17,"right_phase_steps":27,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":1.0,"terminal_delta":0.0,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":1.0}
+Current phase outcome (PRIMARY): LEFT completed=True (17 steps); RIGHT completed=True (27 steps)
+Better branch under the stated criterion: LEFT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=1.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>go to countertop 2</action>
+RIGHT first differing action: <action>move pan 2 to stoveburner 1</action>
+Better trajectory (from fork onward) — current phase:
+  Step 1 [D2]: <action>go to countertop 2</action> -> [same observation O1]
+  Step 2 [D2]: <action>move pan 2 to countertop 2</action> -> [O4] You move the pan 2 to the countertop 2.
+  Step 3 [D2]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 4 [D2]: <action>go to sinkbasin 1</action> -> [O5] You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1.
+  Step 5 [D2]: <action>take potato 1 from sinkbasin 1</action> -> [O6] You pick up the potato 1 from the sinkbasin 1.
+  Step 6 [D2]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 7 [D2]: <action>go to sinkbasin 1</action> -> [O7] You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.
+  Step 8 [D2]: <action>move potato 1 to sinkbasin 1</action> -> [O8] You move the potato 1 to the sinkbasin 1.
+  Step 9 [D2]: <action>go to fridge 1</action> -> [O9] You arrive at fridge 1. The fridge 1 is closed.
+  Step 10 [D2]: <action>open fridge 1</action> -> [O10] You open the fridge 1. The fridge 1 is open. In it, you see nothing.
+  Step 11 [D2]: <action>go to sinkbasin 1</action> -> [same observation O5]
+  Step 12 [D2]: <action>go to countertop 1</action> -> [O11] You arrive at countertop 1. On the countertop 1, you see a mug 2.
+  Step 13 [D2]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 14 [D2]: <action>go to countertop 2</action> -> [O12] You arrive at countertop 2. On the countertop 2, you see a bread 2, a dishsponge 3, a egg 3, a egg 2, a lettuce 1, a mug 1, a pan 2, a spatula 2, and a spoon 1.
+  Step 15 [D2]: <action>take pan 2 from countertop 2</action> -> [O13] You pick up the pan 2 from the countertop 2.
+  Step 16 [D2]: <action>go to fridge 1</action> -> [O14] You arrive at fridge 1. The fridge 1 is open. In it, you see nothing.
+  Step 17 [D2]: <action>cool pan 2 with fridge 1</action> -> [O15] You cool the pan 2 using the fridge 1.
+Later phases (context only; not evidence of the current phase's outcome):
+  Step 1 [D3]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 2 [D3]: <action>move pan 2 to stoveburner 1</action> -> [O16] You move the pan 2 to the stoveburner 1.
+Worse trajectory (from fork onward) — current phase:
+  Step 1 [D2]: <action>move pan 2 to stoveburner 1</action> -> [same observation O16]
+  Step 2 [D2]: <action>go to fridge 1</action> -> [same observation O9]
+  Step 3 [D2]: <action>open fridge 1</action> -> [same observation O10]
+  Step 4 [D2]: <action>go to sinkbasin 1</action> -> [same observation O5]
+  Step 5 [D2]: <action>take potato 1 from sinkbasin 1</action> -> [same observation O6]
+  Step 6 [D2]: <action>go to stoveburner 1</action> -> [O17] You arrive at stoveburner 1. On the stoveburner 1, you see a pan 2.
+  Step 7 [D2]: <action>go to countertop 1</action> -> [same observation O11]
+  Step 8 [D2]: <action>go to sinkbasin 1</action> -> [same observation O7]
+  Step 9 [D2]: <action>go to stoveburner 1</action> -> [same observation O17]
+  Step 10 [D2]: <action>go to diningtable 1</action> -> [O18] You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a apple 1, a bowl 2, a bread 1, a butterknife 1, a cup 1, a houseplant 1, a kettle 3, a knife 1, a papertowelroll 1, a peppershaker 3, a peppershaker 2, a saltshaker 1, a spatula 3, and a tomato 1.
+  Step 11 [D2]: <action>move potato 1 to diningtable 1</action> -> [O19] You move the potato 1 to the diningtable 1.
+  Step 12 [D2]: <action>go to countertop 1</action> -> [same observation O11]
+  Step 13 [D2]: <action>take mug 2 from countertop 1</action> -> [O20] You pick up the mug 2 from the countertop 1.
+  Step 14 [D2]: <action>go to stoveburner 1</action> -> [same observation O17]
+  Step 15 [D2]: <action>go to fridge 1</action> -> [same observation O14]
+  Step 16 [D2]: <action>move mug 2 to fridge 1</action> -> [O21] You move the mug 2 to the fridge 1.
+  Step 17 [D2]: <action>go to countertop 1</action> -> [O22] You arrive at countertop 1. On the countertop 1, you see nothing.
+  Step 18 [D2]: <action>go to stoveburner 1</action> -> [same observation O17]
+  Step 19 [D2]: <action>take pan 2 from stoveburner 1</action> -> [O23] You pick up the pan 2 from the stoveburner 1.
+  Step 20 [D2]: <action>move pan 2 to stoveburner 3</action> -> [O24] You move the pan 2 to the stoveburner 3.
+  Step 21 [D2]: <action>go to fridge 1</action> -> [O25] You arrive at fridge 1. The fridge 1 is open. In it, you see a mug 2.
+  Step 22 [D2]: <action>go to diningtable 1</action> -> [O26] You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a apple 1, a bowl 2, a bread 1, a butterknife 1, a cup 1, a houseplant 1, a kettle 3, a knife 1, a papertowelroll 1, a peppershaker 3, a peppershaker 2, a potato 1, a saltshaker 1, a spatula 3, and a tomato 1.
+  Step 23 [D2]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 24 [D2]:  -> [O27] Nothing happens.
+  Step 25 [D2]: <action>take pan 2 from stoveburner 3</action> -> [same observation O3]
+  Step 26 [D2]: <action>go to fridge 1</action> -> [same observation O25]
+  Step 27 [D2]: <action>cool pan 2 with fridge 1</action> -> [same observation O15]
+Later phases (context only; not evidence of the current phase's outcome):
+  Step 1 [D3]: <action>go to stoveburner 1</action> -> [same observation O2]
+  Step 2 [D3]: <action>move pan 2 to stoveburner 1</action> -> [same observation O16]
+
+Example 8:
+Task: cool some egg and put it in microwave. (scope=pick_cool_then_place_in_recep)
+Fork ID: s132:q1:f3:d2
+Fork depth: D2
+Common earlier task experience: [{"id":"task_000004","when":"The goal requires a cool object of a specified type placed in a destination receptacle.","do":"Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>.","avoid":"Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling."}]
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Active experience ids: ["task_000004"]
+  Active experience content: ["The goal requires a cool object of a specified type placed in a destination receptacle: Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Avoid Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling."]
+  Step 1 [D1]: <action>go to fridge 1</action> -> [O1] You arrive at fridge 1. The fridge 1 is closed.
+  Step 2 [D1]:  -> [O2] Nothing happens.
+  Step 3 [D1]: <action>go to microwave 1</action> -> [O3] You arrive at microwave 1. The microwave 1 is closed.
+  Step 4 [D1]: <action>open microwave 1</action> -> [O4] You open the microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1.
+  Step 5 [D1]:  -> [same observation O2]
+  Step 6 [D1]: <action>take apple 1 from microwave 1</action> -> [O5] You pick up the apple 1 from the microwave 1.
+  Step 7 [D1]: <action>go to fridge 1</action> -> [same observation O1]
+  Step 8 [D1]: <action>cool apple 1 with fridge 1</action> -> [O6] You cool the apple 1 using the fridge 1.
+  Step 9 [D1]: <action>go to microwave 1</action> -> [O7] You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 1.
+  Step 10 [D1]: <action>move apple 1 to microwave 1</action> -> [O8] You move the apple 1 to the microwave 1.
+  Step 11 [D1]: <action>take apple 1 from microwave 1</action> -> [same observation O5]
+  Step 12 [D1]: <action>go to fridge 1</action> -> [same observation O1]
+  Step 13 [D1]: <action>cool apple 1 with fridge 1</action> -> [same observation O6]
+  Step 14 [D1]: <action>go to microwave 1</action> -> [same observation O7]
+  Step 15 [D1]: <action>go to countertop 3</action> -> [O9] You arrive at countertop 3. On the countertop 3, you see a apple 3, a butterknife 3, a butterknife 1, a dishsponge 1, a lettuce 3, a lettuce 2, a mug 2, and a spatula 3.
+  Step 16 [D1]: <action>move apple 1 to countertop 3</action> -> [O10] You move the apple 1 to the countertop 3.
+  Step 17 [D1]: <action>take apple 1 from countertop 3</action> -> [O11] You pick up the apple 1 from the countertop 3.
+  Step 18 [D1]: <action>go to microwave 1</action> -> [same observation O7]
+  Step 19 [D1]: <action>go to fridge 1</action> -> [same observation O1]
+  Step 20 [D1]: <action>go to countertop 3</action> -> [same observation O9]
+  Step 21 [D1]: <action>move apple 1 to countertop 3</action> -> [same observation O10]
+  Step 22 [D1]: <action>take apple 1 from countertop 3</action> -> [same observation O11]
+  Step 23 [D1]: <action>go to fridge 1</action> -> [same observation O1]
+  Step 24 [D1]:  -> [same observation O2]
+  Step 25 [D1]:  -> [same observation O7]
+  Step 26 [D1]: <action>move apple 1 to microwave 1</action> -> [same observation O8]
+  Step 27 [D1]: <action>go to fridge 1</action> -> [same observation O1]
+  Step 28 [D1]: <action>open fridge 1</action> -> [O12] You open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a potato 3, a potato 2, a tomato 2, and a tomato 1.
+  Step 29 [D1]: <action>take tomato 1 from fridge 1</action> -> [O13] You pick up the tomato 1 from the fridge 1.
+  Step 30 [D1]: <action>go to microwave 1</action> -> [O14] You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1.
+  Step 31 [D1]:  -> [same observation O2]
+  Step 32 [D1]: <action>go to countertop 3</action> -> [same observation O9]
+  Step 33 [D1]: <action>move tomato 1 to countertop 3</action> -> [O15] You move the tomato 1 to the countertop 3.
+  Step 34 [D1]: <action>take apple 3 from countertop 3</action> -> [O16] You pick up the apple 3 from the countertop 3.
+  Step 35 [D1]: <action>go to microwave 1</action> -> [same observation O14]
+  Step 36 [D1]:  -> [same observation O2]
+  Step 37 [D1]: <action>go to fridge 1</action> -> [O17] You arrive at fridge 1. The fridge 1 is open. In it, you see a bowl 1, a potato 3, a potato 2, and a tomato 2.
+  Step 38 [D1]: <action>move apple 3 to fridge 1</action> -> [O18] You move the apple 3 to the fridge 1.
+  Step 39 [D1]: <action>take bowl 1 from fridge 1</action> -> [O19] You pick up the bowl 1 from the fridge 1.
+  Step 40 [D1]: <action>go to microwave 1</action> -> [same observation O14]
+  Step 41 [D1]: <action>move bowl 1 to microwave 1</action> -> [O20] You move the bowl 1 to the microwave 1.
+  Step 42 [D1]: <action>go to countertop 2</action> -> [O21] You arrive at countertop 2. On the countertop 2, you see a bread 1, a butterknife 2, a egg 3, a egg 2, and a spoon 2.
+  Step 43 [D1]: <action>take egg 3 from countertop 2</action> -> [O22] You pick up the egg 3 from the countertop 2.
+phase_scope=pick
+Observation at fork: [same observation O22]
+Admissible actions at fork: ["examine countertop 2","examine egg 3","examine toaster 1","go to cabinet 1","go to cabinet 10","go to cabinet 11","go to cabinet 12","go to cabinet 13","go to cabinet 14","go to cabinet 15","go to cabinet 16","go to cabinet 17","go to cabinet 18","go to cabinet 19","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 3","go to drawer 1","go to drawer 2","go to drawer 3","go to drawer 4","go to fridge 1","go to garbagecan 1","go to microwave 1","go to sinkbasin 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","help","inventory","look","move egg 3 to countertop 2"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":7,"right_phase_steps":5,"left_phase_completed":false,"right_phase_completed":true,"winner_side":"right","left_terminal_subtree_value":0.0,"right_terminal_subtree_value":0.0,"terminal_delta":0.0,"better_leaf_terminal_reward":0.0,"worse_leaf_terminal_reward":0.0}
+Current phase outcome (PRIMARY): LEFT completed=False (7 steps); RIGHT completed=True (5 steps)
+Better branch under the stated criterion: RIGHT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=0.0000; RIGHT terminal subtree value=0.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>move egg 3 to countertop 2</action>
+RIGHT first differing action: <action>go to microwave 1</action>
+Better trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000004"]
+  Active experience content: ["The goal requires a cool object of a specified type placed in a destination receptacle: Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Avoid Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling."]
+  Step 1 [D2]: <action>go to microwave 1</action> -> [O23] You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, a bowl 1, and a mug 1.
+  Step 2 [D2]: <action>move egg 3 to microwave 1</action> -> [O24] You move the egg 3 to the microwave 1.
+  Step 3 [D2]: <action>take egg 3 from microwave 1</action> -> [O25] You pick up the egg 3 from the microwave 1.
+  Step 4 [D2]: <action>go to fridge 1</action> -> [O26] You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a potato 3, a potato 2, and a tomato 2.
+  Step 5 [D2]: <action>cool egg 3 with fridge 1</action> -> [O27] You cool the egg 3 using the fridge 1.
+Later phases (context only; not evidence of the current phase's outcome):
+  Active experience ids: ["task_000004"]
+  Active experience content: ["The goal requires a cool object of a specified type placed in a destination receptacle: Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Avoid Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling."]
+  Step 1 [D3]: <action>cool egg 3 with fridge 1</action> -> [same observation O27]
+  Step 2 [D3]: <action>go to microwave 1</action> -> [same observation O23]
+Worse trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000004"]
+  Active experience content: ["The goal requires a cool object of a specified type placed in a destination receptacle: Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Avoid Taking or cooling an unrelated object, such as bread when a pot is requested; revisiting checked locations while the target remains unfound; placing the target before cooling."]
+  Step 1 [D2]: <action>move egg 3 to countertop 2</action> -> [O28] You move the egg 3 to the countertop 2.
+  Step 2 [D2]: <action>go to microwave 1</action> -> [same observation O23]
+  Step 3 [D2]: <action>take bowl 1 from microwave 1</action> -> [O29] You pick up the bowl 1 from the microwave 1.
+  Step 4 [D2]: <action>go to countertop 3</action> -> [O30] You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 1, a dishsponge 1, a lettuce 3, a lettuce 2, a mug 2, a spatula 3, and a tomato 1.
+  Step 5 [D2]: <action>move bowl 1 to countertop 3</action> -> [O31] You move the bowl 1 to the countertop 3.
+  Step 6 [D2]:  -> [same observation O2]
+  Step 7 [D2]: <action>take lettuce 2 from countertop 3</action> -> [O32] You pick up the lettuce 2 from the countertop 3.
+
+Example 9:
+Task: put a clean soapbar in cabinet. (scope=pick_clean_then_place_in_recep)
+Fork ID: s133:q6:f5:d3
+Fork depth: D3
+Common earlier task experience: [{"id":"task_000006","when":"The goal requires cleaning a target object and placing it in or on a destination receptacle.","do":"Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.","avoid":"Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."}]
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D1]: <action>go to cabinet 1</action> -> [O1] You arrive at cabinet 1. The cabinet 1 is closed.
+  Step 2 [D1]: <action>open cabinet 1</action> -> [O2] You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  Step 3 [D1]:  -> [O3] Nothing happens.
+  Step 4 [D1]: <action>open cabinet 3</action> -> [O4] You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.
+  Step 5 [D1]: <action>go to sinkbasin 2</action> -> [O5] You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing.
+  Step 6 [D1]: <action>go to cabinet 3</action> -> [O6] You arrive at cabinet 3. The cabinet 3 is open. In it, you see nothing.
+  Step 7 [D1]: <action>go to countertop 1</action> -> [O7] You arrive at countertop 1. On the countertop 1, you see a soapbar 3, and a tissuebox 1.
+  Step 8 [D1]: <action>take soapbar 3 from countertop 1</action> -> [O8] You pick up the soapbar 3 from the countertop 1.
+  Step 9 [D2]: <action>go to cabinet 3</action> -> [same observation O6]
+  Step 10 [D2]: <action>go to sinkbasin 1</action> -> [O9] You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.
+  Step 11 [D2]: <action>clean soapbar 3 with sinkbasin 1</action> -> [O10] You clean the soapbar 3 using the sinkbasin 1.
+phase_scope=process
+Observation at fork: [same observation O10]
+Admissible actions at fork: ["clean soapbar 3 with sinkbasin 1","examine sinkbasin 1","examine soapbar 3","go to bathtubbasin 1","go to cabinet 1","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to countertop 1","go to garbagecan 1","go to handtowelholder 1","go to handtowelholder 2","go to shelf 1","go to sinkbasin 2","go to toilet 1","go to toiletpaperhanger 1","go to towelholder 1","go to towelholder 2","help","inventory","look","move soapbar 3 to sinkbasin 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":5,"right_phase_steps":2,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"right","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":1.0,"terminal_delta":0.0,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":1.0}
+Current phase outcome (PRIMARY): LEFT completed=True (5 steps); RIGHT completed=True (2 steps)
+Better branch under the stated criterion: RIGHT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=1.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>go to countertop 1</action>
+RIGHT first differing action: <action>go to cabinet 3</action>
+Better trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D3]: <action>go to cabinet 3</action> -> [same observation O6]
+  Step 2 [D3]: <action>move soapbar 3 to cabinet 1</action> -> [O11] You move the soapbar 3 to the cabinet 1.
+Worse trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D3]: <action>go to countertop 1</action> -> [O12] You arrive at countertop 1. On the countertop 1, you see a tissuebox 1.
+  Step 2 [D3]: <action>move soapbar 3 to countertop 1</action> -> [O13] You move the soapbar 3 to the countertop 1.
+  Step 3 [D3]: <action>take soapbar 3 from countertop 1</action> -> [same observation O8]
+  Step 4 [D3]: <action>go to cabinet 1</action> -> [O14] You arrive at cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  Step 5 [D3]: <action>move soapbar 3 to cabinet 1</action> -> [same observation O11]
+
+Example 10:
+Task: find two cup and put them in microwave. (scope=pick_two_obj_and_place)
+Fork ID: s131:q9:f4:d3
+Fork depth: D3
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Step 1 [D1]: <action>go to diningtable 1</action> -> [O1] You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a cup 2, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 2 [D1]: <action>take cup 2 from diningtable 1</action> -> [O2] You pick up the cup 2 from the diningtable 1.
+  Step 3 [D2]: <action>go to microwave 1</action> -> [O3] You arrive at microwave 1. The microwave 1 is closed.
+  Step 4 [D2]: <action>go to diningtable 2</action> -> [O4] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a bowl 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 5 [D2]: <action>move cup 2 to diningtable 2</action> -> [O5] You move the cup 2 to the diningtable 2.
+  Step 6 [D2]: <action>go to fridge 1</action> -> [O6] You arrive at fridge 1. The fridge 1 is closed.
+  Step 7 [D2]: <action>open fridge 1</action> -> [O7] You open the fridge 1. The fridge 1 is open. In it, you see a cup 1, a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 8 [D2]: <action>take cup 1 from fridge 1</action> -> [O8] You pick up the cup 1 from the fridge 1.
+phase_scope=pick
+Observation at fork: [same observation O8]
+Admissible actions at fork: ["close fridge 1","cool cup 1 with fridge 1","examine cup 1","examine fridge 1","go to cabinet 1","go to cabinet 10","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 2","go to diningtable 1","go to diningtable 2","go to drawer 1","go to drawer 2","go to drawer 3","go to garbagecan 1","go to microwave 1","go to sinkbasin 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","go to toaster 1","help","inventory","look","move cup 1 to fridge 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":38,"right_phase_steps":7,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"right","left_terminal_subtree_value":0.0,"right_terminal_subtree_value":0.0,"terminal_delta":0.0,"better_leaf_terminal_reward":0.0,"worse_leaf_terminal_reward":0.0}
+Current phase outcome (PRIMARY): LEFT completed=True (38 steps); RIGHT completed=True (7 steps)
+Better branch under the stated criterion: RIGHT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=0.0000; RIGHT terminal subtree value=0.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>go to fridge 1</action>
+RIGHT first differing action: <action>go to countertop 1</action>
+Better trajectory (from fork onward) — current phase:
+  Step 1 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 2 [D3]: <action>go to countertop 1</action> -> [O9] You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a egg 1, a knife 1, a mug 2, a potato 1, and a soapbottle 1.
+  Step 3 [D3]: <action>move cup 1 to countertop 1</action> -> [O10] You move the cup 1 to the countertop 1.
+  Step 4 [D3]: <action>take cup 1 from countertop 1</action> -> [O11] You pick up the cup 1 from the countertop 1.
+  Step 5 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 6 [D3]: <action>open microwave 1</action> -> [O12] You open the microwave 1. The microwave 1 is open. In it, you see nothing.
+  Step 7 [D3]: <action>move cup 1 to microwave 1</action> -> [O13] You move the cup 1 to the microwave 1.
+Later phases (context only; not evidence of the current phase's outcome):
+  Step 1 [D4]: <action>take cup 1 from microwave 1</action> -> [O14] You pick up the cup 1 from the microwave 1.
+  Step 2 [D4]: <action>go to diningtable 1</action> -> [O15] You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 3 [D4]: <action>move cup 1 to diningtable 1</action> -> [O16] You move the cup 1 to the diningtable 1.
+  Step 4 [D4]: <action>go to microwave 1</action> -> [O17] You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+  Step 5 [D4]: <action>go to countertop 2</action> -> [O18] You arrive at countertop 2. On the countertop 2, you see a mug 3, a peppershaker 3, and a plate 2.
+  Step 6 [D4]: <action>take mug 3 from countertop 2</action> -> [O19] You pick up the mug 3 from the countertop 2.
+  Step 7 [D4]: <action>go to fridge 1</action> -> [O20] You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 8 [D4]: <action>go to sinkbasin 1</action> -> [O21] You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 1, a dishsponge 1, a plate 3, and a spoon 2.
+  Step 9 [D4]: <action>go to countertop 2</action> -> [O22] You arrive at countertop 2. On the countertop 2, you see a peppershaker 3, and a plate 2.
+  Step 10 [D4]: <action>go to diningtable 1</action> -> [O23] You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a cup 1, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 11 [D4]: <action>move mug 3 to diningtable 1</action> -> [O24] You move the mug 3 to the diningtable 1.
+  Step 12 [D4]: <action>take mug 3 from diningtable 1</action> -> [O25] You pick up the mug 3 from the diningtable 1.
+  Step 13 [D4]: <action>go to microwave 1</action> -> [same observation O17]
+  Step 14 [D4]: <action>move mug 3 to microwave 1</action> -> [O26] You move the mug 3 to the microwave 1.
+  Step 15 [D4]: <action>go to countertop 1</action> -> [same observation O9]
+  Step 16 [D4]: <action>take mug 2 from countertop 1</action> -> [O27] You pick up the mug 2 from the countertop 1.
+  Step 17 [D4]:  -> [O28] Nothing happens.
+  Step 18 [D4]: <action>go to microwave 1</action> -> [O29] You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 3.
+  Step 19 [D4]: <action>move mug 2 to microwave 1</action> -> [O30] You move the mug 2 to the microwave 1.
+  Step 20 [D4]:  -> [same observation O28]
+  Step 21 [D4]: <action>go to countertop 1</action> -> [O31] You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a egg 1, a knife 1, a potato 1, and a soapbottle 1.
+  Step 22 [D4]: <action>go to diningtable 1</action> -> [same observation O23]
+  Step 23 [D4]: <action>take cup 1 from diningtable 1</action> -> [O32] You pick up the cup 1 from the diningtable 1.
+  Step 24 [D4]: <action>go to microwave 1</action> -> [O33] You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 3, and a mug 2.
+  Step 25 [D4]: <action>move cup 1 to microwave 1</action> -> [same observation O13]
+  Step 26 [D4]: <action>take mug 2 from microwave 1</action> -> [O34] You pick up the mug 2 from the microwave 1.
+  Step 27 [D4]: <action>go to diningtable 1</action> -> [same observation O15]
+  Step 28 [D4]:  -> [same observation O28]
+  Step 29 [D4]: <action>move mug 2 to diningtable 1</action> -> [O35] You move the mug 2 to the diningtable 1.
+  Step 30 [D4]: <action>go to countertop 2</action> -> [same observation O22]
+  Step 31 [D4]: <action>take peppershaker 3 from countertop 2</action> -> [O36] You pick up the peppershaker 3 from the countertop 2.
+  Step 32 [D4]: <action>go to countertop 1</action> -> [same observation O31]
+  Step 33 [D4]: <action>move peppershaker 3 to countertop 1</action> -> [O37] You move the peppershaker 3 to the countertop 1.
+  Step 34 [D4]: <action>go to microwave 1</action> -> [O38] You arrive at microwave 1. The microwave 1 is open. In it, you see a cup 1, and a mug 3.
+  Step 35 [D4]: <action>take cup 1 from microwave 1</action> -> [same observation O14]
+Worse trajectory (from fork onward) — current phase:
+  Step 1 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 2 [D3]: <action>go to fridge 1</action> -> [same observation O20]
+  Step 3 [D3]: <action>go to countertop 2</action> -> [same observation O18]
+  Step 4 [D3]: <action>go to diningtable 1</action> -> [same observation O15]
+  Step 5 [D3]: <action>move cup 1 to diningtable 1</action> -> [same observation O16]
+  Step 6 [D3]: <action>go to sinkbasin 1</action> -> [same observation O21]
+  Step 7 [D3]: <action>take apple 1 from sinkbasin 1</action> -> [O39] You pick up the apple 1 from the sinkbasin 1.
+  Step 8 [D3]: <action>go to diningtable 2</action> -> [O40] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a bowl 2, a cup 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 9 [D3]: <action>move apple 1 to diningtable 2</action> -> [O41] You move the apple 1 to the diningtable 2.
+  Step 10 [D3]: <action>take cup 2 from diningtable 2</action> -> [O42] You pick up the cup 2 from the diningtable 2.
+  Step 11 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 12 [D3]: <action>heat cup 2 with microwave 1</action> -> [O43] You heat the cup 2 using the microwave 1.
+  Step 13 [D3]: <action>go to diningtable 2</action> -> [O44] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 14 [D3]: <action>move cup 2 to diningtable 2</action> -> [same observation O5]
+  Step 15 [D3]: <action>go to fridge 1</action> -> [same observation O20]
+  Step 16 [D3]: <action>take egg 3 from fridge 1</action> -> [O45] You pick up the egg 3 from the fridge 1.
+  Step 17 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 18 [D3]: <action>go to fridge 1</action> -> [O46] You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 19 [D3]: <action>move egg 3 to fridge 1</action> -> [O47] You move the egg 3 to the fridge 1.
+  Step 20 [D3]: <action>take egg 2 from fridge 1</action> -> [O48] You pick up the egg 2 from the fridge 1.
+  Step 21 [D3]:  -> [same observation O28]
+  Step 22 [D3]: <action>go to microwave 1</action> -> [same observation O3]
+  Step 23 [D3]: <action>open microwave 1</action> -> [same observation O12]
+  Step 24 [D3]: <action>move egg 2 to microwave 1</action> -> [O49] You move the egg 2 to the microwave 1.
+  Step 25 [D3]: <action>take egg 2 from microwave 1</action> -> [O50] You pick up the egg 2 from the microwave 1.
+  Step 26 [D3]: <action>go to diningtable 2</action> -> [O51] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a cup 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 27 [D3]: <action>move egg 2 to diningtable 2</action> -> [O52] You move the egg 2 to the diningtable 2.
+  Step 28 [D3]: <action>take cup 2 from diningtable 2</action> -> [same observation O42]
+  Step 29 [D3]: <action>go to microwave 1</action> -> [same observation O17]
+  Step 30 [D3]: <action>go to diningtable 2</action> -> [O53] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a egg 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 31 [D3]: <action>move cup 2 to diningtable 2</action> -> [same observation O5]
+  Step 32 [D3]: <action>go to fridge 1</action> -> [O54] You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 33 [D3]: <action>take egg 3 from fridge 1</action> -> [same observation O45]
+  Step 34 [D3]: <action>go to diningtable 2</action> -> [O55] You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a cup 2, a egg 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 35 [D3]: <action>move egg 3 to diningtable 2</action> -> [O56] You move the egg 3 to the diningtable 2.
+  Step 36 [D3]: <action>take cup 2 from diningtable 2</action> -> [same observation O42]
+  Step 37 [D3]: <action>go to microwave 1</action> -> [same observation O17]
+  Step 38 [D3]: <action>move cup 2 to microwave 1</action> -> [O57] You move the cup 2 to the microwave 1.
+Later phases (context only; not evidence of the current phase's outcome):
+  Step 1 [D4]: <action>take cup 2 from microwave 1</action> -> [O58] You pick up the cup 2 from the microwave 1.
+  Step 2 [D4]: <action>go to fridge 1</action> -> [O59] You arrive at fridge 1. The fridge 1 is open. In it, you see a lettuce 1, a tomato 2, and a tomato 1.
+  Step 3 [D4]: <action>close fridge 1</action> -> [O60] You close the fridge 1.
+  Step 4 [D4]: <action>go to microwave 1</action> -> [same observation O17]
+
+Example 11:
+Task: put a clean knife in drawer. (scope=pick_clean_then_place_in_recep)
+Fork ID: s132:q6:f7:d3
+Fork depth: D3
+Common earlier task experience: [{"id":"task_000006","when":"The goal requires cleaning a target object and placing it in or on a destination receptacle.","do":"Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.","avoid":"Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."}]
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D1]: <action>go to countertop 1</action> -> [O1] You arrive at countertop 1. On the countertop 1, you see a bowl 1, a butterknife 2, a butterknife 1, a knife 1, a pan 1, a pot 1, a potato 1, a window 3, and a window 1.
+  Step 2 [D1]: <action>take knife 1 from countertop 1</action> -> [O2] You pick up the knife 1 from the countertop 1.
+  Step 3 [D2]: <action>go to drawer 1</action> -> [O3] You arrive at drawer 1. The drawer 1 is closed.
+  Step 4 [D2]: <action>open drawer 1</action> -> [O4] You open the drawer 1. The drawer 1 is open. In it, you see a ladle 1.
+  Step 5 [D2]: <action>move knife 1 to drawer 1</action> -> [O5] You move the knife 1 to the drawer 1.
+  Step 6 [D2]: <action>take knife 1 from drawer 1</action> -> [O6] You pick up the knife 1 from the drawer 1.
+  Step 7 [D2]: <action>go to sinkbasin 1</action> -> [O7] You arrive at sinkbasin 1. On the sinkbasin 1, you see a mug 1, a plate 1, and a spatula 1.
+  Step 8 [D2]: <action>go to fridge 1</action> -> [O8] You arrive at fridge 1. The fridge 1 is closed.
+  Step 9 [D2]: <action>go to sinkbasin 1</action> -> [same observation O7]
+  Step 10 [D2]: <action>go to drawer 1</action> -> [O9] You arrive at drawer 1. The drawer 1 is open. In it, you see a ladle 1.
+  Step 11 [D2]: <action>move knife 1 to drawer 1</action> -> [same observation O5]
+  Step 12 [D2]: <action>take knife 1 from drawer 1</action> -> [same observation O6]
+  Step 13 [D2]: <action>go to sinkbasin 1</action> -> [same observation O7]
+  Step 14 [D2]: <action>go to countertop 1</action> -> [O10] You arrive at countertop 1. On the countertop 1, you see a bowl 1, a butterknife 2, a butterknife 1, a pan 1, a pot 1, a potato 1, a window 3, and a window 1.
+  Step 15 [D2]: <action>go to drawer 10</action> -> [O11] You arrive at drawer 10. On the drawer 10, you see a spoon 1.
+  Step 16 [D2]: <action>move knife 1 to drawer 10</action> -> [O12] You move the knife 1 to the drawer 10.
+  Step 17 [D2]: <action>take knife 1 from drawer 10</action> -> [O13] You pick up the knife 1 from the drawer 10.
+  Step 18 [D2]: <action>go to sinkbasin 1</action> -> [same observation O7]
+  Step 19 [D2]: <action>go to fridge 1</action> -> [same observation O8]
+  Step 20 [D2]: <action>open fridge 1</action> -> [O14] You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 2, a pan 2, a tomato 2, and a tomato 1.
+  Step 21 [D2]: <action>go to drawer 1</action> -> [same observation O9]
+  Step 22 [D2]: <action>move knife 1 to drawer 1</action> -> [same observation O5]
+  Step 23 [D2]: <action>take knife 1 from drawer 1</action> -> [same observation O6]
+  Step 24 [D2]: <action>go to microwave 1</action> -> [O15] You arrive at microwave 1. The microwave 1 is closed.
+  Step 25 [D2]: <action>go to sinkbasin 1</action> -> [same observation O7]
+  Step 26 [D2]: <action>clean knife 1 with sinkbasin 1</action> -> [O16] You clean the knife 1 using the sinkbasin 1.
+phase_scope=process
+Observation at fork: [same observation O16]
+Admissible actions at fork: ["clean knife 1 with sinkbasin 1","examine knife 1","examine sinkbasin 1","go to cabinet 1","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 2","go to drawer 1","go to drawer 10","go to drawer 11","go to drawer 12","go to drawer 13","go to drawer 2","go to drawer 3","go to drawer 4","go to drawer 5","go to drawer 6","go to drawer 7","go to drawer 8","go to drawer 9","go to fridge 1","go to garbagecan 1","go to microwave 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","go to stoveburner 5","go to stoveburner 6","go to toaster 1","help","inventory","look","move knife 1 to sinkbasin 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":2,"right_phase_steps":4,"left_phase_completed":true,"right_phase_completed":true,"winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":1.0,"terminal_delta":0.0,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":1.0}
+Current phase outcome (PRIMARY): LEFT completed=True (2 steps); RIGHT completed=True (4 steps)
+Better branch under the stated criterion: LEFT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=1.0000; terminal_delta=+0.0000
+LEFT first differing action: <action>go to drawer 10</action>
+RIGHT first differing action: <action>go to cabinet 1</action>
+Better trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D3]: <action>go to drawer 10</action> -> [same observation O11]
+  Step 2 [D3]: <action>move knife 1 to drawer 10</action> -> [same observation O12]
+Worse trajectory (from fork onward) — current phase:
+  Active experience ids: ["task_000006"]
+  Active experience content: ["The goal requires cleaning a target object and placing it in or on a destination receptacle: Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance. Avoid Placing the object in sinkbasin without cleaning it; returning it to the destination before cleaning; heating an object merely because microwave is the destination."]
+  Step 1 [D3]: <action>go to cabinet 1</action> -> [O17] You arrive at cabinet 1. The cabinet 1 is closed.
+  Step 2 [D3]: <action>open cabinet 1</action> -> [O18] You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  Step 3 [D3]: <action>go to drawer 1</action> -> [same observation O9]
+  Step 4 [D3]: <action>move knife 1 to drawer 1</action> -> [same observation O5]
+
+Example 12:
+Task: find two egg and put them in microwave. (scope=pick_two_obj_and_place)
+Fork ID: s131:q3:f11:d4
+Fork depth: D4
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+History before fork:
+  Step 1 [D1]: <action>go to countertop 4</action> -> [O1] You arrive at countertop 4. On the countertop 4, you see a bowl 3, a bowl 2, a kettle 3, a lettuce 3, and a tomato 2.
+  Step 2 [D1]: <action>take kettle 3 from countertop 4</action> -> [O2] You pick up the kettle 3 from the countertop 4.
+  Step 3 [D1]: <action>go to microwave 1</action> -> [O3] You arrive at microwave 1. The microwave 1 is closed.
+  Step 4 [D1]: <action>open microwave 1</action> -> [O4] You open the microwave 1. The microwave 1 is open. In it, you see a apple 2, and a cup 2.
+  Step 5 [D1]: <action>go to countertop 4</action> -> [O5] You arrive at countertop 4. On the countertop 4, you see a bowl 3, a bowl 2, a lettuce 3, and a tomato 2.
+  Step 6 [D1]: <action>move kettle 3 to countertop 4</action> -> [O6] You move the kettle 3 to the countertop 4.
+  Step 7 [D1]:  -> [O7] Nothing happens.
+  Step 8 [D1]: <action>take bowl 3 from countertop 4</action> -> [O8] You pick up the bowl 3 from the countertop 4.
+  Step 9 [D1]: <action>move bowl 3 to countertop 4</action> -> [O9] You move the bowl 3 to the countertop 4.
+  Step 10 [D1]: <action>take bowl 3 from countertop 4</action> -> [same observation O8]
+  Step 11 [D1]: <action>go to microwave 1</action> -> [O10] You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, and a cup 2.
+  Step 12 [D1]: <action>move bowl 3 to microwave 1</action> -> [O11] You move the bowl 3 to the microwave 1.
+  Step 13 [D1]: <action>take cup 2 from microwave 1</action> -> [O12] You pick up the cup 2 from the microwave 1.
+  Step 14 [D1]: <action>move cup 2 to microwave 1</action> -> [O13] You move the cup 2 to the microwave 1.
+  Step 15 [D1]: <action>go to fridge 1</action> -> [O14] You arrive at fridge 1. The fridge 1 is closed.
+  Step 16 [D1]: <action>open fridge 1</action> -> [O15] You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 2, a egg 1, a mug 2, and a mug 1.
+  Step 17 [D1]: <action>take egg 2 from fridge 1</action> -> [O16] You pick up the egg 2 from the fridge 1.
+  Step 18 [D2]: <action>go to microwave 1</action> -> [O17] You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, and a cup 2.
+  Step 19 [D2]: <action>move egg 2 to microwave 1</action> -> [O18] You move the egg 2 to the microwave 1.
+  Step 20 [D3]: <action>go to countertop 1</action> -> [O19] You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a houseplant 1, and a kettle 1.
+  Step 21 [D3]: <action>go to fridge 1</action> -> [O20] You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 1, a mug 2, and a mug 1.
+  Step 22 [D3]: <action>take egg 1 from fridge 1</action> -> [O21] You pick up the egg 1 from the fridge 1.
+phase_scope=pick
+Observation at fork: [same observation O21]
+Admissible actions at fork: ["close fridge 1","cool egg 1 with fridge 1","examine egg 1","examine fridge 1","go to cabinet 1","go to cabinet 10","go to cabinet 11","go to cabinet 12","go to cabinet 13","go to cabinet 2","go to cabinet 3","go to cabinet 4","go to cabinet 5","go to cabinet 6","go to cabinet 7","go to cabinet 8","go to cabinet 9","go to coffeemachine 1","go to countertop 1","go to countertop 2","go to countertop 3","go to countertop 4","go to drawer 1","go to drawer 10","go to drawer 11","go to drawer 12","go to drawer 13","go to drawer 14","go to drawer 15","go to drawer 16","go to drawer 17","go to drawer 18","go to drawer 19","go to drawer 2","go to drawer 20","go to drawer 21","go to drawer 22","go to drawer 23","go to drawer 24","go to drawer 25","go to drawer 26","go to drawer 27","go to drawer 3","go to drawer 4","go to drawer 5","go to drawer 6","go to drawer 7","go to drawer 8","go to drawer 9","go to garbagecan 1","go to microwave 1","go to sinkbasin 1","go to stoveburner 1","go to stoveburner 2","go to stoveburner 3","go to stoveburner 4","go to toaster 1","help","inventory","look","move egg 1 to fridge 1"]
+Evidence criterion: {"criterion":"local_phase","left_phase_steps":2,"right_phase_steps":28,"left_phase_completed":true,"right_phase_completed":false,"winner_side":"left","left_terminal_subtree_value":1.0,"right_terminal_subtree_value":0.0,"terminal_delta":-1.0,"better_leaf_terminal_reward":1.0,"worse_leaf_terminal_reward":0.0}
+Current phase outcome (PRIMARY): LEFT completed=True (2 steps); RIGHT completed=False (28 steps)
+Better branch under the stated criterion: LEFT
+Added experience effect (under local_phase): none (no experience added at this fork)
+Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.0000; terminal_delta=-1.0000
+LEFT first differing action: <action>go to microwave 1</action>
+RIGHT first differing action: <action>move egg 1 to fridge 1</action>
+Better trajectory (from fork onward) — current phase:
+  Step 1 [D4]: <action>go to microwave 1</action> -> [O22] You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+  Step 2 [D4]: <action>move egg 1 to microwave 1</action> -> [O23] You move the egg 1 to the microwave 1.
+Worse trajectory (from fork onward) — current phase:
+  Step 1 [D4]: <action>move egg 1 to fridge 1</action> -> [O24] You move the egg 1 to the fridge 1.
+  Step 2 [D4]:  -> [same observation O7]
+  Step 3 [D4]: <action>go to microwave 1</action> -> [same observation O22]
+  Step 4 [D4]: <action>take egg 2 from microwave 1</action> -> [O25] You pick up the egg 2 from the microwave 1.
+  Step 5 [D4]: <action>move egg 2 to microwave 1</action> -> [same observation O18]
+  Step 6 [D4]: <action>go to fridge 1</action> -> [same observation O20]
+  Step 7 [D4]: <action>take egg 1 from fridge 1</action> -> [same observation O21]
+  Step 8 [D4]:  -> [same observation O7]
+  Step 9 [D4]: <action>move egg 1 to fridge 1</action> -> [same observation O24]
+  Step 10 [D4]: <action>go to microwave 1</action> -> [same observation O22]
+  Step 11 [D4]: <action>take egg 2 from microwave 1</action> -> [same observation O25]
+  Step 12 [D4]: <action>move egg 2 to microwave 1</action> -> [same observation O18]
+  Step 13 [D4]:  -> [same observation O7]
+  Step 14 [D4]: <action>take egg 2 from microwave 1</action> -> [same observation O25]
+  Step 15 [D4]: <action>go to fridge 1</action> -> [same observation O20]
+  Step 16 [D4]: <action>move egg 2 to fridge 1</action> -> [O26] You move the egg 2 to the fridge 1.
+  Step 17 [D4]: <action>take egg 2 from fridge 1</action> -> [same observation O16]
+  Step 18 [D4]: <action>go to microwave 1</action> -> [same observation O17]
+  Step 19 [D4]: <action>move egg 2 to microwave 1</action> -> [same observation O18]
+  Step 20 [D4]: <action>go to fridge 1</action> -> [same observation O20]
+  Step 21 [D4]: <action>take egg 1 from fridge 1</action> -> [same observation O21]
+  Step 22 [D4]: <action>go to countertop 2</action> -> [O27] You arrive at countertop 2. On the countertop 2, you see a bread 1, a dishsponge 2, a fork 2, a fork 1, a knife 1, a lettuce 1, a plate 2, a pot 1, a spatula 1, a spoon 1, and a tomato 1.
+  Step 23 [D4]: <action>move egg 1 to countertop 2</action> -> [O28] You move the egg 1 to the countertop 2.
+  Step 24 [D4]: <action>go to microwave 1</action> -> [same observation O22]
+  Step 25 [D4]: <action>take egg 2 from microwave 1</action> -> [same observation O25]
+  Step 26 [D4]: <action>move egg 2 to microwave 1</action> -> [same observation O18]
+  Step 27 [D4]: <action>go to fridge 1</action> -> [O29] You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a mug 2, and a mug 1.
+  Step 28 [D4]: <action>go to microwave 1</action> -> [same observation O22]
+
+EXISTING EXPERIENCES (Task coverage: general:0, pick_and_place_simple:4, pick_clean_then_place_in_recep:2, pick_heat_then_place_in_recep:1, pick_cool_then_place_in_recep:4, look_at_obj_in_light:0, pick_two_obj_and_place:2 | Step coverage: general:4, pick_and_place_simple:1, pick_clean_then_place_in_recep:3, pick_heat_then_place_in_recep:3, pick_cool_then_place_in_recep:2, look_at_obj_in_light:1, pick_two_obj_and_place:4):
+- [task_000004; pick_cool_then_place_in_recep | u=+0.015] (task) The goal requires a cool object of a specified type placed in a destination receptacle. -> Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>.
+- [task_000006; pick_clean_then_place_in_recep | u=+0.019] (task) The goal requires cleaning a target object and placing it in or on a destination receptacle. -> Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.
+- [task_000009; pick_and_place_simple | u=-0.017] (task) The goal requires placing one object of a requested type in a destination receptacle. -> Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>.
+- [task_000012; pick_clean_then_place_in_recep | u=+0.009] (task) The goal is to clean a specific object type and place that same object in the requested receptacle. -> Search for an exact match to the requested type, opening closed search receptacles to check contents. Take the target, go to sinkbasin, and clean it with sinkbasin. Then carry the same cleaned object directly to the requested receptacle, open it if closed, and move the object into it.
+- [task_000013; pick_and_place_simple | u=-0.029] (task) The goal requires placing one object of a requested type in a destination receptacle. -> Inspect plausible sources and open closed containers before checking contents. Take only an exact type match, carry it directly to the specified destination, open the destination if closed, and move the target there. Stop when placement is confirmed.
+- [task_000014; pick_two_obj_and_place | u=-0.005] (task) The goal requires placing two objects of an exact requested type in one destination receptacle. -> Track each distinct matching object and the destination. After placing the first, leave it there, find a different exact-type match, and move it directly to the same destination. Confirm both placements.
+- [task_000015; pick_and_place_simple | u=-0.044] (task) The goal is to place an object of a requested type in a destination receptacle. -> Search plausible receptacles and open closed containers before checking contents. Take only an exact type match, carry it directly to the requested destination, open the destination if closed, and move the object there. Track inspected sources and stop when placement is confirmed.
+- [task_000016; pick_and_place_simple | u=-0.021] (task) The goal requires placing a requested object type in a receptacle, especially when similarly named objects or fixtures are nearby. -> Inspect plausible sources and take only an exact match for the requested object type. Keep it held, go directly to the specified receptacle, and move it there. For a toiletpaper goal, toiletpaperhanger is not the requested object or destination unless the goal names it.
+- [task_000017; pick_two_obj_and_place | u=-0.024] (task) The goal requires placing two objects of an exact requested type in one receptacle. -> Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement.
+- [task_000018; pick_cool_then_place_in_recep | u=0.000] (task) The goal requires cooling an exact object type and placing it in a specified receptacle. -> Search plausible sources and take only an exact match for <target object>. Keep it held, go to fridge, execute <action>cool <target object> with fridge</action>, then go directly to <target receptacle> and execute <action>move <target object> to <target receptacle></action>. Confirm each milestone before proceeding.
+- [task_000019; pick_heat_then_place_in_recep | u=0.000] (task) The goal requires heating a specified object type and placing it in a specified receptacle. -> Find and take an exact-type match, heat that same held object with microwave, then carry it directly to the specified receptacle, open it if closed, and move the object there. Confirm heating and placement.
+- [task_000020; pick_cool_then_place_in_recep | u=0.000] (task) The task requires cooling a named object type and placing it in a named receptacle, especially when similar object names are present. -> Find and take an exact match for the named type: a mug is not a cup. Cool that same object with fridge, then carry it to the specified destination and move it there, even if the destination appears empty. Confirm cooling and placement.
+- [task_000021; pick_cool_then_place_in_recep | u=0.000] (task) The goal requires cooling a named object type and placing that same object in a receptacle. -> Find and take an exact match for <target object>; if none is visible, inspect unchecked plausible sources. Keep that object held, cool it with fridge, then carry it to <target receptacle>, open it if closed, and move it there. Confirm each milestone.
+- [step_000003; pick_clean_then_place_in_recep | u=-0.039] (step) The requested object has been picked up, but successful cleaning of that same object has not been confirmed. -> Keep the same target object, go to sinkbasin, and execute `clean <target object> with sinkbasin`. After confirmed cleaning, go to the destination, open it if closed, and execute `move <target object> to <target receptacle>`.
+- [step_000007; pick_heat_then_place_in_recep | u=-0.018] (step) The environment has confirmed heating the carried target object, and destination placement remains. -> Keep carrying the same heated object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful heating completes the heating phase and leaves the object carried.
+- [step_000010; pick_heat_then_place_in_recep | u=-0.029] (step) The requested target has just been picked up for a hot-object task, and successful heating of that object has not been confirmed, including when the destination is a fridge. -> Keep holding the target and execute <action>go to microwave</action>, then <action>heat <target object> with microwave</action>. The microwave can perform heating while closed. After confirmed heating, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If the destination is a fridge, use it only for placement.
+- [step_000014; pick_two_obj_and_place | u=0.000] (step) A matching object has been placed in a destination, and a second distinct matching object is still required. -> Remember the deposited object's identity and exact destination, and leave it there. Return to a known source containing another matching object; otherwise inspect unchecked receptacles, opening closed containers. Take a different matching object, carry it directly to the remembered destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If already holding the second matching object, proceed directly to that destination.
+- [step_000015; pick_clean_then_place_in_recep | u=-0.008] (step) The observation confirms successful cleaning of the requested target object, and destination placement remains unfinished. -> Keep holding the same cleaned object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful cleaning leaves the object carried and completes the cleaning phase, including when the object originally came from the destination.
+- [step_000020; general | u=+0.024] (step) A successful take observation confirms that the held object exactly matches the requested target type. -> Remember the held object's identity and select the next unfinished goal requirement. Retain that object while carrying out the requirement; release it only for a placement required by the goal. Use successful action observations to track progress.
+- [step_000022; pick_and_place_simple | u=+0.019] (step) An exact target object has just been picked up, and the destination placement is still unfinished. -> Keep holding the same target object, go directly to the target receptacle, open it if closed, and move the target object to it.
+- [step_000023; pick_heat_then_place_in_recep | u=-0.043] (step) The exact requested object has been heated successfully and remains held; placement is unfinished. -> Keep holding that same target, go directly to the specified destination, open it if closed, and move the target into it. Confirm placement before taking any other object.
+- [step_000025; general | u=+0.018] (step) After observing a receptacle's contents, or confirming a pickup, before acting on an object. -> Compare the exact object type and intended destination against the goal. Take or process only an exact match; keep a matching object held and carry it directly to the specified destination. If no match is visible, inspect an unchecked plausible source without moving unrelated objects.
+- [step_000027; look_at_obj_in_light | u=-0.029] (step) The requested object has been picked up and remains held; it must be viewed under the desklamp. -> Keep holding the exact target. Go to the receptacle containing the desklamp, then use desklamp while holding the target. If the lamp is already on, still go to its location with the target held and use it.
+- [step_000028; pick_two_obj_and_place | u=-0.017] (step) One requested object has been placed in the destination, and a second distinct object of that type is still required. -> Leave the first object in the destination. Search an unchecked source for a different exact-type match, open closed containers as needed, then take it and move it directly to the same destination. Confirm the second placement.
+- [step_000030; pick_cool_then_place_in_recep | u=-0.009] (step) The goal names a target type for cooling, but the carried or processed object is a different type. -> Stop processing the distractor. Find and take an exact match for the requested type, cool that same object with fridge, then carry it to the specified destination and move it there.
+- [step_000031; general | u=0.000] (step) An action returns “Nothing happens,” or repeated observations show no target progress. -> Use the latest observation to update the held object and its location. Choose a valid next action that advances the exact goal; if the target is not visible, inspect an unchecked plausible source.
+- [step_000032; pick_clean_then_place_in_recep | u=0.000] (step) The requested object has been cleaned successfully and remains held, but placement is unfinished. -> Keep holding the same cleaned object, go directly to the specified destination, and move it there. If it is a coffeemachine, place the object inside it even if it appears empty; confirm the move.
+- [step_000033; general | u=0.000] (step) After a successful take or process action, the matching target is held and its required destination or next processing step is known. -> Keep the exact target held and proceed directly to its next required step or specified destination. Do not move it to an unrelated receptacle or take a distractor; confirm each milestone from the observation.
+- [step_000034; pick_two_obj_and_place | u=0.000] (step) A matching object has just been successfully placed in the requested receptacle, and a second distinct matching object is still required. -> Leave the placed object in the destination. Go to a known source or inspect an unchecked plausible source, opening it if closed; take a different exact-type match and carry it directly to the same destination. Confirm the second move.
+- [step_000035; pick_two_obj_and_place | u=0.000] (step) After one exact-type object has been placed and a second distinct object is still required. -> Leave the first object in the destination. Find and take a different exact-type object, then move it directly to the same destination. Track object identity and confirm both placements.
+- [step_000036; pick_cool_then_place_in_recep | u=0.000] (step) The exact requested object has been confirmed cooled and remains held; placement is unfinished. -> Keep holding the same cooled target. Go directly to <target receptacle>, open it if closed, move the target there, and confirm placement. Then stop; do not retrieve or reprocess it.
+
+Generate 0-1 task experiences AND 0-2 step experiences (the task and step budgets are independent -- do not let one crowd out the other; emit fewer or 0 if no clear non-trivial pattern exists). Return ONLY a valid JSON object with key `"experiences"` containing rule objects with these fields:
+- action: "replace" or "add"
+- replaces_id: existing experience_id when action="replace", or null when action="add"
+- experience_type: "task" or "step"
+- task_type: one of ['general', 'pick_and_place_simple', 'pick_clean_then_place_in_recep', 'pick_heat_then_place_in_recep', 'pick_cool_then_place_in_recep', 'look_at_obj_in_light', 'pick_two_obj_and_place']
+- phase_scope: required for step, one of ['pick', 'process', 'place']; omit for task
+- trigger: one short sentence describing the specific trap/state when this applies
+- recommended_action: concise, actionable advice for one or more decisions within the applicable episode or phase
+- avoid_action: one short phrase on the specific mistake to avoid
+- retrieval_text: one short purely declarative sentence describing the goal structure (for task) or current milestone + observation state (for step)鈥攏o imperative verbs
+- source_examples: list of integer Example numbers (e.g., [1])
+
+Use exactly one top-level JSON key, "experiences". Each rule must contain its own retrieval_text and source_examples. Example of a single Step item (illustrative format, not an additional source):
+{"experiences":[{"action":"add","replaces_id":null,"experience_type":"step","task_type":"general","phase_scope":"pick","trigger":"<applicable condition>","recommended_action":"<supported advice>","avoid_action":"<specific mistake>","retrieval_text":"<phase-entry state>","source_examples":[1]}]}
+If there is no useful experience, return {"experiences":[]}.

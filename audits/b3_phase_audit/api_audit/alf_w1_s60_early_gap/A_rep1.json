@@ -1,0 +1,163 @@
+{
+  "window": "alf_w1_s60_early_gap",
+  "step": 60,
+  "version": "A",
+  "replicate": 1,
+  "elapsed_s": 11.62,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 85681,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_and_place_simple\",\"trigger\":\"The goal requires two copies of an object and the first copy is already in the destination.\",\"recommended_action\":\"Leave the first placed copy there and search for a different copy of the target object to place. Do not retrieve the first copy while collecting the second.\",\"avoid_action\":\"Taking the first placed copy back out of the destination\",\"retrieval_text\":\"The goal is to place two copies of the same object in the requested destination.\",\"source_examples\":[10]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"phase_scope\":\"process\",\"trigger\":\"The lamp has just been turned on while an unrelated object is being held.\",\"recommended_action\":\"Keep the held object and go to the task's target object, then take and examine that target under the light. Do not keep relocating the unrelated held object or examine it instead.\",\"avoid_action\":\"Examining or repeatedly moving the held distractor\",\"retrieval_text\":\"The lamp is on, an unrelated object is held, and the requested object still needs to be examined under the light.\",\"source_examples\":[7,11]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"pick\",\"trigger\":\"A target copy has been picked up and the requested destination already contains the first copy.\",\"recommended_action\":\"Take a different copy of the target and carry it to the requested destination, leaving the first copy in place. If the destination observation shows the first copy, use that as confirmation rather than retrieving it.\",\"avoid_action\":\"Returning the newly picked copy to an unrelated surface or disturbing the first placed copy\",\"retrieval_text\":\"The first target copy is in the destination, and a second target copy is held or newly picked up.\",\"source_examples\":[12,4]}]}",
+  "parsed_count": 3,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "pick_and_place_simple",
+      "trigger": "The goal requires two copies of an object and the first copy is already in the destination.",
+      "recommended_action": "Leave the first placed copy there and search for a different copy of the target object to place. Do not retrieve the first copy while collecting the second.",
+      "avoid_action": "Taking the first placed copy back out of the destination",
+      "retrieval_text": "The goal is to place two copies of the same object in the requested destination.",
+      "source_examples": [
+        10
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "process",
+      "trigger": "The lamp has just been turned on while an unrelated object is being held.",
+      "recommended_action": "Keep the held object and go to the task's target object, then take and examine that target under the light. Do not keep relocating the unrelated held object or examine it instead.",
+      "avoid_action": "Examining or repeatedly moving the held distractor",
+      "retrieval_text": "The lamp is on, an unrelated object is held, and the requested object still needs to be examined under the light.",
+      "source_examples": [
+        7,
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A target copy has been picked up and the requested destination already contains the first copy.",
+      "recommended_action": "Take a different copy of the target and carry it to the requested destination, leaving the first copy in place. If the destination observation shows the first copy, use that as confirmation rather than retrieving it.",
+      "avoid_action": "Returning the newly picked copy to an unrelated surface or disturbing the first placed copy",
+      "retrieval_text": "The first target copy is in the destination, and a second target copy is held or newly picked up.",
+      "source_examples": [
+        12,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 3,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "pick_and_place_simple",
+      "trigger": "The goal requires two copies of an object and the first copy is already in the destination.",
+      "recommended_action": "Leave the first placed copy there and search for a different copy of the target object to place. Do not retrieve the first copy while collecting the second.",
+      "avoid_action": "Taking the first placed copy back out of the destination",
+      "retrieval_text": "The goal is to place two copies of the same object in the requested destination.",
+      "source_examples": [
+        10
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          10
+        ],
+        "source_traj_uids": [
+          "s63:q9:tree:leaf3",
+          "s63:q9:tree:leaf2"
+        ]
+      }
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "process",
+      "trigger": "The lamp has just been turned on while an unrelated object is being held.",
+      "recommended_action": "Keep the held object and go to the task's target object, then take and examine that target under the light. Do not keep relocating the unrelated held object or examine it instead.",
+      "avoid_action": "Examining or repeatedly moving the held distractor",
+      "retrieval_text": "The lamp is on, an unrelated object is held, and the requested object still needs to be examined under the light.",
+      "source_examples": [
+        7,
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          7,
+          11
+        ],
+        "source_traj_uids": [
+          "s63:q10:tree:leaf4",
+          "s63:q10:tree:leaf5",
+          "s61:q2:tree:leaf7",
+          "s61:q2:tree:leaf6"
+        ]
+      }
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A target copy has been picked up and the requested destination already contains the first copy.",
+      "recommended_action": "Take a different copy of the target and carry it to the requested destination, leaving the first copy in place. If the destination observation shows the first copy, use that as confirmation rather than retrieving it.",
+      "avoid_action": "Returning the newly picked copy to an unrelated surface or disturbing the first placed copy",
+      "retrieval_text": "The first target copy is in the destination, and a second target copy is held or newly picked up.",
+      "source_examples": [
+        12,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          12,
+          4
+        ],
+        "source_traj_uids": [
+          "s63:q3:tree:leaf12",
+          "s63:q3:tree:leaf11",
+          "s62:q5:tree:leaf11",
+          "s62:q5:tree:leaf7"
+        ]
+      }
+    }
+  ]
+}

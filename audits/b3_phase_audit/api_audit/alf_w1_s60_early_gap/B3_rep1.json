@@ -1,0 +1,124 @@
+{
+  "window": "alf_w1_s60_early_gap",
+  "step": 60,
+  "version": "B3",
+  "replicate": 1,
+  "elapsed_s": 9.33,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 112361,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"phase_scope\":\"pick\",\"trigger\":\"The target has been picked up after the lamp was already turned on.\",\"recommended_action\":\"Keep the target identified in inventory; go to the target's location and take it from its support, then proceed to the examination phase without switching to another look-alike object.\",\"avoid_action\":\"Examining the target before reaching the lit area or substituting a different object.\",\"retrieval_text\":\"The target is held and the desklamp is already on.\",\"source_examples\":[7,11]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"place\",\"trigger\":\"The first requested object is already in the destination and the second object is being carried.\",\"recommended_action\":\"Leave the first object in place and move the carried second object directly to the destination; if it is already there, verify that state instead of relocating it.\",\"avoid_action\":\"Picking up or staging the first placed copy while handling the second.\",\"retrieval_text\":\"The first requested object is placed in the destination and the second is being retrieved or carried.\",\"source_examples\":[4,10,12]}]}",
+  "parsed_count": 2,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "pick",
+      "trigger": "The target has been picked up after the lamp was already turned on.",
+      "recommended_action": "Keep the target identified in inventory; go to the target's location and take it from its support, then proceed to the examination phase without switching to another look-alike object.",
+      "avoid_action": "Examining the target before reaching the lit area or substituting a different object.",
+      "retrieval_text": "The target is held and the desklamp is already on.",
+      "source_examples": [
+        7,
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "place",
+      "trigger": "The first requested object is already in the destination and the second object is being carried.",
+      "recommended_action": "Leave the first object in place and move the carried second object directly to the destination; if it is already there, verify that state instead of relocating it.",
+      "avoid_action": "Picking up or staging the first placed copy while handling the second.",
+      "retrieval_text": "The first requested object is placed in the destination and the second is being retrieved or carried.",
+      "source_examples": [
+        4,
+        10,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 2,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "pick",
+      "trigger": "The target has been picked up after the lamp was already turned on.",
+      "recommended_action": "Keep the target identified in inventory; go to the target's location and take it from its support, then proceed to the examination phase without switching to another look-alike object.",
+      "avoid_action": "Examining the target before reaching the lit area or substituting a different object.",
+      "retrieval_text": "The target is held and the desklamp is already on.",
+      "source_examples": [
+        7,
+        11
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          7,
+          11
+        ],
+        "source_traj_uids": [
+          "s63:q10:tree:leaf4",
+          "s63:q10:tree:leaf5",
+          "s61:q2:tree:leaf7",
+          "s61:q2:tree:leaf6"
+        ]
+      }
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "place",
+      "trigger": "The first requested object is already in the destination and the second object is being carried.",
+      "recommended_action": "Leave the first object in place and move the carried second object directly to the destination; if it is already there, verify that state instead of relocating it.",
+      "avoid_action": "Picking up or staging the first placed copy while handling the second.",
+      "retrieval_text": "The first requested object is placed in the destination and the second is being retrieved or carried.",
+      "source_examples": [
+        4,
+        10,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          4,
+          10,
+          12
+        ],
+        "source_traj_uids": [
+          "s62:q5:tree:leaf11",
+          "s62:q5:tree:leaf7",
+          "s63:q9:tree:leaf3",
+          "s63:q9:tree:leaf2",
+          "s63:q3:tree:leaf12",
+          "s63:q3:tree:leaf11"
+        ]
+      }
+    }
+  ]
+}

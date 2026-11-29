@@ -1,0 +1,114 @@
+{
+  "window": "alf_w2_s130_covered_interference",
+  "step": 130,
+  "version": "A",
+  "replicate": 1,
+  "elapsed_s": 14.88,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 95159,
+  "raw_response": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"step_000027\",\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"phase_scope\":\"process\",\"trigger\":\"The desklamp has just been used successfully, but the requested object has not yet been picked up and a distractor is being carried.\",\"recommended_action\":\"Leave the distractor aside and take the exact requested object from the observed receptacle near the lamp. Keep that target held and use the desklamp as required, even if it is already on.\",\"avoid_action\":\"Continuing with the carried distractor instead of selecting the visible exact target.\",\"retrieval_text\":\"The desklamp has been activated while a non-target object is held, and the requested object remains at the observed receptacle.\",\"source_examples\":[6]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_two_obj_and_place\",\"phase_scope\":\"pick\",\"trigger\":\"A second distinct exact-type object has been picked up, while the first is already placed and the destination is a closed container.\",\"recommended_action\":\"Keep the second object held, go to the remembered destination, open it if closed, and move the second object inside. Leave the first placed object undisturbed.\",\"avoid_action\":\"Moving the second object to an unrelated receptacle or processing it instead of placing it.\",\"retrieval_text\":\"The first exact-type object is placed, and a second distinct match is held during the pickup phase before placement in a closed destination.\",\"source_examples\":[5,12]}]}",
+  "parsed_count": 2,
+  "parsed": [
+    {
+      "action": "replace",
+      "replaces_id": "step_000027",
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "process",
+      "trigger": "The desklamp has just been used successfully, but the requested object has not yet been picked up and a distractor is being carried.",
+      "recommended_action": "Leave the distractor aside and take the exact requested object from the observed receptacle near the lamp. Keep that target held and use the desklamp as required, even if it is already on.",
+      "avoid_action": "Continuing with the carried distractor instead of selecting the visible exact target.",
+      "retrieval_text": "The desklamp has been activated while a non-target object is held, and the requested object remains at the observed receptacle.",
+      "source_examples": [
+        6
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A second distinct exact-type object has been picked up, while the first is already placed and the destination is a closed container.",
+      "recommended_action": "Keep the second object held, go to the remembered destination, open it if closed, and move the second object inside. Leave the first placed object undisturbed.",
+      "avoid_action": "Moving the second object to an unrelated receptacle or processing it instead of placing it.",
+      "retrieval_text": "The first exact-type object is placed, and a second distinct match is held during the pickup phase before placement in a closed destination.",
+      "source_examples": [
+        5,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 2,
+  "postprocessed": [
+    {
+      "action": "replace",
+      "replaces_id": "step_000027",
+      "experience_type": "step",
+      "task_type": "look_at_obj_in_light",
+      "phase_scope": "process",
+      "trigger": "The desklamp has just been used successfully, but the requested object has not yet been picked up and a distractor is being carried.",
+      "recommended_action": "Leave the distractor aside and take the exact requested object from the observed receptacle near the lamp. Keep that target held and use the desklamp as required, even if it is already on.",
+      "avoid_action": "Continuing with the carried distractor instead of selecting the visible exact target.",
+      "retrieval_text": "The desklamp has been activated while a non-target object is held, and the requested object remains at the observed receptacle.",
+      "source_examples": [
+        6
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          6
+        ],
+        "source_traj_uids": [
+          "s133:q4:tree:leaf4",
+          "s133:q4:tree:leaf1"
+        ]
+      }
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "pick_two_obj_and_place",
+      "phase_scope": "pick",
+      "trigger": "A second distinct exact-type object has been picked up, while the first is already placed and the destination is a closed container.",
+      "recommended_action": "Keep the second object held, go to the remembered destination, open it if closed, and move the second object inside. Leave the first placed object undisturbed.",
+      "avoid_action": "Moving the second object to an unrelated receptacle or processing it instead of placing it.",
+      "retrieval_text": "The first exact-type object is placed, and a second distinct match is held during the pickup phase before placement in a closed destination.",
+      "source_examples": [
+        5,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_examples": [
+          5,
+          12
+        ],
+        "source_traj_uids": [
+          "s132:q9:tree:leaf11",
+          "s132:q9:tree:leaf5",
+          "s131:q3:tree:leaf15",
+          "s131:q3:tree:leaf3"
+        ]
+      }
+    }
+  ]
+}

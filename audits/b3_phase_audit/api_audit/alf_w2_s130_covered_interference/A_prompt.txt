@@ -1,0 +1,849 @@
+You are maintaining an experience bank for an embodied household agent in ALFWorld.
+The agent reasons inside <think>...</think> and executes admissible household commands inside <action>...</action> (`go to`, `open`, `close`, `take ... from ...`, `move ... to ...`, `heat ... with microwave`, `clean ... with sinkbasin`, `cool ... with fridge`, `use ...`, `examine ...`).
+
+Each example below is a controlled fork at one identical physical state on the SAME task where one branch succeeded and the other failed.
+Compare the winning and failing trajectories from the fork onward to extract generalizable strategies justified by clues visible BEFORE the fork action.
+
+Guidelines:
+1. Generalize without platitudes:
+   - Strip numeric instance IDs (`apple 1` -> `apple`, `cabinet 12` -> `cabinet`), do not overfit to one episode's specific movable noun (`"the target object"` instead of `"laptop"` unless contrasting look-alikes like `mug` vs `cup` or `pan` vs `pot`), and keep `task` rules room-agnostic (never bind `task` rules to room-specific furniture like `diningtable` or `bathtubbasin`).
+   - NEVER restate obvious task instructions (do NOT write generic summaries like `"find the target, heat/clean/cool it, and place it in the receptacle"` or `"check if processing remains, then place"`). Only emit a rule that resolves a concrete failure trap (e.g., opening closed containers before judging them empty, look-alike object disambiguation, handling an unprocessed target found inside the destination, operating `microwave`/`fridge` preconditions, calling `use desklamp` while holding the target even when the lamp is already on, or leaving the first placed copy untouched in `pick_two`).
+2. Actionable & appliance-faithful:
+   - Match processing strictly to the task (`pick_clean` ONLY uses `sinkbasin`; `pick_heat` ONLY uses `microwave`; `pick_cool` ONLY uses `fridge` 鈥?never mix cleaning into cooling/heating). For `step` rules, guide ONLY the immediate phase action without scripting later phases.
+3. Expand or sharpen the bank (`task_type` is a HARD retrieval isolation scope across ['general', 'pick_and_place_simple', 'pick_clean_then_place_in_recep', 'pick_heat_then_place_in_recep', 'pick_cool_then_place_in_recep', 'look_at_obj_in_light', 'pick_two_obj_and_place']):
+   - Only replace an existing rule with materially negative utility u < 0 (`action="replace"`, `replaces_id="<id>"`, keeping the same `experience_type`) when the examples show a flaw you can fix.
+   - Otherwise add (`action="add"`, `replaces_id=null`) only genuinely distinct failure-trap rules. Multiple distinct situational `step` cards per scope are encouraged when they address different traps.
+4. Classify `experience_type` ("task" or "step"):
+   - "task": applicability is recognizable from the initial household goal alone; root examples are especially useful.
+   - "step": applicability requires mid-episode physical progress or observations. Internal examples are especially useful.
+   - Classify by actual applicability, not source depth. Root and internal examples may support either type.
+   - For task_type, use "general" only when the strategy genuinely transfers across task families. For every step rule, including general, explicitly specify its applicable phase_scope. "pick" means after pickup, "process" after a confirmed processing or lamp event, "place" after first placement in a two-object task. Never use general to bypass phase constraints.
+
+EXAMPLES:
+
+Example 1:
+Task: examine the alarmclock with the desklamp. (task_type=look_at_obj_in_light)
+Fork depth: root=1 (initial planning before milestones; extract a task-level experience if a non-obvious search/disambiguation pattern exists)
+Observation at fork: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a bed 2, a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, and a shelf 1.
+
+Your task is to: ex
+Successful trajectory (from fork onward):
+  Step 1: <action>go to garbagecan 1</action> -> You arrive at garbagecan 1. On the garbagecan 1, you see nothing.
+  Step 2: <action>go to desk 1</action> -> You arrive at desk 1. On the desk 1, you see a alarmclock 4, a alarmclock 2, a alarmclock 1, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 3: <action>take alarmclock 1 from desk 1</action> -> You pick up the alarmclock 1 from the desk 1.
+  Step 4: <action>examine alarmclock 1</action> -> There's nothing special about alarmclock 1.
+  ... [skipped 4 intermediate steps] ...
+  Step 9: <action>move alarmclock 1 to desk 1</action> -> You move the alarmclock 1 to the desk 1.
+  Step 10: <action>take alarmclock 1 from desk 1</action> -> You pick up the alarmclock 1 from the desk 1.
+  Step 11: <action>examine alarmclock 1</action> -> There's nothing special about alarmclock 1.
+  Step 12: <action>move alarmclock 1 to desk 1</action> -> You move the alarmclock 1 to the desk 1.
+  Step 13: <action>go to bed 1</action> -> You arrive at bed 1. On the bed 1, you see a cellphone 3.
+  Step 14: <action>go to desk 1</action> -> You arrive at desk 1. On the desk 1, you see a alarmclock 4, a alarmclock 2, a alarmclock 1, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 15: <action>take alarmclock 1 from desk 1</action> -> You pick up the alarmclock 1 from the desk 1.
+  Step 16: <action>examine alarmclock 1</action> -> There's nothing special about alarmclock 1.
+  Step 17: <action>go to shelf 1</action> -> You arrive at shelf 1. On the shelf 1, you see a alarmclock 3, a cellphone 2, a desklamp 1, a pencil 2, and a pencil 1.
+  Step 18: <action>move alarmclock 1 to shelf 1</action> -> You move the alarmclock 1 to the shelf 1.
+  Step 19: <action>take alarmclock 1 from shelf 1</action> -> You pick up the alarmclock 1 from the shelf 1.
+  Step 20: <action>use desklamp 1</action> -> You turn on the desklamp 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to desk 1</action> -> You arrive at desk 1. On the desk 1, you see a alarmclock 4, a alarmclock 2, a alarmclock 1, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  Step 2: <action>take alarmclock 1 from desk 1</action> -> You pick up the alarmclock 1 from the desk 1.
+  Step 3: <action>examine desk 1</action> -> On the desk 1, you see a alarmclock 4, a alarmclock 2, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move alarmclock 1 to shelf 1</action> -> You move the alarmclock 1 to the shelf 1.
+  Step 6: <action>go to bed 2</action> -> You arrive at bed 2. On the bed 2, you see a book 1, a laptop 1, and a pillow 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 9: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 10: <action>go to bed 1</action> -> You arrive at bed 1. On the bed 1, you see a cellphone 3.
+  ... [skipped 4 intermediate steps] ...
+  Step 15: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 16: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 17: <action>go to garbagecan 1</action> -> You arrive at garbagecan 1. On the garbagecan 1, you see nothing.
+  ... [skipped 7 intermediate steps] ...
+  Step 25: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 26: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 27: <action>examine alarmclock 2</action> -> There's nothing special about alarmclock 2.
+  Step 28: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 29:  -> Nothing happens.
+  ... [skipped 1 intermediate steps] ...
+  Step 31: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 32: <action>examine alarmclock 2</action> -> There's nothing special about alarmclock 2.
+  ... [skipped 3 intermediate steps] ...
+  Step 36: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 37: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 38: <action>examine desk 1</action> -> On the desk 1, you see a alarmclock 4, a bowl 1, a cd 2, a keychain 3, a keychain 1, a mug 1, a pen 3, and a statue 1.
+  ... [skipped 3 intermediate steps] ...
+  Step 42: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 43: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 44: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 45: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 46: <action>examine alarmclock 2</action> -> There's nothing special about alarmclock 2.
+  Step 47: <action>move alarmclock 2 to desk 1</action> -> You move the alarmclock 2 to the desk 1.
+  Step 48: <action>take alarmclock 2 from desk 1</action> -> You pick up the alarmclock 2 from the desk 1.
+  Step 49: <action>go to bed 1</action> -> You arrive at bed 1. On the bed 1, you see a cellphone 3.
+  Step 50: <action>examine alarmclock 2</action> -> There's nothing special about alarmclock 2.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=0.50): <action>go to garbagecan 1</action>
+RIGHT action (failed, win_rate=0.00): <action>go to desk 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 2:
+Task: put a clean spoon in diningtable. (task_type=pick_clean_then_place_in_recep)
+Fork depth: root=1 (initial planning before milestones; extract a task-level experience if a non-obvious search/disambiguation pattern exists)
+Observation at fork: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 3, a diningtable 2, a diningtable
+Successful trajectory (from fork onward):
+  Step 1: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 2, a potato 1, and a spatula 1.
+  Step 2: <action>take potato 2 from sinkbasin 1</action> -> You pick up the potato 2 from the sinkbasin 1.
+  Step 3: <action>go to diningtable 3</action> -> You arrive at diningtable 3. On the diningtable 3, you see a bread 1, a butterknife 3, a dishsponge 1, a lettuce 3, a mug 2, a peppershaker 1, and a spatula 2.
+  Step 4: <action>move potato 2 to diningtable 3</action> -> You move the potato 2 to the diningtable 3.
+  Step 5: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 1, and a spatula 1.
+  Step 6: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 7: <action>move apple 2 to sinkbasin 1</action> -> You move the apple 2 to the sinkbasin 1.
+  Step 8: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  ... [skipped 2 intermediate steps] ...
+  Step 11: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 12: <action>go to diningtable 3</action> -> You arrive at diningtable 3. On the diningtable 3, you see a bread 1, a butterknife 3, a dishsponge 1, a lettuce 3, a mug 2, a peppershaker 1, a potato 2, and a spatula 2.
+  Step 13: <action>move apple 2 to diningtable 3</action> -> You move the apple 2 to the diningtable 3.
+  Step 14: <action>take apple 2 from diningtable 3</action> -> You pick up the apple 2 from the diningtable 3.
+  Step 15: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1, and a spatula 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 17: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 18: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1, and a spatula 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 21: <action>take apple 2 from diningtable 1</action> -> You pick up the apple 2 from the diningtable 1.
+  Step 22: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1, and a spatula 1.
+  Step 23: <action>move apple 2 to sinkbasin 1</action> -> You move the apple 2 to the sinkbasin 1.
+  Step 24: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  ... [skipped 3 intermediate steps] ...
+  Step 28: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 29: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 30: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 31: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 1, and a spatula 1.
+  Step 32: <action>take potato 1 from sinkbasin 1</action> -> You pick up the potato 1 from the sinkbasin 1.
+  Step 33: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2.
+  Step 34: <action>move potato 1 to diningtable 1</action> -> You move the potato 1 to the diningtable 1.
+  Step 35: <action>go to diningtable 2</action> -> You arrive at diningtable 2. On the diningtable 2, you see a bowl 2, a butterknife 2, a egg 1, and a plate 1.
+  Step 36: <action>take bowl 2 from diningtable 2</action> -> You pick up the bowl 2 from the diningtable 2.
+  Step 37: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2, and a potato 1.
+  Step 38: <action>move bowl 2 to diningtable 1</action> -> You move the bowl 2 to the diningtable 1.
+  Step 39: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a spatula 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 41: <action>take spoon 1 from countertop 1</action> -> You pick up the spoon 1 from the countertop 1.
+  Step 42: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a bowl 2, and a potato 1.
+  Step 43: <action>move spoon 1 to diningtable 1</action> -> You move the spoon 1 to the diningtable 1.
+  Step 44: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a spatula 1.
+  Step 45: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a bowl 2, a potato 1, and a spoon 1.
+  Step 46: <action>take spoon 1 from diningtable 1</action> -> You pick up the spoon 1 from the diningtable 1.
+  Step 47: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a spatula 1.
+  Step 48: <action>clean spoon 1 with sinkbasin 1</action> -> You clean the spoon 1 using the sinkbasin 1.
+  Step 49: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a bowl 2, and a potato 1.
+  Step 50: <action>move spoon 1 to diningtable 1</action> -> You move the spoon 1 to the diningtable 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 2: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a potato 2, a potato 1, and a spatula 1.
+  Step 3: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 4: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 5: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 6: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, a potato 1, and a spatula 1.
+  Step 7: <action>take potato 1 from sinkbasin 1</action> -> You pick up the potato 1 from the sinkbasin 1.
+  Step 8: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a saltshaker 1, and a spoon 1.
+  Step 9: <action>move potato 1 to countertop 1</action> -> You move the potato 1 to the countertop 1.
+  Step 10: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2.
+  Step 11: <action>take apple 2 from diningtable 1</action> -> You pick up the apple 2 from the diningtable 1.
+  Step 12: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, and a spatula 1.
+  Step 13: <action>move apple 2 to sinkbasin 1</action> -> You move the apple 2 to the sinkbasin 1.
+  Step 14: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 16: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 17: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 18: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 19:  -> Nothing happens.
+  ... [skipped 1 intermediate steps] ...
+  Step 21: <action>take potato 2 from sinkbasin 1</action> -> You pick up the potato 2 from the sinkbasin 1.
+  Step 22: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2.
+  Step 23: <action>move potato 2 to diningtable 1</action> -> You move the potato 2 to the diningtable 1.
+  Step 24: <action>take apple 2 from diningtable 1</action> -> You pick up the apple 2 from the diningtable 1.
+  Step 25: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 26: <action>take potato 2 from diningtable 1</action> -> You pick up the potato 2 from the diningtable 1.
+  Step 27: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a spatula 1.
+  Step 28: <action>move potato 2 to sinkbasin 1</action> -> You move the potato 2 to the sinkbasin 1.
+  Step 29:  -> Nothing happens.
+  ... [skipped 1 intermediate steps] ...
+  Step 31: <action>take apple 2 from diningtable 1</action> -> You pick up the apple 2 from the diningtable 1.
+  Step 32: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, and a spatula 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 34: <action>move apple 2 to sinkbasin 1</action> -> You move the apple 2 to the sinkbasin 1.
+  Step 35:  -> Nothing happens.
+  ... [skipped 2 intermediate steps] ...
+  Step 38: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 39: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+  Step 40: <action>move apple 2 to diningtable 1</action> -> You move the apple 2 to the diningtable 1.
+  Step 41: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, and a spatula 1.
+  Step 42: <action>take potato 2 from sinkbasin 1</action> -> You pick up the potato 2 from the sinkbasin 1.
+  Step 43: <action>move potato 2 to sinkbasin 1</action> -> You move the potato 2 to the sinkbasin 1.
+  Step 44: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2.
+  Step 45: <action>take apple 2 from diningtable 1</action> -> You pick up the apple 2 from the diningtable 1.
+  Step 46: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a potato 2, and a spatula 1.
+  Step 47:  -> Nothing happens.
+  Step 48: <action>move apple 2 to sinkbasin 1</action> -> You move the apple 2 to the sinkbasin 1.
+  Step 49: <action>take apple 2 from sinkbasin 1</action> -> You pick up the apple 2 from the sinkbasin 1.
+  Step 50: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see nothing.
+Experiences added to RIGHT at this fork: [{"experience_id": "task_000006", "trigger": "The goal requires cleaning a target object and placing it in or on a destination receptacle.", "recommended_action": "Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance."}]
+LEFT action (succeeded, win_rate=0.50): <action>go to sinkbasin 1</action>
+RIGHT action (failed, win_rate=0.00): <action>go to diningtable 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 3:
+Task: find two remotecontrol and put them in armchair. (task_type=pick_two_obj_and_place)
+Fork depth: root=1 (initial planning before milestones; extract a task-level experience if a non-obvious search/disambiguation pattern exists)
+Observation at fork: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 2, a armchair 1, a coffeetable 2, a coffeetable 1, a diningtable 1, a garbagecan 1, a sidetable 2, a sidetable 1, and a sof
+Successful trajectory (from fork onward):
+  Step 1: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a creditcard 1.
+  Step 2: <action>go to armchair 2</action> -> You arrive at armchair 2. On the armchair 2, you see nothing.
+  Step 3: <action>go to sidetable 2</action> -> You arrive at sidetable 2. On the sidetable 2, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>take creditcard 1 from armchair 1</action> -> You pick up the creditcard 1 from the armchair 1.
+  Step 6: <action>go to armchair 2</action> -> You arrive at armchair 2. On the armchair 2, you see nothing.
+  Step 7: <action>move creditcard 1 to armchair 2</action> -> You move the creditcard 1 to the armchair 2.
+  Step 8: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 2, a keychain 2, a laptop 1, a newspaper 2, and a pillow 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 10: <action>take remotecontrol 3 from coffeetable 1</action> -> You pick up the remotecontrol 3 from the coffeetable 1.
+  Step 11: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 12: <action>move remotecontrol 3 to armchair 1</action> -> You move the remotecontrol 3 to the armchair 1.
+  Step 13: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a candle 3, and a keychain 3.
+  Step 14: <action>take candle 3 from sidetable 1</action> -> You pick up the candle 3 from the sidetable 1.
+  Step 15: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a remotecontrol 3.
+  ... [skipped 1 intermediate steps] ...
+  Step 17: <action>move candle 3 to sidetable 2</action> -> You move the candle 3 to the sidetable 2.
+  Step 18: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a remotecontrol 3.
+  Step 19: <action>take remotecontrol 3 from armchair 1</action> -> You pick up the remotecontrol 3 from the armchair 1.
+  Step 20: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a keychain 3.
+  ... [skipped 1 intermediate steps] ...
+  Step 22: <action>move remotecontrol 3 to armchair 2</action> -> You move the remotecontrol 3 to the armchair 2.
+  Step 23: <action>take remotecontrol 3 from armchair 2</action> -> You pick up the remotecontrol 3 from the armchair 2.
+  Step 24: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a keychain 3.
+  Step 25: <action>move remotecontrol 3 to sidetable 1</action> -> You move the remotecontrol 3 to the sidetable 1.
+  Step 26: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  ... [skipped 3 intermediate steps] ...
+  Step 30: <action>take remotecontrol 4 from diningtable 1</action> -> You pick up the remotecontrol 4 from the diningtable 1.
+  Step 31: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 32: <action>move remotecontrol 4 to armchair 1</action> -> You move the remotecontrol 4 to the armchair 1.
+  Step 33: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a keychain 3, and a remotecontrol 3.
+  Step 34: <action>take remotecontrol 3 from sidetable 1</action> -> You pick up the remotecontrol 3 from the sidetable 1.
+  Step 35:  -> Nothing happens.
+  Step 36: <action>move remotecontrol 3 to sidetable 1</action> -> You move the remotecontrol 3 to the sidetable 1.
+  Step 37:  -> Nothing happens.
+  Step 38: <action>take remotecontrol 3 from sidetable 1</action> -> You pick up the remotecontrol 3 from the sidetable 1.
+  Step 39: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a remotecontrol 4.
+  Step 40: <action>move remotecontrol 3 to armchair 1</action> -> You move the remotecontrol 3 to the armchair 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a creditcard 1.
+  Step 2: <action>take creditcard 1 from armchair 1</action> -> You pick up the creditcard 1 from the armchair 1.
+  Step 3: <action>go to armchair 2</action> -> You arrive at armchair 2. On the armchair 2, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move creditcard 1 to sidetable 1</action> -> You move the creditcard 1 to the sidetable 1.
+  Step 6: <action>take creditcard 1 from sidetable 1</action> -> You pick up the creditcard 1 from the sidetable 1.
+  Step 7: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 9: <action>move creditcard 1 to armchair 1</action> -> You move the creditcard 1 to the armchair 1.
+  Step 10: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 2, a keychain 2, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 11: <action>take keychain 2 from sofa 1</action> -> You pick up the keychain 2 from the sofa 1.
+  Step 12: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a creditcard 1.
+  Step 13: <action>move keychain 2 to armchair 1</action> -> You move the keychain 2 to the armchair 1.
+  Step 14: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 2, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 15: <action>take box 2 from sofa 1</action> -> You pick up the box 2 from the sofa 1.
+  Step 16: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a creditcard 1, and a keychain 2.
+  Step 17: <action>move box 2 to armchair 1</action> -> You move the box 2 to the armchair 1.
+  Step 18: <action>take keychain 2 from armchair 1</action> -> You pick up the keychain 2 from the armchair 1.
+  Step 19: <action>go to armchair 2</action> -> You arrive at armchair 2. On the armchair 2, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 21: <action>move keychain 2 to sidetable 2</action> -> You move the keychain 2 to the sidetable 2.
+  Step 22: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a box 2, and a creditcard 1.
+  Step 23: <action>take box 2 from armchair 1</action> -> You pick up the box 2 from the armchair 1.
+  Step 24: <action>move box 2 to armchair 1</action> -> You move the box 2 to the armchair 1.
+  Step 25: <action>take creditcard 1 from armchair 1</action> -> You pick up the creditcard 1 from the armchair 1.
+  Step 26: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a laptop 1, a newspaper 2, and a pillow 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 28: <action>move creditcard 1 to armchair 2</action> -> You move the creditcard 1 to the armchair 2.
+  Step 29: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a laptop 1, a newspaper 2, and a pillow 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 31: <action>take keychain 3 from sidetable 1</action> -> You pick up the keychain 3 from the sidetable 1.
+  Step 32: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a box 2.
+  Step 33: <action>move keychain 3 to armchair 1</action> -> You move the keychain 3 to the armchair 1.
+  Step 34: <action>take box 2 from armchair 1</action> -> You pick up the box 2 from the armchair 1.
+  Step 35: <action>move box 2 to armchair 1</action> -> You move the box 2 to the armchair 1.
+  Step 36: <action>take keychain 3 from armchair 1</action> -> You pick up the keychain 3 from the armchair 1.
+  Step 37: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a laptop 1, a newspaper 2, and a pillow 1.
+  Step 38: <action>move keychain 3 to sofa 1</action> -> You move the keychain 3 to the sofa 1.
+  Step 39: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a box 2.
+  ... [skipped 2 intermediate steps] ...
+  Step 42: <action>take creditcard 1 from armchair 2</action> -> You pick up the creditcard 1 from the armchair 2.
+  Step 43: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a keychain 3, a laptop 1, a newspaper 2, and a pillow 1.
+  Step 44: <action>move creditcard 1 to sofa 1</action> -> You move the creditcard 1 to the sofa 1.
+  Step 45: <action>take creditcard 1 from sofa 1</action> -> You pick up the creditcard 1 from the sofa 1.
+  Step 46: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a box 2.
+  Step 47: <action>move creditcard 1 to armchair 1</action> -> You move the creditcard 1 to the armchair 1.
+  Step 48: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a box 1, a keychain 1, a newspaper 1, a plate 2, a plate 1, a remotecontrol 4, a statue 3, a statue 1, a tissuebox 1, and
+  Step 49: <action>take remotecontrol 4 from diningtable 1</action> -> You pick up the remotecontrol 4 from the diningtable 1.
+  Step 50: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a box 2, and a creditcard 1.
+Experiences added to RIGHT at this fork: [{"experience_id": "task_000017", "trigger": "The goal requires placing two objects of an exact requested type in one receptacle.", "recommended_action": "Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement."}]
+LEFT action (failed, win_rate=0.00): <action>take creditcard 1 from armchair 1</action>
+RIGHT action (succeeded, win_rate=0.25): <action>go to armchair 2</action>
+Outcome: LEFT failed, RIGHT succeeded
+
+Example 4:
+Task: put a pillow in armchair. (task_type=pick_and_place_simple)
+Fork depth: root=1 (initial planning before milestones; extract a task-level experience if a non-obvious search/disambiguation pattern exists)
+Observation at fork: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable 1, a garbagecan 1, a shelf 2, a shelf 1, a sidetable 1, a sofa 2, and a sofa 1.
+
+Your task is to: put a pi
+Successful trajectory (from fork onward):
+  Step 1: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, and a laptop 1.
+  Step 2: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  Step 3: <action>go to sofa 2</action> -> You arrive at sofa 2. On the sofa 2, you see a laptop 2, and a pillow 1.
+  Step 4: <action>take pillow 1 from sofa 2</action> -> You pick up the pillow 1 from the sofa 2.
+  Step 5: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  Step 6: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a keychain 3, and a remotecontrol 1.
+  Step 7: <action>go to shelf 1</action> -> You arrive at shelf 1. On the shelf 1, you see a newspaper 1, a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 8: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  Step 9: <action>move pillow 1 to armchair 1</action> -> You move the pillow 1 to the armchair 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  Step 2: <action>take keychain 1 from armchair 1</action> -> You pick up the keychain 1 from the armchair 1.
+  Step 3: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a keychain 3, and a remotecontrol 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move keychain 1 to sofa 1</action> -> You move the keychain 1 to the sofa 1.
+  Step 6: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 8: <action>take keychain 1 from sofa 1</action> -> You pick up the keychain 1 from the sofa 1.
+  Step 9: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 10: <action>move keychain 1 to armchair 1</action> -> You move the keychain 1 to the armchair 1.
+  Step 11: <action>go to shelf 1</action> -> You arrive at shelf 1. On the shelf 1, you see a newspaper 1, a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 12: <action>take newspaper 1 from shelf 1</action> -> You pick up the newspaper 1 from the shelf 1.
+  Step 13: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a keychain 1.
+  ... [skipped 4 intermediate steps] ...
+  Step 18: <action>move newspaper 1 to armchair 1</action> -> You move the newspaper 1 to the armchair 1.
+  Step 19: <action>take keychain 1 from armchair 1</action> -> You pick up the keychain 1 from the armchair 1.
+  Step 20: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, and a laptop 1.
+  Step 21: <action>move keychain 1 to sofa 1</action> -> You move the keychain 1 to the sofa 1.
+  Step 22: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  Step 23: <action>take newspaper 1 from armchair 1</action> -> You pick up the newspaper 1 from the armchair 1.
+  Step 24: <action>move newspaper 1 to armchair 1</action> -> You move the newspaper 1 to the armchair 1.
+  Step 25: <action>go to shelf 2</action> -> You arrive at shelf 2. On the shelf 2, you see a vase 2, and a vase 1.
+  Step 26: <action>take vase 1 from shelf 2</action> -> You pick up the vase 1 from the shelf 2.
+  Step 27: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  ... [skipped 3 intermediate steps] ...
+  Step 31: <action>move vase 1 to shelf 2</action> -> You move the vase 1 to the shelf 2.
+  Step 32: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 34: <action>take keychain 3 from sidetable 1</action> -> You pick up the keychain 3 from the sidetable 1.
+  Step 35: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 37: <action>move keychain 3 to shelf 1</action> -> You move the keychain 3 to the shelf 1.
+  Step 38: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a newspaper 1.
+  Step 39: <action>take newspaper 1 from armchair 1</action> -> You pick up the newspaper 1 from the armchair 1.
+  Step 40: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, a keychain 1, and a laptop 1.
+  Step 41: <action>move newspaper 1 to sofa 1</action> -> You move the newspaper 1 to the sofa 1.
+  Step 42: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 43: <action>go to sofa 2</action> -> You arrive at sofa 2. On the sofa 2, you see a laptop 2, and a pillow 1.
+  Step 44: <action>take pillow 1 from sofa 2</action> -> You pick up the pillow 1 from the sofa 2.
+  Step 45: <action>move pillow 1 to sofa 2</action> -> You move the pillow 1 to the sofa 2.
+  Step 46: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see nothing.
+  Step 47: <action>go to shelf 1</action> -> You arrive at shelf 1. On the shelf 1, you see a keychain 3, a plate 3, a plate 2, a plate 1, a statue 3, and a statue 2.
+  Step 48: <action>take keychain 3 from shelf 1</action> -> You pick up the keychain 3 from the shelf 1.
+  Step 49: <action>go to sofa 1</action> -> You arrive at sofa 1. On the sofa 1, you see a box 1, a creditcard 1, a keychain 1, a laptop 1, and a newspaper 1.
+  Step 50: <action>move keychain 3 to sofa 1</action> -> You move the keychain 3 to the sofa 1.
+Experiences added to RIGHT at this fork: [{"experience_id": "task_000009", "trigger": "The goal requires placing one object of a requested type in a destination receptacle.", "recommended_action": "Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>."}]
+LEFT action (succeeded, win_rate=1.00): <action>go to sofa 1</action>
+RIGHT action (failed, win_rate=0.50): <action>go to armchair 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 5:
+Task: find two lettuce and put them in fridge. (task_type=pick_two_obj_and_place)
+Fork depth: internal=2 (mid-episode state after milestone, phase_scope=pick)
+History before fork:
+  Step 1: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a dishsponge 2, a kettle 1, a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 2: <action>take dishsponge 2 from countertop 2</action> -> You pick up the dishsponge 2 from the countertop 2.
+  Step 3: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 4: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a bowl 2, a butterknife 2, a cup 2, a egg 3, a egg 2, a fork 2, a fork 1, a knife 2, a lettuce 3, a lettuce 2, a spatula 
+  Step 5: <action>move dishsponge 2 to diningtable 1</action> -> You move the dishsponge 2 to the diningtable 1.
+  Step 6: <action>take lettuce 2 from diningtable 1</action> -> You pick up the lettuce 2 from the diningtable 1.
+Observation at fork: You pick up the lettuce 2 from the diningtable 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 2: <action>open fridge 1</action> -> You open the fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a potato 1, and a tomato 3.
+  Step 3: <action>move lettuce 2 to fridge 1</action> -> You move the lettuce 2 to the fridge 1.
+  Step 4: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a apple 1, a butterknife 1, a lettuce 1, a mug 1, a peppershaker 1, and a saltshaker 2.
+  Step 5: <action>take lettuce 1 from countertop 1</action> -> You pick up the lettuce 1 from the countertop 1.
+  Step 6: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a lettuce 2, a potato 1, and a tomato 3.
+  Step 7: <action>move lettuce 1 to fridge 1</action> -> You move the lettuce 1 to the fridge 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 2: <action>cool lettuce 2 with fridge 1</action> -> You cool the lettuce 2 using the fridge 1.
+  Step 3: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a kettle 1, a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 4: <action>move lettuce 2 to countertop 2</action> -> You move the lettuce 2 to the countertop 2.
+  Step 5: <action>take lettuce 2 from countertop 2</action> -> You pick up the lettuce 2 from the countertop 2.
+  Step 6: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 8: <action>move lettuce 2 to fridge 1</action> -> You move the lettuce 2 to the fridge 1.
+  Step 9: <action>take lettuce 2 from fridge 1</action> -> You pick up the lettuce 2 from the fridge 1.
+  Step 10:  -> Nothing happens.
+  Step 11: <action>move lettuce 2 to fridge 1</action> -> You move the lettuce 2 to the fridge 1.
+  Step 12: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a kettle 1, a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 13: <action>take kettle 1 from countertop 2</action> -> You pick up the kettle 1 from the countertop 2.
+  Step 14: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a lettuce 2, a potato 1, and a tomato 3.
+  Step 15: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a soapbottle 2, a spatula 1, and a spoon 1.
+  Step 16:  -> Nothing happens.
+  Step 17: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a bowl 2, a butterknife 2, a cup 2, a dishsponge 2, a egg 3, a egg 2, a fork 2, a fork 1, a knife 2, a lettuce 3, a spatu
+  Step 18: <action>move kettle 1 to diningtable 1</action> -> You move the kettle 1 to the diningtable 1.
+  Step 19:  -> Nothing happens.
+  Step 20: <action>take lettuce 3 from diningtable 1</action> -> You pick up the lettuce 3 from the diningtable 1.
+  Step 21: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a bread 1, a lettuce 2, a potato 1, and a tomato 3.
+  Step 22: <action>move lettuce 3 to fridge 1</action> -> You move the lettuce 3 to the fridge 1.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=1.00): <action>open fridge 1</action>
+RIGHT action (failed, win_rate=0.50): <action>cool lettuce 2 with fridge 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 6:
+Task: examine the statue with the desklamp. (task_type=look_at_obj_in_light)
+Fork depth: internal=2 (mid-episode state after milestone, phase_scope=process)
+History before fork:
+  Step 1: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a box 1.
+  Step 2: <action>take box 1 from diningtable 1</action> -> You pick up the box 1 from the diningtable 1.
+  Step 3: <action>move box 1 to diningtable 1</action> -> You move the box 1 to the diningtable 1.
+  Step 4: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a pillow 1.
+  Step 5: <action>take pillow 1 from armchair 1</action> -> You pick up the pillow 1 from the armchair 1.
+  Step 6: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a box 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 9: <action>move pillow 1 to armchair 1</action> -> You move the pillow 1 to the armchair 1.
+  Step 10: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a box 1.
+  Step 11: <action>take box 1 from diningtable 1</action> -> You pick up the box 1 from the diningtable 1.
+  Step 12: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a desklamp 1, a keychain 1, and a statue 1.
+  Step 13: <action>use desklamp 1</action> -> You turn on the desklamp 1.
+Observation at fork: You turn on the desklamp 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>move box 1 to sidetable 1</action> -> You move the box 1 to the sidetable 1.
+  Step 2: <action>take statue 1 from sidetable 1</action> -> You pick up the statue 1 from the sidetable 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>move box 1 to sidetable 1</action> -> You move the box 1 to the sidetable 1.
+  Step 2: <action>take keychain 1 from sidetable 1</action> -> You pick up the keychain 1 from the sidetable 1.
+  Step 3: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a pillow 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move keychain 1 to diningtable 1</action> -> You move the keychain 1 to the diningtable 1.
+  Step 6: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a pillow 1.
+  Step 7: <action>go to sidetable 3</action> -> You arrive at sidetable 3. On the sidetable 3, you see a remotecontrol 1, a statue 2, a tissuebox 2, and a vase 1.
+  Step 8: <action>take statue 2 from sidetable 3</action> -> You pick up the statue 2 from the sidetable 3.
+  Step 9: <action>examine statue 2</action> -> There's nothing special about statue 2.
+  Step 10: <action>go to armchair 1</action> -> You arrive at armchair 1. On the armchair 1, you see a pillow 1.
+  Step 11: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a keychain 1.
+  Step 12: <action>move statue 2 to diningtable 1</action> -> You move the statue 2 to the diningtable 1.
+  Step 13: <action>take statue 2 from diningtable 1</action> -> You pick up the statue 2 from the diningtable 1.
+  Step 14: <action>go to sidetable 1</action> -> You arrive at sidetable 1. On the sidetable 1, you see a box 1, a desklamp 1, and a statue 1.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=1.00): <action>take statue 1 from sidetable 1</action>
+RIGHT action (failed, win_rate=1.00): <action>take keychain 1 from sidetable 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 7:
+Task: put a cool pan in stoveburner. (task_type=pick_cool_then_place_in_recep)
+Fork depth: internal=2 (mid-episode state after milestone, phase_scope=pick)
+History before fork:
+  Step 1: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a bread 2, a dishsponge 3, a egg 3, a egg 2, a lettuce 1, a mug 1, a spatula 2, and a spoon 1.
+  Step 2: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 3: <action>take pan 2 from stoveburner 3</action> -> You pick up the pan 2 from the stoveburner 3.
+Observation at fork: You pick up the pan 2 from the stoveburner 3.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a bread 2, a dishsponge 3, a egg 3, a egg 2, a lettuce 1, a mug 1, a spatula 2, and a spoon 1.
+  Step 2: <action>move pan 2 to countertop 2</action> -> You move the pan 2 to the countertop 2.
+  Step 3: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>take potato 1 from sinkbasin 1</action> -> You pick up the potato 1 from the sinkbasin 1.
+  Step 6: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 8: <action>move potato 1 to sinkbasin 1</action> -> You move the potato 1 to the sinkbasin 1.
+  Step 9: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  ... [skipped 2 intermediate steps] ...
+  Step 12: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a mug 2.
+  Step 13: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 14: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a bread 2, a dishsponge 3, a egg 3, a egg 2, a lettuce 1, a mug 1, a pan 2, a spatula 2, and a spoon 1.
+  Step 15: <action>take pan 2 from countertop 2</action> -> You pick up the pan 2 from the countertop 2.
+  Step 16: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see nothing.
+  Step 17: <action>cool pan 2 with fridge 1</action> -> You cool the pan 2 using the fridge 1.
+  Step 18: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 19: <action>move pan 2 to stoveburner 1</action> -> You move the pan 2 to the stoveburner 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>move pan 2 to stoveburner 1</action> -> You move the pan 2 to the stoveburner 1.
+  Step 2: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 3: <action>open fridge 1</action> -> You open the fridge 1. The fridge 1 is open. In it, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>take potato 1 from sinkbasin 1</action> -> You pick up the potato 1 from the sinkbasin 1.
+  Step 6: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see a pan 2.
+  ... [skipped 4 intermediate steps] ...
+  Step 11: <action>move potato 1 to diningtable 1</action> -> You move the potato 1 to the diningtable 1.
+  Step 12: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a mug 2.
+  Step 13: <action>take mug 2 from countertop 1</action> -> You pick up the mug 2 from the countertop 1.
+  Step 14: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see a pan 2.
+  ... [skipped 1 intermediate steps] ...
+  Step 16: <action>move mug 2 to fridge 1</action> -> You move the mug 2 to the fridge 1.
+  Step 17: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 19: <action>take pan 2 from stoveburner 1</action> -> You pick up the pan 2 from the stoveburner 1.
+  Step 20: <action>move pan 2 to stoveburner 3</action> -> You move the pan 2 to the stoveburner 3.
+  Step 21: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a mug 2.
+  Step 22: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a apple 2, a apple 1, a bowl 2, a bread 1, a butterknife 1, a cup 1, a houseplant 1, a kettle 3, a knife 1, a papertowelr
+  Step 23: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 24:  -> Nothing happens.
+  Step 25: <action>take pan 2 from stoveburner 3</action> -> You pick up the pan 2 from the stoveburner 3.
+  Step 26: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a mug 2.
+  Step 27: <action>cool pan 2 with fridge 1</action> -> You cool the pan 2 using the fridge 1.
+  Step 28: <action>go to stoveburner 1</action> -> You arrive at stoveburner 1. On the stoveburner 1, you see nothing.
+  Step 29: <action>move pan 2 to stoveburner 1</action> -> You move the pan 2 to the stoveburner 1.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=1.00): <action>go to countertop 2</action>
+RIGHT action (failed, win_rate=1.00): <action>move pan 2 to stoveburner 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 8:
+Task: cool some egg and put it in microwave. (task_type=pick_cool_then_place_in_recep)
+Fork depth: internal=2 (mid-episode state after milestone, phase_scope=pick)
+History before fork:
+  Step 1: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 2:  -> Nothing happens.
+  ... [skipped 3 intermediate steps] ...
+  Step 6: <action>take apple 1 from microwave 1</action> -> You pick up the apple 1 from the microwave 1.
+  Step 7: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 8: <action>cool apple 1 with fridge 1</action> -> You cool the apple 1 using the fridge 1.
+  Step 9: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 1.
+  Step 10: <action>move apple 1 to microwave 1</action> -> You move the apple 1 to the microwave 1.
+  Step 11: <action>take apple 1 from microwave 1</action> -> You pick up the apple 1 from the microwave 1.
+  Step 12: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 13: <action>cool apple 1 with fridge 1</action> -> You cool the apple 1 using the fridge 1.
+  Step 14: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 1.
+  ... [skipped 1 intermediate steps] ...
+  Step 16: <action>move apple 1 to countertop 3</action> -> You move the apple 1 to the countertop 3.
+  Step 17: <action>take apple 1 from countertop 3</action> -> You pick up the apple 1 from the countertop 3.
+  Step 18: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 21: <action>move apple 1 to countertop 3</action> -> You move the apple 1 to the countertop 3.
+  Step 22: <action>take apple 1 from countertop 3</action> -> You pick up the apple 1 from the countertop 3.
+  Step 23: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  ... [skipped 2 intermediate steps] ...
+  Step 26: <action>move apple 1 to microwave 1</action> -> You move the apple 1 to the microwave 1.
+  Step 27: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 29: <action>take tomato 1 from fridge 1</action> -> You pick up the tomato 1 from the fridge 1.
+  Step 30: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 33: <action>move tomato 1 to countertop 3</action> -> You move the tomato 1 to the countertop 3.
+  Step 34: <action>take apple 3 from countertop 3</action> -> You pick up the apple 3 from the countertop 3.
+  Step 35: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 38: <action>move apple 3 to fridge 1</action> -> You move the apple 3 to the fridge 1.
+  Step 39: <action>take bowl 1 from fridge 1</action> -> You pick up the bowl 1 from the fridge 1.
+  Step 40: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1.
+  Step 41: <action>move bowl 1 to microwave 1</action> -> You move the bowl 1 to the microwave 1.
+  Step 42: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a bread 1, a butterknife 2, a egg 3, a egg 2, and a spoon 2.
+  Step 43: <action>take egg 3 from countertop 2</action> -> You pick up the egg 3 from the countertop 2.
+Observation at fork: You pick up the egg 3 from the countertop 2.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, a bowl 1, and a mug 1.
+  Step 2: <action>move egg 3 to microwave 1</action> -> You move the egg 3 to the microwave 1.
+  Step 3: <action>take egg 3 from microwave 1</action> -> You pick up the egg 3 from the microwave 1.
+  Step 4: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 3, a potato 3, a potato 2, and a tomato 2.
+  Step 5: <action>cool egg 3 with fridge 1</action> -> You cool the egg 3 using the fridge 1.
+  Step 6: <action>cool egg 3 with fridge 1</action> -> You cool the egg 3 using the fridge 1.
+  Step 7: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, a bowl 1, and a mug 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>move egg 3 to countertop 2</action> -> You move the egg 3 to the countertop 2.
+  Step 2: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 1, a bowl 1, and a mug 1.
+  Step 3: <action>take bowl 1 from microwave 1</action> -> You pick up the bowl 1 from the microwave 1.
+  Step 4: <action>go to countertop 3</action> -> You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 1, a dishsponge 1, a lettuce 3, a lettuce 2, a mug 2, a spatula 3, and a tomato 1.
+  Step 5: <action>move bowl 1 to countertop 3</action> -> You move the bowl 1 to the countertop 3.
+  Step 6:  -> Nothing happens.
+  Step 7: <action>take lettuce 2 from countertop 3</action> -> You pick up the lettuce 2 from the countertop 3.
+Experiences added to RIGHT at this fork: none
+LEFT action (failed, win_rate=0.00): <action>move egg 3 to countertop 2</action>
+RIGHT action (succeeded, win_rate=0.00): <action>go to microwave 1</action>
+Outcome: LEFT failed, RIGHT succeeded
+
+Example 9:
+Task: put a clean soapbar in cabinet. (task_type=pick_clean_then_place_in_recep)
+Fork depth: internal=3 (mid-episode state after milestone, phase_scope=process)
+History before fork:
+  Step 1: <action>go to cabinet 1</action> -> You arrive at cabinet 1. The cabinet 1 is closed.
+  Step 2: <action>open cabinet 1</action> -> You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  ... [skipped 5 intermediate steps] ...
+  Step 8: <action>take soapbar 3 from countertop 1</action> -> You pick up the soapbar 3 from the countertop 1.
+  Step 9: <action>go to cabinet 3</action> -> You arrive at cabinet 3. The cabinet 3 is open. In it, you see nothing.
+  Step 10: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.
+  Step 11: <action>clean soapbar 3 with sinkbasin 1</action> -> You clean the soapbar 3 using the sinkbasin 1.
+Observation at fork: You clean the soapbar 3 using the sinkbasin 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to cabinet 3</action> -> You arrive at cabinet 3. The cabinet 3 is open. In it, you see nothing.
+  Step 2: <action>move soapbar 3 to cabinet 1</action> -> You move the soapbar 3 to the cabinet 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a tissuebox 1.
+  Step 2: <action>move soapbar 3 to countertop 1</action> -> You move the soapbar 3 to the countertop 1.
+  Step 3: <action>take soapbar 3 from countertop 1</action> -> You pick up the soapbar 3 from the countertop 1.
+  Step 4: <action>go to cabinet 1</action> -> You arrive at cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  Step 5: <action>move soapbar 3 to cabinet 1</action> -> You move the soapbar 3 to the cabinet 1.
+Experiences added to RIGHT at this fork: none
+LEFT action (failed, win_rate=1.00): <action>go to countertop 1</action>
+RIGHT action (succeeded, win_rate=1.00): <action>go to cabinet 3</action>
+Outcome: LEFT failed, RIGHT succeeded
+
+Example 10:
+Task: find two cup and put them in microwave. (task_type=pick_two_obj_and_place)
+Fork depth: internal=3 (mid-episode state after milestone, phase_scope=pick)
+History before fork:
+  Step 1: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a cup 2, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 2: <action>take cup 2 from diningtable 1</action> -> You pick up the cup 2 from the diningtable 1.
+  Step 3: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move cup 2 to diningtable 2</action> -> You move the cup 2 to the diningtable 2.
+  Step 6: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  Step 7: <action>open fridge 1</action> -> You open the fridge 1. The fridge 1 is open. In it, you see a cup 1, a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 8: <action>take cup 1 from fridge 1</action> -> You pick up the cup 1 from the fridge 1.
+Observation at fork: You pick up the cup 1 from the fridge 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  Step 2: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a egg 1, a knife 1, a mug 2, a potato 1, and a soapbottle 1.
+  Step 3: <action>move cup 1 to countertop 1</action> -> You move the cup 1 to the countertop 1.
+  Step 4: <action>take cup 1 from countertop 1</action> -> You pick up the cup 1 from the countertop 1.
+  Step 5: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 7: <action>move cup 1 to microwave 1</action> -> You move the cup 1 to the microwave 1.
+  Step 8: <action>take cup 1 from microwave 1</action> -> You pick up the cup 1 from the microwave 1.
+  Step 9: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 10: <action>move cup 1 to diningtable 1</action> -> You move the cup 1 to the diningtable 1.
+  Step 11: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 13: <action>take mug 3 from countertop 2</action> -> You pick up the mug 3 from the countertop 2.
+  Step 14: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  ... [skipped 3 intermediate steps] ...
+  Step 18: <action>move mug 3 to diningtable 1</action> -> You move the mug 3 to the diningtable 1.
+  Step 19: <action>take mug 3 from diningtable 1</action> -> You pick up the mug 3 from the diningtable 1.
+  Step 20: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+  Step 21: <action>move mug 3 to microwave 1</action> -> You move the mug 3 to the microwave 1.
+  Step 22: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a egg 1, a knife 1, a mug 2, a potato 1, and a soapbottle 1.
+  Step 23: <action>take mug 2 from countertop 1</action> -> You pick up the mug 2 from the countertop 1.
+  Step 24:  -> Nothing happens.
+  ... [skipped 1 intermediate steps] ...
+  Step 26: <action>move mug 2 to microwave 1</action> -> You move the mug 2 to the microwave 1.
+  Step 27:  -> Nothing happens.
+  ... [skipped 2 intermediate steps] ...
+  Step 30: <action>take cup 1 from diningtable 1</action> -> You pick up the cup 1 from the diningtable 1.
+  Step 31: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a mug 3, and a mug 2.
+  Step 32: <action>move cup 1 to microwave 1</action> -> You move the cup 1 to the microwave 1.
+  Step 33: <action>take mug 2 from microwave 1</action> -> You pick up the mug 2 from the microwave 1.
+  Step 34: <action>go to diningtable 1</action> -> You arrive at diningtable 1. On the diningtable 1, you see a bread 1, a mug 1, a peppershaker 1, a plate 1, and a spatula 1.
+  Step 35:  -> Nothing happens.
+  Step 36: <action>move mug 2 to diningtable 1</action> -> You move the mug 2 to the diningtable 1.
+  Step 37: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a peppershaker 3, and a plate 2.
+  Step 38: <action>take peppershaker 3 from countertop 2</action> -> You pick up the peppershaker 3 from the countertop 2.
+  Step 39: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a egg 1, a knife 1, a potato 1, and a soapbottle 1.
+  Step 40: <action>move peppershaker 3 to countertop 1</action> -> You move the peppershaker 3 to the countertop 1.
+  Step 41: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a cup 1, and a mug 3.
+  Step 42: <action>take cup 1 from microwave 1</action> -> You pick up the cup 1 from the microwave 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  Step 2: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 3: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a mug 3, a peppershaker 3, and a plate 2.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move cup 1 to diningtable 1</action> -> You move the cup 1 to the diningtable 1.
+  Step 6: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 1, a dishsponge 1, a plate 3, and a spoon 2.
+  Step 7: <action>take apple 1 from sinkbasin 1</action> -> You pick up the apple 1 from the sinkbasin 1.
+  Step 8: <action>go to diningtable 2</action> -> You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a bowl 2, a cup 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 9: <action>move apple 1 to diningtable 2</action> -> You move the apple 1 to the diningtable 2.
+  Step 10: <action>take cup 2 from diningtable 2</action> -> You pick up the cup 2 from the diningtable 2.
+  Step 11: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  Step 12: <action>heat cup 2 with microwave 1</action> -> You heat the cup 2 using the microwave 1.
+  Step 13: <action>go to diningtable 2</action> -> You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a tomato 3.
+  Step 14: <action>move cup 2 to diningtable 2</action> -> You move the cup 2 to the diningtable 2.
+  Step 15: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a egg 2, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 16: <action>take egg 3 from fridge 1</action> -> You pick up the egg 3 from the fridge 1.
+  Step 17: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 19: <action>move egg 3 to fridge 1</action> -> You move the egg 3 to the fridge 1.
+  Step 20: <action>take egg 2 from fridge 1</action> -> You pick up the egg 2 from the fridge 1.
+  Step 21:  -> Nothing happens.
+  ... [skipped 2 intermediate steps] ...
+  Step 24: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 25: <action>take egg 2 from microwave 1</action> -> You pick up the egg 2 from the microwave 1.
+  Step 26: <action>go to diningtable 2</action> -> You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a cup 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2, and a t
+  Step 27: <action>move egg 2 to diningtable 2</action> -> You move the egg 2 to the diningtable 2.
+  Step 28: <action>take cup 2 from diningtable 2</action> -> You pick up the cup 2 from the diningtable 2.
+  Step 29: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+  ... [skipped 1 intermediate steps] ...
+  Step 31: <action>move cup 2 to diningtable 2</action> -> You move the cup 2 to the diningtable 2.
+  Step 32: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a egg 3, a lettuce 1, a tomato 2, and a tomato 1.
+  Step 33: <action>take egg 3 from fridge 1</action> -> You pick up the egg 3 from the fridge 1.
+  Step 34: <action>go to diningtable 2</action> -> You arrive at diningtable 2. On the diningtable 2, you see a apple 2, a apple 1, a bowl 2, a cup 2, a egg 2, a fork 1, a lettuce 2, a pot 2, a potato 2, a saltshaker 2, a spatula 2
+  Step 35: <action>move egg 3 to diningtable 2</action> -> You move the egg 3 to the diningtable 2.
+  Step 36: <action>take cup 2 from diningtable 2</action> -> You pick up the cup 2 from the diningtable 2.
+  Step 37: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+  Step 38: <action>move cup 2 to microwave 1</action> -> You move the cup 2 to the microwave 1.
+  Step 39: <action>take cup 2 from microwave 1</action> -> You pick up the cup 2 from the microwave 1.
+  Step 40: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a lettuce 1, a tomato 2, and a tomato 1.
+  Step 41: <action>close fridge 1</action> -> You close the fridge 1.
+  Step 42: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.
+Experiences added to RIGHT at this fork: none
+LEFT action (failed, win_rate=0.00): <action>go to fridge 1</action>
+RIGHT action (succeeded, win_rate=0.00): <action>go to countertop 1</action>
+Outcome: LEFT failed, RIGHT succeeded
+
+Example 11:
+Task: put a clean knife in drawer. (task_type=pick_clean_then_place_in_recep)
+Fork depth: internal=3 (mid-episode state after milestone, phase_scope=process)
+History before fork:
+  Step 1: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a bowl 1, a butterknife 2, a butterknife 1, a knife 1, a pan 1, a pot 1, a potato 1, a window 3, and a window 1.
+  Step 2: <action>take knife 1 from countertop 1</action> -> You pick up the knife 1 from the countertop 1.
+  Step 3: <action>go to drawer 1</action> -> You arrive at drawer 1. The drawer 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 5: <action>move knife 1 to drawer 1</action> -> You move the knife 1 to the drawer 1.
+  Step 6: <action>take knife 1 from drawer 1</action> -> You pick up the knife 1 from the drawer 1.
+  Step 7: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a mug 1, a plate 1, and a spatula 1.
+  ... [skipped 3 intermediate steps] ...
+  Step 11: <action>move knife 1 to drawer 1</action> -> You move the knife 1 to the drawer 1.
+  Step 12: <action>take knife 1 from drawer 1</action> -> You pick up the knife 1 from the drawer 1.
+  Step 13: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a mug 1, a plate 1, and a spatula 1.
+  ... [skipped 2 intermediate steps] ...
+  Step 16: <action>move knife 1 to drawer 10</action> -> You move the knife 1 to the drawer 10.
+  Step 17: <action>take knife 1 from drawer 10</action> -> You pick up the knife 1 from the drawer 10.
+  Step 18: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a mug 1, a plate 1, and a spatula 1.
+  ... [skipped 3 intermediate steps] ...
+  Step 22: <action>move knife 1 to drawer 1</action> -> You move the knife 1 to the drawer 1.
+  Step 23: <action>take knife 1 from drawer 1</action> -> You pick up the knife 1 from the drawer 1.
+  Step 24: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  Step 25: <action>go to sinkbasin 1</action> -> You arrive at sinkbasin 1. On the sinkbasin 1, you see a mug 1, a plate 1, and a spatula 1.
+  Step 26: <action>clean knife 1 with sinkbasin 1</action> -> You clean the knife 1 using the sinkbasin 1.
+Observation at fork: You clean the knife 1 using the sinkbasin 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to drawer 10</action> -> You arrive at drawer 10. On the drawer 10, you see a spoon 1.
+  Step 2: <action>move knife 1 to drawer 10</action> -> You move the knife 1 to the drawer 10.
+Failed trajectory (from fork onward):
+  Step 1: <action>go to cabinet 1</action> -> You arrive at cabinet 1. The cabinet 1 is closed.
+  Step 2: <action>open cabinet 1</action> -> You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.
+  Step 3: <action>go to drawer 1</action> -> You arrive at drawer 1. The drawer 1 is open. In it, you see a ladle 1.
+  Step 4: <action>move knife 1 to drawer 1</action> -> You move the knife 1 to the drawer 1.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=1.00): <action>go to drawer 10</action>
+RIGHT action (failed, win_rate=1.00): <action>go to cabinet 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+Example 12:
+Task: find two egg and put them in microwave. (task_type=pick_two_obj_and_place)
+Fork depth: internal=4 (mid-episode state after milestone, phase_scope=pick)
+History before fork:
+  Step 1: <action>go to countertop 4</action> -> You arrive at countertop 4. On the countertop 4, you see a bowl 3, a bowl 2, a kettle 3, a lettuce 3, and a tomato 2.
+  Step 2: <action>take kettle 3 from countertop 4</action> -> You pick up the kettle 3 from the countertop 4.
+  Step 3: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is closed.
+  ... [skipped 2 intermediate steps] ...
+  Step 6: <action>move kettle 3 to countertop 4</action> -> You move the kettle 3 to the countertop 4.
+  Step 7:  -> Nothing happens.
+  Step 8: <action>take bowl 3 from countertop 4</action> -> You pick up the bowl 3 from the countertop 4.
+  Step 9: <action>move bowl 3 to countertop 4</action> -> You move the bowl 3 to the countertop 4.
+  Step 10: <action>take bowl 3 from countertop 4</action> -> You pick up the bowl 3 from the countertop 4.
+  Step 11: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, and a cup 2.
+  Step 12: <action>move bowl 3 to microwave 1</action> -> You move the bowl 3 to the microwave 1.
+  Step 13: <action>take cup 2 from microwave 1</action> -> You pick up the cup 2 from the microwave 1.
+  Step 14: <action>move cup 2 to microwave 1</action> -> You move the cup 2 to the microwave 1.
+  Step 15: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is closed.
+  ... [skipped 1 intermediate steps] ...
+  Step 17: <action>take egg 2 from fridge 1</action> -> You pick up the egg 2 from the fridge 1.
+  Step 18: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, and a cup 2.
+  Step 19: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 20: <action>go to countertop 1</action> -> You arrive at countertop 1. On the countertop 1, you see a butterknife 1, a houseplant 1, and a kettle 1.
+  Step 21: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 1, a mug 2, and a mug 1.
+  Step 22: <action>take egg 1 from fridge 1</action> -> You pick up the egg 1 from the fridge 1.
+Observation at fork: You pick up the egg 1 from the fridge 1.
+Successful trajectory (from fork onward):
+  Step 1: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+  Step 2: <action>move egg 1 to microwave 1</action> -> You move the egg 1 to the microwave 1.
+Failed trajectory (from fork onward):
+  Step 1: <action>move egg 1 to fridge 1</action> -> You move the egg 1 to the fridge 1.
+  Step 2:  -> Nothing happens.
+  Step 3: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+  Step 4: <action>take egg 2 from microwave 1</action> -> You pick up the egg 2 from the microwave 1.
+  Step 5: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 6: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 1, a mug 2, and a mug 1.
+  Step 7: <action>take egg 1 from fridge 1</action> -> You pick up the egg 1 from the fridge 1.
+  Step 8:  -> Nothing happens.
+  Step 9: <action>move egg 1 to fridge 1</action> -> You move the egg 1 to the fridge 1.
+  Step 10: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+  Step 11: <action>take egg 2 from microwave 1</action> -> You pick up the egg 2 from the microwave 1.
+  Step 12: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 13:  -> Nothing happens.
+  Step 14: <action>take egg 2 from microwave 1</action> -> You pick up the egg 2 from the microwave 1.
+  Step 15: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 1, a mug 2, and a mug 1.
+  Step 16: <action>move egg 2 to fridge 1</action> -> You move the egg 2 to the fridge 1.
+  Step 17: <action>take egg 2 from fridge 1</action> -> You pick up the egg 2 from the fridge 1.
+  Step 18: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, and a cup 2.
+  Step 19: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 20: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a egg 1, a mug 2, and a mug 1.
+  Step 21: <action>take egg 1 from fridge 1</action> -> You pick up the egg 1 from the fridge 1.
+  Step 22: <action>go to countertop 2</action> -> You arrive at countertop 2. On the countertop 2, you see a bread 1, a dishsponge 2, a fork 2, a fork 1, a knife 1, a lettuce 1, a plate 2, a pot 1, a spatula 1, a spoon 1, and a to
+  Step 23: <action>move egg 1 to countertop 2</action> -> You move the egg 1 to the countertop 2.
+  Step 24: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+  Step 25: <action>take egg 2 from microwave 1</action> -> You pick up the egg 2 from the microwave 1.
+  Step 26: <action>move egg 2 to microwave 1</action> -> You move the egg 2 to the microwave 1.
+  Step 27: <action>go to fridge 1</action> -> You arrive at fridge 1. The fridge 1 is open. In it, you see a apple 1, a mug 2, and a mug 1.
+  Step 28: <action>go to microwave 1</action> -> You arrive at microwave 1. The microwave 1 is open. In it, you see a apple 2, a bowl 3, a cup 2, and a egg 2.
+Experiences added to RIGHT at this fork: none
+LEFT action (succeeded, win_rate=1.00): <action>go to microwave 1</action>
+RIGHT action (failed, win_rate=0.00): <action>move egg 1 to fridge 1</action>
+Outcome: LEFT succeeded, RIGHT failed
+
+EXISTING EXPERIENCES (Task coverage: general:0, pick_and_place_simple:4, pick_clean_then_place_in_recep:2, pick_heat_then_place_in_recep:1, pick_cool_then_place_in_recep:4, look_at_obj_in_light:0, pick_two_obj_and_place:2 | Step coverage: general:4, pick_and_place_simple:1, pick_clean_then_place_in_recep:3, pick_heat_then_place_in_recep:3, pick_cool_then_place_in_recep:2, look_at_obj_in_light:1, pick_two_obj_and_place:4):
+- [task_000004; pick_cool_then_place_in_recep | u=+0.015] (task) The goal requires a cool object of a specified type placed in a destination receptacle. -> Find an exact match for the requested type, opening closed search receptacles before checking their contents. Take the matching object, keep carrying it, go to fridge, and execute <action>cool <target object> with fridge</action>. After confirmed cooling, go directly to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>.
+- [task_000006; pick_clean_then_place_in_recep | u=+0.019] (task) The goal requires cleaning a target object and placing it in or on a destination receptacle. -> Find and take an exact match for the requested object type. Keep carrying it, execute <action>go to sinkbasin</action>, then <action>clean <target object> with sinkbasin</action>. After confirmed cleaning, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. Follow this sequence even when the object starts at the destination or the destination is an appliance.
+- [task_000009; pick_and_place_simple | u=-0.017] (task) The goal requires placing one object of a requested type in a destination receptacle. -> Inspect plausible sources until an exact target-type match is visible, opening closed search receptacles before assessing their contents. Execute <action>take <target object> from <source receptacle></action>. Keep it held, execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>.
+- [task_000012; pick_clean_then_place_in_recep | u=+0.009] (task) The goal is to clean a specific object type and place that same object in the requested receptacle. -> Search for an exact match to the requested type, opening closed search receptacles to check contents. Take the target, go to sinkbasin, and clean it with sinkbasin. Then carry the same cleaned object directly to the requested receptacle, open it if closed, and move the object into it.
+- [task_000013; pick_and_place_simple | u=-0.029] (task) The goal requires placing one object of a requested type in a destination receptacle. -> Inspect plausible sources and open closed containers before checking contents. Take only an exact type match, carry it directly to the specified destination, open the destination if closed, and move the target there. Stop when placement is confirmed.
+- [task_000014; pick_two_obj_and_place | u=-0.005] (task) The goal requires placing two objects of an exact requested type in one destination receptacle. -> Track each distinct matching object and the destination. After placing the first, leave it there, find a different exact-type match, and move it directly to the same destination. Confirm both placements.
+- [task_000015; pick_and_place_simple | u=-0.044] (task) The goal is to place an object of a requested type in a destination receptacle. -> Search plausible receptacles and open closed containers before checking contents. Take only an exact type match, carry it directly to the requested destination, open the destination if closed, and move the object there. Track inspected sources and stop when placement is confirmed.
+- [task_000016; pick_and_place_simple | u=-0.021] (task) The goal requires placing a requested object type in a receptacle, especially when similarly named objects or fixtures are nearby. -> Inspect plausible sources and take only an exact match for the requested object type. Keep it held, go directly to the specified receptacle, and move it there. For a toiletpaper goal, toiletpaperhanger is not the requested object or destination unless the goal names it.
+- [task_000017; pick_two_obj_and_place | u=-0.024] (task) The goal requires placing two objects of an exact requested type in one receptacle. -> Track each distinct matching object and the destination. After the first successful move, leave that object in place; search unchecked receptacles for a different exact-type match, then take it and move it to the same destination. Confirm the second placement.
+- [task_000018; pick_cool_then_place_in_recep | u=0.000] (task) The goal requires cooling an exact object type and placing it in a specified receptacle. -> Search plausible sources and take only an exact match for <target object>. Keep it held, go to fridge, execute <action>cool <target object> with fridge</action>, then go directly to <target receptacle> and execute <action>move <target object> to <target receptacle></action>. Confirm each milestone before proceeding.
+- [task_000019; pick_heat_then_place_in_recep | u=0.000] (task) The goal requires heating a specified object type and placing it in a specified receptacle. -> Find and take an exact-type match, heat that same held object with microwave, then carry it directly to the specified receptacle, open it if closed, and move the object there. Confirm heating and placement.
+- [task_000020; pick_cool_then_place_in_recep | u=0.000] (task) The task requires cooling a named object type and placing it in a named receptacle, especially when similar object names are present. -> Find and take an exact match for the named type: a mug is not a cup. Cool that same object with fridge, then carry it to the specified destination and move it there, even if the destination appears empty. Confirm cooling and placement.
+- [task_000021; pick_cool_then_place_in_recep | u=0.000] (task) The goal requires cooling a named object type and placing that same object in a receptacle. -> Find and take an exact match for <target object>; if none is visible, inspect unchecked plausible sources. Keep that object held, cool it with fridge, then carry it to <target receptacle>, open it if closed, and move it there. Confirm each milestone.
+- [step_000003; pick_clean_then_place_in_recep | u=-0.039] (step) The requested object has been picked up, but successful cleaning of that same object has not been confirmed. -> Keep the same target object, go to sinkbasin, and execute `clean <target object> with sinkbasin`. After confirmed cleaning, go to the destination, open it if closed, and execute `move <target object> to <target receptacle>`.
+- [step_000007; pick_heat_then_place_in_recep | u=-0.018] (step) The environment has confirmed heating the carried target object, and destination placement remains. -> Keep carrying the same heated object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful heating completes the heating phase and leaves the object carried.
+- [step_000010; pick_heat_then_place_in_recep | u=-0.029] (step) The requested target has just been picked up for a hot-object task, and successful heating of that object has not been confirmed, including when the destination is a fridge. -> Keep holding the target and execute <action>go to microwave</action>, then <action>heat <target object> with microwave</action>. The microwave can perform heating while closed. After confirmed heating, carry the same object to the destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If the destination is a fridge, use it only for placement.
+- [step_000014; pick_two_obj_and_place | u=0.000] (step) A matching object has been placed in a destination, and a second distinct matching object is still required. -> Remember the deposited object's identity and exact destination, and leave it there. Return to a known source containing another matching object; otherwise inspect unchecked receptacles, opening closed containers. Take a different matching object, carry it directly to the remembered destination, open it if closed, and execute <action>move <target object> to <target receptacle></action>. If already holding the second matching object, proceed directly to that destination.
+- [step_000015; pick_clean_then_place_in_recep | u=-0.008] (step) The observation confirms successful cleaning of the requested target object, and destination placement remains unfinished. -> Keep holding the same cleaned object. Execute <action>go to <target receptacle></action>, open the destination if closed, then execute <action>move <target object> to <target receptacle></action>. Successful cleaning leaves the object carried and completes the cleaning phase, including when the object originally came from the destination.
+- [step_000020; general | u=+0.024] (step) A successful take observation confirms that the held object exactly matches the requested target type. -> Remember the held object's identity and select the next unfinished goal requirement. Retain that object while carrying out the requirement; release it only for a placement required by the goal. Use successful action observations to track progress.
+- [step_000022; pick_and_place_simple | u=+0.019] (step) An exact target object has just been picked up, and the destination placement is still unfinished. -> Keep holding the same target object, go directly to the target receptacle, open it if closed, and move the target object to it.
+- [step_000023; pick_heat_then_place_in_recep | u=-0.043] (step) The exact requested object has been heated successfully and remains held; placement is unfinished. -> Keep holding that same target, go directly to the specified destination, open it if closed, and move the target into it. Confirm placement before taking any other object.
+- [step_000025; general | u=+0.018] (step) After observing a receptacle's contents, or confirming a pickup, before acting on an object. -> Compare the exact object type and intended destination against the goal. Take or process only an exact match; keep a matching object held and carry it directly to the specified destination. If no match is visible, inspect an unchecked plausible source without moving unrelated objects.
+- [step_000027; look_at_obj_in_light | u=-0.029] (step) The requested object has been picked up and remains held; it must be viewed under the desklamp. -> Keep holding the exact target. Go to the receptacle containing the desklamp, then use desklamp while holding the target. If the lamp is already on, still go to its location with the target held and use it.
+- [step_000028; pick_two_obj_and_place | u=-0.017] (step) One requested object has been placed in the destination, and a second distinct object of that type is still required. -> Leave the first object in the destination. Search an unchecked source for a different exact-type match, open closed containers as needed, then take it and move it directly to the same destination. Confirm the second placement.
+- [step_000030; pick_cool_then_place_in_recep | u=-0.009] (step) The goal names a target type for cooling, but the carried or processed object is a different type. -> Stop processing the distractor. Find and take an exact match for the requested type, cool that same object with fridge, then carry it to the specified destination and move it there.
+- [step_000031; general | u=0.000] (step) An action returns “Nothing happens,” or repeated observations show no target progress. -> Use the latest observation to update the held object and its location. Choose a valid next action that advances the exact goal; if the target is not visible, inspect an unchecked plausible source.
+- [step_000032; pick_clean_then_place_in_recep | u=0.000] (step) The requested object has been cleaned successfully and remains held, but placement is unfinished. -> Keep holding the same cleaned object, go directly to the specified destination, and move it there. If it is a coffeemachine, place the object inside it even if it appears empty; confirm the move.
+- [step_000033; general | u=0.000] (step) After a successful take or process action, the matching target is held and its required destination or next processing step is known. -> Keep the exact target held and proceed directly to its next required step or specified destination. Do not move it to an unrelated receptacle or take a distractor; confirm each milestone from the observation.
+- [step_000034; pick_two_obj_and_place | u=0.000] (step) A matching object has just been successfully placed in the requested receptacle, and a second distinct matching object is still required. -> Leave the placed object in the destination. Go to a known source or inspect an unchecked plausible source, opening it if closed; take a different exact-type match and carry it directly to the same destination. Confirm the second move.
+- [step_000035; pick_two_obj_and_place | u=0.000] (step) After one exact-type object has been placed and a second distinct object is still required. -> Leave the first object in the destination. Find and take a different exact-type object, then move it directly to the same destination. Track object identity and confirm both placements.
+- [step_000036; pick_cool_then_place_in_recep | u=0.000] (step) The exact requested object has been confirmed cooled and remains held; placement is unfinished. -> Keep holding the same cooled target. Go directly to <target receptacle>, open it if closed, move the target there, and confirm placement. Then stop; do not retrieve or reprocess it.
+
+Generate 0-1 task experiences AND 0-2 step experiences (the task and step budgets are independent -- do not let one crowd out the other; emit fewer or 0 if no clear non-trivial pattern exists). Return ONLY a valid JSON object with key `"experiences"` containing rule objects with these fields:
+- action: "replace" or "add"
+- replaces_id: existing experience_id when action="replace", or null when action="add"
+- experience_type: "task" or "step"
+- task_type: one of ['general', 'pick_and_place_simple', 'pick_clean_then_place_in_recep', 'pick_heat_then_place_in_recep', 'pick_cool_then_place_in_recep', 'look_at_obj_in_light', 'pick_two_obj_and_place']
+- phase_scope: required for step, one of ['pick', 'process', 'place']; omit for task
+- trigger: one short sentence describing the specific trap/state when this applies
+- recommended_action: one or two short sentences on the exact corrective decision
+- avoid_action: one short phrase on the specific mistake to avoid
+- retrieval_text: one short purely declarative sentence describing the goal structure (for task) or current milestone + observation state (for step)鈥攏o imperative verbs
+- source_examples: list of integer Example numbers (e.g., [1])

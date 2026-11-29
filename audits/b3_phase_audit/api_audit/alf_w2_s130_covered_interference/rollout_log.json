@@ -1,0 +1,56 @@
+{
+  "window": "alf_w2_s130_covered_interference",
+  "checkpoint_step": 130,
+  "bank_source": "/home/zehao/echo-collab/T079/alfworld-phase-tree-v2-1.5b-formal-clean-150s-4x3090-248-20261128/checkpoints/experience_bank_step130.json",
+  "total_games": 36,
+  "wall_elapsed_s": 1357.06,
+  "shards": [
+    {
+      "shard": 0,
+      "elapsed_s": 1338.96,
+      "tree_audits": 42,
+      "tree_leaves": 97
+    },
+    {
+      "shard": 1,
+      "elapsed_s": 1213.09,
+      "tree_audits": 38,
+      "tree_leaves": 92
+    },
+    {
+      "shard": 2,
+      "elapsed_s": 1130.5,
+      "tree_audits": 28,
+      "tree_leaves": 81
+    }
+  ],
+  "all_candidates_count": 16,
+  "all_stats": {
+    "D1": 6,
+    "src_interference": 3,
+    "D2": 6,
+    "src_noexp_fork": 11,
+    "local_phase": 10,
+    "both_phase_done_ge2_step_margin": 8,
+    "D3": 3,
+    "both_terminal_fail_0_0_phase_win": 2,
+    "D4": 1,
+    "one_phase_done_one_fail": 2,
+    "src_zero_success_failure": 1,
+    "src_positive_rescue": 1
+  },
+  "selected_count": 12,
+  "selected_stats": {
+    "D1": 4,
+    "src_noexp_fork": 9,
+    "src_interference": 2,
+    "src_positive_rescue": 1,
+    "D2": 4,
+    "local_phase": 8,
+    "both_phase_done_ge2_step_margin": 6,
+    "both_terminal_fail_0_0_phase_win": 2,
+    "one_phase_done_one_fail": 2,
+    "D3": 3,
+    "D4": 1
+  }
+}
