@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import shutil
 
-from archive import dump_line
+from archive import digest, dump_line
 from native import ORIGINAL, REVISED
 from replay import records
 from report import markdown, report_domain
@@ -22,9 +22,7 @@ def compress(source, target):
             raise ValueError(f"Compression check failed for {source}")
 
 
-def verify_episode(row, case, baseline, config):
-    from archive import digest
-
+def verify_episode(row, case, baseline, config, generation_seed=None):
     trajectory = row["trajectory"]
     if row["steps"] != len(trajectory) or not trajectory:
         raise ValueError("Invalid trajectory length")
@@ -34,7 +32,7 @@ def verify_episode(row, case, baseline, config):
         raise ValueError("Initial prompt differs from the verified prompt")
     prev = baseline["states"][-1]
     phase_passed = False
-    for turn in trajectory:
+    for index, turn in enumerate(trajectory):
         if turn["before"] != prev:
             raise ValueError("Trajectory contains a state discontinuity")
         has_added = row["arm"] != "plain" and (case["depth"] == 1 or not phase_passed)
@@ -49,6 +47,10 @@ def verify_episode(row, case, baseline, config):
             raise ValueError("Prompt token budget mismatch")
         if not turn["generated_ids"] or len(turn["generated_ids"]) > config["max_new_tokens"]:
             raise ValueError("Response token budget mismatch")
+        if generation_seed is not None:
+            identity = [generation_seed, case["domain"], case["id"], row["repeat"], index]
+            if turn["seed"] != int(digest(identity)[:15], 16):
+                raise ValueError("Pairing seed mismatch")
         phase_passed = phase_passed or bool(turn["milestone"])
         prev = turn["after"]
     if row["final_success"] != bool(prev["won"]):
@@ -78,11 +80,15 @@ def package(source, output):
         compress(folder / "results" / "results.jsonl", target / "results.jsonl.gz")
         for sub, name in (("preflight", "preflight.json"), ("results", "run.json")):
             shutil.copyfile(folder / sub / name, target / name)
+        assignment = folder / "results" / "worker_assignment.json"
+        if assignment.is_file():
+            shutil.copyfile(assignment, target / assignment.name)
         with (folder / "results" / "results.jsonl").open(encoding="utf-8") as full, \
              (target / "per-sample.jsonl").open("x", encoding="utf-8") as compact:
             for line in full:
                 result = json.loads(line)
-                verify_episode(result, inputs[result["id"]], restored[result["id"]], settings[domain])
+                verify_episode(result, inputs[result["id"]], restored[result["id"]], settings[domain],
+                               settings["generation_seed"])
                 trajectory = result.pop("trajectory")
                 result.update(
                     invalid_actions=sum(not turn["action_admissible"] for turn in trajectory),

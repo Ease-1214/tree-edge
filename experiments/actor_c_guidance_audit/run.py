@@ -171,6 +171,10 @@ def run(args):
     done_keys = {(row["id"], row["arm"], row["repeat"]) for row in records(results)} if results.exists() else set()
     rng = random.Random(settings["generation_seed"])
     rng.shuffle(cases)
+    if args.tail:
+        if not 0 < args.tail < len(cases):
+            raise ValueError("Tail must select a nonempty proper subset of the cohort")
+        cases = cases[-args.tail:]
     jobs = []
     for case in cases:
         paired = [(case, arm, repeat) for repeat in range(settings["repeats"])
@@ -244,6 +248,7 @@ if __name__ == "__main__":
     parser.add_argument("adapter", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--batch", type=int, default=36)
+    parser.add_argument("--tail", type=int, default=0, help="Evaluate the last N cases in deterministic run order")
     args = parser.parse_args()
     if args.batch < 1:
         parser.error("--batch must be positive")
