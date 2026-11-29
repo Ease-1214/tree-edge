@@ -1,0 +1,34 @@
+{
+  "selection_seed": 6130,
+  "generation_seed": 144031,
+  "repeats": 3,
+  "min_forks_per_domain": 48,
+  "max_concurrent_episodes_per_actor": 36,
+  "bootstrap_repeats": 5000,
+  "alfworld": {
+    "archive_last_step": 140,
+    "checkpoint_step": 140,
+    "train_batch": 16,
+    "env_seed": 0,
+    "max_steps": 50,
+    "history_length": 2,
+    "max_prompt_tokens": 2048,
+    "max_new_tokens": 512,
+    "temperature": 0.4,
+    "top_p": 1.0,
+    "top_k": 0
+  },
+  "webshop": {
+    "archive_last_step": 75,
+    "checkpoint_step": 70,
+    "train_batch": 16,
+    "env_seed": 0,
+    "max_steps": 15,
+    "history_length": 2,
+    "max_prompt_tokens": 3072,
+    "max_new_tokens": 512,
+    "temperature": 0.4,
+    "top_p": 1.0,
+    "top_k": 0
+  }
+}
