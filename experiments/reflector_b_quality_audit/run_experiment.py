@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replay a frozen Reflector experiment using the nominated source snapshots."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from copy import deepcopy
 import fcntl
 import hashlib
@@ -238,7 +238,7 @@ def generate(root, config, record, run, out, *, dry=False):
 
 def export(out, runs):
     collected = [entry for run in runs for entry in read_jsonl(
-        out / "runs" / f'{run["run_id"]}.json')]
+        out / "runs" / f'{run["run_id"]}.json') if entry["raw"].get("completed")]
     write_jsonl(out / "raw_responses.jsonl", [entry["raw"] for entry in collected])
     write_jsonl(out / "generated_experiences.jsonl", [entry["generated"] for entry in collected])
 
@@ -257,8 +257,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="Render every planned prompt, without API calls")
     parser.add_argument("--export", action="store_true")
     parser.add_argument("--limit", type=int, help="Maximum new runs to execute in this invocation")
+    parser.add_argument("--workers", type=int, default=1, help="Maximum concurrent Reflector requests")
     parser.add_argument("--one", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
     root, out = args.root.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(args.config.read_text())
@@ -285,39 +288,55 @@ def main():
     import openai
     context = multiprocessing.get_context("fork")
 
-    def isolated(run, dry):
+    def spawn(run, dry):
         worker = context.Process(target=child_run, args=(
             root, config, records[run["window"]], run, out, dry))
         worker.start()
-        worker.join()
-        return worker.exitcode
+        return worker
 
     if args.check:
         seen = set()
         for run in runs:
             key = (run["window"], run["arm"], tuple(run["indices"]))
             if key not in seen:
-                if isolated(run, True):
+                worker = spawn(run, True)
+                worker.join()
+                if worker.exitcode:
                     raise SystemExit(f'Prompt check failed for {run["run_id"]}')
                 seen.add(key)
         return
     with (out / ".run.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         (out / "runs").mkdir(exist_ok=True)
-        new = 0
+        pending = []
         for run in runs:
-            if (out / "runs" / f'{run["run_id"]}.json').exists():
-                continue
-            if args.limit is not None and new >= args.limit:
-                break
-            exitcode = isolated(run, False)
-            if exitcode:
+            previous = read_jsonl(out / "runs" / f'{run["run_id"]}.json')
+            if previous and not previous[0]["raw"].get("completed"):
+                raise RuntimeError(f'Incomplete saved API response for {run["run_id"]}')
+            if not previous:
+                pending.append(run)
+        queue = deque(pending[:args.limit])
+        active = {}
+        failure = None
+        while queue or active:
+            while queue and len(active) < args.workers and failure is None:
+                run = queue.popleft()
+                active[run["run_id"]] = spawn(run, False)
+                time.sleep(config["inter_request_seconds"])
+            finished = [run_id for run_id, worker in active.items() if not worker.is_alive()]
+            for run_id in finished:
+                worker = active.pop(run_id)
+                worker.join()
+                if worker.exitcode:
+                    failure = f"Worker failed for {run_id} with exit code {worker.exitcode}"
+                    queue.clear()
+            if finished:
                 export(out, runs)
-                raise SystemExit(exitcode)
-            new += 1
-            export(out, runs)
-            time.sleep(config["inter_request_seconds"])
+            elif active:
+                time.sleep(0.4)
         export(out, runs)
+        if failure:
+            raise RuntimeError(failure)
 
 
 if __name__ == "__main__":

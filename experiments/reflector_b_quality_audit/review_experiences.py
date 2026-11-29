@@ -139,7 +139,7 @@ def stats(raw, generated, evaluation):
             "domain": domain, "comparison": comparison, "calls": len(rows), "api_errors": errors,
             "responses": len(responses), "schema_failures": sum(not r["schema_ok"] for r in responses),
             "json_repairs": sum(bool(r.get("json_repaired")) for r in rows),
-            "literal_json_failures": sum(next(json_payloads(r.get("raw_model_content") or ""), None) is None
+            "literal_json_failures": sum(not any(True for _ in json_payloads(r.get("raw_model_content") or ""))
                                          for r in responses),
             "length_unusable": sum(r.get("finish_reason") == "length" and not r["response_usable"] for r in rows),
             "parsed_count": parsed, "postprocessing_denominator": parsed_eligible,

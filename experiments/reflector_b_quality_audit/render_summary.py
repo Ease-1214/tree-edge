@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Render audit tables for a verified set of data and ratings."""
-from argparse import ArgumentParser
+"""Validate checkpointed API records and render their execution manifest."""
+import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
-from statistics import mean
 
-from review_experiences import CRITERIA, FLAGS, stats
+from review_experiences import stats
 from run_experiment import HERE, plan, read_jsonl
 
 
@@ -14,90 +13,88 @@ def pct(n, d):
     return f"{n}/{d} ({100*n/d:.1f}%)" if d else "—"
 
 
-def counts(row):
-    return f'{row["final_counts"].get("task", 0)}/{row["final_counts"].get("step", 0)}'
-
-
 def table(header, rows):
     body = [header, ["---"] * len(header), *rows]
-    return "\n".join("| " + " | ".join(map(str, r)) + " |" for r in body) + "\n"
+    return "\n".join("| " + " | ".join(map(str, r)) + " |" for r in body)
 
 
-def render(out):
+def render(out, required_domains):
     config = json.loads((out / "experiment_config.json").read_text())
     inputs = read_jsonl(out / "inputs.jsonl")
     raw = read_jsonl(out / "raw_responses.jsonl")
-    gen = read_jsonl(out / "generated_experiences.jsonl")
-    evaluation = read_jsonl(out / "evaluation.jsonl")
-    runs = plan(config, inputs)
-    intended = {r["run_id"] for r in runs}
-    assert {r["run_id"] for r in raw} == {r["run_id"] for r in gen}
-    assert len(raw) == len(gen) == len({r["run_id"] for r in raw})
-    assert all(r["completed"] for r in raw)
-    finished = {r["run_id"] for r in raw}
-    if not finished <= intended:
-        raise ValueError("Unexpected API runs")
-    for r in gen:
-        n = Counter(x["experience_type"] for x in r["final_experiences"])
-        assert all(n[k] <= config["output_cap"][k] for k in n)
+    generated = read_jsonl(out / "generated_experiences.jsonl")
+    intended = {r["run_id"]: r for r in plan(config, inputs)}
+    raw_by_id = {r["run_id"]: r for r in raw}
+    by_id = {r["run_id"]: r for r in generated}
+    assert raw_by_id.keys() == by_id.keys()
+    assert len(raw) == len(generated) == len(raw_by_id)
+    assert by_id.keys() <= intended.keys()
+    required = {k for k, r in intended.items() if r["domain"] in required_domains}
+    assert required <= by_id.keys(), f"Missing {len(required - by_id.keys())} required runs"
+    source_versions = defaultdict(set)
+    prompts = defaultdict(set)
+    for run_id, row in by_id.items():
+        response = raw_by_id[run_id]
+        assert response["completed"]
+        assert all(row[k] == value and response[k] == value for k, value in intended[run_id].items())
+        request = response["request"]
+        assert request["model"] == config["model"]
+        assert request[config["token_limit_param"]] == config["max_completion_tokens"]
+        assert len(request["messages"]) == 1 and request["messages"][0]["role"] == "user"
+        group = (row["domain"], row["arm"])
+        source_versions[group].add(json.dumps(response["source_sha256"], sort_keys=True))
+        prompts[(row["window"], row["arm"], tuple(row["indices"]))].add(request["messages"][0]["content"])
+        counts = Counter(x["experience_type"] for x in row["final_experiences"])
+        assert all(n <= config["output_cap"][k] for k, n in counts.items())
+        assert len(row.get("final_parsed_indices") or []) == len(row["final_experiences"])
+        if "response" in response:
+            envelopes = response["http_responses"]
+            assert len(envelopes) == 1 and 200 <= envelopes[0]["status"] < 300
+            actual = json.loads(envelopes[0]["body"])
+            choices = actual.get("choices") or []
+            if choices:
+                assert choices[0]["message"].get("content") == row["raw_model_content"]
+    assert all(len(values) == 1 for values in source_versions.values())
+    assert all(len(values) == 1 for values in prompts.values())
 
-    groups = list(stats(raw, gen, evaluation))
-    print(f"执行完成 {len(finished)} / {len(intended)} 个独立 API 重复。")
+    counts = Counter(r["domain"] for r in raw)
+    print("# Reflector B 批次离线实验 · 执行记录")
     print()
-    print("## 输出、解析与域后处理")
+    print(f"已保存 {len(raw)}/{len(intended)} 次独立 API 调用。"
+          f"ALFWorld {counts['alfworld']}/57 次，WebShop {counts['webshop']}/48 次。"
+          "下面只列执行与产物计数。")
     print()
-    print(table(("任务", "组别", "调用", "API 失败", "严格 JSON 失败", "候选解析失败", "域拒绝",
+    print("## 调用、解析与产出")
+    print()
+    groups = list(stats(raw, generated, []))
+    print(table(("任务", "组别", "调用", "API 失败", "严格 JSON 失败", "候选解析失败", "域后处理拒绝",
                  "预算拒绝", "最终 Task/Step", "输入 tokens 范围"),
                 [[x["domain"], x["comparison"], x["calls"], x["api_errors"],
-                  pct(x["literal_json_failures"], x["responses"]), pct(x["schema_failures"], x["responses"]),
+                  pct(x["literal_json_failures"], x["responses"]),
+                  pct(x["schema_failures"], x["responses"]),
                   pct(x["rejections"].get("domain_postprocessing", 0), x["postprocessing_denominator"]),
-                  x["rejections"].get("output_cap", 0), counts(x),
+                  x["rejections"].get("output_cap", 0),
+                  f'{x["final_counts"].get("task", 0)}/{x["final_counts"].get("step", 0)}',
                   "–".join(map(str, x["prompt_tokens_range"])) if x["prompt_tokens_range"] else "—"]
                  for x in groups]))
-
-    for key, label in (("all_recoverable_quality", "原始可辨识条目"),
-                       ("final_quality", "通过后处理与预算限制的条目")):
-        print(f"## {label}评分与问题比例")
-        print()
-        print(table(("任务", "组别", "条目", "证据忠实", "可执行", "泛化", "分类", "信息增益",
-                     "错误", "重复", "无依据", "事后泄露"),
-                    [[x["domain"], x["comparison"], q["n"],
-                      *(f'{q["means"][c]:.2f}' if q["n"] else "—" for c in CRITERIA),
-                      *(pct(q[f], q["n"]) for f in FLAGS)]
-                     for x in groups for q in [x[key]]]))
-
-    windows = defaultdict(list)
-    for row in gen:
-        finals = [x for x in evaluation
-                  if x["run_id"] == row["run_id"] and x["final_experience_id"]]
-        for group in row["comparisons"]:
-            windows[(row["window"], group)].extend(finals)
-    print("## A/B 分窗口的最终经验")
     print()
-    print("五项评分等权取均分。各组独立统计最终条目，空输出以 — 表示。")
+    print("WebShop 的 4 条组复用 3 个窗口的 B 组各 3 次响应。上表每种分组分别计数，独立调用总数对这些响应去重。")
     print()
-    print(table(("窗口", "A 条数", "B 条数", "A 均分", "B 均分", "B−A"),
-                [[x["window"], len(a), len(b),
-                  f"{mean(a):.2f}" if a else "—", f"{mean(b):.2f}" if b else "—",
-                  f"{mean(b)-mean(a):+.2f}" if a and b else "—"]
-                 for x in inputs
-                 for a, b in [[
-                     [mean(it["ratings"][c]["score"] for c in CRITERIA)
-                      for it in windows[x["window"], k]] for k in ("AB:A", "AB:B")]]]))
-    print("## 按输入预算分窗口的最终经验")
+    print("## 文件之间的关联")
     print()
-    print(table(("窗口", "2 条上限", "3 条上限", "4 条上限"),
-                [[x["window"], *[
-                    f"{len(group)} / {mean(mean(it['ratings'][c]['score'] for c in CRITERIA) for it in group):.2f}" if group else "0 / —"
-                    for group in [windows[x["window"], f"quantity:{cap}"] for cap in (2, 3, 4)]]]
-                 for x in inputs if x["quantity_source_indices"]]))
+    print("在 raw_responses.jsonl 与 generated_experiences.jsonl 用 run_id 对接同一次请求。"
+          "在 inputs.jsonl 用 window 找到完整历史输入和银行快照。"
+          "响应的 source_examples 从 1 开始，对应运行记录 indices 选出的轨迹顺序。")
+    print()
+    print("首个 ALFWorld 窗口的先期评分见 evaluation.jsonl，覆盖 6 次调用。后续按任务要求只保存原始及处理数据，经验质量审查留给 ChatGPT。")
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir", type=Path, default=HERE)
+    parser.add_argument("--require-domain", action="append", default=[])
     args = parser.parse_args()
-    render(args.dir)
+    render(args.dir, args.require_domain)
 
 
 if __name__ == "__main__":
