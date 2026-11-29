@@ -1,0 +1,32 @@
+{
+  "domain": "alfworld",
+  "status": "BLOCKED_ON_HISTORICAL_ARCHIVE_DATA",
+  "scanned_archives": {
+    "251_review_b2_audit_inputs": {
+      "reflector_submitted_files": 28,
+      "d2_plus_paired_examples": 253,
+      "with_phase_comparison_metadata": 0,
+      "both_terminal_fail_0_0_with_phase_win": 0,
+      "both_terminal_win_1_1_with_phase_win": 0,
+      "terminal_diff_only": 253
+    },
+    "248_all_alfworld_runs": {
+      "alfworld-phase-tree-1.5b-formal-150s-2x3090-248-20261127": {
+        "reflector_submitted": 6,
+        "phase_comparison_or_tie_forks": 0
+      },
+      "alfworld-phase-tree-v2-1.5b-formal-150s-4x3090-248-20261128": {
+        "reflector_submitted": 4,
+        "phase_comparison_or_tie_forks": 0
+      },
+      "alfworld-phase-tree-v2-1.5b-formal-clean-150s-4x3090-248-20261128": {
+        "reflector_submitted": 28,
+        "audit_samples_double_fail_ties_entries": 196,
+        "double_fail_ties_with_full_turns": 0,
+        "phase_comparison_or_tie_forks": 0
+      }
+    }
+  },
+  "reason": "All historical ALFWorld training archives were recorded under the pre-B2 terminal-only selector (rrate != lrate) and do not contain phase_comparison metadata or full trajectories for 0:0 terminal-both-failed forks where one branch won the current macro-phase. Per Section 9 requirements, no phase_comparison fields were fabricated and ordinary terminal-only ALFWorld archives were NOT substituted for phase-level API verification.",
+  "unblock_action_required": "Run a real ALFWorld rollout window under B3 select_reflector_forks (or replay live ALFWorld phase trees on 248) so genuine local_phase forks (including 0:0 terminal-both-fail phase wins) are archived, then execute the 8 ALFWorld A vs B3 API calls."
+}

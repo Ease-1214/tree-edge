@@ -1,0 +1,229 @@
+{
+  "window": "ws_step5_early_gap",
+  "step": 5,
+  "version": "B3",
+  "replicate": 1,
+  "elapsed_s": 16.49,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 118047,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"At the initial search page when the goal specifies a product and required attributes or options.\",\"recommended_action\":\"Search with the exact product category and distinctive required terms, keeping the query concise and preserving meaningful phrases such as color codes, material, and fit. Include the price limit when useful, then verify each requirement against results and the item page.\",\"avoid_action\":\"Do not replace task terms with loosely related synonyms or add verbose natural-language instructions that dilute the product category and key constraints.\",\"retrieval_text\":\"Initial WebShop search: formulate a concise query around the requested product category and distinctive required attributes/options; avoid vague substitutions and verbose query clutter.\",\"source_examples\":[1,2,3,4]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"search_results\",\"trigger\":\"On search results, when a listed candidate appears relevant and its displayed price is within the limit.\",\"recommended_action\":\"Open the strongest category-matching candidate, inspect its available options, and verify all requirements before buying; prefer a promising candidate on the current page over blindly paging through unrelated results.\",\"avoid_action\":\"Do not buy based only on a low price or click through many result pages without evaluating relevant candidates.\",\"retrieval_text\":\"WebShop search results: choose a relevant in-budget candidate and inspect its options before purchase instead of browsing pages indiscriminately.\",\"source_examples\":[3,4,6,7,8]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"On an item page with required option groups, or when the displayed product may mismatch the requested attributes or price cap.\",\"recommended_action\":\"Select each exact required option that is available, confirm the product and displayed price meet the goal, and click buy now only after all checks pass. If any requirement is absent or the price exceeds the cap, use click[< prev] or click[back to search] and inspect another candidate.\",\"avoid_action\":\"Do not buy with missing option selections, assume an option click succeeded when the page is unchanged, or settle for a product that lacks a required attribute or exceeds the price cap.\",\"retrieval_text\":\"WebShop item page: verify product, price, and every required option; select exact available options before buying, otherwise backtrack to search.\",\"source_examples\":[1,5,7,9,10,11,12,13,14,15]}]}",
+  "parsed_count": 3,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal specifies a product and required attributes or options.",
+      "recommended_action": "Search with the exact product category and distinctive required terms, keeping the query concise and preserving meaningful phrases such as color codes, material, and fit. Include the price limit when useful, then verify each requirement against results and the item page.",
+      "avoid_action": "Do not replace task terms with loosely related synonyms or add verbose natural-language instructions that dilute the product category and key constraints.",
+      "retrieval_text": "Initial WebShop search: formulate a concise query around the requested product category and distinctive required attributes/options; avoid vague substitutions and verbose query clutter.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results, when a listed candidate appears relevant and its displayed price is within the limit.",
+      "recommended_action": "Open the strongest category-matching candidate, inspect its available options, and verify all requirements before buying; prefer a promising candidate on the current page over blindly paging through unrelated results.",
+      "avoid_action": "Do not buy based only on a low price or click through many result pages without evaluating relevant candidates.",
+      "retrieval_text": "WebShop search results: choose a relevant in-budget candidate and inspect its options before purchase instead of browsing pages indiscriminately.",
+      "source_examples": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page with required option groups, or when the displayed product may mismatch the requested attributes or price cap.",
+      "recommended_action": "Select each exact required option that is available, confirm the product and displayed price meet the goal, and click buy now only after all checks pass. If any requirement is absent or the price exceeds the cap, use click[< prev] or click[back to search] and inspect another candidate.",
+      "avoid_action": "Do not buy with missing option selections, assume an option click succeeded when the page is unchanged, or settle for a product that lacks a required attribute or exceeds the price cap.",
+      "retrieval_text": "WebShop item page: verify product, price, and every required option; select exact available options before buying, otherwise backtrack to search.",
+      "source_examples": [
+        1,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 3,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal specifies a product and required attributes or options.",
+      "recommended_action": "Search with the exact product category and distinctive required terms, keeping the query concise and preserving meaningful phrases such as color codes, material, and fit. Include the price limit when useful, then verify each requirement against results and the item page.",
+      "avoid_action": "Do not replace task terms with loosely related synonyms or add verbose natural-language instructions that dilute the product category and key constraints.",
+      "retrieval_text": "Initial WebShop search: formulate a concise query around the requested product category and distinctive required attributes/options; avoid vague substitutions and verbose query clutter.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "source_traj_uids": [
+          "s2:q10:tree:leaf3",
+          "s2:q10:tree:leaf2",
+          "s3:q1:tree:leaf10",
+          "s3:q1:tree:leaf1",
+          "s5:q14:tree:leaf1",
+          "s5:q14:tree:leaf2",
+          "s2:q15:tree:leaf2",
+          "s2:q15:tree:leaf1"
+        ]
+      },
+      "title": "At the initial search page when the goal specifies a product and required attributes or options.",
+      "when_to_apply": "At the initial search page when the goal specifies a product and required attributes or options.",
+      "principle": "Search with the exact product category and distinctive required terms, keeping the query concise and preserving meaningful phrases such as color codes, material, and fit. Include the price limit when useful, then verify each requirement against results and the item page. Avoid Do not replace task terms with loosely related synonyms or add verbose natural-language instructions that dilute the product category and key constraints.",
+      "retrieval_obs": "Initial WebShop search: formulate a concise query around the requested product category and distinctive required attributes/options; avoid vague substitutions and verbose query clutter."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results, when a listed candidate appears relevant and its displayed price is within the limit.",
+      "recommended_action": "Open the strongest category-matching candidate, inspect its available options, and verify all requirements before buying; prefer a promising candidate on the current page over blindly paging through unrelated results.",
+      "avoid_action": "Do not buy based only on a low price or click through many result pages without evaluating relevant candidates.",
+      "retrieval_text": "WebShop search results: choose a relevant in-budget candidate and inspect its options before purchase instead of browsing pages indiscriminately.",
+      "source_examples": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "source_traj_uids": [
+          "s5:q14:tree:leaf1",
+          "s5:q14:tree:leaf2",
+          "s2:q15:tree:leaf2",
+          "s2:q15:tree:leaf1",
+          "s5:q14:tree:leaf4",
+          "s4:q14:tree:leaf4",
+          "s4:q14:tree:leaf3",
+          "s5:q13:tree:leaf3",
+          "s5:q13:tree:leaf2"
+        ]
+      },
+      "title": "On search results, when a listed candidate appears relevant and its displayed price is within the limit.",
+      "when_to_apply": "On search results, when a listed candidate appears relevant and its displayed price is within the limit.",
+      "principle": "Open the strongest category-matching candidate, inspect its available options, and verify all requirements before buying; prefer a promising candidate on the current page over blindly paging through unrelated results. Avoid Do not buy based only on a low price or click through many result pages without evaluating relevant candidates.",
+      "retrieval_obs": "WebShop search results: choose a relevant in-budget candidate and inspect its options before purchase instead of browsing pages indiscriminately."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page with required option groups, or when the displayed product may mismatch the requested attributes or price cap.",
+      "recommended_action": "Select each exact required option that is available, confirm the product and displayed price meet the goal, and click buy now only after all checks pass. If any requirement is absent or the price exceeds the cap, use click[< prev] or click[back to search] and inspect another candidate.",
+      "avoid_action": "Do not buy with missing option selections, assume an option click succeeded when the page is unchanged, or settle for a product that lacks a required attribute or exceeds the price cap.",
+      "retrieval_text": "WebShop item page: verify product, price, and every required option; select exact available options before buying, otherwise backtrack to search.",
+      "source_examples": [
+        1,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          1,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "source_traj_uids": [
+          "s2:q10:tree:leaf3",
+          "s2:q10:tree:leaf2",
+          "s4:q10:tree:leaf5",
+          "s4:q10:tree:leaf4",
+          "s4:q14:tree:leaf4",
+          "s4:q14:tree:leaf3",
+          "s5:q1:tree:leaf9",
+          "s5:q1:tree:leaf4",
+          "s4:q10:tree:leaf2",
+          "s4:q14:tree:leaf1",
+          "s5:q6:tree:leaf2",
+          "s5:q6:tree:leaf4",
+          "s2:q11:tree:leaf1",
+          "s5:q11:tree:leaf1",
+          "s3:q6:tree:leaf1"
+        ]
+      },
+      "title": "On an item page with required option groups, or when the displayed product may mismatch the requested attributes or pric",
+      "when_to_apply": "On an item page with required option groups, or when the displayed product may mismatch the requested attributes or price cap.",
+      "principle": "Select each exact required option that is available, confirm the product and displayed price meet the goal, and click buy now only after all checks pass. If any requirement is absent or the price exceeds the cap, use click[< prev] or click[back to search] and inspect another candidate. Avoid Do not buy with missing option selections, assume an option click succeeded when the page is unchanged, or settle for a product that lacks a required attribute or exceeds the price cap.",
+      "retrieval_obs": "WebShop item page: verify product, price, and every required option; select exact available options before buying, otherwise backtrack to search."
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+You are an expert RL experience reflector for the WebShop e-commerce shopping environment.
+Your job is to distill concise, generalizable, actionable shopping rules from same-state counterfactual phase forks (and occasional pure-failure traces) so a 1.5B-7B agent improves search query formulation, candidate product selection, attribute/option matching, price-cap checking, and backtracking when a product mismatches requirements.
+
+## WebShop Environment Mechanics
+- Natural page phases: `init` (initial search page) -> `search_results` (product list with ASINs & prices) -> `item_page` (product options: size/color/style + `buy now` / `< prev` / `back to search`).
+- Valid actions MUST be wrapped in `<think>...</think><action>...</action>` with either `search[<keywords>]` (only when search bar is available) or `click[<exact clickable text>]` (e.g., `click[b0...]`, `click[large]`, `click[buy now]`, `click[< prev]`, `click[back to search]`, `click[next >]`).
+- Strict binary reward (`1.0` or `0.0`): a purchase receives `1.0` ONLY when ALL constraints (product type, required attributes, EVERY required option group such as color/size/fit, AND price below the cap) are satisfied before clicking `buy now`. Settling for a partial match, missing any required option, exceeding the price cap, clicking unavailable options, or timing out all receive `0.0`.
+- Therefore, whenever an opened item lacks any required option/attribute or exceeds the price cap, the agent MUST backtrack via `click[< prev]` or `click[back to search]` instead of settling with `click[buy now]`.
+
+## Existing Experience Bank (Per-Scope Coverage)
+Task rules per valid scope: general=0, init=0
+Step rules per valid scope: general=1, search_results=2, item_page=2
+
+  - [step_000002] (step, search_results, u=0.000): When Search results are visible and one or more candidate products may match the goal -> Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding.
+  - [step_000003] (step, item_page, u=0.000): When When an item page is open and the goal has required attributes, option groups, or a price cap -> Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.
+  - [step_000005] (step, search_results, u=0.000): When Search results show zero products after a query -> Return to search with `click[back to search]` and reformulate the query using the core product type and key constraints; paginate only when results exist and the current page lacks a plausible candidate.
+  - [step_000006] (step, item_page, u=-0.047): When On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged -> Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.
+  - [step_000007] (step, general, u=0.000): When When formulating a search query from a goal with many descriptive terms and exact variant requirements -> Use a compact `search[...]` query centered on the product type and distinctive exact identifiers, such as a coded color or requested size; include only a few useful constraints and omit repetitive or low-value wording.
+
+## Trajectories & Counterfactual Phase Contrasts
+### Example 1 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me slim fit, machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, and size: xx-large, and price lower than 50.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.50): <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action>
+Better branch: LEFT (delta=-0.50)
+Winning trajectory:
+  Step 1: <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.
+  Step 2: <action>click[b099wx3cv5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 3: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 4: <action>click[floral yellow]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B099WX3CV5 [SEP] options [SEP] {"color": "floral yellow", "size": "xx-large"} [SEP] a
+Failed trajectory:
+  Step 1: <action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09LVGYL1Z' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] '$4.93' [SEP] 'B09JC3K6R6' [S
+  Step 2: <action>click[b09lvgyl1z]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP
+  Step 3: <action>click[5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP
+  Step 4: <action>click[5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09LVGYL1Z [SEP] options [SEP] {"color": "5"} [SEP] attrs [SEP] None [SEP] category [
+
+### Example 2 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me machine washable living room sets for living room with color: sliver, and price lower than 40.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.75): <action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action>
+Better branch: LEFT (delta=-0.75)
+Winning trajectory:
+  Step 1: <action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09BYX42DW' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, N
+  Step 2: <action>click[b09byx42dw]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and 
+  Step 3: <action>click[sliver]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and 
+  Step 4: <action>click[sliver]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and 
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09BYX42DW [SEP] options [SEP] {"color": "sliver"} [SEP] attrs [SEP] None [SEP] categ
+Failed trajectory:
+  Step 1: <action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01FT2KXJG' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] '$219.
+  Step 2: <action>click[b01ft2kxjg]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SE
+  Step 3: <action>click[b01ft2kxjg]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SE
+  Step 4: <action>click[b01ft2kxjg]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SE
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B01FT2KXJG [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 3 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me non slip men's outdoor shoes with rubber sole, comfortable fit, unique design with size: 11.5, and price lower than 140.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.75): <action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action>
+Better branch: LEFT (delta=-0.25)
+Winning trajectory:
+  Step 1: <action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Spo
+  Step 2: <action>click[b09hh6p68w]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 3: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 4: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 5: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 6: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 7: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 8: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 9: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09HH6P68W [SEP] options [SEP] {"size": "11.5"} [SEP] attrs [SEP] None [SEP] category
+Failed trajectory:
+  Step 1: <action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Spo
+  Step 2: <action>click[b09hh6p68w]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 3: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 4: <action>click[b09hh6p68w]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  ... [skipped 3 intermediate steps] ...
+  Step 8: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 9: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 10: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 11: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 12: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 13: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 14: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+  Step 15: <action>click[11.5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn 
+
+### Example 4 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.75): <action>search[b-bk3, small, medium, classic fit]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action>
+Better branch: LEFT (delta=-0.75)
+Winning trajectory:
+  Step 1: <action>search[b-bk3, small, medium, classic fit]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [S
+  Step 2: <action>click[b09t756kq5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 3: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 4: <action>click[b-bk3]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  ... [skipped 1 intermediate steps] ...
+  Step 6: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 7: <action>click[b-buy now]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 8: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 9: <action>click[b-buy now]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 10: <action>click[loose fit]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 11: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 12: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 13: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"color": "b-bk3", "size": "medium"} [SEP] attrs [SEP]
+Failed trajectory:
+  Step 1: <action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [
+  Step 2: <action>click[b09nnmv9ln]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 3: <action>click[b-gray]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 4: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  ... [skipped 3 intermediate steps] ...
+  Step 8: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 9: <action>click[b-buy now]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 11: <action>click[b-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 12: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 13: <action>click[b-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 14: <action>click[b-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+  Step 15: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP]
+
+### Example 5 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me hand wash men's sleep & lounge with long sleeve, elastic waistband for daily wear with color: multi 3, and size: small, and price lower than 80.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'm
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>click[multi 3]</action>
+First diverging action -> RIGHT (with added exp, win_rate=0.00): <action>click[b09nd8p2qr]</action>
+Better branch: LEFT (delta=-1.00)
+Injected experience(s) on RIGHT:
+  [step_000006] trigger=On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged | rec=Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.
+Winning trajectory:
+  Step 1: <action>search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' 
+  Step 2: <action>click[b09nd8p2qr]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 3: <action>click[small]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 4: <action>click[multi 3]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {"color": "multi 3", "size": "small"} [SEP] attrs [SEP
+Failed trajectory:
+  Step 1: <action>search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' 
+  Step 2: <action>click[b09nd8p2qr]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 3: <action>click[small]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 4: <action>click[b09nd8p2qr]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {"size": "small"} [SEP] attrs [SEP] None [SEP] categor
+
+### Example 6 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>click[b-bk3]</action>
+First diverging action -> RIGHT (with added exp, win_rate=0.00): <action>click[buy now]</action>
+Better branch: LEFT (delta=-1.00)
+Injected experience(s) on RIGHT:
+  [step_000003] trigger=When an item page is open and the goal has required attributes, option groups, or a price cap | rec=Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.
+Winning trajectory:
+  Step 1: <action>search[b-bk3, small, medium, classic fit]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [S
+  Step 2: <action>click[b09t756kq5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 3: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 4: <action>click[b-bk3]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  ... [skipped 1 intermediate steps] ...
+  Step 6: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 7: <action>click[b-buy now]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 8: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 9: <action>click[b-buy now]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 10: <action>click[loose fit]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 11: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 12: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 13: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"color": "b-bk3", "size": "medium"} [SEP] attrs [SEP]
+Failed trajectory:
+  Step 1: <action>search[b-bk3, small, medium, classic fit]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [S
+  Step 2: <action>click[b09t756kq5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 3: <action>click[medium]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 
+  Step 4: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"size": "medium"} [SEP] attrs [SEP] None [SEP] catego
+
+### Example 7 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me women's pumps with closed toe, rubber sole with color: leopard, and size: 6, and price lower than 80.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SE
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>click[buy now]</action>
+First diverging action -> RIGHT (with added exp, win_rate=0.00): <action>click[leopard]</action>
+Better branch: LEFT (delta=-1.00)
+Injected experience(s) on RIGHT:
+  [step_000003] trigger=When an item page is open and the goal has required attributes, option groups, or a price cap | rec=Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.
+Winning trajectory:
+  Step 1: <action>search[leopard women's pumps size 6 with closed toe price less than 80.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 
+  Step 2: <action>click[b092vdy5mf]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 3: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 4: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 5: <action>click[6]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 6: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B092VDY5MF [SEP] options [SEP] {"color": "leopard", "size": "6"} [SEP] attrs [SEP] No
+Failed trajectory:
+  Step 1: <action>search[leopard women's pumps size 6 with closed toe price less than 80.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 
+  Step 2: <action>click[b092vdy5mf]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 3: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 4: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  ... [skipped 3 intermediate steps] ...
+  Step 8: <action>click[6]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 9: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 10: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 11: <action>click[6]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 12: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 13: <action>click[leopard]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 14: <action>click[6]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+  Step 15: <action>click[6]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [S
+
+### Example 8 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me loose fit women's tops, tees & blouses with short sleeve, long sleeve with color: b5-black, and size: large, and price lower than 50.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] '
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>click[b5-black]</action>
+First diverging action -> RIGHT (with added exp, win_rate=0.00): <action>click[buy now]</action>
+Better branch: LEFT (delta=-1.00)
+Injected experience(s) on RIGHT:
+  [step_000003] trigger=When an item page is open and the goal has required attributes, option groups, or a price cap | rec=Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.
+Winning trajectory:
+  Step 1: <action>search[b5-black, loose fit, large, price: 50+]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP]
+  Step 2: <action>click[b097rk2b2q]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 3: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 4: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 5: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 6: <action>click[large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 7: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 8: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {"color": "b5-black", "size": "large"} [SEP] attrs [SE
+Failed trajectory:
+  Step 1: <action>search[b5-black, loose fit, large, price: 50+]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP]
+  Step 2: <action>click[b097rk2b2q]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 3: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 4: <action>click[b5-black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SE
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {"color": "b5-black"} [SEP] attrs [SEP] None [SEP] cat
+
+
+## Instructions
+0. Scope Routing Semantics (CRITICAL): `task_type` is a HARD retrieval scope.
+   - Task: applicability is recognizable from the original shopping goal alone; use task_type "general" or "init". Task advice remains visible throughout the episode, but may address a specific initial-search strategy. State when the advice applies rather than forcing an end-to-end workflow.
+   - Step: applicability requires current page information; use task_type "search_results" or "item_page". Give a conditional strategy for the applicable page phase. Initial search advice recognizable from the goal alone is Task. A rule applicable on different pages must specify its actual applicable page; never use general to bypass page routing.
+   - Classify by the actual applicability condition, not the depth of the supporting fork. Root and internal examples may support either type.
+1. Extract at most 3 high-value, non-redundant rules total (at most 1 `task` rule(s) + at most 2 `step` rule(s)). Return an empty list (or emit 0 `task` / 0 `step` rules) if existing bank rules already cover the pattern; NEVER add minor wording rewrites or near-duplicate variants of an existing rule.
+2. Strict Generalization Rules (CRITICAL):
+   - NEVER include specific product ASINs (e.g., `b078gwrc1j`) or memorize one single user's exact shopping item/brand. Write reusable procedural rules (`<product>`, `<required size>`, `<price limit>`).
+   - Use ONLY real WebShop action syntax (`search[...]`, `click[...]`, `buy now`, `< prev`, `back to search`, `next >`). Do not use search-QA tags or unsupported environment action syntax. Product names such as microwave and fridge are valid shopping concepts.
+3. `action`: Use `"add"` for a genuinely new rule, or `"replace"` (with `"replaces_id"`) ONLY to sharpen an existing mature negative-utility (`u < 0`) rule of the same `experience_type`.
+4. `task_type` MUST be one of: ['general', 'init', 'search_results', 'item_page'].
+
+Return ONLY a valid JSON object with key `"experiences"` containing a list of rule objects:
+```json
+{
+  "experiences": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task" | "step",
+      "task_type": "general" | "init" | "search_results" | "item_page",
+      "trigger": "concise condition when to apply",
+      "recommended_action": "concise actionable rule without ASINs",
+      "avoid_action": "concise anti-pattern to avoid",
+      "retrieval_text": "clean embedding anchor matching goal or page state",
+      "source_examples": [1]
+    }
+  ]
+}
+```

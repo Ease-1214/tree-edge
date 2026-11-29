@@ -1,0 +1,209 @@
+--- a/agent_system/tree/reflector_selection_v3.py
++++ b/agent_system/tree/reflector_selection_v3.py
+@@ -629,6 +629,10 @@
+                 "left_phase_completed": any(completed(leaves[k]) for k in audit["left_leaf_ids"] if k in leaves),
+                 "right_phase_completed": any(completed(leaves[k]) for k in audit["right_leaf_ids"] if k in leaves),
+             }
++        comparison["winner_side"] = c["winner_side"]
++        comparison["left_terminal_subtree_value"] = float(c["lrate"])
++        comparison["right_terminal_subtree_value"] = float(c["rrate"])
++        comparison["terminal_delta"] = float(c["rrate"] - c["lrate"])
+         comparison["better_leaf_terminal_reward"] = float(c["success"].reward)
+         comparison["worse_leaf_terminal_reward"] = float(c["failure"].reward)
+         task_ids = list((common_state.task_memory or {}).get("experience_ids", []) or [])
+--- a/agent_system/tree/edge_fork_adapter.py
++++ b/agent_system/tree/edge_fork_adapter.py
+@@ -23,7 +23,46 @@
+             left_successes = int(left_successes)
+         if right_successes is not None:
+             right_successes = int(right_successes)
+-        delta = right_rate - left_rate
++        terminal_delta = right_rate - left_rate
++        raw_pc = fork.get("phase_comparison")
++        phase_comparison = dict(raw_pc) if isinstance(raw_pc, dict) and raw_pc else {}
++        criterion = str(phase_comparison.get("criterion") or "").strip()
++
++        raw_winner = fork.get("winner_side")
++        if raw_winner is not None and str(raw_winner).strip():
++            winner_side = str(raw_winner).strip().lower()
++        else:
++            winner_side = "right" if terminal_delta > 0 else ("left" if terminal_delta < 0 else "none")
++
++        has_added_exp = bool(fork.get("added_experiences") or fork.get("right_experience_ids"))
++        raw_source = str(fork.get("contrast_source") or "").strip()
++        if raw_source == "zero_success_failure":
++            contrast_source = "zero_success_failure"
++        elif raw_source == "noexp_fork" or not has_added_exp:
++            contrast_source = "noexp_fork"
++        elif criterion == "local_phase":
++            contrast_source = (
++                "positive_rescue"
++                if winner_side == "right"
++                else ("interference" if winner_side == "left" else (raw_source or "neutral"))
++            )
++        else:
++            contrast_source = raw_source or ("positive_rescue" if terminal_delta > 0 else "interference")
++
++        if contrast_source in ("noexp_fork", "zero_success_failure") or not has_added_exp:
++            effect = "none"
++            terminal_effect = "none"
++        else:
++            terminal_effect = (
++                "helped" if terminal_delta > 0 else ("harmed" if terminal_delta < 0 else "neutral")
++            )
++            if criterion == "local_phase":
++                effect = (
++                    "helped" if winner_side == "right" else ("harmed" if winner_side == "left" else "neutral")
++                )
++            else:
++                effect = terminal_effect
++
+         item_dict = {
+             "task": fork.get("task", ""),
+             "task_type": fork.get("data_source") or fork.get("task_type") or "unknown",
+@@ -36,32 +75,21 @@
+             "left_experience_ids": fork.get("left_experience_ids") or [],
+             "right_experience_ids": fork.get("right_experience_ids") or [],
+             "common_task_experience": fork.get("common_task_experience") or [],
+-            "phase_comparison": fork.get("phase_comparison") or {},
++            "phase_comparison": phase_comparison,
++            "comparison_criterion": criterion or None,
+             "admissible_actions": fork.get("admissible_actions"),
+             "phase_scope": fork.get("phase_scope") or "",
+             "added_experiences": fork.get("added_experiences") or fork.get("right_experience_ids") or [],
+             "left_subtree_rate": left_rate,
+             "right_subtree_rate": right_rate,
+-            "delta": delta,
+-            "winner_side": (
+-                fork.get("winner_side")
+-                if fork.get("winner_side") is not None
+-                else ("right" if delta > 0 else "left")
+-            ),
+-            "contrast_source": (
+-                "zero_success_failure"
+-                if fork.get("contrast_source") == "zero_success_failure"
+-                else (
+-                    "noexp_fork"
+-                    if (fork.get("contrast_source") == "noexp_fork" or not (fork.get("added_experiences") or fork.get("right_experience_ids")))
+-                    else (fork.get("contrast_source") or ("positive_rescue" if delta > 0 else "interference"))
+-                )
+-            ),
+-            "effect": (
+-                "none"
+-                if (fork.get("contrast_source") in ("noexp_fork", "zero_success_failure") or not (fork.get("added_experiences") or fork.get("right_experience_ids")))
+-                else ("helped" if delta > 0 else "harmed" if delta < 0 else "neutral")
+-            ),
++            # Preserve `delta` as terminal subtree value difference for downstream compatibility;
++            # expose explicit `terminal_delta`, `comparison_criterion`, `effect`, and `terminal_effect`.
++            "delta": terminal_delta,
++            "terminal_delta": terminal_delta,
++            "winner_side": winner_side,
++            "contrast_source": contrast_source,
++            "effect": effect,
++            "terminal_effect": terminal_effect,
+             "source_leaf_ids": fork.get("source_leaf_ids") or [],
+             "success_turns": fork.get("success_turns") or [],
+             "failed_turns": fork.get("failed_turns") or [],
+--- a/agent_system/memory/phase_reflector_evidence.py
++++ b/agent_system/memory/phase_reflector_evidence.py
+@@ -73,15 +73,28 @@
+     winner = str(traj.get("winner_side") or "").lower()
+     lrate = float(traj.get("left_subtree_rate") or 0.0)
+     rrate = float(traj.get("right_subtree_rate") or 0.0)
+-    comparison = traj.get("phase_comparison") or {}
++    terminal_delta = rrate - lrate
++    comparison = traj.get("phase_comparison") if isinstance(traj.get("phase_comparison"), dict) else {}
+     fallback_criterion = "not_recorded" if domain == "alfworld" and depth >= 2 else "terminal_subtree_value"
++    criterion = str(comparison.get("criterion") or fallback_criterion)
++    added_resolved = _experiences(traj.get("added_experiences"), lookup)
++    has_added = bool(added_resolved or traj.get("right_experience_ids"))
++    if not has_added or source == "noexp_fork":
++        effect_label = "none (no experience added at this fork)"
++    else:
++        raw_effect = str(traj.get("effect") or "").strip().lower()
++        if criterion == "local_phase":
++            effect_label = "helped" if winner == "right" else ("harmed" if winner == "left" else (raw_effect or "neutral"))
++        else:
++            effect_label = raw_effect or ("helped" if terminal_delta > 0 else ("harmed" if terminal_delta < 0 else "neutral"))
++
+     raw_better = traj.get("success_turns") or []
+     raw_worse = traj.get("failed_turns") or []
+     common = [t for t in (raw_better or raw_worse) if t.get("depth") is not None and int(t["depth"]) < depth]
+     better = [t for t in raw_better if t.get("depth") is None or int(t["depth"]) >= depth]
+     worse = [t for t in raw_worse if t.get("depth") is None or int(t["depth"]) >= depth]
+     lines += ["Common earlier task experience: " + _json(_experiences(traj.get("common_task_experience"), lookup)),
+-              "Experiences added to RIGHT at this fork: " + _json(_experiences(traj.get("added_experiences"), lookup))]
++              "Experiences added to RIGHT at this fork: " + _json(added_resolved)]
+     if common:
+         lines += ["History before fork:"] + render_turns(common)
+     phase_scope = traj.get("phase_scope")
+@@ -97,13 +110,41 @@
+     lines += ["Observation at fork: " + obs_ref(anchor)]
+     if traj.get("admissible_actions") is not None:
+         lines.append("Admissible actions at fork: " + _json(traj["admissible_actions"]))
+-    lines += [f"LEFT terminal subtree value={lrate:.4f}; RIGHT terminal subtree value={rrate:.4f}",
+-              "Evidence criterion: " + _json(comparison or {"criterion":fallback_criterion}),
+-              f"Better branch under the stated criterion: {winner.upper()}",
+-              "LEFT first differing action: " + str(traj.get("left_action") or ""),
+-              "RIGHT first differing action: " + str(traj.get("right_action") or "")]
++
++    if criterion == "local_phase":
++        lines += [
++            "Evidence criterion: " + _json(comparison),
++            (
++                f"Current phase outcome (PRIMARY): "
++                f"LEFT completed={comparison.get('left_phase_completed')} ({comparison.get('left_phase_steps')} steps); "
++                f"RIGHT completed={comparison.get('right_phase_completed')} ({comparison.get('right_phase_steps')} steps)"
++            ),
++            f"Better branch under the stated criterion: {winner.upper()}",
++            f"Added experience effect (under local_phase): {effect_label}",
++            f"Terminal subtree values (supplementary context only; does NOT override local_phase): LEFT terminal subtree value={lrate:.4f}; RIGHT terminal subtree value={rrate:.4f}; terminal_delta={terminal_delta:+.4f}",
++        ]
++    elif criterion == "not_recorded":
++        lines += [
++            "Evidence criterion: " + _json({"criterion": "not_recorded"}),
++            "Missing local phase metadata: do NOT fabricate local phase win/loss from terminal reward.",
++            f"LEFT terminal subtree value={lrate:.4f}; RIGHT terminal subtree value={rrate:.4f}; terminal_delta={terminal_delta:+.4f}",
++            f"Better branch under the stated criterion: {winner.upper()}",
++            f"Added experience effect: {effect_label}",
++        ]
++    else:
++        lines += [
++            "Evidence criterion: " + _json(comparison or {"criterion": criterion}),
++            f"LEFT terminal subtree value={lrate:.4f}; RIGHT terminal subtree value={rrate:.4f}; terminal_delta={terminal_delta:+.4f}",
++            f"Better branch under the stated criterion: {winner.upper()}",
++            f"Added experience effect: {effect_label}",
++        ]
++
++    lines += [
++        "LEFT first differing action: " + str(traj.get("left_action") or ""),
++        "RIGHT first differing action: " + str(traj.get("right_action") or ""),
++    ]
+     for name, turns in (("Better trajectory (from fork onward)", better), ("Worse trajectory (from fork onward)", worse)):
+-        if comparison.get("criterion") == "local_phase":
++        if criterion == "local_phase":
+             phase = [t for t in turns if int(t.get("depth") or depth) == depth]
+             later = [t for t in turns if int(t.get("depth") or depth) > depth]
+             lines += [name + " — current phase:"] + render_turns(phase)
+--- a/agent_system/memory/alfworld_reflector_v3.py
++++ b/agent_system/memory/alfworld_reflector_v3.py
+@@ -136,7 +136,7 @@
+     return f"""You are maintaining an experience bank for an embodied household agent in ALFWorld.
+ The agent reasons inside <think>...</think> and executes admissible household commands inside <action>...</action> (`go to`, `open`, `close`, `take ... from ...`, `move ... to ...`, `heat ... with microwave`, `clean ... with sinkbasin`, `cool ... with fridge`, `use ...`, `examine ...`).
+ 
+-Extract concise, reusable, actionable experiences from the contrasted trajectories. Task experiences guide the entire episode; Step experiences guide the current semantic phase and may address one or several decisions within it. Use the recorded comparison criterion and distinguish common guidance from newly added guidance. For all-failed traces, propose only concrete corrections supported by the visible failure. Cite the supporting examples.
++Extract concise, reusable, actionable experiences from the contrasted trajectories. Task experiences guide the entire episode; Step experiences guide the current semantic phase and may address one or several decisions within it. Use the recorded comparison criterion and distinguish common guidance from newly added guidance. For local_phase comparisons, judge the strategy from the actual current-phase actions and observations (do not mechanically equate fewer steps with a better strategy), and treat terminal outcomes as supplementary context only. For all-failed traces, propose only concrete corrections supported by the visible failure. Cite the supporting examples.
+ 
+ Guidelines:
+ 1. Generalize without platitudes:
+--- a/tests/tree/test_review_b.py
++++ b/tests/tree/test_review_b.py
+@@ -78,7 +78,7 @@
+ 
+ def test_real_archive_replay():
+     from agent_system.memory.experience_updater import ExperienceUpdater
+-    oldroot=ROOT.parent/ROOT.name.replace("review-b2-","review-a-")
++    oldroot=ROOT.parent/ROOT.name.replace("review-b3-","review-a-")
+     # Load original formatter as sibling package so relative imports are resolved.
+     import importlib.util as iu
+     spec=iu.spec_from_file_location("agent_system.memory.review_a_original",oldroot/"agent_system"/"memory"/(DOMAIN+"_reflector_v3.py"))

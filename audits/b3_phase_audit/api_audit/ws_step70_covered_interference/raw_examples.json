@@ -1,0 +1,2075 @@
+[
+  {
+    "task": "Find me slim fit, machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, and size: xx-large, and price lower than 50.00 dollars",
+    "task_type": "init",
+    "fork_id": "s66:q8:f1:d1",
+    "fork_depth": 1,
+    "anchor_obs": "'Search'",
+    "search_history": [],
+    "left_action": "<action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action>",
+    "right_action": "<action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [],
+    "common_task_experience": {},
+    "added_experiences": [],
+    "left_subtree_rate": 0.5,
+    "right_subtree_rate": 0.0,
+    "delta": -0.5,
+    "winner_side": "left",
+    "contrast_source": "noexp_fork",
+    "effect": "none",
+    "source_leaf_ids": [
+      "s66:q8:tree:leaf3",
+      "s66:q8:tree:leaf1"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s66:q8:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.99 to $24.89' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09PBPZ24Z' [SEP] 'myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers' [SEP] '$22.99 to $25.99' [SEP] 'B09R9YCM6R' [SEP] 'XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops' [SEP] '$8.98 to $11.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' [SEP] '$10.71 to $18.34' [SEP] 'B09Q37JQZ6' [SEP] 'Women's Sexy Swimsuit One Piece High Neck Halter Bikini Floral Stiching See Through Monokini Tummy Control Beachwear' [SEP] '$10.99 to $18.99'"
+      },
+      {
+        "node_id": "s66:q8:d2:L:n3",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b099wx3cv5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' [SEP] 'yellow' [SEP] 'tie dye pink' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] 'Price: $13.99 to $24.89' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n7",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[xx-large]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' [SEP] 'yellow' [SEP] 'tie dye pink' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] 'Price: $13.99 to $24.89' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n15",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[floral yellow]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' [SEP] 'yellow' [SEP] 'tie dye pink' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] 'Price: $13.99 to $24.89' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n23",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B099WX3CV5 [SEP] options [SEP] {\"color\": \"floral yellow\", \"size\": \"xx-large\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s66:q8:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09LVGYL1Z' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] '$4.93' [SEP] 'B09JC3K6R6' [SEP] '5 Pairs Skin Color No Show Socks Women Lace Low Cut Liner Socks Non Slip Flat Boat Crew Socks (2.39/pair)' [SEP] '$11.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B072FCNCGP' [SEP] 'Urban CoCo Women's Floral Print Sleeveless Tank Top Maxi Dress' [SEP] '$19.86' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09PV9J15D' [SEP] 'PATOPO Valentine Lingerie for Women for Sex Naughty Cami Crop Tops And Shorts Set 2 Pieces Sleepwear Set Heart Print Pajamas' [SEP] '$12.06' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' [SEP] '$10.71 to $18.34' [SEP] 'B09QQJJ3KM' [SEP] 'One Lucky Teacher St Patrick Day Shamrock Tee Teachers Custom Personalized Unisex T-Shirts Long Sleeve Hoodie Sweatshirt Gifts' [SEP] '$100.0' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'"
+      },
+      {
+        "node_id": "s66:q8:d2:L:n5",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09lvgyl1z]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n11",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n19",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q8:d3:L:n27",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09LVGYL1Z [SEP] options [SEP] {\"color\": \"5\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.011111111111111112 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action>",
+        "score": 0.5,
+        "recursive_value": 0.5,
+        "successes": 2,
+        "success_leaves": 2,
+        "total": 4,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 4,
+        "experience_ids": []
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me machine washable living room sets for living room with color: sliver, and price lower than 40.00 dollars",
+    "task_type": "init",
+    "fork_id": "s70:q11:f1:d1",
+    "fork_depth": 1,
+    "anchor_obs": "'Search'",
+    "search_history": [],
+    "left_action": "<action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action>",
+    "right_action": "<action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [],
+    "common_task_experience": {},
+    "added_experiences": [],
+    "left_subtree_rate": 0.75,
+    "right_subtree_rate": 0.0,
+    "delta": -0.75,
+    "winner_side": "left",
+    "contrast_source": "noexp_fork",
+    "effect": "none",
+    "source_leaf_ids": [
+      "s70:q11:tree:leaf5",
+      "s70:q11:tree:leaf4"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s70:q11:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09BYX42DW' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] '$28.99' [SEP] 'B07XTK3P89' [SEP] 'Lunarable Oriental Storage Toy Bag Chair, Eastern Bohem Detail Ottoman Tile Work Inspired Flowers, Stuffed Animal Organizer Washable Bag, Small Size, Turquoise Marigold' [SEP] '$39.99' [SEP] 'B08TGV7SP2' [SEP] 'XWZH Mirrors for Wall Mirrors for Living Room Nordic Style Decorative Mirror Creative Bedroom Washroom Bathroom Wall Hanging Round Mirror' [SEP] '$513.08' [SEP] 'B09KG58GWJ' [SEP] 'Digital Alarm Clocks with Bluetooth Speaker for Children, Rechargeable Kids Bedroom Smart Clock with LED Display Screens, SUupports FM/Wireless Music Function (White)' [SEP] '$15.79' [SEP] 'B09LHM4WQS' [SEP] 'Lift Top Coffee Tables for Living Room Coffee Table with Storage, Lift Cable Coffee Table, Dining Table with Hidden Storage Compartment Chestnut' [SEP] '$82.99' [SEP] 'B09CQ45ZRB' [SEP] 'Merry Christmas Kitchen Mat 2 PCS Cushioned Anti Fatigue Kitchen Runner Rugs Truck with Xmas Tree Red and Black Buffalo Plaid Comfort Standing Desk Mat for Office Floor Mat 19.7\"x31.5\"+19.7\"x47.2\"' [SEP] '$15.9' [SEP] 'B09C1YWG8W' [SEP] 'Soft Plush Electric Heated Blanket Throw with Foot Pocket | Navy Blue 50 x 62 | 3 Heat Settings with 2 Hour Auto Shut Off, UL Certified | Machine Washable' [SEP] '$69.99' [SEP] 'B098824K9T' [SEP] 'Spa Savvy Shower Cap and Twist Hair Turban Duo, Enhance Your Shower Experience with this Complete Set, Fully Lined Shower Cap, Microfiber Turban (Green)' [SEP] '$11.99' [SEP] 'B07WC14R63' [SEP] 'Large Simple Wall Mirror/White Bathroom Makeup Mirror Storable/Round Wood Frame Decorative Mirror, for Bedroom, Living Room, Store, Vanity Mirror' [SEP] '$361.26' [SEP] 'B09GVJBPRR' [SEP] 'Gold Placemats Set of 8 for Dining Table, Pressed Vinyl 15 inch Round Place Mats Non-Slip Washable Dining Table Mates,8 Placemats and 8 Coaster for Wedding Party Holiday' [SEP] '$21.99'"
+      },
+      {
+        "node_id": "s70:q11:d2:L:n3",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09byx42dw]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] 'Price: $28.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:R:n8",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[sliver]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] 'Price: $28.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:R:n16",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[sliver]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] 'Price: $28.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:R:n21",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09BYX42DW [SEP] options [SEP] {\"color\": \"sliver\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s70:q11:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01FT2KXJG' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] '$219.0' [SEP] 'B09LHM4WQS' [SEP] 'Lift Top Coffee Tables for Living Room Coffee Table with Storage, Lift Cable Coffee Table, Dining Table with Hidden Storage Compartment Chestnut' [SEP] '$82.99' [SEP] 'B07234S5G1' [SEP] 'Gatco Beveled Easy Mount Mirror, 24\" H x 19.5\" W, Silver' [SEP] '$74.85' [SEP] 'B09CQ45ZRB' [SEP] 'Merry Christmas Kitchen Mat 2 PCS Cushioned Anti Fatigue Kitchen Runner Rugs Truck with Xmas Tree Red and Black Buffalo Plaid Comfort Standing Desk Mat for Office Floor Mat 19.7\"x31.5\"+19.7\"x47.2\"' [SEP] '$15.9' [SEP] 'B0854JTZMT' [SEP] 'BAYCHEER Tiffany Style Stained Glass Bowl Shade Pendant Light Chandelier Decorative Hanging Lamp Pendant Lighting Adjustable Ceiling Fixture with Pull Chain 3 Lights for Living Room Dining Room' [SEP] '$169.99' [SEP] 'B07XTK3P89' [SEP] 'Lunarable Oriental Storage Toy Bag Chair, Eastern Bohem Detail Ottoman Tile Work Inspired Flowers, Stuffed Animal Organizer Washable Bag, Small Size, Turquoise Marigold' [SEP] '$39.99' [SEP] 'B09F6SCW47' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Television Cabinet, Modern Storage Cabinet for Living Room, Bedroom, 12Inx11.8Inx35.4In, White' [SEP] '$90.79' [SEP] 'B09KG58GWJ' [SEP] 'Digital Alarm Clocks with Bluetooth Speaker for Children, Rechargeable Kids Bedroom Smart Clock with LED Display Screens, SUupports FM/Wireless Music Function (White)' [SEP] '$15.79' [SEP] 'B07N33BPQ6' [SEP] 'Acme Furniture Sofa, Velvet & Antique Silver' [SEP] '$100.0' [SEP] 'B09GBF12CY' [SEP] 'Corner Floor Lamp, Smart RBG Floor Lamp with App Control, Timer, Magiacous Music Sync Modern Floor Lamp, Full Spectrum Color Changing Standing Lamp, for Living Room, Bedroom, Game, Party，Reading' [SEP] '$69.99'"
+      },
+      {
+        "node_id": "s70:q11:d2:L:n5",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b01ft2kxjg]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:L:n11",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b01ft2kxjg]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:L:n18",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b01ft2kxjg]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q11:d3:L:n23",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B01FT2KXJG [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.125 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action>",
+        "score": 0.75,
+        "recursive_value": 0.75,
+        "successes": 3,
+        "success_leaves": 3,
+        "total": 4,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 4,
+        "experience_ids": []
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me non slip men's outdoor shoes with rubber sole, comfortable fit, unique design with size: 11.5, and price lower than 140.00 dollars",
+    "task_type": "init",
+    "fork_id": "s67:q14:f1:d1",
+    "fork_depth": 1,
+    "anchor_obs": "'Search'",
+    "search_history": [],
+    "left_action": "<action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action>",
+    "right_action": "<action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [],
+    "common_task_experience": {},
+    "added_experiences": [],
+    "left_subtree_rate": 1.0,
+    "right_subtree_rate": 0.75,
+    "delta": -0.25,
+    "winner_side": "left",
+    "contrast_source": "noexp_fork",
+    "effect": "none",
+    "source_leaf_ids": [
+      "s67:q14:tree:leaf8",
+      "s67:q14:tree:leaf5"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s67:q14:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] '$100.0' [SEP] 'B07HP6LVRS' [SEP] 'MCICI Mens Loafers Moccasin Driving Shoes Premium Genuine Leather Casual Slip On Flats Fashion Slipper Breathable Big Size' [SEP] '$15.99 to $32.99' [SEP] 'B09S6VN97V' [SEP] 'Skechers Women's, Relaxed Fit: Arch Fit - Commute Clog Taupe 11 M' [SEP] '$74.95' [SEP] 'B07RPMCNKD' [SEP] 'ULTRAIDEAS Women's Comfy Lightweight Slippers Non-Slip House Shoes for Indoor & Outdoor' [SEP] '$19.99 to $21.99' [SEP] 'B09F2MFG1Q' [SEP] 'Womens Mens house slippers Memory Foam Garden Plush Lining Slip On Rubber sole Indoor Outdoor House Casual Shoes （Black adult-10.5-11)' [SEP] '$100.0' [SEP] 'B008QYOGZ2' [SEP] 'OluKai MEA Ola - Men's Supportive Sandal Charcoal/Dkjava - 14' [SEP] '$100.0' [SEP] 'B001J6NXFS' [SEP] 'TOMS Womens Classic Canvas Slip-On,White,5.5 M US' [SEP] '$76.24' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B09QRV4YLR' [SEP] 'SWEETSHOPZ Irish Dance Shape Background Active Running Walking Sneakers Shoes for Women Men Unisex Kids Adults Fashion Sports Black' [SEP] '$100.0' [SEP] 'B082MT9162' [SEP] 'GLOBALWIN Men's Casual Slip On Penny Loafers Lightweight Driving Shoes' [SEP] '$29.99 to $49.99'"
+      },
+      {
+        "node_id": "s67:q14:d2:R:n4",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09hh6p68w]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n9",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n17",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n25",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n33",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n40",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n46",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:L:n50",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09HH6P68W [SEP] options [SEP] {\"size\": \"11.5\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s67:q14:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] '$100.0' [SEP] 'B07HP6LVRS' [SEP] 'MCICI Mens Loafers Moccasin Driving Shoes Premium Genuine Leather Casual Slip On Flats Fashion Slipper Breathable Big Size' [SEP] '$15.99 to $32.99' [SEP] 'B09S6VN97V' [SEP] 'Skechers Women's, Relaxed Fit: Arch Fit - Commute Clog Taupe 11 M' [SEP] '$74.95' [SEP] 'B07RPMCNKD' [SEP] 'ULTRAIDEAS Women's Comfy Lightweight Slippers Non-Slip House Shoes for Indoor & Outdoor' [SEP] '$19.99 to $21.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B09F2MFG1Q' [SEP] 'Womens Mens house slippers Memory Foam Garden Plush Lining Slip On Rubber sole Indoor Outdoor House Casual Shoes （Black adult-10.5-11)' [SEP] '$100.0' [SEP] 'B008QYOGZ2' [SEP] 'OluKai MEA Ola - Men's Supportive Sandal Charcoal/Dkjava - 14' [SEP] '$100.0' [SEP] 'B001J6NXFS' [SEP] 'TOMS Womens Classic Canvas Slip-On,White,5.5 M US' [SEP] '$76.24' [SEP] 'B082MT9162' [SEP] 'GLOBALWIN Men's Casual Slip On Penny Loafers Lightweight Driving Shoes' [SEP] '$29.99 to $49.99' [SEP] 'B094RBNS2K' [SEP] 'Mens Running Tennis Blade Shoes Lightweight Casual Walking Sneakers Mesh Breathable Sport Sneakers Sheet Shoes' [SEP] '$27.0'"
+      },
+      {
+        "node_id": "s67:q14:d2:R:n6",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09hh6p68w]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n14",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n22",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09hh6p68w]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n30",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n37",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n43",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n49",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n53",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n55",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n57",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n59",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n61",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n62",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q14:d3:R:n63",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[11.5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action>",
+        "score": 1.0,
+        "recursive_value": 1.0,
+        "successes": 4,
+        "success_leaves": 4,
+        "total": 4,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action>",
+        "score": 0.75,
+        "recursive_value": 0.75,
+        "successes": 3,
+        "success_leaves": 3,
+        "total": 4,
+        "experience_ids": []
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars",
+    "task_type": "init",
+    "fork_id": "s67:q6:f1:d1",
+    "fork_depth": 1,
+    "anchor_obs": "'Search'",
+    "search_history": [],
+    "left_action": "<action>search[b-bk3, small, medium, classic fit]</action>",
+    "right_action": "<action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [],
+    "common_task_experience": {},
+    "added_experiences": [],
+    "left_subtree_rate": 0.75,
+    "right_subtree_rate": 0.0,
+    "delta": -0.75,
+    "winner_side": "left",
+    "contrast_source": "noexp_fork",
+    "effect": "none",
+    "source_leaf_ids": [
+      "s67:q6:tree:leaf6",
+      "s67:q6:tree:leaf5"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s67:q6:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b-bk3, small, medium, classic fit]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'"
+      },
+      {
+        "node_id": "s67:q6:d2:R:n4",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09t756kq5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n9",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n17",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-bk3]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n24",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n29",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n34",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n38",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n42",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n46",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[loose fit]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n50",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n54",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n58",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {\"color\": \"b-bk3\", \"size\": \"medium\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s67:q6:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B09S3BN15C' [SEP] 'Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops' [SEP] '$3.78 to $11.38' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09R9YCM6R' [SEP] 'XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops' [SEP] '$8.98 to $11.99' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B09HGFV91W' [SEP] 'ZHDD Tops for Mens, Men's Knight Punk Vintage Style Long Sleeve Asymmetric Hem Cowl Neck Teen Boys Gothic Pullover' [SEP] '$4.98 to $7.99' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QGK5XHZ' [SEP] 'WENKOMG1 Men's Long Sleeve Undershirt with Mask Turtleneck Hooded T-Shirt Solid Color Workout Tops Zipper Side Slit Shirts Slim Fit Sweatshirt Spring/Summer Tee Shirts(Gray,)' [SEP] '$8.39'"
+      },
+      {
+        "node_id": "s67:q6:d2:L:n5",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09nnmv9ln]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n11",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-gray]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n19",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n25",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n30",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n35",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n39",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n43",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n47",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n51",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n55",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n59",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n62",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n65",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>search[b-bk3, small, medium, classic fit]</action>",
+        "score": 0.75,
+        "recursive_value": 0.75,
+        "successes": 3,
+        "success_leaves": 3,
+        "total": 4,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 4,
+        "experience_ids": []
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me hand wash men's sleep & lounge with long sleeve, elastic waistband for daily wear with color: multi 3, and size: small, and price lower than 80.00 dollars",
+    "task_type": "item_page",
+    "fork_id": "s69:q3:f4:d3",
+    "fork_depth": 3,
+    "anchor_obs": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'",
+    "search_history": [
+      [
+        "'Search'",
+        "search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]"
+      ],
+      [
+        "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QW2HQRK' [SEP] 'CandyMan Lace Pajama and Lounge Pants for Men' [SEP] '$31.0 to $69.0' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09DD2C1XD' [SEP] 'Beaupretty 8pcs Kids Nightcaps Hair Bonnets Sleeping Caps Hair Protection Wide Rim Hat Bath Shower Accessories for Home' [SEP] '$19.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09Q8RD8YN' [SEP] 'Bungo Stray Anime Dogs Anime Character, Long Sleeve, Sweatshirt, Hoodie, T shirt' [SEP] '$19.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'",
+        "click[b09nd8p2qr]"
+      ]
+    ],
+    "left_action": "<action>click[multi 3]</action>",
+    "right_action": "<action>click[b09nd8p2qr]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [
+      "step_000006"
+    ],
+    "common_task_experience": {},
+    "added_experiences": [
+      {
+        "experience_id": "step_000006",
+        "trigger": "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged",
+        "recommended_action": "Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.",
+        "avoid_action": "Do not repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."
+      }
+    ],
+    "left_subtree_rate": 1.0,
+    "right_subtree_rate": 0.0,
+    "delta": -1.0,
+    "winner_side": "left",
+    "contrast_source": "interference",
+    "effect": "harmed",
+    "source_leaf_ids": [
+      "s69:q3:tree:leaf2",
+      "s69:q3:tree:leaf1"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s69:q3:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QW2HQRK' [SEP] 'CandyMan Lace Pajama and Lounge Pants for Men' [SEP] '$31.0 to $69.0' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09DD2C1XD' [SEP] 'Beaupretty 8pcs Kids Nightcaps Hair Bonnets Sleeping Caps Hair Protection Wide Rim Hat Bath Shower Accessories for Home' [SEP] '$19.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09Q8RD8YN' [SEP] 'Bungo Stray Anime Dogs Anime Character, Long Sleeve, Sweatshirt, Hoodie, T shirt' [SEP] '$19.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'"
+      },
+      {
+        "node_id": "s69:q3:d2:L:n3",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09nd8p2qr]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:L:n7",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[small]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:L:n15",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[multi 3]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:L:n23",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {\"color\": \"multi 3\", \"size\": \"small\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s69:q3:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QW2HQRK' [SEP] 'CandyMan Lace Pajama and Lounge Pants for Men' [SEP] '$31.0 to $69.0' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09DD2C1XD' [SEP] 'Beaupretty 8pcs Kids Nightcaps Hair Bonnets Sleeping Caps Hair Protection Wide Rim Hat Bath Shower Accessories for Home' [SEP] '$19.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09Q8RD8YN' [SEP] 'Bungo Stray Anime Dogs Anime Character, Long Sleeve, Sweatshirt, Hoodie, T shirt' [SEP] '$19.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'"
+      },
+      {
+        "node_id": "s69:q3:d2:L:n3",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09nd8p2qr]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:R:n8",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged: Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal. Avoid repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000006"
+        ],
+        "experience_ids": [
+          "step_000006"
+        ],
+        "action": "<action>click[small]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:R:n16",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged: Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal. Avoid repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000006"
+        ],
+        "experience_ids": [
+          "step_000006"
+        ],
+        "action": "<action>click[b09nd8p2qr]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s69:q3:d3:R:n24",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged: Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal. Avoid repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000006"
+        ],
+        "experience_ids": [
+          "step_000006"
+        ],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {\"size\": \"small\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8571428571428571 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>click[multi 3]</action>",
+        "score": 1.0,
+        "recursive_value": 1.0,
+        "successes": 1,
+        "success_leaves": 1,
+        "total": 1,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>click[b09nd8p2qr]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 1,
+        "experience_ids": [
+          "step_000006"
+        ]
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars",
+    "task_type": "item_page",
+    "fork_id": "s67:q6:f5:d3",
+    "fork_depth": 3,
+    "anchor_obs": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'",
+    "search_history": [
+      [
+        "'Search'",
+        "search[b-bk3, small, medium, classic fit]"
+      ],
+      [
+        "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'",
+        "click[b09t756kq5]"
+      ]
+    ],
+    "left_action": "<action>click[b-bk3]</action>",
+    "right_action": "<action>click[buy now]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [
+      "step_000003"
+    ],
+    "common_task_experience": {},
+    "added_experiences": [
+      {
+        "experience_id": "step_000003",
+        "trigger": "When an item page is open and the goal has required attributes, option groups, or a price cap",
+        "recommended_action": "Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.",
+        "avoid_action": "Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+      }
+    ],
+    "left_subtree_rate": 1.0,
+    "right_subtree_rate": 0.0,
+    "delta": -1.0,
+    "winner_side": "left",
+    "contrast_source": "interference",
+    "effect": "harmed",
+    "source_leaf_ids": [
+      "s67:q6:tree:leaf2",
+      "s67:q6:tree:leaf5"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s67:q6:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b-bk3, small, medium, classic fit]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'"
+      },
+      {
+        "node_id": "s67:q6:d2:R:n4",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09t756kq5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n9",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n17",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-bk3]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n24",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n29",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n34",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n38",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n42",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b-buy now]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n46",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[loose fit]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n50",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n54",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:L:n58",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {\"color\": \"b-bk3\", \"size\": \"medium\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s67:q6:d1:L:n1",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b-bk3, small, medium, classic fit]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'"
+      },
+      {
+        "node_id": "s67:q6:d2:R:n4",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b09t756kq5]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:R:n10",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[medium]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s67:q6:d3:R:n18",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {\"size\": \"medium\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.9 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>click[b-bk3]</action>",
+        "score": 1.0,
+        "recursive_value": 1.0,
+        "successes": 1,
+        "success_leaves": 1,
+        "total": 1,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>click[buy now]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 1,
+        "experience_ids": [
+          "step_000003"
+        ]
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me women's pumps with closed toe, rubber sole with color: leopard, and size: 6, and price lower than 80.00 dollars",
+    "task_type": "item_page",
+    "fork_id": "s66:q14:f7:d3",
+    "fork_depth": 3,
+    "anchor_obs": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'",
+    "search_history": [
+      [
+        "'Search'",
+        "search[leopard women's pumps size 6 with closed toe price less than 80.00]"
+      ],
+      [
+        "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B06Y52T6KC' [SEP] 'Ellie Shoes Women's 414-Wonder Boot' [SEP] '$59.99 to $107.99' [SEP] 'B09P5V8ZSK' [SEP] 'Women's High Heel Sandals Sexy Patent Leather Peep Toe Breathable Ankle Boots Minimalistic Thick High Heels Rear Zipper Sandals Casual Ladies Pump' [SEP] '$32.99 to $40.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B07JZ5HVN6' [SEP] 'Women's Ladies Sneakers,Limsea Fashion Classic Boots Ankle Short Leather Shoes' [SEP] '$6.63 to $8.37' [SEP] 'B09N9T673Q' [SEP] 'Women's Heeled Sandals Sexy Minimalistic Cut out Rear Zipper Wedge Roman Sandals Casual Solid Stiletto Pump for Night Party Comfy Lightweight Summer Shoes' [SEP] '$100.0' [SEP] 'B09QKJHF4Q' [SEP] 'LIUEONG Lady Metal Buckle Platform Shoes Booties Comfortable High Top Boots Casual Shoes Comfort Women's Closed Toe Ankle Strap' [SEP] '$37.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B07XCY8DND' [SEP] 'Kitsch Satin Sleep Set, Softer Than Silk Pillowcase and Eyemask Set - Includes 1 Satin Pillowcase, 1 Satin Eye Mask, and 1 Satin Volume Scrunchie, Pillow case for Hair (Leopard)' [SEP] '$36.0'",
+        "click[b092vdy5mf]"
+      ]
+    ],
+    "left_action": "<action>click[buy now]</action>",
+    "right_action": "<action>click[leopard]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [
+      "step_000003"
+    ],
+    "common_task_experience": {},
+    "added_experiences": [
+      {
+        "experience_id": "step_000003",
+        "trigger": "When an item page is open and the goal has required attributes, option groups, or a price cap",
+        "recommended_action": "Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.",
+        "avoid_action": "Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+      }
+    ],
+    "left_subtree_rate": 1.0,
+    "right_subtree_rate": 0.0,
+    "delta": -1.0,
+    "winner_side": "left",
+    "contrast_source": "interference",
+    "effect": "harmed",
+    "source_leaf_ids": [
+      "s66:q14:tree:leaf8",
+      "s66:q14:tree:leaf3"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s66:q14:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[leopard women's pumps size 6 with closed toe price less than 80.00]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B06Y52T6KC' [SEP] 'Ellie Shoes Women's 414-Wonder Boot' [SEP] '$59.99 to $107.99' [SEP] 'B09P5V8ZSK' [SEP] 'Women's High Heel Sandals Sexy Patent Leather Peep Toe Breathable Ankle Boots Minimalistic Thick High Heels Rear Zipper Sandals Casual Ladies Pump' [SEP] '$32.99 to $40.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B07JZ5HVN6' [SEP] 'Women's Ladies Sneakers,Limsea Fashion Classic Boots Ankle Short Leather Shoes' [SEP] '$6.63 to $8.37' [SEP] 'B09N9T673Q' [SEP] 'Women's Heeled Sandals Sexy Minimalistic Cut out Rear Zipper Wedge Roman Sandals Casual Solid Stiletto Pump for Night Party Comfy Lightweight Summer Shoes' [SEP] '$100.0' [SEP] 'B09QKJHF4Q' [SEP] 'LIUEONG Lady Metal Buckle Platform Shoes Booties Comfortable High Top Boots Casual Shoes Comfort Women's Closed Toe Ankle Strap' [SEP] '$37.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B07XCY8DND' [SEP] 'Kitsch Satin Sleep Set, Softer Than Silk Pillowcase and Eyemask Set - Includes 1 Satin Pillowcase, 1 Satin Eye Mask, and 1 Satin Volume Scrunchie, Pillow case for Hair (Leopard)' [SEP] '$36.0'"
+      },
+      {
+        "node_id": "s66:q14:d2:R:n6",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [
+          "Search results are visible and one or more candidate products may match the goal: Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding. Avoid paging through results without checking candidates, opening products whose titles clearly mismatch, or treating a low price alone as a sufficient match."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000002"
+        ],
+        "experience_ids": [
+          "step_000002"
+        ],
+        "action": "<action>click[b092vdy5mf]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:L:n13",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:L:n21",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:L:n29",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:L:n36",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B092VDY5MF [SEP] options [SEP] {\"color\": \"leopard\", \"size\": \"6\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s66:q14:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[leopard women's pumps size 6 with closed toe price less than 80.00]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B06Y52T6KC' [SEP] 'Ellie Shoes Women's 414-Wonder Boot' [SEP] '$59.99 to $107.99' [SEP] 'B09P5V8ZSK' [SEP] 'Women's High Heel Sandals Sexy Patent Leather Peep Toe Breathable Ankle Boots Minimalistic Thick High Heels Rear Zipper Sandals Casual Ladies Pump' [SEP] '$32.99 to $40.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B07JZ5HVN6' [SEP] 'Women's Ladies Sneakers,Limsea Fashion Classic Boots Ankle Short Leather Shoes' [SEP] '$6.63 to $8.37' [SEP] 'B09N9T673Q' [SEP] 'Women's Heeled Sandals Sexy Minimalistic Cut out Rear Zipper Wedge Roman Sandals Casual Solid Stiletto Pump for Night Party Comfy Lightweight Summer Shoes' [SEP] '$100.0' [SEP] 'B09QKJHF4Q' [SEP] 'LIUEONG Lady Metal Buckle Platform Shoes Booties Comfortable High Top Boots Casual Shoes Comfort Women's Closed Toe Ankle Strap' [SEP] '$37.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B07XCY8DND' [SEP] 'Kitsch Satin Sleep Set, Softer Than Silk Pillowcase and Eyemask Set - Includes 1 Satin Pillowcase, 1 Satin Eye Mask, and 1 Satin Volume Scrunchie, Pillow case for Hair (Leopard)' [SEP] '$36.0'"
+      },
+      {
+        "node_id": "s66:q14:d2:R:n6",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [
+          "Search results are visible and one or more candidate products may match the goal: Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding. Avoid paging through results without checking candidates, opening products whose titles clearly mismatch, or treating a low price alone as a sufficient match."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000002"
+        ],
+        "experience_ids": [
+          "step_000002"
+        ],
+        "action": "<action>click[b092vdy5mf]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n14",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n22",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n30",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n37",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n42",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n46",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n47",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n48",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n49",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n50",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n51",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[leopard]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n52",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s66:q14:d3:R:n53",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[6]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>click[buy now]</action>",
+        "score": 1.0,
+        "recursive_value": 1.0,
+        "successes": 1,
+        "success_leaves": 1,
+        "total": 1,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>click[leopard]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 1,
+        "experience_ids": [
+          "step_000003"
+        ]
+      }
+    },
+    "reflector_version": "v3"
+  },
+  {
+    "task": "Find me loose fit women's tops, tees & blouses with short sleeve, long sleeve with color: b5-black, and size: large, and price lower than 50.00 dollars",
+    "task_type": "item_page",
+    "fork_id": "s70:q1:f6:d3",
+    "fork_depth": 3,
+    "anchor_obs": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'",
+    "search_history": [
+      [
+        "'Search'",
+        "search[b5-black, loose fit, large, price: 50+]"
+      ],
+      [
+        "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] '$10.99 to $11.99' [SEP] 'B07T3VMGDG' [SEP] 'Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee' [SEP] '$23.99' [SEP] 'B09P7H5YK7' [SEP] 'It's In My DNA Palestinian Shirt Arabic Gifts Palestine Flag Tank Top' [SEP] '$19.99' [SEP] 'B09P39QN2W' [SEP] 'I Tackled 100 Day Of School Football Boy 100th Day School T-Shirt' [SEP] '$16.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B08226NDZW' [SEP] 'Disney Winnie The Pooh Tigger Upside Down Portrait Tank Top' [SEP] '$25.99' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$47.41 to $59.07' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 1982 T Shirts It Was Me Tank Top' [SEP] '$19.99' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19'",
+        "click[b097rk2b2q]"
+      ]
+    ],
+    "left_action": "<action>click[b5-black]</action>",
+    "right_action": "<action>click[buy now]</action>",
+    "left_experience_ids": [],
+    "right_experience_ids": [
+      "step_000003"
+    ],
+    "common_task_experience": {},
+    "added_experiences": [
+      {
+        "experience_id": "step_000003",
+        "trigger": "When an item page is open and the goal has required attributes, option groups, or a price cap",
+        "recommended_action": "Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.",
+        "avoid_action": "Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+      }
+    ],
+    "left_subtree_rate": 1.0,
+    "right_subtree_rate": 0.0,
+    "delta": -1.0,
+    "winner_side": "left",
+    "contrast_source": "interference",
+    "effect": "harmed",
+    "source_leaf_ids": [
+      "s70:q1:tree:leaf3",
+      "s70:q1:tree:leaf5"
+    ],
+    "success_turns": [
+      {
+        "node_id": "s70:q1:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b5-black, loose fit, large, price: 50+]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] '$10.99 to $11.99' [SEP] 'B07T3VMGDG' [SEP] 'Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee' [SEP] '$23.99' [SEP] 'B09P7H5YK7' [SEP] 'It's In My DNA Palestinian Shirt Arabic Gifts Palestine Flag Tank Top' [SEP] '$19.99' [SEP] 'B09P39QN2W' [SEP] 'I Tackled 100 Day Of School Football Boy 100th Day School T-Shirt' [SEP] '$16.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B08226NDZW' [SEP] 'Disney Winnie The Pooh Tigger Upside Down Portrait Tank Top' [SEP] '$25.99' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$47.41 to $59.07' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 1982 T Shirts It Was Me Tank Top' [SEP] '$19.99' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19'"
+      },
+      {
+        "node_id": "s70:q1:d2:L:n5",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b097rk2b2q]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n11",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n19",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n27",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n33",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[large]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n37",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:L:n41",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {\"color\": \"b5-black\", \"size\": \"large\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "failed_turns": [
+      {
+        "node_id": "s70:q1:d1:R:n2",
+        "depth": 1,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>search[b5-black, loose fit, large, price: 50+]</action>",
+        "observation": "'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] '$10.99 to $11.99' [SEP] 'B07T3VMGDG' [SEP] 'Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee' [SEP] '$23.99' [SEP] 'B09P7H5YK7' [SEP] 'It's In My DNA Palestinian Shirt Arabic Gifts Palestine Flag Tank Top' [SEP] '$19.99' [SEP] 'B09P39QN2W' [SEP] 'I Tackled 100 Day Of School Football Boy 100th Day School T-Shirt' [SEP] '$16.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2\" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B08226NDZW' [SEP] 'Disney Winnie The Pooh Tigger Upside Down Portrait Tank Top' [SEP] '$25.99' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$47.41 to $59.07' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 1982 T Shirts It Was Me Tank Top' [SEP] '$19.99' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19'"
+      },
+      {
+        "node_id": "s70:q1:d2:L:n5",
+        "depth": 2,
+        "task_experiences": [],
+        "step_experiences": [],
+        "task_experience_ids": [],
+        "step_experience_ids": [],
+        "experience_ids": [],
+        "action": "<action>click[b097rk2b2q]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:R:n12",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:R:n20",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[b5-black]</action>",
+        "observation": "'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'"
+      },
+      {
+        "node_id": "s70:q1:d3:R:n28",
+        "depth": 3,
+        "task_experiences": [],
+        "step_experiences": [
+          "When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."
+        ],
+        "task_experience_ids": [],
+        "step_experience_ids": [
+          "step_000003"
+        ],
+        "experience_ids": [
+          "step_000003"
+        ],
+        "action": "<action>click[buy now]</action>",
+        "observation": "Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {\"color\": \"b5-black\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8333333333333334 [SEP] Reward Details [SEP] None"
+      }
+    ],
+    "paired_rollout": {
+      "without_experience": {
+        "action": "<action>click[b5-black]</action>",
+        "score": 1.0,
+        "recursive_value": 1.0,
+        "successes": 1,
+        "success_leaves": 1,
+        "total": 1,
+        "experience_ids": []
+      },
+      "with_experience": {
+        "action": "<action>click[buy now]</action>",
+        "score": 0.0,
+        "recursive_value": 0.0,
+        "successes": 0,
+        "success_leaves": 0,
+        "total": 1,
+        "experience_ids": [
+          "step_000003"
+        ]
+      }
+    },
+    "reflector_version": "v3"
+  }
+]

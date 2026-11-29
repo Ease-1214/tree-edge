@@ -1,0 +1,68 @@
+{
+  "window": "ws_step70_covered_interference",
+  "step": 70,
+  "version": "B3",
+  "replicate": 2,
+  "elapsed_s": 30.63,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 61826,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"When the shopping goal contains coded, unusual, or potentially misspelled catalog values such as a color identifier.\",\"recommended_action\":\"Preserve distinctive option values exactly as written in a compact `search[...]` query, especially coded colors and requested sizes; do not normalize or replace them with a more common spelling.\",\"avoid_action\":\"Do not silently correct catalog-specific tokens or dilute them with a long query containing every descriptive phrase.\",\"retrieval_text\":\"Initial search for a product goal containing exact coded or unusual option identifiers.\",\"source_examples\":[2,4]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "When the shopping goal contains coded, unusual, or potentially misspelled catalog values such as a color identifier.",
+      "recommended_action": "Preserve distinctive option values exactly as written in a compact `search[...]` query, especially coded colors and requested sizes; do not normalize or replace them with a more common spelling.",
+      "avoid_action": "Do not silently correct catalog-specific tokens or dilute them with a long query containing every descriptive phrase.",
+      "retrieval_text": "Initial search for a product goal containing exact coded or unusual option identifiers.",
+      "source_examples": [
+        2,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "When the shopping goal contains coded, unusual, or potentially misspelled catalog values such as a color identifier.",
+      "recommended_action": "Preserve distinctive option values exactly as written in a compact `search[...]` query, especially coded colors and requested sizes; do not normalize or replace them with a more common spelling.",
+      "avoid_action": "Do not silently correct catalog-specific tokens or dilute them with a long query containing every descriptive phrase.",
+      "retrieval_text": "Initial search for a product goal containing exact coded or unusual option identifiers.",
+      "source_examples": [
+        2,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          2,
+          4
+        ],
+        "source_traj_uids": [
+          "s70:q11:tree:leaf5",
+          "s70:q11:tree:leaf4",
+          "s67:q6:tree:leaf6",
+          "s67:q6:tree:leaf5"
+        ]
+      },
+      "title": "When the shopping goal contains coded, unusual, or potentially misspelled catalog values such as a color identifier.",
+      "when_to_apply": "When the shopping goal contains coded, unusual, or potentially misspelled catalog values such as a color identifier.",
+      "principle": "Preserve distinctive option values exactly as written in a compact `search[...]` query, especially coded colors and requested sizes; do not normalize or replace them with a more common spelling. Avoid Do not silently correct catalog-specific tokens or dilute them with a long query containing every descriptive phrase.",
+      "retrieval_obs": "Initial search for a product goal containing exact coded or unusual option identifiers."
+    }
+  ]
+}

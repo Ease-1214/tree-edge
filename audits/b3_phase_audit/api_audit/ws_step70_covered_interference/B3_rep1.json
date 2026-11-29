@@ -1,0 +1,68 @@
+{
+  "window": "ws_step70_covered_interference",
+  "step": 70,
+  "version": "B3",
+  "replicate": 1,
+  "elapsed_s": 32.17,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 61826,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"When formulating the initial search query and the goal contains coded, unusual, or potentially misspelled variant tokens.\",\"recommended_action\":\"Use a compact `search[...]` query containing the core product type plus the goal's literal distinctive variant tokens and key constraints, including exact coded colors or sizes; preserve unusual tokens rather than silently normalizing them.\",\"avoid_action\":\"Do not replace a goal's exact variant token with a more common spelling or overload the query with every descriptive phrase.\",\"retrieval_text\":\"Initial search for a product with distinctive coded or unusual color/size tokens and many descriptive constraints.\",\"source_examples\":[2,4]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "When formulating the initial search query and the goal contains coded, unusual, or potentially misspelled variant tokens.",
+      "recommended_action": "Use a compact `search[...]` query containing the core product type plus the goal's literal distinctive variant tokens and key constraints, including exact coded colors or sizes; preserve unusual tokens rather than silently normalizing them.",
+      "avoid_action": "Do not replace a goal's exact variant token with a more common spelling or overload the query with every descriptive phrase.",
+      "retrieval_text": "Initial search for a product with distinctive coded or unusual color/size tokens and many descriptive constraints.",
+      "source_examples": [
+        2,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "When formulating the initial search query and the goal contains coded, unusual, or potentially misspelled variant tokens.",
+      "recommended_action": "Use a compact `search[...]` query containing the core product type plus the goal's literal distinctive variant tokens and key constraints, including exact coded colors or sizes; preserve unusual tokens rather than silently normalizing them.",
+      "avoid_action": "Do not replace a goal's exact variant token with a more common spelling or overload the query with every descriptive phrase.",
+      "retrieval_text": "Initial search for a product with distinctive coded or unusual color/size tokens and many descriptive constraints.",
+      "source_examples": [
+        2,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          2,
+          4
+        ],
+        "source_traj_uids": [
+          "s70:q11:tree:leaf5",
+          "s70:q11:tree:leaf4",
+          "s67:q6:tree:leaf6",
+          "s67:q6:tree:leaf5"
+        ]
+      },
+      "title": "When formulating the initial search query and the goal contains coded, unusual, or potentially misspelled variant tokens",
+      "when_to_apply": "When formulating the initial search query and the goal contains coded, unusual, or potentially misspelled variant tokens.",
+      "principle": "Use a compact `search[...]` query containing the core product type plus the goal's literal distinctive variant tokens and key constraints, including exact coded colors or sizes; preserve unusual tokens rather than silently normalizing them. Avoid Do not replace a goal's exact variant token with a more common spelling or overload the query with every descriptive phrase.",
+      "retrieval_obs": "Initial search for a product with distinctive coded or unusual color/size tokens and many descriptive constraints."
+    }
+  ]
+}

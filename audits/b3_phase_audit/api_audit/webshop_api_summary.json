@@ -1,0 +1,172 @@
+[
+  {
+    "window": "ws_step5_early_gap",
+    "version": "A",
+    "rep": 1,
+    "elapsed_s": 13.33,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 3,
+    "postprocessed": 3,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ],
+      [
+        "step",
+        "search_results",
+        "add"
+      ],
+      [
+        "step",
+        "item_page",
+        "add"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step5_early_gap",
+    "version": "A",
+    "rep": 2,
+    "elapsed_s": 13.0,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 3,
+    "postprocessed": 3,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ],
+      [
+        "step",
+        "search_results",
+        "add"
+      ],
+      [
+        "step",
+        "item_page",
+        "add"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step5_early_gap",
+    "version": "B3",
+    "rep": 1,
+    "elapsed_s": 16.49,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 3,
+    "postprocessed": 3,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ],
+      [
+        "step",
+        "search_results",
+        "add"
+      ],
+      [
+        "step",
+        "item_page",
+        "add"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step5_early_gap",
+    "version": "B3",
+    "rep": 2,
+    "elapsed_s": 15.58,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 3,
+    "postprocessed": 3,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ],
+      [
+        "step",
+        "search_results",
+        "add"
+      ],
+      [
+        "step",
+        "item_page",
+        "add"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step70_covered_interference",
+    "version": "A",
+    "rep": 1,
+    "elapsed_s": 10.28,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 1,
+    "postprocessed": 1,
+    "types": [
+      [
+        "step",
+        "item_page",
+        "replace"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step70_covered_interference",
+    "version": "A",
+    "rep": 2,
+    "elapsed_s": 8.35,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 0,
+    "postprocessed": 0,
+    "types": []
+  },
+  {
+    "window": "ws_step70_covered_interference",
+    "version": "B3",
+    "rep": 1,
+    "elapsed_s": 32.17,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 1,
+    "postprocessed": 1,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ]
+    ]
+  },
+  {
+    "window": "ws_step70_covered_interference",
+    "version": "B3",
+    "rep": 2,
+    "elapsed_s": 30.63,
+    "finish_reason": "stop",
+    "error": null,
+    "parsed": 1,
+    "postprocessed": 1,
+    "types": [
+      [
+        "task",
+        "init",
+        "add"
+      ]
+    ]
+  }
+]

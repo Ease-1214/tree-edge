@@ -1,0 +1,15 @@
+{
+  "window": "ws_step70_covered_interference",
+  "step": 70,
+  "version": "A",
+  "replicate": 2,
+  "elapsed_s": 8.35,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 48083,
+  "raw_response": "{\"experiences\": []}",
+  "parsed_count": 0,
+  "parsed": [],
+  "postprocessed_count": 0,
+  "postprocessed": []
+}

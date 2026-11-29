@@ -1,0 +1,49 @@
+
+================ PYTEST review-b3-alfworld-20261130 ================
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /home/zehao/.conda/envs/tree-edge/bin/python
+cachedir: .pytest_cache
+rootdir: /home/zehao/echo-collab/T079/review-b3-alfworld-20261130
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hydra-core-1.3.8, platformdirs-4.14.5
+collecting ... collected 13 items
+
+tests/tree/test_review_b3.py::test_case1_l_fail_r_pass_both_terminal_fail PASSED [  7%]
+tests/tree/test_review_b3.py::test_case2_l_pass_r_fail_both_terminal_succeed PASSED [ 15%]
+tests/tree/test_review_b3.py::test_case3_r_wins_phase_but_lower_terminal_reward PASSED [ 23%]
+tests/tree/test_review_b3.py::test_case4_both_phase_pass_r_two_steps_fewer PASSED [ 30%]
+tests/tree/test_review_b3.py::test_case5_both_phase_pass_r_one_step_fewer_excluded PASSED [ 38%]
+tests/tree/test_review_b3.py::test_case6_both_phase_fail_excluded_from_regular_contrasts PASSED [ 46%]
+tests/tree/test_review_b3.py::test_case7_noexp_fork_not_attributed_to_experience PASSED [ 53%]
+tests/tree/test_review_b3.py::test_case8_missing_phase_comparison_not_fabricated PASSED [ 61%]
+tests/tree/test_review_b3.py::test_case9_d1_terminal_comparison_unchanged PASSED [ 69%]
+tests/tree/test_review_b.py::test_complete_evidence_and_local_terminal_separation PASSED [ 76%]
+tests/tree/test_review_b.py::test_adapter_and_source_indices PASSED      [ 84%]
+tests/tree/test_review_b.py::test_four_depth_budget PASSED               [ 92%]
+tests/tree/test_review_b.py::test_real_archive_replay PASSED             [100%]
+
+============================= 13 passed in 13.86s ==============================
+
+EXIT_CODE: 0
+
+================ PYTEST review-b3-webshop-20261130 ================
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /home/zehao/.conda/envs/tree-edge/bin/python
+cachedir: .pytest_cache
+rootdir: /home/zehao/echo-collab/T079/review-b3-webshop-20261130
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hydra-core-1.3.8, platformdirs-4.14.5
+collecting ... collected 8 items
+
+tests/tree/test_review_b3.py::test_case10_webshop_terminal_comparison_and_no_page_entry_phase_win PASSED [ 12%]
+tests/tree/test_review_b.py::test_complete_evidence_and_local_terminal_separation PASSED [ 25%]
+tests/tree/test_review_b.py::test_adapter_and_source_indices PASSED      [ 37%]
+tests/tree/test_review_b.py::test_four_depth_budget PASSED               [ 50%]
+tests/tree/test_review_b.py::test_real_archive_replay PASSED             [ 62%]
+tests/tree/test_review_a.py::test_candidate_origin_and_full_observation PASSED [ 75%]
+tests/tree/test_review_a.py::test_valid_product_nouns_and_semantic_type PASSED [ 87%]
+tests/tree/test_review_a.py::test_real_embedding_page_scope PASSED       [100%]
+
+============================== 8 passed in 10.52s ==============================
+
+EXIT_CODE: 0

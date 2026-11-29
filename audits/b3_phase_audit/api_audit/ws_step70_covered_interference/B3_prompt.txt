@@ -1,0 +1,328 @@
+You are an expert RL experience reflector for the WebShop e-commerce shopping environment.
+Your job is to distill concise, generalizable, actionable shopping rules from same-state counterfactual phase forks (and occasional pure-failure traces) so a 1.5B-7B agent improves search query formulation, candidate product selection, attribute/option matching, price-cap checking, and backtracking when a product mismatches requirements.
+
+## WebShop Environment Mechanics
+- Natural page phases: `init` (initial search page) -> `search_results` (product list with ASINs & prices) -> `item_page` (product options: size/color/style + `buy now` / `< prev` / `back to search`).
+- Valid actions MUST be wrapped in `<think>...</think><action>...</action>` with either `search[<keywords>]` (only when search bar is available) or `click[<exact clickable text>]` (e.g., `click[b0...]`, `click[large]`, `click[buy now]`, `click[< prev]`, `click[back to search]`, `click[next >]`).
+- Strict binary reward (`1.0` or `0.0`): a purchase receives `1.0` ONLY when ALL constraints (product type, required attributes, EVERY required option group such as color/size/fit, AND price below the cap) are satisfied before clicking `buy now`. Settling for a partial match, missing any required option, exceeding the price cap, clicking unavailable options, or timing out all receive `0.0`.
+- Therefore, whenever an opened item lacks any required option/attribute or exceeds the price cap, the agent MUST backtrack via `click[< prev]` or `click[back to search]` instead of settling with `click[buy now]`.
+
+## Existing Experience Bank (Per-Scope Coverage)
+Task rules per valid scope: general=0, init=0
+Step rules per valid scope: general=1, search_results=2, item_page=2
+
+  - [step_000002] (step, search_results, u=0.000): When Search results are visible and one or more candidate products may match the goal -> Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding.
+  - [step_000003] (step, item_page, u=0.000): When When an item page is open and the goal has required attributes, option groups, or a price cap -> Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.
+  - [step_000005] (step, search_results, u=0.000): When Search results show zero products after a query -> Return to search with `click[back to search]` and reformulate the query using the core product type and key constraints; paginate only when results exist and the current page lacks a plausible candidate.
+  - [step_000006] (step, item_page, u=-0.047): When On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged -> Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.
+  - [step_000007] (step, general, u=0.000): When When formulating a search query from a goal with many descriptive terms and exact variant requirements -> Use a compact `search[...]` query centered on the product type and distinctive exact identifiers, such as a coded color or requested size; include only a few useful constraints and omit repetitive or low-value wording.
+
+## Trajectories & Counterfactual Phase Contrasts
+
+Example 1:
+Task: Find me slim fit, machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, and size: xx-large, and price lower than 50.00 dollars (scope=init)
+Fork ID: s66:q8:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+Observation at fork: [O1] 'Search'
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=0.5000; RIGHT terminal subtree value=0.0000; terminal_delta=-0.5000
+Better branch under the stated criterion: LEFT
+Added experience effect: none (no experience added at this fork)
+LEFT first differing action: <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action>
+RIGHT first differing action: <action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: floral yellow, size: xx-large, price lower than 50.00 dollars]</action> -> [O2] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.99 to $24.89' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09PBPZ24Z' [SEP] 'myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers' [SEP] '$22.99 to $25.99' [SEP] 'B09R9YCM6R' [SEP] 'XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops' [SEP] '$8.98 to $11.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' [SEP] '$10.71 to $18.34' [SEP] 'B09Q37JQZ6' [SEP] 'Women's Sexy Swimsuit One Piece High Neck Halter Bikini Floral Stiching See Through Monokini Tummy Control Beachwear' [SEP] '$10.99 to $18.99'
+  Step 2 [D2]: <action>click[b099wx3cv5]</action> -> [O3] 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' [SEP] 'yellow' [SEP] 'tie dye pink' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] 'Price: $13.99 to $24.89' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[xx-large]</action> -> [same observation O3]
+  Step 4 [D3]: <action>click[floral yellow]</action> -> [same observation O3]
+  Step 5 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B099WX3CV5 [SEP] options [SEP] {"color": "floral yellow", "size": "xx-large"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>search[floral yellow machine wash thin cotton slip on dress](floral yellow machine wash slim fit machine wash women's jumpsuits rompers & overalls short sleeve high waist polyester spandex cozy dress)</action> -> [O5] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09LVGYL1Z' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] '$4.93' [SEP] 'B09JC3K6R6' [SEP] '5 Pairs Skin Color No Show Socks Women Lace Low Cut Liner Socks Non Slip Flat Boat Crew Socks (2.39/pair)' [SEP] '$11.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B072FCNCGP' [SEP] 'Urban CoCo Women's Floral Print Sleeveless Tank Top Maxi Dress' [SEP] '$19.86' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09PV9J15D' [SEP] 'PATOPO Valentine Lingerie for Women for Sex Naughty Cami Crop Tops And Shorts Set 2 Pieces Sleepwear Set Heart Print Pajamas' [SEP] '$12.06' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' [SEP] '$10.71 to $18.34' [SEP] 'B09QQJJ3KM' [SEP] 'One Lucky Teacher St Patrick Day Shamrock Tee Teachers Custom Personalized Unisex T-Shirts Long Sleeve Hoodie Sweatshirt Gifts' [SEP] '$100.0' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'
+  Step 2 [D2]: <action>click[b09lvgyl1z]</action> -> [O6] 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] '1' [SEP] '2' [SEP] '3' [SEP] '4' [SEP] '5' [SEP] 'Gloaiidjonh Novelty Harajuku Women Crew Socks Solid Color Sweet Heart Print Cotton Hosiery' [SEP] 'Price: $4.93' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[5]</action> -> [same observation O6]
+  Step 4 [D3]: <action>click[5]</action> -> [same observation O6]
+  Step 5 [D3]: <action>click[buy now]</action> -> [O7] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09LVGYL1Z [SEP] options [SEP] {"color": "5"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.011111111111111112 [SEP] Reward Details [SEP] None
+
+
+Example 2:
+Task: Find me machine washable living room sets for living room with color: sliver, and price lower than 40.00 dollars (scope=init)
+Fork ID: s70:q11:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+Observation at fork: [O1] 'Search'
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=0.7500; RIGHT terminal subtree value=0.0000; terminal_delta=-0.7500
+Better branch under the stated criterion: LEFT
+Added experience effect: none (no experience added at this fork)
+LEFT first differing action: <action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action>
+RIGHT first differing action: <action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>search[machine washable living room sets with color: sliver and price: less than 40.00 dollars]</action> -> [O2] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09BYX42DW' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] '$28.99' [SEP] 'B07XTK3P89' [SEP] 'Lunarable Oriental Storage Toy Bag Chair, Eastern Bohem Detail Ottoman Tile Work Inspired Flowers, Stuffed Animal Organizer Washable Bag, Small Size, Turquoise Marigold' [SEP] '$39.99' [SEP] 'B08TGV7SP2' [SEP] 'XWZH Mirrors for Wall Mirrors for Living Room Nordic Style Decorative Mirror Creative Bedroom Washroom Bathroom Wall Hanging Round Mirror' [SEP] '$513.08' [SEP] 'B09KG58GWJ' [SEP] 'Digital Alarm Clocks with Bluetooth Speaker for Children, Rechargeable Kids Bedroom Smart Clock with LED Display Screens, SUupports FM/Wireless Music Function (White)' [SEP] '$15.79' [SEP] 'B09LHM4WQS' [SEP] 'Lift Top Coffee Tables for Living Room Coffee Table with Storage, Lift Cable Coffee Table, Dining Table with Hidden Storage Compartment Chestnut' [SEP] '$82.99' [SEP] 'B09CQ45ZRB' [SEP] 'Merry Christmas Kitchen Mat 2 PCS Cushioned Anti Fatigue Kitchen Runner Rugs Truck with Xmas Tree Red and Black Buffalo Plaid Comfort Standing Desk Mat for Office Floor Mat 19.7"x31.5"+19.7"x47.2"' [SEP] '$15.9' [SEP] 'B09C1YWG8W' [SEP] 'Soft Plush Electric Heated Blanket Throw with Foot Pocket | Navy Blue 50 x 62 | 3 Heat Settings with 2 Hour Auto Shut Off, UL Certified | Machine Washable' [SEP] '$69.99' [SEP] 'B098824K9T' [SEP] 'Spa Savvy Shower Cap and Twist Hair Turban Duo, Enhance Your Shower Experience with this Complete Set, Fully Lined Shower Cap, Microfiber Turban (Green)' [SEP] '$11.99' [SEP] 'B07WC14R63' [SEP] 'Large Simple Wall Mirror/White Bathroom Makeup Mirror Storable/Round Wood Frame Decorative Mirror, for Bedroom, Living Room, Store, Vanity Mirror' [SEP] '$361.26' [SEP] 'B09GVJBPRR' [SEP] 'Gold Placemats Set of 8 for Dining Table, Pressed Vinyl 15 inch Round Place Mats Non-Slip Washable Dining Table Mates,8 Placemats and 8 Coaster for Wedding Party Holiday' [SEP] '$21.99'
+  Step 2 [D2]: <action>click[b09byx42dw]</action> -> [O3] 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'beige' [SEP] 'black' [SEP] 'blush' [SEP] 'christmas red' [SEP] 'grey' [SEP] 'navy blue' [SEP] 'sliver' [SEP] 'yellow' [SEP] 'Grommet Blackout Curtains for Bedroom and Living Room - 2 Panels Set Thermal Insulated Room Darkening Curtains (52 x 84 Inch, Navy Blue, 2 Panels)' [SEP] 'Price: $28.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[sliver]</action> -> [same observation O3]
+  Step 4 [D3]: <action>click[sliver]</action> -> [same observation O3]
+  Step 5 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09BYX42DW [SEP] options [SEP] {"color": "sliver"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>search[machine washable living room sets for living room with color: silver, price: less than 40.00 dollars]</action> -> [O5] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01FT2KXJG' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] '$219.0' [SEP] 'B09LHM4WQS' [SEP] 'Lift Top Coffee Tables for Living Room Coffee Table with Storage, Lift Cable Coffee Table, Dining Table with Hidden Storage Compartment Chestnut' [SEP] '$82.99' [SEP] 'B07234S5G1' [SEP] 'Gatco Beveled Easy Mount Mirror, 24" H x 19.5" W, Silver' [SEP] '$74.85' [SEP] 'B09CQ45ZRB' [SEP] 'Merry Christmas Kitchen Mat 2 PCS Cushioned Anti Fatigue Kitchen Runner Rugs Truck with Xmas Tree Red and Black Buffalo Plaid Comfort Standing Desk Mat for Office Floor Mat 19.7"x31.5"+19.7"x47.2"' [SEP] '$15.9' [SEP] 'B0854JTZMT' [SEP] 'BAYCHEER Tiffany Style Stained Glass Bowl Shade Pendant Light Chandelier Decorative Hanging Lamp Pendant Lighting Adjustable Ceiling Fixture with Pull Chain 3 Lights for Living Room Dining Room' [SEP] '$169.99' [SEP] 'B07XTK3P89' [SEP] 'Lunarable Oriental Storage Toy Bag Chair, Eastern Bohem Detail Ottoman Tile Work Inspired Flowers, Stuffed Animal Organizer Washable Bag, Small Size, Turquoise Marigold' [SEP] '$39.99' [SEP] 'B09F6SCW47' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Television Cabinet, Modern Storage Cabinet for Living Room, Bedroom, 12Inx11.8Inx35.4In, White' [SEP] '$90.79' [SEP] 'B09KG58GWJ' [SEP] 'Digital Alarm Clocks with Bluetooth Speaker for Children, Rechargeable Kids Bedroom Smart Clock with LED Display Screens, SUupports FM/Wireless Music Function (White)' [SEP] '$15.79' [SEP] 'B07N33BPQ6' [SEP] 'Acme Furniture Sofa, Velvet & Antique Silver' [SEP] '$100.0' [SEP] 'B09GBF12CY' [SEP] 'Corner Floor Lamp, Smart RBG Floor Lamp with App Control, Timer, Magiacous Music Sync Modern Floor Lamp, Full Spectrum Color Changing Standing Lamp, for Living Room, Bedroom, Game, Party，Reading' [SEP] '$69.99'
+  Step 2 [D2]: <action>click[b01ft2kxjg]</action> -> [O6] 'Back to Search' [SEP] '< Prev' [SEP] 'Modern LED Floor Lamp PSK001L Silver and White Lighting for Living Room, Study Room, Bedroom, Teens and Kids Room' [SEP] 'Price: $219.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[b01ft2kxjg]</action> -> [same observation O6]
+  Step 4 [D3]: <action>click[b01ft2kxjg]</action> -> [same observation O6]
+  Step 5 [D3]: <action>click[buy now]</action> -> [O7] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B01FT2KXJG [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.125 [SEP] Reward Details [SEP] None
+
+
+Example 3:
+Task: Find me non slip men's outdoor shoes with rubber sole, comfortable fit, unique design with size: 11.5, and price lower than 140.00 dollars (scope=init)
+Fork ID: s67:q14:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+Observation at fork: [O1] 'Search'
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.7500; terminal_delta=-0.2500
+Better branch under the stated criterion: LEFT
+Added experience effect: none (no experience added at this fork)
+LEFT first differing action: <action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action>
+RIGHT first differing action: <action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>search[non slip men's outdoor shoes with rubber soles, comfortable fit, unique design, size 11.5, less than 140.00]</action> -> [O2] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] '$100.0' [SEP] 'B07HP6LVRS' [SEP] 'MCICI Mens Loafers Moccasin Driving Shoes Premium Genuine Leather Casual Slip On Flats Fashion Slipper Breathable Big Size' [SEP] '$15.99 to $32.99' [SEP] 'B09S6VN97V' [SEP] 'Skechers Women's, Relaxed Fit: Arch Fit - Commute Clog Taupe 11 M' [SEP] '$74.95' [SEP] 'B07RPMCNKD' [SEP] 'ULTRAIDEAS Women's Comfy Lightweight Slippers Non-Slip House Shoes for Indoor & Outdoor' [SEP] '$19.99 to $21.99' [SEP] 'B09F2MFG1Q' [SEP] 'Womens Mens house slippers Memory Foam Garden Plush Lining Slip On Rubber sole Indoor Outdoor House Casual Shoes （Black adult-10.5-11)' [SEP] '$100.0' [SEP] 'B008QYOGZ2' [SEP] 'OluKai MEA Ola - Men's Supportive Sandal Charcoal/Dkjava - 14' [SEP] '$100.0' [SEP] 'B001J6NXFS' [SEP] 'TOMS Womens Classic Canvas Slip-On,White,5.5 M US' [SEP] '$76.24' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B09QRV4YLR' [SEP] 'SWEETSHOPZ Irish Dance Shape Background Active Running Walking Sneakers Shoes for Women Men Unisex Kids Adults Fashion Sports Black' [SEP] '$100.0' [SEP] 'B082MT9162' [SEP] 'GLOBALWIN Men's Casual Slip On Penny Loafers Lightweight Driving Shoes' [SEP] '$29.99 to $49.99'
+  Step 2 [D2]: <action>click[b09hh6p68w]</action> -> [O3] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '9.5' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] '11.5' [SEP] '12.5' [SEP] '13.5' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] 'Price: $100.0' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 4 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 5 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 6 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 7 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 8 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 9 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09HH6P68W [SEP] options [SEP] {"size": "11.5"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>search[non slip men's outdoor shoes with rubber sole, comfortable fit, unique design, size 11.5, price under 140.00 dollars]</action> -> [O5] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09HH6P68W' [SEP] 'MAPOLO Hand Drawn Christmas Elements Collection Men's Boys Casual Walking Shoes Sneaker Lightweight Stylish Athletic Tennis Sports Running Shoes for Outdoor Hiking Travel Driving' [SEP] '$100.0' [SEP] 'B07HP6LVRS' [SEP] 'MCICI Mens Loafers Moccasin Driving Shoes Premium Genuine Leather Casual Slip On Flats Fashion Slipper Breathable Big Size' [SEP] '$15.99 to $32.99' [SEP] 'B09S6VN97V' [SEP] 'Skechers Women's, Relaxed Fit: Arch Fit - Commute Clog Taupe 11 M' [SEP] '$74.95' [SEP] 'B07RPMCNKD' [SEP] 'ULTRAIDEAS Women's Comfy Lightweight Slippers Non-Slip House Shoes for Indoor & Outdoor' [SEP] '$19.99 to $21.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B09F2MFG1Q' [SEP] 'Womens Mens house slippers Memory Foam Garden Plush Lining Slip On Rubber sole Indoor Outdoor House Casual Shoes （Black adult-10.5-11)' [SEP] '$100.0' [SEP] 'B008QYOGZ2' [SEP] 'OluKai MEA Ola - Men's Supportive Sandal Charcoal/Dkjava - 14' [SEP] '$100.0' [SEP] 'B001J6NXFS' [SEP] 'TOMS Womens Classic Canvas Slip-On,White,5.5 M US' [SEP] '$76.24' [SEP] 'B082MT9162' [SEP] 'GLOBALWIN Men's Casual Slip On Penny Loafers Lightweight Driving Shoes' [SEP] '$29.99 to $49.99' [SEP] 'B094RBNS2K' [SEP] 'Mens Running Tennis Blade Shoes Lightweight Casual Walking Sneakers Mesh Breathable Sport Sneakers Sheet Shoes' [SEP] '$27.0'
+  Step 2 [D2]: <action>click[b09hh6p68w]</action> -> [same observation O3]
+  Step 3 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 4 [D3]: <action>click[b09hh6p68w]</action> -> [same observation O3]
+  Step 5 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 6 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 7 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 8 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 9 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 10 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 11 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 12 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 13 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 14 [D3]: <action>click[11.5]</action> -> [same observation O3]
+  Step 15 [D3]: <action>click[11.5]</action> -> [same observation O3]
+
+
+Example 4:
+Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars (scope=init)
+Fork ID: s67:q6:f1:d1
+Fork depth: D1
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: []
+Observation at fork: [O1] 'Search'
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=0.7500; RIGHT terminal subtree value=0.0000; terminal_delta=-0.7500
+Better branch under the stated criterion: LEFT
+Added experience effect: none (no experience added at this fork)
+LEFT first differing action: <action>search[b-bk3, small, medium, classic fit]</action>
+RIGHT first differing action: <action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action>
+Better trajectory (from fork onward):
+  Step 1 [D1]: <action>search[b-bk3, small, medium, classic fit]</action> -> [O2] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'
+  Step 2 [D2]: <action>click[b09t756kq5]</action> -> [O3] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[medium]</action> -> [same observation O3]
+  Step 4 [D3]: <action>click[b-bk3]</action> -> [same observation O3]
+  Step 5 [D3]: <action>click[b-buy now]</action> -> [same observation O3]
+  Step 6 [D3]: <action>click[medium]</action> -> [same observation O3]
+  Step 7 [D3]: <action>click[b-buy now]</action> -> [same observation O3]
+  Step 8 [D3]: <action>click[medium]</action> -> [same observation O3]
+  Step 9 [D3]: <action>click[b-buy now]</action> -> [same observation O3]
+  Step 10 [D3]: <action>click[loose fit]</action> -> [same observation O3]
+  Step 11 [D3]: <action>click[medium]</action> -> [same observation O3]
+  Step 12 [D3]: <action>click[medium]</action> -> [same observation O3]
+  Step 13 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"color": "b-bk3", "size": "medium"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Step 1 [D1]: <action>search[b-bk3, long sleeve, loose fit, slim fit, classic fit, teen girls, size: medium]</action> -> [O5] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B09S3BN15C' [SEP] 'Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops' [SEP] '$3.78 to $11.38' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09R9YCM6R' [SEP] 'XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops' [SEP] '$8.98 to $11.99' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B09HGFV91W' [SEP] 'ZHDD Tops for Mens, Men's Knight Punk Vintage Style Long Sleeve Asymmetric Hem Cowl Neck Teen Boys Gothic Pullover' [SEP] '$4.98 to $7.99' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QGK5XHZ' [SEP] 'WENKOMG1 Men's Long Sleeve Undershirt with Mask Turtleneck Hooded T-Shirt Solid Color Workout Tops Zipper Side Slit Shirts Slim Fit Sweatshirt Spring/Summer Tee Shirts(Gray,)' [SEP] '$8.39'
+  Step 2 [D2]: <action>click[b09nnmv9ln]</action> -> [O6] 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a-blue' [SEP] 'a-green' [SEP] 'b-black' [SEP] 'b-gray' [SEP] 'c-gray' [SEP] 'size' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] 'Price: $3.99 to $10.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 3 [D3]: <action>click[b-gray]</action> -> [same observation O6]
+  Step 4 [D3]: <action>click[medium]</action> -> [same observation O6]
+  Step 5 [D3]: <action>click[medium]</action> -> [same observation O6]
+  Step 6 [D3]: <action>click[b-black]</action> -> [same observation O6]
+  Step 7 [D3]: <action>click[b-black]</action> -> [same observation O6]
+  Step 8 [D3]: <action>click[medium]</action> -> [same observation O6]
+  Step 9 [D3]: <action>click[b-buy now]</action> -> [same observation O6]
+  Step 10 [D3]:  -> [same observation O6]
+  Step 11 [D3]: <action>click[b-black]</action> -> [same observation O6]
+  Step 12 [D3]: <action>click[medium]</action> -> [same observation O6]
+  Step 13 [D3]: <action>click[b-black]</action> -> [same observation O6]
+  Step 14 [D3]: <action>click[b-black]</action> -> [same observation O6]
+  Step 15 [D3]: <action>click[medium]</action> -> [same observation O6]
+
+
+Example 5:
+Task: Find me hand wash men's sleep & lounge with long sleeve, elastic waistband for daily wear with color: multi 3, and size: small, and price lower than 80.00 dollars (scope=item_page)
+Fork ID: s69:q3:f4:d3
+Fork depth: D3
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"step_000006","when":"On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged","do":"Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.","avoid":"Do not repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."}]
+History before fork:
+  Step 1 [D1]: <action>search[hand wash men's sleep & lounge with long sleeve, elastic waistband, size: small, color: multi 3]</action> -> [O1] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09ND8P2QR' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] '$43.59' [SEP] 'B09ND9DP7J' [SEP] 'InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear' [SEP] '$43.59' [SEP] 'B09QW2HQRK' [SEP] 'CandyMan Lace Pajama and Lounge Pants for Men' [SEP] '$31.0 to $69.0' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] '$10.99' [SEP] 'B09DD2C1XD' [SEP] 'Beaupretty 8pcs Kids Nightcaps Hair Bonnets Sleeping Caps Hair Protection Wide Rim Hat Bath Shower Accessories for Home' [SEP] '$19.99' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B09Q8RD8YN' [SEP] 'Bungo Stray Anime Dogs Anime Character, Long Sleeve, Sweatshirt, Hoodie, T shirt' [SEP] '$19.99' [SEP] 'B09NDS8F4V' [SEP] 'AODONG Onesie Pajamas for Women Onesies Romper Pajamas Printed Bodycon Jumpsuit Shorts Sexy One Piece Pjs Overall' [SEP] '$2.99 to $7.99' [SEP] 'B09QCVCYVY' [SEP] 'Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets' [SEP] '$6.82'
+  Step 2 [D2]: <action>click[b09nd8p2qr]</action> -> [O2] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'multi 1' [SEP] 'multi 10' [SEP] 'multi 2' [SEP] 'multi 3' [SEP] 'multi 4' [SEP] 'multi 5' [SEP] 'multi 6' [SEP] 'multi 7' [SEP] 'multi 8' [SEP] 'multi 9' [SEP] 'InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant' [SEP] 'Price: $43.59' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+Observation at fork: [same observation O2]
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.0000; terminal_delta=-1.0000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>click[multi 3]</action>
+RIGHT first differing action: <action>click[b09nd8p2qr]</action>
+Better trajectory (from fork onward):
+  Step 1 [D3]: <action>click[small]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[multi 3]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[buy now]</action> -> [O3] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {"color": "multi 3", "size": "small"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Active experience ids: ["step_000006"]
+  Active experience content: ["On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged: Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal. Avoid repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified."]
+  Step 1 [D3]: <action>click[small]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[b09nd8p2qr]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09ND8P2QR [SEP] options [SEP] {"size": "small"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8571428571428571 [SEP] Reward Details [SEP] None
+
+
+Example 6:
+Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk3, and size: medium, and price lower than 40.00 dollars (scope=item_page)
+Fork ID: s67:q6:f5:d3
+Fork depth: D3
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"step_000003","when":"When an item page is open and the goal has required attributes, option groups, or a price cap","do":"Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.","avoid":"Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."}]
+History before fork:
+  Step 1 [D1]: <action>search[b-bk3, small, medium, classic fit]</action> -> [O1] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09T756KQ5' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] '$4.09 to $8.09' [SEP] 'B07F2G93BJ' [SEP] 'Amazon Essentials Men's Slim-fit Long-Sleeve Solid Pocket Oxford Shirt' [SEP] '$18.5' [SEP] 'B09NNMV9LN' [SEP] 'JSPOYOU Mens Short Sleeve Crewneck 3D Graphic Tunic Shirts Big & Tall Tie Dye Summer Top Basic Designed Classic Cotton Shirt' [SEP] '$3.99 to $10.99' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B085WQKRRJ' [SEP] 'CLANMILUMS Men's Classic Comfort Soft Regular Fit Short Sleeve Henley T-Shirt Tee' [SEP] '$17.99 to $19.99' [SEP] 'B08JD14GJF' [SEP] 'COOrun Women's UPF 50+ Sun Protection Shirts Quick Dry Long Sleeve Shirts Lightweight T-Shirt Outdoor Hiking Runing Fishing' [SEP] '$9.98 to $16.98' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B09Q67H373' [SEP] 'JSPOYOU 2022 Newly T-Shirt for Mens Funny 3D Graphics Pattern Crewneck Short Sleeve Tees Big and Tall Summer Casual Comfy Top' [SEP] '$1.99 to $8.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B09S6LZYHQ' [SEP] 'One Piece Swimsuit for Women Halter Cut Out Bathing Suit Sexy Criss Cross Swimwear Backless Tie Dye Monokini Beachwear' [SEP] '$14.99'
+  Step 2 [D2]: <action>click[b09t756kq5]</action> -> [O2] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '4x-large' [SEP] '5x-large' [SEP] 'color' [SEP] 'a-bk1' [SEP] 'a-bk2' [SEP] 'a-bk3' [SEP] 'a-bk4' [SEP] 'a-bk5' [SEP] 'a-blue' [SEP] 'b-bk1' [SEP] 'b-bk2' [SEP] 'b-bk3' [SEP] 'b-bk4' [SEP] 'b-bk5' [SEP] 'b-white' [SEP] 'WENKOMG1 Men's Crewneck Goth Tee Shirts Skull Print Tops Spring/Summer Long Sleeve Sports T-Shirt Baggy Y2K Soft Streetwear' [SEP] 'Price: $4.09 to $8.09' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+Observation at fork: [same observation O2]
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.0000; terminal_delta=-1.0000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>click[b-bk3]</action>
+RIGHT first differing action: <action>click[buy now]</action>
+Better trajectory (from fork onward):
+  Step 1 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[b-bk3]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[b-buy now]</action> -> [same observation O2]
+  Step 4 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 5 [D3]: <action>click[b-buy now]</action> -> [same observation O2]
+  Step 6 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 7 [D3]: <action>click[b-buy now]</action> -> [same observation O2]
+  Step 8 [D3]: <action>click[loose fit]</action> -> [same observation O2]
+  Step 9 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 10 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 11 [D3]: <action>click[buy now]</action> -> [O3] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"color": "b-bk3", "size": "medium"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Active experience ids: ["step_000003"]
+  Active experience content: ["When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."]
+  Step 1 [D3]: <action>click[medium]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09T756KQ5 [SEP] options [SEP] {"size": "medium"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.9 [SEP] Reward Details [SEP] None
+
+
+Example 7:
+Task: Find me women's pumps with closed toe, rubber sole with color: leopard, and size: 6, and price lower than 80.00 dollars (scope=item_page)
+Fork ID: s66:q14:f7:d3
+Fork depth: D3
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"step_000003","when":"When an item page is open and the goal has required attributes, option groups, or a price cap","do":"Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.","avoid":"Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."}]
+History before fork:
+  Step 1 [D1]: <action>search[leopard women's pumps size 6 with closed toe price less than 80.00]</action> -> [O1] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B092VDY5MF' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] '$45.99 to $47.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B06Y52T6KC' [SEP] 'Ellie Shoes Women's 414-Wonder Boot' [SEP] '$59.99 to $107.99' [SEP] 'B09P5V8ZSK' [SEP] 'Women's High Heel Sandals Sexy Patent Leather Peep Toe Breathable Ankle Boots Minimalistic Thick High Heels Rear Zipper Sandals Casual Ladies Pump' [SEP] '$32.99 to $40.99' [SEP] 'B09QPX97VW' [SEP] 'Sandals For Women Gold Sandals Slippers Sandy From Grease Red Shoes Strap Platforms Golf Shoes Jeans Stretch Short Sleeve Shirts Midi Skirts Women Suede Pumps' [SEP] '$100.0' [SEP] 'B07JZ5HVN6' [SEP] 'Women's Ladies Sneakers,Limsea Fashion Classic Boots Ankle Short Leather Shoes' [SEP] '$6.63 to $8.37' [SEP] 'B09N9T673Q' [SEP] 'Women's Heeled Sandals Sexy Minimalistic Cut out Rear Zipper Wedge Roman Sandals Casual Solid Stiletto Pump for Night Party Comfy Lightweight Summer Shoes' [SEP] '$100.0' [SEP] 'B09QKJHF4Q' [SEP] 'LIUEONG Lady Metal Buckle Platform Shoes Booties Comfortable High Top Boots Casual Shoes Comfort Women's Closed Toe Ankle Strap' [SEP] '$37.99' [SEP] 'B09QXF3V3X' [SEP] 'DEUVOUM Summer Trend Mesh Shoes Men's Sports Shoes Solid Color Lace-Up Sneakers Fashion All-Match Walking Shoes Outdoor Hiking Shoes Non-Slip Shock-Absorbing Casual Sports Shoes' [SEP] '$100.0' [SEP] 'B07XCY8DND' [SEP] 'Kitsch Satin Sleep Set, Softer Than Silk Pillowcase and Eyemask Set - Includes 1 Satin Pillowcase, 1 Satin Eye Mask, and 1 Satin Volume Scrunchie, Pillow case for Hair (Leopard)' [SEP] '$36.0'
+  Active experience ids: ["step_000002"]
+  Active experience content: ["Search results are visible and one or more candidate products may match the goal: Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding. Avoid paging through results without checking candidates, opening products whose titles clearly mismatch, or treating a low price alone as a sufficient match."]
+  Step 2 [D2]: <action>click[b092vdy5mf]</action> -> [O2] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '5.5' [SEP] '6' [SEP] '7' [SEP] '7.5' [SEP] '8' [SEP] '8.5' [SEP] '9' [SEP] '10' [SEP] '10.5' [SEP] '11' [SEP] 'color' [SEP] 'black' [SEP] 'leopard' [SEP] 'red black' [SEP] 'nude black' [SEP] 'nude' [SEP] 'JOY IN LOVE Kitten Heels for Women Slingback Pumps Sandals Pointy Toe Pumps' [SEP] 'Price: $45.99 to $47.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+Observation at fork: [same observation O2]
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.0000; terminal_delta=-1.0000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>click[buy now]</action>
+RIGHT first differing action: <action>click[leopard]</action>
+Better trajectory (from fork onward):
+  Step 1 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 4 [D3]: <action>click[buy now]</action> -> [O3] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B092VDY5MF [SEP] options [SEP] {"color": "leopard", "size": "6"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Active experience ids: ["step_000003"]
+  Active experience content: ["When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."]
+  Step 1 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 4 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 5 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 6 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 7 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 8 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 9 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 10 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 11 [D3]: <action>click[leopard]</action> -> [same observation O2]
+  Step 12 [D3]: <action>click[6]</action> -> [same observation O2]
+  Step 13 [D3]: <action>click[6]</action> -> [same observation O2]
+
+
+Example 8:
+Task: Find me loose fit women's tops, tees & blouses with short sleeve, long sleeve with color: b5-black, and size: large, and price lower than 50.00 dollars (scope=item_page)
+Fork ID: s70:q1:f6:d3
+Fork depth: D3
+Common earlier task experience: []
+Experiences added to RIGHT at this fork: [{"id":"step_000003","when":"When an item page is open and the goal has required attributes, option groups, or a price cap","do":"Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.","avoid":"Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."}]
+History before fork:
+  Step 1 [D1]: <action>search[b5-black, loose fit, large, price: 50+]</action> -> [O1] 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B097RK2B2Q' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] '$10.99 to $11.99' [SEP] 'B07T3VMGDG' [SEP] 'Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee' [SEP] '$23.99' [SEP] 'B09P7H5YK7' [SEP] 'It's In My DNA Palestinian Shirt Arabic Gifts Palestine Flag Tank Top' [SEP] '$19.99' [SEP] 'B09P39QN2W' [SEP] 'I Tackled 100 Day Of School Football Boy 100th Day School T-Shirt' [SEP] '$16.99' [SEP] 'B00ITCBD3Y' [SEP] 'Laredo Womens Spellbound Studded Square Toe Dress Boots Mid Calf Low Heel 1-2" - Black' [SEP] '$132.0 to $150.26' [SEP] 'B08226NDZW' [SEP] 'Disney Winnie The Pooh Tigger Upside Down Portrait Tank Top' [SEP] '$25.99' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$47.41 to $59.07' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 1982 T Shirts It Was Me Tank Top' [SEP] '$19.99' [SEP] 'B099231V35' [SEP] 'Mens Casual Cargo Pants Hi Vis Viz Reflective Overalls High Visibility Safe Work Pants Outdoor Hiking Trousers Big and Tall' [SEP] '$16.79' [SEP] 'B09Q5ZHRVM' [SEP] 'Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts' [SEP] '$19.19'
+  Step 2 [D2]: <action>click[b097rk2b2q]</action> -> [O2] 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] 'color' [SEP] 'a1-blue' [SEP] 'a2-black' [SEP] 'a2-wine' [SEP] 'a3-black' [SEP] 'a3-blue' [SEP] 'a3-wine' [SEP] 'a4-black' [SEP] 'a4-blue' [SEP] 'a4-wine' [SEP] 'b2-black' [SEP] 'b2-blue' [SEP] 'b2-wine' [SEP] 'b3-black' [SEP] 'b3-wine' [SEP] 'b5-black' [SEP] 'b5-navy' [SEP] 'b5-purple' [SEP] 'b5-red' [SEP] 'c1-green' [SEP] 'c1-pink' [SEP] 'c2-black' [SEP] 'c2-blue' [SEP] 'c2-green' [SEP] 'c2-wine' [SEP] 'c3-black' [SEP] 'c3-purple' [SEP] 'c5-army green' [SEP] 'c5-black' [SEP] 'c5-blue' [SEP] 'c5-gray' [SEP] 'c5-green' [SEP] 'c5-purple' [SEP] 'c5-red' [SEP] 'c5-wine' [SEP] 'd1-blue' [SEP] 'd1-hot pink' [SEP] 'd1-orange' [SEP] 'c1-black' [SEP] 'b1-black' [SEP] 'b1-blue' [SEP] 'a1-black' [SEP] 'a1-wine' [SEP] 'c1-wine' [SEP] 'c1-blue' [SEP] 'b1-wine' [SEP] 'FABIURT Summer Tops for Women, Women Fashion Graphic Plus Tank Top Sleeveless Casual Tunic Loose Cross Tee Shirt Blouses' [SEP] 'Price: $10.99 to $11.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+Observation at fork: [same observation O2]
+Evidence criterion: {"criterion":"terminal_subtree_value"}
+LEFT terminal subtree value=1.0000; RIGHT terminal subtree value=0.0000; terminal_delta=-1.0000
+Better branch under the stated criterion: LEFT
+Added experience effect: harmed
+LEFT first differing action: <action>click[b5-black]</action>
+RIGHT first differing action: <action>click[buy now]</action>
+Better trajectory (from fork onward):
+  Step 1 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 4 [D3]: <action>click[large]</action> -> [same observation O2]
+  Step 5 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 6 [D3]: <action>click[buy now]</action> -> [O3] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {"color": "b5-black", "size": "large"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None
+Worse trajectory (from fork onward):
+  Active experience ids: ["step_000003"]
+  Active experience content: ["When an item page is open and the goal has required attributes, option groups, or a price cap: Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied."]
+  Step 1 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 2 [D3]: <action>click[b5-black]</action> -> [same observation O2]
+  Step 3 [D3]: <action>click[buy now]</action> -> [O4] Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B097RK2B2Q [SEP] options [SEP] {"color": "b5-black"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8333333333333334 [SEP] Reward Details [SEP] None
+
+
+## Instructions
+Extract concise, reusable, actionable experiences from the contrasted trajectories. Task experiences guide the entire episode; Step experiences guide the current semantic phase and may address one or several decisions within it. Use the recorded terminal outcomes, not page arrival alone, and distinguish common guidance from newly added guidance. For all-failed traces, propose only concrete corrections supported by the visible failure. Cite the supporting examples.
+
+0. Scope Routing Semantics (CRITICAL): `task_type` is a HARD retrieval scope.
+   - Task: applicability is recognizable from the original shopping goal alone; use task_type "general" or "init". Task advice remains visible throughout the episode, but may address a specific initial-search strategy. State when the advice applies rather than forcing an end-to-end workflow.
+   - Step: applicability requires current page information; use task_type "search_results" or "item_page". Give a conditional strategy for the applicable page phase. Initial search advice recognizable from the goal alone is Task. A rule applicable on different pages must specify its actual applicable page; never use general to bypass page routing.
+   - Classify by the actual applicability condition, not the depth of the supporting fork. Root and internal examples may support either type.
+1. Extract up to 3 useful rules (at most 1 Task and 2 Step). Prefer new strategies or useful refinements over wording changes. Return fewer rules, or an empty list, when no useful rule is supported.
+2. Strict Generalization Rules (CRITICAL):
+   - NEVER include specific product ASINs (e.g., `b078gwrc1j`) or memorize one single user's exact shopping item/brand. Write reusable procedural rules (`<product>`, `<required size>`, `<price limit>`).
+   - Use ONLY real WebShop action syntax (`search[...]`, `click[...]`, `buy now`, `< prev`, `back to search`, `next >`). Do not use search-QA tags or unsupported environment action syntax. Product names such as microwave and fridge are valid shopping concepts.
+3. `action`: Use `"add"` for a genuinely new rule, or `"replace"` (with `"replaces_id"`) ONLY to sharpen an existing mature negative-utility (`u < 0`) rule of the same `experience_type`.
+4. `task_type` MUST be one of: ['general', 'init', 'search_results', 'item_page'].
+
+Return ONLY a valid JSON object with exactly one top-level key `"experiences"`. Each rule must contain its own retrieval_text and source_examples. Return {"experiences":[]} if no useful rule is supported.
+```json
+{
+  "experiences": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task" | "step",
+      "task_type": "general" | "init" | "search_results" | "item_page",
+      "trigger": "concise condition when to apply",
+      "recommended_action": "concise actionable rule without ASINs",
+      "avoid_action": "concise anti-pattern to avoid",
+      "retrieval_text": "short declarative description of the goal or applicable page state",
+      "source_examples": [1]
+    }
+  ]
+}
+```

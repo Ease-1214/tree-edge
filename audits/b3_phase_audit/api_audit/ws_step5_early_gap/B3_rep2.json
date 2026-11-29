@@ -1,0 +1,231 @@
+{
+  "window": "ws_step5_early_gap",
+  "step": 5,
+  "version": "B3",
+  "replicate": 2,
+  "elapsed_s": 15.58,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 118047,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"At the initial search page when the goal specifies a product and several constraints.\",\"recommended_action\":\"Search using the requested product category and the most identifying required attribute or option value, preserving exact terms such as a coded color; add other constraints when useful, but avoid long lists of metadata and awkward paraphrases. Then inspect result titles and prices before choosing.\",\"avoid_action\":\"Do not replace exact distinguishing terms with vague synonyms or turn the query into a verbose checklist that obscures the product category.\",\"retrieval_text\":\"Form concise initial searches around the requested product category and exact distinguishing attributes or option values; inspect results rather than relying on query wording alone.\",\"source_examples\":[1,2,3,4,8]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"search_results\",\"trigger\":\"On search results when a relevant-looking candidate is visible, especially when results are noisy or spread across pages.\",\"recommended_action\":\"Open the strongest relevant candidate on the current page and verify its options and listed price. Prefer candidates whose title and price already fit the goal; use next > only when no promising candidate is available on the current page.\",\"avoid_action\":\"Do not click through pages indiscriminately or open a product based only on a shared keyword when a more relevant candidate is visible.\",\"retrieval_text\":\"Choose promising products directly from visible search results, checking title and price; paginate only when needed.\",\"source_examples\":[4,6,7,8,12]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"On an item page before purchase, when required option groups or attributes must be verified.\",\"recommended_action\":\"Select each required option using its exact visible clickable value, then confirm every required group is represented and the displayed price is below the limit before click[buy now]. If a required option or attribute is absent, or the price exceeds the limit, use click[< prev] or click[back to search] to inspect another candidate.\",\"avoid_action\":\"Do not buy with missing required options, assume an unselected default satisfies the request, click labels or unavailable values as substitutes, or purchase a mismatching product.\",\"retrieval_text\":\"Verify and select every required option on the item page, check the price cap, and backtrack instead of buying a mismatch.\",\"source_examples\":[1,5,7,9,10,11,12,14,15]}]}",
+  "parsed_count": 3,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal specifies a product and several constraints.",
+      "recommended_action": "Search using the requested product category and the most identifying required attribute or option value, preserving exact terms such as a coded color; add other constraints when useful, but avoid long lists of metadata and awkward paraphrases. Then inspect result titles and prices before choosing.",
+      "avoid_action": "Do not replace exact distinguishing terms with vague synonyms or turn the query into a verbose checklist that obscures the product category.",
+      "retrieval_text": "Form concise initial searches around the requested product category and exact distinguishing attributes or option values; inspect results rather than relying on query wording alone.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results when a relevant-looking candidate is visible, especially when results are noisy or spread across pages.",
+      "recommended_action": "Open the strongest relevant candidate on the current page and verify its options and listed price. Prefer candidates whose title and price already fit the goal; use next > only when no promising candidate is available on the current page.",
+      "avoid_action": "Do not click through pages indiscriminately or open a product based only on a shared keyword when a more relevant candidate is visible.",
+      "retrieval_text": "Choose promising products directly from visible search results, checking title and price; paginate only when needed.",
+      "source_examples": [
+        4,
+        6,
+        7,
+        8,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page before purchase, when required option groups or attributes must be verified.",
+      "recommended_action": "Select each required option using its exact visible clickable value, then confirm every required group is represented and the displayed price is below the limit before click[buy now]. If a required option or attribute is absent, or the price exceeds the limit, use click[< prev] or click[back to search] to inspect another candidate.",
+      "avoid_action": "Do not buy with missing required options, assume an unselected default satisfies the request, click labels or unavailable values as substitutes, or purchase a mismatching product.",
+      "retrieval_text": "Verify and select every required option on the item page, check the price cap, and backtrack instead of buying a mismatch.",
+      "source_examples": [
+        1,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 3,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal specifies a product and several constraints.",
+      "recommended_action": "Search using the requested product category and the most identifying required attribute or option value, preserving exact terms such as a coded color; add other constraints when useful, but avoid long lists of metadata and awkward paraphrases. Then inspect result titles and prices before choosing.",
+      "avoid_action": "Do not replace exact distinguishing terms with vague synonyms or turn the query into a verbose checklist that obscures the product category.",
+      "retrieval_text": "Form concise initial searches around the requested product category and exact distinguishing attributes or option values; inspect results rather than relying on query wording alone.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "source_traj_uids": [
+          "s2:q10:tree:leaf3",
+          "s2:q10:tree:leaf2",
+          "s3:q1:tree:leaf10",
+          "s3:q1:tree:leaf1",
+          "s5:q14:tree:leaf1",
+          "s5:q14:tree:leaf2",
+          "s2:q15:tree:leaf2",
+          "s2:q15:tree:leaf1",
+          "s5:q13:tree:leaf3",
+          "s5:q13:tree:leaf2"
+        ]
+      },
+      "title": "At the initial search page when the goal specifies a product and several constraints.",
+      "when_to_apply": "At the initial search page when the goal specifies a product and several constraints.",
+      "principle": "Search using the requested product category and the most identifying required attribute or option value, preserving exact terms such as a coded color; add other constraints when useful, but avoid long lists of metadata and awkward paraphrases. Then inspect result titles and prices before choosing.",
+      "retrieval_obs": "Form concise initial searches around the requested product category and exact distinguishing attributes or option values; inspect results rather than relying on query wording alone."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results when a relevant-looking candidate is visible, especially when results are noisy or spread across pages.",
+      "recommended_action": "Open the strongest relevant candidate on the current page and verify its options and listed price. Prefer candidates whose title and price already fit the goal; use next > only when no promising candidate is available on the current page.",
+      "avoid_action": "Do not click through pages indiscriminately or open a product based only on a shared keyword when a more relevant candidate is visible.",
+      "retrieval_text": "Choose promising products directly from visible search results, checking title and price; paginate only when needed.",
+      "source_examples": [
+        4,
+        6,
+        7,
+        8,
+        12
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          4,
+          6,
+          7,
+          8,
+          12
+        ],
+        "source_traj_uids": [
+          "s2:q15:tree:leaf2",
+          "s2:q15:tree:leaf1",
+          "s5:q14:tree:leaf4",
+          "s5:q14:tree:leaf2",
+          "s4:q14:tree:leaf4",
+          "s4:q14:tree:leaf3",
+          "s5:q13:tree:leaf3",
+          "s5:q13:tree:leaf2",
+          "s5:q6:tree:leaf2",
+          "s5:q6:tree:leaf4"
+        ]
+      },
+      "title": "On search results when a relevant-looking candidate is visible, especially when results are noisy or spread across pages",
+      "when_to_apply": "On search results when a relevant-looking candidate is visible, especially when results are noisy or spread across pages.",
+      "principle": "Open the strongest relevant candidate on the current page and verify its options and listed price. Prefer candidates whose title and price already fit the goal; use next > only when no promising candidate is available on the current page. Avoid Do not click through pages indiscriminately or open a product based only on a shared keyword when a more relevant candidate is visible.",
+      "retrieval_obs": "Choose promising products directly from visible search results, checking title and price; paginate only when needed."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page before purchase, when required option groups or attributes must be verified.",
+      "recommended_action": "Select each required option using its exact visible clickable value, then confirm every required group is represented and the displayed price is below the limit before click[buy now]. If a required option or attribute is absent, or the price exceeds the limit, use click[< prev] or click[back to search] to inspect another candidate.",
+      "avoid_action": "Do not buy with missing required options, assume an unselected default satisfies the request, click labels or unavailable values as substitutes, or purchase a mismatching product.",
+      "retrieval_text": "Verify and select every required option on the item page, check the price cap, and backtrack instead of buying a mismatch.",
+      "source_examples": [
+        1,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_examples": [
+          1,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        "source_traj_uids": [
+          "s2:q10:tree:leaf3",
+          "s2:q10:tree:leaf2",
+          "s4:q10:tree:leaf5",
+          "s4:q10:tree:leaf4",
+          "s4:q14:tree:leaf4",
+          "s4:q14:tree:leaf3",
+          "s5:q1:tree:leaf9",
+          "s5:q1:tree:leaf4",
+          "s4:q10:tree:leaf2",
+          "s4:q14:tree:leaf1",
+          "s5:q6:tree:leaf2",
+          "s5:q6:tree:leaf4",
+          "s5:q11:tree:leaf1",
+          "s3:q6:tree:leaf1"
+        ]
+      },
+      "title": "On an item page before purchase, when required option groups or attributes must be verified.",
+      "when_to_apply": "On an item page before purchase, when required option groups or attributes must be verified.",
+      "principle": "Select each required option using its exact visible clickable value, then confirm every required group is represented and the displayed price is below the limit before click[buy now]. If a required option or attribute is absent, or the price exceeds the limit, use click[< prev] or click[back to search] to inspect another candidate. Avoid Do not buy with missing required options, assume an unselected default satisfies the request, click labels or unavailable values as substitutes, or purchase a mismatching product.",
+      "retrieval_obs": "Verify and select every required option on the item page, check the price cap, and backtrack instead of buying a mismatch."
+    }
+  ]
+}

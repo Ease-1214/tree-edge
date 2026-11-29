@@ -1,0 +1,401 @@
+You are an expert RL experience reflector for the WebShop e-commerce shopping environment.
+Your job is to distill concise, generalizable, actionable shopping rules from same-state counterfactual phase forks (and occasional pure-failure traces) so a 1.5B-7B agent improves search query formulation, candidate product selection, attribute/option matching, price-cap checking, and backtracking when a product mismatches requirements.
+
+## WebShop Environment Mechanics
+- Natural page phases: `init` (initial search page) -> `search_results` (product list with ASINs & prices) -> `item_page` (product options: size/color/style + `buy now` / `< prev` / `back to search`).
+- Valid actions MUST be wrapped in `<think>...</think><action>...</action>` with either `search[<keywords>]` (only when search bar is available) or `click[<exact clickable text>]` (e.g., `click[b0...]`, `click[large]`, `click[buy now]`, `click[< prev]`, `click[back to search]`, `click[next >]`).
+- Strict binary reward (`1.0` or `0.0`): a purchase receives `1.0` ONLY when ALL constraints (product type, required attributes, EVERY required option group such as color/size/fit, AND price below the cap) are satisfied before clicking `buy now`. Settling for a partial match, missing any required option, exceeding the price cap, clicking unavailable options, or timing out all receive `0.0`.
+- Therefore, whenever an opened item lacks any required option/attribute or exceeds the price cap, the agent MUST backtrack via `click[< prev]` or `click[back to search]` instead of settling with `click[buy now]`.
+
+## Existing Experience Bank (Per-Scope Coverage)
+Task rules per valid scope: general=0, init=0
+Step rules per valid scope: general=0, search_results=0, item_page=0
+
+  (empty experience bank)
+
+## Trajectories & Counterfactual Phase Contrasts
+### Example 1 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me loose fit, day comfort, hand wash women's tops, tees & blouses with short sleeve, polyester spandex for teen girls with color: a6-black, and size: x-large, and price lower than 30.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.25): <action>search[a6-black loose fit day comfort hand wash women's x-large polyester spandex tees & blouses]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>search[a6-black loose fit day comfort polyester spandex for teen girls size: x-large]</action>
+Better branch: LEFT (delta=-0.25)
+Winning trajectory:
+  Step 1: <action>search[a6-black loose fit day comfort hand wash women's x-large polyester spandex tees & blouses]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09NPML43M' [SEP] 'Womens Short Sleeve Tops, Womens Casual Dandelion Printing T-Shirts Loose O-Neck Blouse Tops Funny Graphic Tee Shirts' [SEP] '$
+  Step 2: <action>click[b09npml43m]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a1-black' [SEP] 'a1-blue' [SEP] 'a1-gray' [SEP] 'a1-green' [SEP] 'a1-purple' [SEP] 'a1-wine red' [SEP] 'a1-yellow' [SEP] 'a2-blue' [SEP] 'a2-gray' [SEP] 'a2-green' [SE
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a1-black' [SEP] 'a1-blue' [SEP] 'a1-gray' [SEP] 'a1-green' [SEP] 'a1-purple' [SEP] 'a1-wine red' [SEP] 'a1-yellow' [SEP] 'a2-blue' [SEP] 'a2-gray' [SEP] 'a2-green' [SE
+  Step 4:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'a1-black' [SEP] 'a1-blue' [SEP] 'a1-gray' [SEP] 'a1-green' [SEP] 'a1-purple' [SEP] 'a1-wine red' [SEP] 'a1-yellow' [SEP] 'a2-blue' [SEP] 'a2-gray' [SEP] 'a2-green' [SE
+  Step 5:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09NPML43M [SEP] options [SEP] {"color": "a6-black", "size": "x-large"} [SEP] attrs [
+Failed trajectory:
+  Step 1: <action>search[a6-black loose fit day comfort polyester spandex for teen girls size: x-large]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$4
+  Step 2:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09KP78G37' [SEP] 'Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat' [SEP] '$4
+  Step 3: <action>click[b09qcvcyvy]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'blue' [SEP] 'dark gray' [SEP] 'gray' [SEP] 'navy' [SEP] 'red' [SEP] 'silver' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP
+  Step 4:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'blue' [SEP] 'dark gray' [SEP] 'gray' [SEP] 'navy' [SEP] 'red' [SEP] 'silver' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP
+  Step 5: <action>click[black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'blue' [SEP] 'dark gray' [SEP] 'gray' [SEP] 'navy' [SEP] 'red' [SEP] 'silver' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP
+  Step 6: <action>click[black]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'blue' [SEP] 'dark gray' [SEP] 'gray' [SEP] 'navy' [SEP] 'red' [SEP] 'silver' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP
+  Step 7:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09QCVCYVY [SEP] options [SEP] {"color": "black"} [SEP] attrs [SEP] None [SEP] catego
+
+### Example 2 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me hand wash women's sweaters with long sleeve, stretch fabric, polyester spandex for teen girls, daily wear with color: xnj-tshirt340-wine, and size: medium, and price lower than 50.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>search[xnj-tshirt340-wine, long sleeve, stretch fabric, polyester spandex, women's sweaters, teen girls, daily wear, medium size, hand wash, price: below 50, search by essential feature]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.25): <action>search[xnj-tshirt340-wine hand wash women's sweaters, long sleeve, stretch fabric, polyester spandex (size: medium, daily wear)]</action>
+Better branch: RIGHT (delta=+0.25)
+Winning trajectory:
+  Step 1: <action>search[xnj-tshirt340-wine hand wash women's sweaters, long sleeve, stretch fabric, polyester spandex (size: medium, daily wear)]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' 
+  Step 2: <action>click[next ></action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' 
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 4:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 5:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 6:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 7:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 8:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 9:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 11: <action>click[xnj-tshirt340-wine]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 12: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09M63B87V [SEP] options [SEP] {"color": "xnj-tshirt340-wine", "size": "medium"} [SEP
+Failed trajectory:
+  Step 1: <action>search[xnj-tshirt340-wine, long sleeve, stretch fabric, polyester spandex, women's sweaters, teen girls, daily wear, medium size, hand wash, price: below 50, search by essential feature]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' 
+  Step 2:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  Step 4: <action>click[xnj-tshirt340-wine]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+  ... [skipped 3 intermediate steps] ...
+  Step 8:  -> 'Back to Search' [SEP] '< Prev' [SEP] '🎄🎄🎄Welcome to YALFJV Store🎄🎄🎄   Skin Friendly Material:  35%Cotton,60%Polyester,5%Spandex,  Super soft,strechy and lightweight ,but warm enough to keep you warm in spring or fall or
+  Step 9: <action>click[description]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] '🎄🎄🎄Welcome to YALFJV Store🎄🎄🎄   Skin Friendly Material:  35%Cotton,60%Polyester,5%Spandex,  Super soft,strechy and lightweight ,but warm enough to keep you warm in spring or fall or
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] '🎄🎄🎄Welcome to YALFJV Store🎄🎄🎄   Skin Friendly Material:  35%Cotton,60%Polyester,5%Spandex,  Super soft,strechy and lightweight ,but warm enough to keep you warm in spring or fall or
+  Step 11: <action>click[< prev>]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] '🎄🎄🎄Welcome to YALFJV Store🎄🎄🎄   Skin Friendly Material:  35%Cotton,60%Polyester,5%Spandex,  Super soft,strechy and lightweight ,but warm enough to keep you warm in spring or fall or
+  Step 12:  -> 'Search'
+  Step 13:  -> 'Search'
+  Step 14: <action>search[medium xnj-tshirt340-wine toplant female stretch fabric long sleeve wearer teen girls daily wear economical price: <50]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09M63B87V' [SEP] 'YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings' 
+  Step 15:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'xnj-tshirt324-beige' [SEP] 'xnj-tshirt325-black' [SEP] 'xnj-tshirt326-blue' [SEP] 'xnj-tshirt327-green' [SEP] 'xnj-tshirt328-red' [SEP] 'xnj-tshirt329-black' [SEP] 'xn
+
+### Example 3 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me hands free flashes with usb port, and price lower than 120.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>search[hand-free flash drives with usb port, price less than 120.00]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.25): <action>search[hands-free flashes with usb port, price less than 120.00 usd]</action>
+Better branch: RIGHT (delta=+0.25)
+Winning trajectory:
+  Step 1: <action>search[hands-free flashes with usb port, price less than 120.00 usd]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- 
+  Step 2: <action>click[b014c9kqlm]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- Compatible Vehicles Listed Below' [SEP] 'Price: $84.95
+  Step 3: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B014C9KQLM [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+Failed trajectory:
+  Step 1: <action>search[hand-free flash drives with usb port, price less than 120.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- 
+  Step 2: <action>click[b09p57zkgp]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '128mb' [SEP] '256mb' [SEP] '512mb' [SEP] 'color' [SEP] 'black' [SEP] 'blue' [SEP] 'green' [SEP] 'red' [SEP] '10 Pack 512MB USB Flash Drives Gift Stick Business Bidding 
+  Step 3: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09P57ZKGP [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 4 [SAME-STATE PHASE FORK | Depth D1 | page_scope=init]
+Shopping Goal: Find me mid century, easy clean bar stools with faux leather, solid wood with size: 26 inch, and price lower than 120.00 dollars
+Fork page observation: 'Search'
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>search[mid century rustic bar stools faux leather 26 inch price under 120.00]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.25): <action>search[mid century easy clean bar stools faux leather solid wood 26 inch price under 120]</action>
+Better branch: RIGHT (delta=+0.25)
+Winning trajectory:
+  Step 1: <action>search[mid century easy clean bar stools faux leather solid wood 26 inch price under 120]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01I5B1Q1M' [SEP] 'Walker Edison Mid Century Modern Faux Leather Backless Counter Bar Stool Indoor Kitchen Dining Chair Barstool, 26 Inch, Black' 
+  Step 2:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '18"' [SEP] '26 inch' [SEP] '30"' [SEP] 'Walker Edison Mid Century Modern Faux Leather Backless Counter Bar Stool Indoor Kitchen Dining Chair Barstool, 26 Inch, Black' [
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '18"' [SEP] '26 inch' [SEP] '30"' [SEP] 'Walker Edison Mid Century Modern Faux Leather Backless Counter Bar Stool Indoor Kitchen Dining Chair Barstool, 26 Inch, Black' [
+  Step 4:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B01I5B1Q1M [SEP] options [SEP] {"size": "26 inch"} [SEP] attrs [SEP] None [SEP] categ
+Failed trajectory:
+  Step 1: <action>search[mid century rustic bar stools faux leather 26 inch price under 120.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01I5B1Q1M' [SEP] 'Walker Edison Mid Century Modern Faux Leather Backless Counter Bar Stool Indoor Kitchen Dining Chair Barstool, 26 Inch, Black' 
+  Step 2:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B01I5B1Q1M' [SEP] 'Walker Edison Mid Century Modern Faux Leather Backless Counter Bar Stool Indoor Kitchen Dining Chair Barstool, 26 Inch, Black' 
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'LALUZ Bathroom Light Fixtures, Gold Vanity Light Fixture with Clear Glass Shades ( L19.5”× W6”× H7.5”)' [SEP] 'Price: $117.99' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Featur
+  Step 4:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B08DHS3TH5 [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 5 [SAME-STATE PHASE FORK | Depth D2 | page_scope=search_results]
+Shopping Goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather with fit type: men, and size: 3x-large, and price lower than 40.00 dollars
+Fork page observation: 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 1982 T Shirts It Was M
+First diverging action -> LEFT (no added exp, win_rate=0.50): <action>click[b08hf132pn]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>click[b07xpr3r7n]</action>
+Better branch: LEFT (delta=-0.50)
+Winning trajectory:
+  Step 1: <action>search[polyester heather men's dress shirts 3x-large - <40]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  Step 2: <action>click[b08hf132pn]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 3: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 4:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  ... [skipped 2 intermediate steps] ...
+  Step 7: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 8: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 9: <action>click[fit type]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 10: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 11: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 12: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 13:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 14: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B08HF132PN [SEP] options [SEP] {"fit type": "men", "size": "3x-large"} [SEP] attrs [S
+Failed trajectory:
+  Step 1: <action>search[polyester heather men's dress shirts 3x-large - <40]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  Step 2: <action>click[b07xpr3r7n]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 3: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 4:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  ... [skipped 3 intermediate steps] ...
+  Step 8:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 9:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 11: <action>click[size], click[price: $0-40], click[fit type] ,click[colored]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 12: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 13: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 14: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 15: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+
+### Example 6 [SAME-STATE PHASE FORK | Depth D2 | page_scope=search_results]
+Shopping Goal: Find me hands free flashes with usb port, and price lower than 120.00 dollars
+Fork page observation: 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- Compatible Vehicles 
+First diverging action -> LEFT (no added exp, win_rate=0.50): <action>click[b014c9kqlm]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>click[next ></action>
+Better branch: LEFT (delta=-0.50)
+Winning trajectory:
+  Step 1: <action>search[hands-free flashes with usb port, price less than 120.00 usd]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- 
+  Step 2: <action>click[b014c9kqlm]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- Compatible Vehicles Listed Below' [SEP] 'Price: $84.95
+  Step 3: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B014C9KQLM [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+Failed trajectory:
+  Step 1: <action>search[hands-free flashes with usb port, price less than 120.00 usd]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- 
+  Step 2: <action>click[next ></action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B014C9KQLM' [SEP] 'ASC Audio BlueTooth A2DP + USB Flash Drive Car Stereo Adapter Interface Compatible for Honda w/Navigation- Some Vehicles only- 
+  Step 3: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 2 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B089GN6L6R' [SEP] 'USB Wall Charger Bling 5V/2.4A 24W Dual Port Fast Charger Plug Cell Phone Block Adapter White for iPhone Android
+  Step 4:  -> 'Back to Search' [SEP] 'Page 3 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B078T46X81' [SEP] 'Sparkle-Dent Denture Whitener and Cleaner' [SEP] '$27.95' [SEP] 'B00N6Y8ORI' [SEP] 'Birds Eye Steamfresh Family 
+  ... [skipped 3 intermediate steps] ...
+  Step 8: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 6 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 9:  -> 'Back to Search' [SEP] 'Page 7 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 10: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 8 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 11: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 9 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 12:  -> 'Back to Search' [SEP] 'Page 10 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 13: <action>click[< prev>]</action> -> 'Back to Search' [SEP] 'Page 10 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 14: <action>click[< prev>]</action> -> 'Back to Search' [SEP] 'Page 10 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+  Step 15: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 11 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >'
+
+### Example 7 [SAME-STATE PHASE FORK | Depth D2 | page_scope=search_results]
+Shopping Goal: Find me officially licensed, machine wash men's t-shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: heather grey, and fit type: youth, and size: xx-large, and price lower than 40.00 dollars
+Fork page observation: 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: Endgame Captain America
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>click[back to search]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.50): <action>click[b09gl561xh]</action>
+Better branch: RIGHT (delta=+0.50)
+Winning trajectory:
+  Step 1: <action>search[officially licensed men's t-shirts with heather grey, youth fit, xx-large size, & price under 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: End
+  Step 2: <action>click[b09gl561xh]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 3: <action>click[youth]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 4: <action>click[heather grey]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 5: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 6: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 7: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 8: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09GL561XH [SEP] options [SEP] {"color": "heather grey", "fit type": "youth", "size":
+Failed trajectory:
+  Step 1: <action>search[officially licensed men's t-shirts with heather grey, youth fit, xx-large size, & price under 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: End
+  Step 2: <action>click[back to search]</action> -> 'Search'
+  Step 3: <action>click[search]</action> -> 'Search'
+  Step 4:  -> 'Search'
+  ... [skipped 1 intermediate steps] ...
+  Step 6:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B08226NDZW' [SEP] 'Disney Winnie The Pooh Tigger Upside Down Portrait Tank Top' [SEP] '$25.99' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt -
+  Step 7: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 2 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B07Q48JVT8' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] '$47.99' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Me
+  Step 8: <action>click[b07q48jvt8]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'unisex small' [SEP] 'unisex medium' [SEP] 'unisex large' [SEP] 'unisex xl' [SEP] 'unisex 2xl' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] 
+  Step 9: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'unisex small' [SEP] 'unisex medium' [SEP] 'unisex large' [SEP] 'unisex xl' [SEP] 'unisex 2xl' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] 
+  Step 10: <action>click[unisex large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'unisex small' [SEP] 'unisex medium' [SEP] 'unisex large' [SEP] 'unisex xl' [SEP] 'unisex 2xl' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] 
+  Step 11: <action>click[unisex large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'unisex small' [SEP] 'unisex medium' [SEP] 'unisex large' [SEP] 'unisex xl' [SEP] 'unisex 2xl' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] 
+  Step 12: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'unisex small' [SEP] 'unisex medium' [SEP] 'unisex large' [SEP] 'unisex xl' [SEP] 'unisex 2xl' [SEP] 'Marvel Infinity War Thanos Streetwear Poster Graphic Hoodie' [SEP] 
+  Step 13:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B07Q48JVT8 [SEP] options [SEP] {"size": "unisex large"} [SEP] attrs [SEP] None [SEP] 
+
+### Example 8 [SAME-STATE PHASE FORK | Depth D2 | page_scope=search_results]
+Shopping Goal: Find me hair treatment oils for hair growth, hair loss with size: 8 ounce, and price lower than 60.00 dollars
+Fork page observation: 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B078FL4788' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lice and Thinning Edges, 2 Oz' [SEP] '$23.
+First diverging action -> LEFT (no added exp, win_rate=0.50): <action>click[b078fl4788]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.25): <action>click[b01bv3xrg8]</action>
+Better branch: LEFT (delta=-0.25)
+Winning trajectory:
+  Step 1: <action>search[hair treatment oils (8 ounce) $60-$]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B078FL4788' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lice and Thinning Edge
+  Step 2: <action>click[b078fl4788]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '2 ounce' [SEP] '4 fl oz (pack of 1)' [SEP] '8 ounce' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lic
+  Step 3: <action>click[8 ounce]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '2 ounce' [SEP] '4 fl oz (pack of 1)' [SEP] '8 ounce' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lic
+  Step 4: <action>click[next ></action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] '2 ounce' [SEP] '4 fl oz (pack of 1)' [SEP] '8 ounce' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lic
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B078FL4788 [SEP] options [SEP] {"size": "8 ounce"} [SEP] attrs [SEP] None [SEP] categ
+Failed trajectory:
+  Step 1: <action>search[hair treatment oils (8 ounce) $60-$]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B078FL4788' [SEP] 'Glammed Naturally Oil - Braid Oil, Braid Oil for Itchy Scalp and Dry Scalp, Braid Care Oil for Dandruff, Lice and Thinning Edge
+  Step 2: <action>click[b01bv3xrg8]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'ORS HAIRestore Hair Mayonnaise with Nettle Leaf and Horsetail Extract 16 oz (Pack of 4)' [SEP] 'Price: $38.92' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Revie
+  Step 3: <action>click[back to search]</action> -> 'Search'
+  Step 4: <action>click[shiseido professional the hair care adenovital - scalp treatment - thinning hair - 130g x 2]</action> -> 'Search'
+  ... [skipped 1 intermediate steps] ...
+  Step 6: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 2 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B09MDQ4HBT' [SEP] 'Lom-style Moroccan Hair Serum - Repairing Anti-frizz Serum No Silicones, Sulfates or Pbens with Organic Argan Oi
+  Step 7: <action>click[next >]</action> -> 'Back to Search' [SEP] 'Page 3 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B08X4YD5WH' [SEP] 'QAZPL Hair Weaving Deep Curly, Virgin Human Hair, Wig For Women, 8-24 Inch 1B Natural Black, Grade 8A, Support P
+  Step 8: <action>click[b078fl4788]</action> -> 'Back to Search' [SEP] 'Page 3 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B08X4YD5WH' [SEP] 'QAZPL Hair Weaving Deep Curly, Virgin Human Hair, Wig For Women, 8-24 Inch 1B Natural Black, Grade 8A, Support P
+  Step 9: <action>click[b078fl4788]</action> -> 'Back to Search' [SEP] 'Page 3 (Total results: 50)' [SEP] '< Prev' [SEP] 'Next >' [SEP] 'B08X4YD5WH' [SEP] 'QAZPL Hair Weaving Deep Curly, Virgin Human Hair, Wig For Women, 8-24 Inch 1B Natural Black, Grade 8A, Support P
+  Step 10: <action>click[b07b41k2vv]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Nair Hair Remover Sensitive Formula (Pack of 2)' [SEP] 'Price: $16.53' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 11: <action>click[< prev>]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Nair Hair Remover Sensitive Formula (Pack of 2)' [SEP] 'Price: $16.53' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 12: <action>click[< prev>]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Nair Hair Remover Sensitive Formula (Pack of 2)' [SEP] 'Price: $16.53' [SEP] 'Rating: N.A.' [SEP] 'Description' [SEP] 'Features' [SEP] 'Reviews' [SEP] 'Buy Now'
+  Step 13: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B07B41K2VV [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 9 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me wall mounted, white item, easy clean tv stands for living room with color: white, and price lower than 120.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Television Cabinet, Mode
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>click[description]</action>
+First diverging action -> RIGHT (no added exp, win_rate=1.00): <action>click[white+brown]</action>
+Better branch: RIGHT (delta=+1.00)
+Winning trajectory:
+  Step 1: <action>search[wall mounted, white item, easy clean tv stands for living room, color: white, price: $120]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09F6SCW47' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Television Cabinet, Modern Storage Cabinet for 
+  Step 2: <action>click[b09f6scw47]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 3: <action>click[white+brown]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 4: <action>click[white]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 5: <action>click[white]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 6: <action>click[white]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 7: <action>click[brown]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 8: <action>click[white]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 9: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09F6SCW47 [SEP] options [SEP] {"color": "white"} [SEP] attrs [SEP] None [SEP] catego
+Failed trajectory:
+  Step 1: <action>search[wall mounted, white item, easy clean tv stands for living room, color: white, price: $120]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09F6SCW47' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Television Cabinet, Modern Storage Cabinet for 
+  Step 2: <action>click[b09f6scw47]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 3: <action>click[description]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Color: WhiteMaterial: ChipboardDimensions: 12inch x 11.8inch x 35.4inch (W x D x H)Assembly required: YesPackage: 1 TV Cabinet'
+  Step 4: <action>click[description]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Color: WhiteMaterial: ChipboardDimensions: 12inch x 11.8inch x 35.4inch (W x D x H)Assembly required: YesPackage: 1 TV Cabinet'
+  ... [skipped 3 intermediate steps] ...
+  Step 8:  -> 'Back to Search' [SEP] '< Prev' [SEP] '🎍【Simple & Elegant】: This hanging TV cabinet set is meant to be a focal point of your living room with a trendy yet practical design.' [SEP] '🎍【Provide Ample Space】: Each cabinet ha
+  Step 9: <action>click[color]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] '🎍【Simple & Elegant】: This hanging TV cabinet set is meant to be a focal point of your living room with a trendy yet practical design.' [SEP] '🎍【Provide Ample Space】: Each cabinet ha
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] '🎍【Simple & Elegant】: This hanging TV cabinet set is meant to be a focal point of your living room with a trendy yet practical design.' [SEP] '🎍【Provide Ample Space】: Each cabinet ha
+  Step 11: <action>'click[< prev]'</action> -> 'Back to Search' [SEP] '< Prev' [SEP] '🎍【Simple & Elegant】: This hanging TV cabinet set is meant to be a focal point of your living room with a trendy yet practical design.' [SEP] '🎍【Provide Ample Space】: Each cabinet ha
+  Step 12: <action>click[< prev]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 13: <action>click[description]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Color: WhiteMaterial: ChipboardDimensions: 12inch x 11.8inch x 35.4inch (W x D x H)Assembly required: YesPackage: 1 TV Cabinet'
+  Step 14: <action>click[< prev]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'brown' [SEP] 'concrete gray' [SEP] 'grey' [SEP] 'white' [SEP] 'white+brown' [SEP] 'hongxinq Floating TV Stand with Storage Shelves, Chipboard Wall Mounted Hanging Tele
+  Step 15: <action>click[description]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'Color: WhiteMaterial: ChipboardDimensions: 12inch x 11.8inch x 35.4inch (W x D x H)Assembly required: YesPackage: 1 TV Cabinet'
+
+### Example 10 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather with fit type: men, and size: 3x-large, and price lower than 40.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SEP] '4t' [SEP] 'x-sma
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>click[3x-large]</action>
+First diverging action -> RIGHT (no added exp, win_rate=1.00): <action>click[men]</action>
+Better branch: RIGHT (delta=+1.00)
+Winning trajectory:
+  Step 1: <action>search[polyester heather men's dress shirts 3x-large - <40]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  Step 2: <action>click[b08hf132pn]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 3: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 4:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  ... [skipped 2 intermediate steps] ...
+  Step 7: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 8: <action>click[size]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 9: <action>click[fit type]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 10: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 11: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 12: <action>click[men]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 13:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 14: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B08HF132PN [SEP] options [SEP] {"fit type": "men", "size": "3x-large"} [SEP] attrs [S
+Failed trajectory:
+  Step 1: <action>search[polyester heather men's dress shirts 3x-large - <40]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T Shirt - Novelty Denim Tux T-Shirt' [SEP] '$19.99' [SEP] 'B09RVF4JP1' [SEP] 'Once Upon A Time Queen Born In 19
+  Step 2: <action>click[b08hf132pn]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 3: <action>click[3x-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 4: <action>click[next >]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] '2t' [SEP] '3t' [SE
+  Step 5: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B08HF132PN [SEP] options [SEP] {"size": "3x-large"} [SEP] attrs [SEP] None [SEP] cate
+
+### Example 11 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me officially licensed, machine wash men's t-shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: heather grey, and fit type: youth, and size: xx-large, and price lower than 40.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' 
+First diverging action -> LEFT (no added exp, win_rate=1.00): <action>click[youth]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.00): <action>click[buy now]</action>
+Better branch: LEFT (delta=-1.00)
+Winning trajectory:
+  Step 1: <action>search[officially licensed men's t-shirts with heather grey, youth fit, xx-large size, & price under 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: End
+  Step 2: <action>click[b09gl561xh]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 3: <action>click[youth]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 4: <action>click[heather grey]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 5: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 6: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 7: <action>click[xx-large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 8: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09GL561XH [SEP] options [SEP] {"color": "heather grey", "fit type": "youth", "size":
+Failed trajectory:
+  Step 1: <action>search[officially licensed men's t-shirts with heather grey, youth fit, xx-large size, & price under 40.00 dollars]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: End
+  Step 2: <action>click[b09gl561xh]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 3: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09GL561XH [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 12 [SAME-STATE PHASE FORK | Depth D3 | page_scope=item_page]
+Shopping Goal: Find me slim fit, machine wash women's jumpsuits, rompers & overalls with short sleeve, high waist, polyester spandex for daily wear with color: tie dye pink, and size: x-large, and price lower than 50.00 dollars
+Fork page observation: 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' [SEP] 'yellow' [SEP]
+First diverging action -> LEFT (no added exp, win_rate=0.00): <action>click[b099wx3cv5]</action>
+First diverging action -> RIGHT (no added exp, win_rate=0.50): <action>click[yellow]</action>
+Better branch: RIGHT (delta=+0.50)
+Winning trajectory:
+  Step 1: <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeves, high waist, polyester spandex, color: tie dye pink, size: x-large, price: under $50]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.
+  Step 2: <action>click[b099wx3cv5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 3: <action>click[yellow]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 4:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  ... [skipped 1 intermediate steps] ...
+  Step 6:  -> 'Back to Search' [SEP] '< Prev' [SEP] '100% Polyester' [SEP] 'Imported' [SEP] 'Pull On closure' [SEP] 'Machine Wash' [SEP] 'Material: This women onesies shorts make from polyester+ spandex, soft and breathable. casual v 
+  Step 7: <action>click[back to search]</action> -> 'Search'
+  Step 8: <action>search[tie-dye pink slim fit machine wash women's jumpsuits, rompers & overalls (x-large) 100% polyester spandex essential shirts]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.
+  Step 9: <action>click[b099wx3cv5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 11:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 12: <action>click[tie dye pink]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 13: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B099WX3CV5 [SEP] options [SEP] {"color": "tie dye pink", "size": "x-large"} [SEP] att
+Failed trajectory:
+  Step 1: <action>search[slim fit machine wash women's jumpsuits, rompers & overalls with short sleeves, high waist, polyester spandex, color: tie dye pink, size: x-large, price: under $50]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B099WX3CV5' [SEP] 'Women Aesthetic Short Sleeve Jumpsuit Bodycon Sexy V Neck Button Shorts Rompers Knitted One Piece Bodysuit Overall' [SEP] '$13.
+  Step 2: <action>click[b099wx3cv5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 3: <action>click[b099wx3cv5]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'green stripe' [SEP] 'letter blue' [SEP] 'letter green' [SEP] 'floral purple' [SEP] 'floral yellow' [SEP] 'letter green b' [SEP] 'tie dye blue' [SEP] 'green whirlpool' 
+  Step 4: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B099WX3CV5 [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 13 [PURE FAILURE TRACE | Depth D4 | page_scope=init | score=0.00]
+Shopping Goal: Find me officially licensed men's t-shirts & tanks with needle sleeve, classic fit with color: heather grey, and fit type: men, and size: 3x-large, and price lower than 60.00 dollars
+Trajectory:
+  Step 1: <action>search[officially licensed men's t-shirts & tanks with needle sleeve, classic fit heather grey, men's size 3x-large, price lower than 60.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And Friends Happy Birthday Mickey Confetti T-Shirt' [SEP] '$22.99' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: End
+  Step 2:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 3:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'youth' [SEP] 'color' [SEP] 'white' [SEP] 'baby blue' [SEP] 'silver' [SEP] 'heather grey' [SEP] 'pink' [SEP] 'size' [SEP] 'small' [SEP] 'me
+  Step 4:  -> 'Search'
+  Step 5:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07HRFSNL4' [SEP] 'Nautica Men's Solid Crew Neck Short-Sleeve Pocket T-Shirt' [SEP] '$16.05 to $40.98' [SEP] 'B07JVVDJ6L' [SEP] 'Canadian Tuxedo T
+  Step 6:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'size' [SEP] 'x-small' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'large tall' [SEP] 'x-large' [SEP] 'x-large tall' [SEP] 'xx-large' [SEP] 'xx-large tall' [SEP] '3x-large tall'
+  Step 7:  -> 'Search'
+  Step 8:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07XPR3R7N' [SEP] 'Marvel Avengers: Endgame Captain America America's Language T-Shirt' [SEP] '$22.99' [SEP] 'B09GL561XH' [SEP] 'Disney Mickey And
+  Step 9:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 10:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black' [SEP] 'navy' [SEP] 'white' [SEP] 'silver' [SEP] 'dark heather' [SEP] 'heather grey' [SEP] 'size' [SEP] 'small' [SEP] 
+  Step 11:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B07XPR3R7N [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+### Example 14 [PURE FAILURE TRACE | Depth D4 | page_scope=init | score=0.00]
+Shopping Goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: navy, and fit type: women, and size: large, and price lower than 50.00 dollars
+Trajectory:
+  Step 1: <action>search[machine-washable men's dress shirts, polyester heathers, heathered cotton, cotton heathers, needle sleeve, classic fit, navy, women, size: large, price: <lower-than-50>]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07T3VMGDG' [SEP] 'Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee' [SEP] '$23.99' [SEP] 'B09P39QN2W' [SEP] 'I Tackled 1
+  Step 2: <action>click[back to search]</action> -> 'Search'
+  Step 3: <action>search[machine-washable men's dress shirts, polyester heathers, heathered cotton, needle sleeve, classic fit, navy, women, size: large, price: <50.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B07DKGJR74' [SEP] 'Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater' [SEP] '$20.66 to $29.2' [SEP] 'B07T3VMGD
+  Step 4: <action>click[b07t3vmgdg]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 5: <action>click[price: <50.00] and click[size: large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 6: <action>click[size: large]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 7: <action>click[male]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 8: <action>click[women]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 9: <action>click[women]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'fit type' [SEP] 'men' [SEP] 'women' [SEP] 'color' [SEP] 'black | white' [SEP] 'dark heather | white' [SEP] 'navy | white' [SEP] 'royal blue | white' [SEP] 'red | white' [SEP] 'black
+  Step 10: <action>click[buy now]</action> -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B07T3VMGDG [SEP] options [SEP] {"fit type": "women"} [SEP] attrs [SEP] None [SEP] cat
+
+### Example 15 [PURE FAILURE TRACE | Depth D4 | page_scope=init | score=0.00]
+Shopping Goal: Find me slim fit men's henleys with short sleeve with color: 156- yellow, and size: xx-large, and price lower than 40.00 dollars
+Trajectory:
+  Step 1: <action>search[slim fit men's henleys with short sleeves, color: #156 (yellow), size: xx-large, price: lower than $40.00]</action> -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09R9YCM6R' [SEP] 'XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops' [SEP] '$8.
+  Step 2: <action>click[b09qqp3356]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'gray' [SEP] 'light blue' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'HAUKLIE Men's S
+  Step 3: <action>click[xxbr summer t-shirts for mens, soldier short sleeve 3d street vintage printed shirt slim fit muscle casual tee tops]</action> -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'gray' [SEP] 'light blue' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'HAUKLIE Men's S
+  Step 4:  -> 'Search'
+  ... [skipped 1 intermediate steps] ...
+  Step 6:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09P7XL5RF' [SEP] 'Hair Color Bowl with Handle Hair Dye Mixing Bowls 4pcs Salon Hair Coloring Dyeing Tint Bowl for Home Barber Shop DIY Color Mixe
+  Step 7:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'Hair Color Bowl with Handle Hair Dye Mixing Bowls 4pcs Salon Hair Coloring Dyeing Tint Bowl for Home Barber Shop DIY Color Mixer' [SEP] 'Price: $13.49' [SEP] 'Rating: N.A.' [SEP] 'D
+  Step 8:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'Hair Color Bowl with Handle Hair Dye Mixing Bowls 4pcs Salon Hair Coloring Dyeing Tint Bowl for Home Barber Shop DIY Color Mixer' [SEP] 'Price: $13.49' [SEP] 'Rating: N.A.' [SEP] 'D
+  Step 9: <action>click[back to search]</action> -> 'Search'
+  Step 10:  -> 'Back to Search' [SEP] 'Page 1 (Total results: 50)' [SEP] 'Next >' [SEP] 'B09QQP3356' [SEP] 'HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops' [SEP] 
+  Step 11:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'gray' [SEP] 'light blue' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'HAUKLIE Men's S
+  Step 12:  -> 'Back to Search' [SEP] '< Prev' [SEP] 'color' [SEP] 'black' [SEP] 'gray' [SEP] 'light blue' [SEP] 'size' [SEP] 'small' [SEP] 'medium' [SEP] 'large' [SEP] 'x-large' [SEP] 'xx-large' [SEP] '3x-large' [SEP] 'HAUKLIE Men's S
+  Step 13:  -> Thank you for shopping with us! [SEP] Your code: [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] B09QQP3356 [SEP] options [SEP] {} [SEP] attrs [SEP] None [SEP] category [SEP] None [S
+
+
+## Instructions
+0. Scope Routing Semantics (CRITICAL): `task_type` is a HARD retrieval scope.
+   - Task: applicability is recognizable from the original shopping goal alone; use task_type "general" or "init". Task advice remains visible throughout the episode, but may address a specific initial-search strategy. State when the advice applies rather than forcing an end-to-end workflow.
+   - Step: applicability requires current page information; use task_type "search_results" or "item_page". Give a conditional strategy for the applicable page phase. Initial search advice recognizable from the goal alone is Task. A rule applicable on different pages must specify its actual applicable page; never use general to bypass page routing.
+   - Classify by the actual applicability condition, not the depth of the supporting fork. Root and internal examples may support either type.
+1. Extract at most 3 high-value, non-redundant rules total (at most 1 `task` rule(s) + at most 2 `step` rule(s)). Return an empty list (or emit 0 `task` / 0 `step` rules) if existing bank rules already cover the pattern; NEVER add minor wording rewrites or near-duplicate variants of an existing rule.
+2. Strict Generalization Rules (CRITICAL):
+   - NEVER include specific product ASINs (e.g., `b078gwrc1j`) or memorize one single user's exact shopping item/brand. Write reusable procedural rules (`<product>`, `<required size>`, `<price limit>`).
+   - Use ONLY real WebShop action syntax (`search[...]`, `click[...]`, `buy now`, `< prev`, `back to search`, `next >`). Do not use search-QA tags or unsupported environment action syntax. Product names such as microwave and fridge are valid shopping concepts.
+3. `action`: Use `"add"` for a genuinely new rule, or `"replace"` (with `"replaces_id"`) ONLY to sharpen an existing mature negative-utility (`u < 0`) rule of the same `experience_type`.
+4. `task_type` MUST be one of: ['general', 'init', 'search_results', 'item_page'].
+
+Return ONLY a valid JSON object with key `"experiences"` containing a list of rule objects:
+```json
+{
+  "experiences": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task" | "step",
+      "task_type": "general" | "init" | "search_results" | "item_page",
+      "trigger": "concise condition when to apply",
+      "recommended_action": "concise actionable rule without ASINs",
+      "avoid_action": "concise anti-pattern to avoid",
+      "retrieval_text": "clean embedding anchor matching goal or page state",
+      "source_examples": [1]
+    }
+  ]
+}
+```

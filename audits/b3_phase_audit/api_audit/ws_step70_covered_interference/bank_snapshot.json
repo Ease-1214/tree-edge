@@ -1,0 +1,215 @@
+{
+  "version": 3,
+  "metadata": {
+    "source": "empty",
+    "experience_id_high_watermarks": {
+      "task": 0,
+      "step": 7,
+      "exp": 0
+    },
+    "env": "webshop"
+  },
+  "task_experiences": [],
+  "step_experiences": [
+    {
+      "task_type": "search_results",
+      "title": "Search results are visible and one or more candidate products may match the goal",
+      "principle": "Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding. Avoid paging through results without checking candidates, opening products whose titles clearly mismatch, or treating a low price alone as a sufficient match.",
+      "when_to_apply": "Search results are visible and one or more candidate products may match the goal.",
+      "retrieval_obs": "WebShop search results: choose a relevant candidate by product type and visible price before opening it; paginate only when needed.",
+      "trigger": "Search results are visible and one or more candidate products may match the goal",
+      "recommended_action": "Inspect visible titles and prices, then open a promising matching candidate directly; use `click[next >]` only when the current results do not offer a plausible match. Verify the candidate against the goal before proceeding.",
+      "avoid_action": "Avoid paging through results without checking candidates, opening products whose titles clearly mismatch, or treating a low price alone as a sufficient match.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.004274625445577636,
+      "retrieval_count": 390,
+      "last_retrieval_step": 65,
+      "created_at_step": 5,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s4:q10:f2:d2",
+          "s5:q14:f3:d2",
+          "s4:q14:f2:d2",
+          "s5:q13:f3:d2"
+        ],
+        "last_updated_step": 65,
+        "tree_question_statistics": {
+          "n": 83,
+          "mean": -0.011187607573149742,
+          "sample_std": 0.2617882580438475,
+          "standard_error": 0.02873499441817302,
+          "upper_2se": 0.046282381263196296
+        },
+        "consecutive_negative_windows": 3,
+        "last_negative_management_step": 65,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "experience_id": "step_000002"
+    },
+    {
+      "task_type": "item_page",
+      "title": "When an item page is open and the goal has required attributes, option groups, or a price cap",
+      "principle": "Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate. Avoid buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied.",
+      "when_to_apply": "When an item page is open and the goal has required attributes, option groups, or a price cap.",
+      "retrieval_obs": "item page verify required product attributes, exact color size fit or flavor options, and price cap before purchase; backtrack on mismatch",
+      "trigger": "When an item page is open and the goal has required attributes, option groups, or a price cap",
+      "recommended_action": "Check the product details and price, then click the exact visible option for every required option group. Click buy now only after confirming every constraint; if a required attribute or option is missing, or the price exceeds the cap, click < prev or back to search and try another candidate.",
+      "avoid_action": "Do not buy a partial match, click a group label instead of an option, repeat ineffective clicks, or assume a missing option is satisfied.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.004743245582790989,
+      "retrieval_count": 697,
+      "last_retrieval_step": 65,
+      "created_at_step": 10,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s8:q13:f5:d3",
+          "s10:q9:f4:d3",
+          "s10:q0:zero_success_diag",
+          "s6:q2:zero_success_diag"
+        ],
+        "last_updated_step": 65,
+        "tree_question_statistics": {
+          "n": 190,
+          "mean": -0.023333333333333334,
+          "sample_std": 0.201214712126746,
+          "standard_error": 0.014597649482067718,
+          "upper_2se": 0.005861965630802102
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null,
+        "last_negative_window_reason": null
+      },
+      "experience_id": "step_000003"
+    },
+    {
+      "task_type": "search_results",
+      "title": "Search results show zero products after a query",
+      "principle": "Return to search with `click[back to search]` and reformulate the query using the core product type and key constraints; paginate only when results exist and the current page lacks a plausible candidate. Avoid repeatedly click `next >` on empty result pages.",
+      "when_to_apply": "Search results show zero products after a query.",
+      "retrieval_obs": "zero search results, empty results page, revise search query instead of paginating",
+      "trigger": "Search results show zero products after a query",
+      "recommended_action": "Return to search with `click[back to search]` and reformulate the query using the core product type and key constraints; paginate only when results exist and the current page lacks a plausible candidate.",
+      "avoid_action": "Do not repeatedly click `next >` on empty result pages.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": 0.0,
+      "retrieval_count": 0,
+      "last_retrieval_step": 0,
+      "created_at_step": 40,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s40:q8:f2:d2",
+          "s40:q8:f8:d4"
+        ],
+        "last_updated_step": 40,
+        "tree_question_statistics": {
+          "n": 0,
+          "mean": 0.0,
+          "sample_std": 0.0,
+          "standard_error": null,
+          "upper_2se": null
+        },
+        "consecutive_negative_windows": 0,
+        "last_negative_management_step": null
+      },
+      "experience_id": "step_000005"
+    },
+    {
+      "task_type": "item_page",
+      "title": "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged",
+      "principle": "Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal. Avoid repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified.",
+      "when_to_apply": "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged.",
+      "retrieval_obs": "item page multiple required options size color flavor selecting exact visible option repeated clicks unchanged page verify all groups before buy now",
+      "trigger": "On an item page with multiple required option groups, especially when selecting an option leaves the page visually unchanged",
+      "recommended_action": "Track each required group separately and click its exact visible value once; an unchanged page does not mean the selection failed. Before `click[buy now]`, verify every required group is selected and the product attributes and price satisfy the goal.",
+      "avoid_action": "Do not repeat a click on an already selected value or treat selecting one group as satisfying another; do not buy if any requirement remains unverified.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.04705370300751879,
+      "retrieval_count": 220,
+      "last_retrieval_step": 64,
+      "created_at_step": 50,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s49:q7:f1:d1",
+          "s47:q13:f1:d1",
+          "s47:q5:f1:d1",
+          "s46:q14:f2:d2",
+          "s46:q12:f3:d2",
+          "s47:q4:f3:d2",
+          "s49:q5:f7:d3",
+          "s49:q13:f4:d3",
+          "s48:q7:f4:d3"
+        ],
+        "last_updated_step": 65,
+        "tree_question_statistics": {
+          "n": 61,
+          "mean": -0.05191256830601093,
+          "sample_std": 0.27382490283661026,
+          "standard_error": 0.035059686207127974,
+          "upper_2se": 0.018206804108245017
+        },
+        "consecutive_negative_windows": 3,
+        "last_negative_management_step": 65,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "replaced_from": "step_000004",
+      "replaced_old_utility": -0.01255,
+      "replaced_old_title": "On an item page with multiple required option groups, including when selecting one option leaves the page visually uncha",
+      "replaced_old_principle": "Use the exact visible value for each required group, track which groups are selected, and select any still-missing group before buying. Repeatedly clicking an already selected value does not substitute for selecting another group. Avoid buy",
+      "experience_id": "step_000006"
+    },
+    {
+      "task_type": "general",
+      "title": "When formulating a search query from a goal with many descriptive terms and exact variant requirements",
+      "principle": "Use a compact `search[...]` query centered on the product type and distinctive exact identifiers, such as a coded color or requested size; include only a few useful constraints and omit repetitive or low-value wording. Avoid stuff the query with every paraphrase or descriptive detail; keep required options in mind to verify on the item page before buying.",
+      "when_to_apply": "When formulating a search query from a goal with many descriptive terms and exact variant requirements.",
+      "retrieval_obs": "Initial search page; concise query formulation for crowded goals with exact color, size, or variant terms",
+      "trigger": "When formulating a search query from a goal with many descriptive terms and exact variant requirements",
+      "recommended_action": "Use a compact `search[...]` query centered on the product type and distinctive exact identifiers, such as a coded color or requested size; include only a few useful constraints and omit repetitive or low-value wording.",
+      "avoid_action": "Do not stuff the query with every paraphrase or descriptive detail; keep required options in mind to verify on the item page before buying.",
+      "expected_effect": "",
+      "state_cues": [],
+      "utility": -0.020967548076923075,
+      "retrieval_count": 475,
+      "last_retrieval_step": 65,
+      "created_at_step": 55,
+      "evidence": {
+        "positive_gain_count": 0,
+        "negative_gain_count": 0,
+        "source_traj_uids": [
+          "s52:q11:f1:d1",
+          "s54:q15:f1:d1",
+          "s54:q5:f1:d1",
+          "s54:q7:f1:d1"
+        ],
+        "last_updated_step": 65,
+        "tree_question_statistics": {
+          "n": 117,
+          "mean": -0.06666666666666667,
+          "sample_std": 0.2679588841623516,
+          "standard_error": 0.024772807604191642,
+          "upper_2se": -0.01712105145828338
+        },
+        "consecutive_negative_windows": 1,
+        "last_negative_management_step": 65,
+        "last_negative_window_reason": "observed_negative_delta"
+      },
+      "replaced_from": "step_000001",
+      "replaced_old_utility": -0.008301,
+      "replaced_old_title": "At the initial search page when the goal includes a product type, descriptive features, and constraints",
+      "replaced_old_principle": "Use one concise `search[...]` query centered on the product type and its distinguishing features; include useful required attributes, requested variant terms, and the price limit without adding filler or awkward paraphrases. Avoid malformed",
+      "experience_id": "step_000007"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "window": "ws_step70_covered_interference",
+  "step": 70,
+  "version": "A",
+  "replicate": 1,
+  "elapsed_s": 10.28,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 48083,
+  "raw_response": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"step_000006\",\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"When an item page has required options and clicking one leaves the page visually unchanged\",\"recommended_action\":\"Track each required option group and click its exact visible value once. Treat the click as selected even if the page looks unchanged; after selecting all required options, verify constraints and click buy now only if they are satisfied.\",\"avoid_action\":\"Do not repeat an option click or click buy now while any required option remains unselected; backtrack if a required value is unavailable or another constraint fails.\",\"retrieval_text\":\"Item page option selection; unchanged page after choosing required size or color; avoid repeated clicks and verify every required option before purchase.\",\"source_examples\":[3,5,6,7,8]}]}",
+  "parsed_count": 1,
+  "parsed": [
+    {
+      "action": "replace",
+      "replaces_id": "step_000006",
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "When an item page has required options and clicking one leaves the page visually unchanged",
+      "recommended_action": "Track each required option group and click its exact visible value once. Treat the click as selected even if the page looks unchanged; after selecting all required options, verify constraints and click buy now only if they are satisfied.",
+      "avoid_action": "Do not repeat an option click or click buy now while any required option remains unselected; backtrack if a required value is unavailable or another constraint fails.",
+      "retrieval_text": "Item page option selection; unchanged page after choosing required size or color; avoid repeated clicks and verify every required option before purchase.",
+      "source_examples": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 1,
+  "postprocessed": [
+    {
+      "action": "replace",
+      "replaces_id": "step_000006",
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "When an item page has required options and clicking one leaves the page visually unchanged",
+      "recommended_action": "Track each required option group and click its exact visible value once. Treat the click as selected even if the page looks unchanged; after selecting all required options, verify constraints and click buy now only if they are satisfied.",
+      "avoid_action": "Do not repeat an option click or click buy now while any required option remains unselected; backtrack if a required value is unavailable or another constraint fails.",
+      "retrieval_text": "Item page option selection; unchanged page after choosing required size or color; avoid repeated clicks and verify every required option before purchase.",
+      "source_examples": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_traj_uids": [
+          "s67:q14:f1:d1",
+          "s69:q3:f4:d3",
+          "s67:q6:f5:d3",
+          "s66:q14:f7:d3",
+          "s70:q1:f6:d3"
+        ]
+      },
+      "title": "When an item page has required options and clicking one leaves the page visually unchanged",
+      "when_to_apply": "When an item page has required options and clicking one leaves the page visually unchanged",
+      "principle": "Track each required option group and click its exact visible value once. Treat the click as selected even if the page looks unchanged; after selecting all required options, verify constraints and click buy now only if they are satisfied. Avoid Do not repeat an option click or click buy now while any required option remains unselected; backtrack if a required value is unavailable or another constraint fails.",
+      "retrieval_obs": "Item page option selection; unchanged page after choosing required size or color; avoid repeated clicks and verify every required option before purchase."
+    }
+  ]
+}

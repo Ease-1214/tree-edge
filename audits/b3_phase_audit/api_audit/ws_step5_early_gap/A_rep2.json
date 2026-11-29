@@ -1,0 +1,179 @@
+{
+  "window": "ws_step5_early_gap",
+  "step": 5,
+  "version": "A",
+  "replicate": 2,
+  "elapsed_s": 13.0,
+  "finish_reason": "stop",
+  "error": null,
+  "prompt_chars": 71286,
+  "raw_response": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"At the initial search page when the goal includes a product type and multiple attributes or options.\",\"recommended_action\":\"Search with a concise query that keeps the exact product category and distinctive required terms together; include required option values and the price cap when useful. Avoid replacing goal terms with loosely related synonyms or adding speculative wording.\",\"avoid_action\":\"Do not omit the product category or distort key terms with broad, noisy query expansions.\",\"retrieval_text\":\"Initial WebShop search query: preserve product category, distinctive attributes, required option values, and price limit in concise keywords.\",\"source_examples\":[1,2,3,4]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"search_results\",\"trigger\":\"On search results when a plausible candidate is already visible and its title or price appears relevant.\",\"recommended_action\":\"Open the most promising visible candidate and verify its actual product details, price, and required options on the item page before purchasing; inspect further results only when the candidate fails a requirement.\",\"avoid_action\":\"Do not skip a plausible visible candidate to page through results, or purchase based only on search-result relevance.\",\"retrieval_text\":\"WebShop search results: inspect promising visible candidates before paging; verify requirements and price on the item page.\",\"source_examples\":[6,7,8]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"On an item page with required option groups, including when the desired option is visible among several choices.\",\"recommended_action\":\"Click the exact available choice for each required option group, checking the page state as needed; buy only after all required choices are selected and the displayed price is below the cap. If a required option is unavailable or the price fails, use click[< prev] or click[back to search] to try another product.\",\"avoid_action\":\"Do not buy with missing required selections, click labels or product identifiers as if they were option values, or repeat a click without confirming its effect.\",\"retrieval_text\":\"WebShop item page: select every required exact option and verify price before buy now; backtrack when requirements cannot be met.\",\"source_examples\":[5,9,10,11,12,13,14,15]}]}",
+  "parsed_count": 3,
+  "parsed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal includes a product type and multiple attributes or options.",
+      "recommended_action": "Search with a concise query that keeps the exact product category and distinctive required terms together; include required option values and the price cap when useful. Avoid replacing goal terms with loosely related synonyms or adding speculative wording.",
+      "avoid_action": "Do not omit the product category or distort key terms with broad, noisy query expansions.",
+      "retrieval_text": "Initial WebShop search query: preserve product category, distinctive attributes, required option values, and price limit in concise keywords.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results when a plausible candidate is already visible and its title or price appears relevant.",
+      "recommended_action": "Open the most promising visible candidate and verify its actual product details, price, and required options on the item page before purchasing; inspect further results only when the candidate fails a requirement.",
+      "avoid_action": "Do not skip a plausible visible candidate to page through results, or purchase based only on search-result relevance.",
+      "retrieval_text": "WebShop search results: inspect promising visible candidates before paging; verify requirements and price on the item page.",
+      "source_examples": [
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page with required option groups, including when the desired option is visible among several choices.",
+      "recommended_action": "Click the exact available choice for each required option group, checking the page state as needed; buy only after all required choices are selected and the displayed price is below the cap. If a required option is unavailable or the price fails, use click[< prev] or click[back to search] to try another product.",
+      "avoid_action": "Do not buy with missing required selections, click labels or product identifiers as if they were option values, or repeat a click without confirming its effect.",
+      "retrieval_text": "WebShop item page: select every required exact option and verify price before buy now; backtrack when requirements cannot be met.",
+      "source_examples": [
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {}
+    }
+  ],
+  "postprocessed_count": 3,
+  "postprocessed": [
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "task",
+      "task_type": "init",
+      "trigger": "At the initial search page when the goal includes a product type and multiple attributes or options.",
+      "recommended_action": "Search with a concise query that keeps the exact product category and distinctive required terms together; include required option values and the price cap when useful. Avoid replacing goal terms with loosely related synonyms or adding speculative wording.",
+      "avoid_action": "Do not omit the product category or distort key terms with broad, noisy query expansions.",
+      "retrieval_text": "Initial WebShop search query: preserve product category, distinctive attributes, required option values, and price limit in concise keywords.",
+      "source_examples": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_traj_uids": [
+          "s2:q10:f1:d1",
+          "s3:q1:f1:d1",
+          "s5:q14:f1:d1",
+          "s2:q15:f1:d1"
+        ]
+      },
+      "title": "At the initial search page when the goal includes a product type and multiple attributes or options.",
+      "when_to_apply": "At the initial search page when the goal includes a product type and multiple attributes or options.",
+      "principle": "Search with a concise query that keeps the exact product category and distinctive required terms together; include required option values and the price cap when useful. Avoid replacing goal terms with loosely related synonyms or adding speculative wording.",
+      "retrieval_obs": "Initial WebShop search query: preserve product category, distinctive attributes, required option values, and price limit in concise keywords."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "search_results",
+      "trigger": "On search results when a plausible candidate is already visible and its title or price appears relevant.",
+      "recommended_action": "Open the most promising visible candidate and verify its actual product details, price, and required options on the item page before purchasing; inspect further results only when the candidate fails a requirement.",
+      "avoid_action": "Do not skip a plausible visible candidate to page through results, or purchase based only on search-result relevance.",
+      "retrieval_text": "WebShop search results: inspect promising visible candidates before paging; verify requirements and price on the item page.",
+      "source_examples": [
+        6,
+        7,
+        8
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_traj_uids": [
+          "s5:q14:f3:d2",
+          "s4:q14:f2:d2",
+          "s5:q13:f3:d2"
+        ]
+      },
+      "title": "On search results when a plausible candidate is already visible and its title or price appears relevant.",
+      "when_to_apply": "On search results when a plausible candidate is already visible and its title or price appears relevant.",
+      "principle": "Open the most promising visible candidate and verify its actual product details, price, and required options on the item page before purchasing; inspect further results only when the candidate fails a requirement. Avoid Do not skip a plausible visible candidate to page through results, or purchase based only on search-result relevance.",
+      "retrieval_obs": "WebShop search results: inspect promising visible candidates before paging; verify requirements and price on the item page."
+    },
+    {
+      "action": "add",
+      "replaces_id": null,
+      "experience_type": "step",
+      "task_type": "item_page",
+      "trigger": "On an item page with required option groups, including when the desired option is visible among several choices.",
+      "recommended_action": "Click the exact available choice for each required option group, checking the page state as needed; buy only after all required choices are selected and the displayed price is below the cap. If a required option is unavailable or the price fails, use click[< prev] or click[back to search] to try another product.",
+      "avoid_action": "Do not buy with missing required selections, click labels or product identifiers as if they were option values, or repeat a click without confirming its effect.",
+      "retrieval_text": "WebShop item page: select every required exact option and verify price before buy now; backtrack when requirements cannot be met.",
+      "source_examples": [
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "experience_id": "",
+      "expected_effect": "",
+      "state_cues": [],
+      "evidence": {
+        "source_traj_uids": [
+          "s4:q10:f2:d2",
+          "s5:q1:f7:d3",
+          "s4:q10:f4:d3",
+          "s4:q14:f4:d3",
+          "s5:q6:f4:d3",
+          "s2:q11:zero_success_diag",
+          "s5:q11:zero_success_diag",
+          "s3:q6:zero_success_diag"
+        ]
+      },
+      "title": "On an item page with required option groups, including when the desired option is visible among several choices.",
+      "when_to_apply": "On an item page with required option groups, including when the desired option is visible among several choices.",
+      "principle": "Click the exact available choice for each required option group, checking the page state as needed; buy only after all required choices are selected and the displayed price is below the cap. If a required option is unavailable or the price fails, use click[< prev] or click[back to search] to try another product. Avoid Do not buy with missing required selections, click labels or product identifiers as if they were option values, or repeat a click without confirming its effect.",
+      "retrieval_obs": "WebShop item page: select every required exact option and verify price before buy now; backtrack when requirements cannot be met."
+    }
+  ]
+}
