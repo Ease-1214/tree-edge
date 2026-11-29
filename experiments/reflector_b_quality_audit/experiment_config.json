@@ -1,0 +1,93 @@
+{
+  "model": "gpt-6.1-sol",
+  "max_completion_tokens": 4096,
+  "token_limit_param": "max_tokens",
+  "output_cap": {
+    "task": 1,
+    "step": 2
+  },
+  "protect_recent_steps": 20,
+  "min_exposures": 10,
+  "repeats": 3,
+  "inter_request_seconds": 1,
+  "domains": {
+    "alfworld": {
+      "archive_relative_to": "project",
+      "archive": "review-b-alfworld-20261130/audit_inputs",
+      "bank_relative_to": "output",
+      "bank_archive": "alfworld_bank_source",
+      "archive_run": "alfworld-phase-tree-v2-1.5b-formal-clean-150s-4x3090-248-20261128",
+      "ab_prompt_limit": 12,
+      "windows": [
+        [
+          "early",
+          20,
+          false
+        ],
+        [
+          "early",
+          40,
+          true
+        ],
+        [
+          "middle",
+          65,
+          true
+        ],
+        [
+          "middle",
+          100,
+          false
+        ],
+        [
+          "late",
+          120,
+          true
+        ]
+      ],
+      "candidates": {
+        "A": "review-a-alfworld-20261130",
+        "B": "review-b-alfworld-20261130"
+      }
+    },
+    "webshop": {
+      "archive_relative_to": "project",
+      "archive": "webshop-phase-tree-1.5b-formal-clean-sim040-150s-2x3090-251-20261128/checkpoints",
+      "bank_relative_to": "project",
+      "bank_archive": "webshop-phase-tree-1.5b-formal-clean-sim040-150s-2x3090-251-20261128/checkpoints",
+      "archive_run": "webshop-phase-tree-1.5b-formal-clean-sim040-150s-2x3090-251-20261128",
+      "ab_prompt_limit": 16,
+      "windows": [
+        [
+          "early",
+          15,
+          true
+        ],
+        [
+          "early",
+          30,
+          false
+        ],
+        [
+          "middle",
+          75,
+          true
+        ],
+        [
+          "late",
+          110,
+          false
+        ],
+        [
+          "late",
+          140,
+          true
+        ]
+      ],
+      "candidates": {
+        "A": "review-a-webshop-20261130",
+        "B": "review-b-webshop-20261130"
+      }
+    }
+  }
+}
