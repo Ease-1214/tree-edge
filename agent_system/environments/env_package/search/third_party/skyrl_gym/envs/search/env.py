@@ -49,8 +49,13 @@ class SearchEnv(BaseTextEnv):
 
     def _get_reward(self, action: str, done: bool) -> float:
         if done:
-            # Concat all chat history into a single string and compute reward
-            chat_history_str = "".join([item["content"] for item in self.chat_history])
+            # Only inspect assistant responses so retrieved <information> passages
+            # cannot accidentally supply a fake <answer>...</answer> tag.
+            chat_history_str = "".join(
+                item["content"]
+                for item in self.chat_history
+                if item.get("role") == "assistant"
+            )
             return compute_score(chat_history_str, self.ground_truth)
         else:
             # No reward for intermediate steps for Search tasks
@@ -95,10 +100,13 @@ class SearchEnv(BaseTextEnv):
                 observations=[], reward=reward, done=done, metadata={"data_source": self.data_source, "tool_calling": False}, postprocessed_action=action
             )
 
+        has_valid_query = False
         try:
             query = self._parse_action(action)
-            observation = self._execute_tool("SearchToolGroup", "search", query)
+            has_valid_query = bool(query and query[0] is not None and str(query[0]).strip())
+            observation = self._execute_tool("SearchToolGroup", "search", query) if has_valid_query else None
         except Exception as e:
+            query = [None]
             error = str(e)
             observation = None
 
@@ -113,7 +121,7 @@ class SearchEnv(BaseTextEnv):
             new_obs = None
 
         info = {
-            "tool_calling": True,
+            "tool_calling": has_valid_query,
             "tool_group": "SearchToolGroup",
             "tool_name": "search",
             "tool_input": query,

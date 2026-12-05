@@ -1,0 +1,132 @@
+{
+  "1_alfworld_eviction_threshold": {
+    "card_id": "step_000005",
+    "initial_utility": -0.0057692307692307696,
+    "trace_under_configured_-0.05": [
+      {
+        "step": 25,
+        "utility": -0.0057692307692307696,
+        "streak": 1,
+        "removed": []
+      },
+      {
+        "step": 30,
+        "utility": -0.0057692307692307696,
+        "streak": 1,
+        "removed": []
+      },
+      {
+        "step": 35,
+        "utility": -0.0057692307692307696,
+        "streak": 1,
+        "removed": []
+      }
+    ]
+  },
+  "2_webshop_step_type_preserved": {
+    "trials": [
+      {
+        "trigger": "The search returns zero results.",
+        "input_type": "step",
+        "output_type": "step",
+        "output_scope": "search_results"
+      },
+      {
+        "trigger": "The initial search returns zero results.",
+        "input_type": "step",
+        "output_type": "step",
+        "output_scope": "search_results"
+      }
+    ]
+  },
+  "3_d4_selection_and_counts": {
+    "helper_3way_d4_check": {
+      "unpatched_both": {
+        "KeyError": "4"
+      },
+      "only_cursors_patched": {
+        "KeyError": "4"
+      },
+      "both_patched_commit2": {
+        "picked_depths": [
+          4
+        ]
+      }
+    },
+    "round_robin_4x3_under_k9": {
+      "1": 3,
+      "2": 2,
+      "3": 2,
+      "4": 2
+    },
+    "round_robin_low_freq_d4_3_3_3_1_under_k9": {
+      "1": 3,
+      "2": 3,
+      "3": 2,
+      "4": 1
+    },
+    "s30_k3_delivered_vs_counted": {
+      "delivered_len": 3,
+      "selected_by_source": {
+        "interference": 2,
+        "noexp_fork": 1
+      }
+    }
+  },
+  "4_provenance_and_display_list": {
+    "historical_32_cards_kept": {
+      "A": 9,
+      "W": 18,
+      "Q": 5
+    },
+    "s5_out_of_bounds_rejected": {
+      "A": {
+        "kept": 0,
+        "reason": "missing_or_unresolvable_source_examples"
+      },
+      "W": {
+        "kept": 0,
+        "reason": "missing_or_unresolvable_source_examples"
+      },
+      "Q": {
+        "kept": 0,
+        "reason": "missing_or_unresolvable_source_examples"
+      }
+    },
+    "stress_12_cite_11": {
+      "input_len": 12,
+      "displayed_len": 10,
+      "num_failures_analyzed": 10,
+      "cited": 11,
+      "accepted_count": 0,
+      "rejected_reasons": [
+        "missing_or_unresolvable_source_examples"
+      ],
+      "source_traj_uids": []
+    },
+    "stress_12_cite_12": {
+      "input_len": 12,
+      "displayed_len": 10,
+      "num_failures_analyzed": 10,
+      "cited": 12,
+      "accepted_count": 0,
+      "rejected_reasons": [
+        "missing_or_unresolvable_source_examples"
+      ],
+      "source_traj_uids": []
+    },
+    "normal_9_cite_9": {
+      "input_len": 9,
+      "displayed_len": 9,
+      "num_failures_analyzed": 9,
+      "cited": 9,
+      "accepted_count": 1,
+      "rejected_reasons": [],
+      "source_traj_uids": [
+        "s9:q7:tree:leaf4",
+        "s9:q7:tree:leaf2"
+      ]
+    }
+  },
+  "remote_pytest_suite": ".................................                                        [100%]\n=============================== warnings summary ===============================\ntests/tree/test_webshop_phase_tree.py::test_13_p1_4_val_task_score_key_and_p1_7_clone_url_sid\n  /home/zehao/.conda/envs/tree-edge/lib/python3.11/site-packages/ray/util/state/util.py:54: DeprecationWarning: Ray state API is no longer experimental. Please import from `ray.util.state`. instead. Importing from `ray.experimental` will be deprecated in future releases. \n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1 warning in 8.83s"
+}

@@ -141,7 +141,7 @@ class SearchMultiProcessEnv(gym.Env):
             if env.done or env.turns + 1 >= env.max_turns or env._is_done(action):
                 continue
             query = env._parse_action(action)[0]
-            if query is None:
+            if query is None or not str(query).strip():
                 continue
             tool = env.tool_group
             key = (tool.search_url, tool.topk, tool.timeout, tool.log_requests)

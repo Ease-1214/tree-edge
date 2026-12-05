@@ -28,33 +28,39 @@ def webshop_projection(actions: List[str]):
 
     for i in range(len(actions)):
         original_str = actions[i]  # keep the original string
-        actions[i] = actions[i].lower()
+        # Strip <think>...</think> before extracting <action> so mentions inside reasoning are never hijacked.
+        stripped_str = re.sub(r"<think>.*?</think>", "", original_str, flags=re.S | re.I).lower()
 
         # Attempt to extract the substring within <action>...</action>
         start_tag = "<action>"
         end_tag = "</action>"
-        start_idx = actions[i].find(start_tag)
-        end_idx = actions[i].find(end_tag)
+        start_idx = stripped_str.find(start_tag)
+        end_idx = stripped_str.find(end_tag)
         try:
-            if start_idx == -1 or end_idx == -1:
-                # If we can't find a valid <action>...</action> block, mark as invalid
-                actions[i] = actions[i][-20:]  # 0 is invalid action for Sokoban
+            if (
+                start_idx == -1
+                or end_idx == -1
+                or end_idx <= start_idx
+                or stripped_str.count(start_tag) != 1
+                or stripped_str.count(end_tag) != 1
+            ):
+                actions[i] = ""
                 continue
 
             # Extract just the content between the tags
-            extracted_action = actions[i][start_idx + len(start_tag):end_idx].strip().lower()
+            extracted_action = stripped_str[start_idx + len(start_tag):end_idx].strip().lower()
             
             actions[i] = extracted_action
-            valids[i] = 1
+            valids[i] = int(bool(extracted_action))
 
-        except:
-            # randomly choose an action from the action list if illegal
-            actions[i] = actions[i][-20:]
+        except Exception:
+            actions[i] = ""
 
-        # check <think>...</think>
-        think_start_idx = original_str.find("<think>")
-        think_end_idx = original_str.find("</think>")
-        if think_start_idx == -1 or think_end_idx == -1:
+        # check <think>...</think> (case-insensitive, matching re.I strip above)
+        orig_low = original_str.lower()
+        think_start_idx = orig_low.find("<think>")
+        think_end_idx = orig_low.find("</think>")
+        if think_start_idx == -1 or think_end_idx == -1 or think_end_idx <= think_start_idx:
             valids[i] = 0
 
         # check if contains any Chinese characters

@@ -1,0 +1,37 @@
+﻿{
+    "sft_59_steps":  {
+                         "steps_checked":  59,
+                         "max_abs_error":  1.9428902930940239E-15,
+                         "tolerance":  1E-10
+                     },
+    "kd_loss_and_grad":  {
+                             "search_unit_weight_loss_diff":  0.0,
+                             "phase_nonunit_weighted_loss":  0.5407848954200745,
+                             "phase_nonunit_unweighted_denom_loss":  0.21030524373054504,
+                             "phase_global_scale_loss_diff":  5.9604644775390625E-08,
+                             "phase_global_scale_max_grad_diff":  7.4505805969238281E-09
+                         },
+    "projections_and_snapshots":  {
+                                      "alfworld_projection_valids":  [
+                                                                         1,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                      "webshop_projection_valids":  [
+                                                                        1,
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                      "search_projection_valids":  [
+                                                                       1,
+                                                                       1,
+                                                                       0
+                                                                   ],
+                                      "loaded_bank_snapshots":  {
+
+                                                                }
+                                  },
+    "alignment_unit_tests":  {
+                                 "pytest_output":  "..................                                                       [100%]\n18 passed in 7.49s"
+                             }
+}

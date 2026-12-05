@@ -494,7 +494,7 @@ def get_cosine_schedule_with_warmup(
 
     def lr_lambda(current_step):
         if current_step < num_warmup_steps:
-            return min_lr_ratio + (1.0 - min_lr_ratio) * (float(current_step) / float(max(1, num_warmup_steps)))
+            return min_lr_ratio + (1.0 - min_lr_ratio) * (float(current_step + 1) / float(max(1, num_warmup_steps)))
         progress = float(current_step - num_warmup_steps) / float(max(1, num_training_steps - num_warmup_steps))
         x = math.cos(math.pi * float(num_cycles) * 2.0 * progress)
         return max(min_lr_ratio, x * coef + intercept)
@@ -521,7 +521,7 @@ def get_constant_schedule_with_warmup(
 
     def lr_lambda(current_step):
         if current_step < num_warmup_steps:
-            return float(current_step) / float(max(1.0, num_warmup_steps))
+            return float(current_step + 1) / float(max(1.0, num_warmup_steps))
         return 1.0
 
     return LambdaLR(optimizer, lr_lambda, last_epoch)
@@ -594,6 +594,7 @@ def get_wsd_schedule_with_warmup(
     num_cycles: float = 0.5,
     last_epoch: int = -1,
     stable_ratio: float = 0.9,
+    decay_ratio: Optional[float] = None,
 ):
     """
     Create a Warmup-Stable-Decay learning rate scheduler.
@@ -623,17 +624,23 @@ def get_wsd_schedule_with_warmup(
     Return:
         :obj:`torch.optim.lr_scheduler.LambdaLR` with the appropriate schedule.
     """
+    min_lr_ratio = 0.0 if min_lr_ratio is None else float(min_lr_ratio)
     remaining_steps = max(0, num_training_steps - num_warmup_steps)
-    num_stable_steps = int(remaining_steps * stable_ratio)
-    num_decay_steps = remaining_steps - num_stable_steps
+    if decay_ratio is not None:
+        num_decay_steps = min(max(0, int(round(float(decay_ratio) * num_training_steps))), remaining_steps)
+        num_stable_steps = remaining_steps - num_decay_steps
+    else:
+        num_stable_steps = int(remaining_steps * stable_ratio)
+        num_decay_steps = remaining_steps - num_stable_steps
 
     def lr_lambda(current_step):
         if current_step < num_warmup_steps:
-            return float(current_step) / float(max(1, num_warmup_steps))
-        if current_step < num_warmup_steps + num_stable_steps:
+            return float(current_step + 1) / float(max(1, num_warmup_steps))
+        if num_decay_steps <= 0 or current_step < num_warmup_steps + num_stable_steps:
             return 1.0
         if current_step < num_training_steps:
-            progress = float(current_step - num_warmup_steps - num_stable_steps) / float(max(1, num_decay_steps))
+            offset = (current_step - num_warmup_steps - num_stable_steps + 1) if decay_ratio is not None else (current_step - num_warmup_steps - num_stable_steps)
+            progress = min(1.0, float(offset) / float(max(1, num_decay_steps)))
             value = max(0.0, 0.5 * (1.0 + math.cos(math.pi * float(num_cycles) * 2.0 * progress)))
             return (1.0 - min_lr_ratio) * value + min_lr_ratio
         return min_lr_ratio

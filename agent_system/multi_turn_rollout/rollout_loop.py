@@ -72,7 +72,8 @@ class TrajectoryCollector:
 
     def _is_memory_injection_enabled_for_val(self) -> bool:
         experiences_cfg = self.config.env.get('experience_memory', {})
-        return bool(experiences_cfg.get('inject_memory_in_val', True))
+        # Fail-closed default: validation is zero-experience unless explicitly opted in.
+        return bool(experiences_cfg.get('inject_memory_in_val', False))
 
     def _build_experience_injection_mask_for_rollout(self, batch_size: int, is_train: bool, global_step=None):
         if self._is_exp_rollout_enabled(is_train, global_step=global_step):
@@ -93,6 +94,106 @@ class TrajectoryCollector:
             add_generation_prompt=True,
             tokenize=False,
             **self.config.data.get("apply_chat_template_kwargs", {})
+        )
+
+    @staticmethod
+    def truncate_search_prompt_middle(prompt_text: str, tokenizer, max_length: int) -> str:
+        """Preserve System Prompt, Question, Retrieved Experiences, and Turn instructions
+        when a multi-turn search prompt exceeds max_length by trimming only the oldest
+        retrieved history passages in the middle."""
+        if not prompt_text or max_length <= 0 or tokenizer is None:
+            return prompt_text
+        # Quick lower-bound guard: skip tokenization for clearly short prompts
+        if len(prompt_text) <= max_length:
+            return prompt_text
+        full_ids = tokenizer.encode(prompt_text, add_special_tokens=False)
+        if len(full_ids) <= max_length:
+            return prompt_text
+        hist_marker = "History:\n"
+        tail_marker = "\nNow it's your turn to respond"
+        h_idx = prompt_text.find(hist_marker)
+        t_idx = prompt_text.rfind(tail_marker)
+        if h_idx != -1 and t_idx != -1 and h_idx + len(hist_marker) < t_idx:
+            prefix = prompt_text[:h_idx + len(hist_marker)]
+            history_body = prompt_text[h_idx + len(hist_marker):t_idx]
+            suffix = prompt_text[t_idx:]
+            note = "[... earlier retrieved passages truncated ...]\n"
+            prefix_ids = tokenizer.encode(prefix, add_special_tokens=False)
+            suffix_ids = tokenizer.encode(suffix, add_special_tokens=False)
+            note_ids = tokenizer.encode(note, add_special_tokens=False)
+            avail = max_length - len(prefix_ids) - len(suffix_ids) - len(note_ids)
+            if avail > 0:
+                hist_ids = tokenizer.encode(history_body, add_special_tokens=False)
+                kept_hist = tokenizer.decode(hist_ids[-avail:], skip_special_tokens=False)
+                candidate = prefix + note + kept_hist + suffix
+                # Guard against 1-3 token BPE boundary expansion
+                cand_ids = tokenizer.encode(candidate, add_special_tokens=False)
+                if len(cand_ids) > max_length:
+                    shrink = len(cand_ids) - max_length + 4
+                    if avail > shrink:
+                        kept_hist = tokenizer.decode(hist_ids[-(avail - shrink):], skip_special_tokens=False)
+                        candidate = prefix + note + kept_hist + suffix
+                    else:
+                        candidate = prefix + note + suffix
+                return candidate
+        # Generic fallback: preserve head (system + question + experiences) and tail
+        head_len = max(1, min(max_length // 3, len(full_ids) // 2))
+        tail_len = max(1, max_length - head_len)
+        return tokenizer.decode(full_ids[:head_len] + full_ids[-tail_len:], skip_special_tokens=False)
+
+    @classmethod
+    def truncate_search_prompt_pair_middle(cls, prompt_a: str, prompt_b: str, tokenizer, max_length: int):
+        """Symmetrically truncate a paired Teacher/Student (or R/L) prompt so both
+        preserve the exact same tail of `History:` whenever either prompt exceeds max_length."""
+        if not prompt_a or not prompt_b or max_length <= 0 or tokenizer is None:
+            return prompt_a, prompt_b
+        if len(prompt_a) <= max_length and len(prompt_b) <= max_length:
+            return prompt_a, prompt_b
+        ids_a = tokenizer.encode(prompt_a, add_special_tokens=False)
+        ids_b = tokenizer.encode(prompt_b, add_special_tokens=False)
+        if len(ids_a) <= max_length and len(ids_b) <= max_length:
+            return prompt_a, prompt_b
+        hist_marker = "History:\n"
+        tail_marker = "\nNow it's your turn to respond"
+        ha, ta = prompt_a.find(hist_marker), prompt_a.rfind(tail_marker)
+        hb, tb = prompt_b.find(hist_marker), prompt_b.rfind(tail_marker)
+        if (
+            ha != -1 and ta != -1 and ha + len(hist_marker) < ta
+            and hb != -1 and tb != -1 and hb + len(hist_marker) < tb
+        ):
+            pa, hist_a, sa = prompt_a[:ha + len(hist_marker)], prompt_a[ha + len(hist_marker):ta], prompt_a[ta:]
+            pb, hist_b, sb = prompt_b[:hb + len(hist_marker)], prompt_b[hb + len(hist_marker):tb], prompt_b[tb:]
+            note = "[... earlier retrieved passages truncated ...]\n"
+            note_len = len(tokenizer.encode(note, add_special_tokens=False))
+            avail_a = max_length - len(tokenizer.encode(pa, add_special_tokens=False)) - len(tokenizer.encode(sa, add_special_tokens=False)) - note_len
+            avail_b = max_length - len(tokenizer.encode(pb, add_special_tokens=False)) - len(tokenizer.encode(sb, add_special_tokens=False)) - note_len
+            shared_avail = min(avail_a, avail_b)
+            if shared_avail > 0:
+                hist_ids_a = tokenizer.encode(hist_a, add_special_tokens=False)
+                hist_ids_b = tokenizer.encode(hist_b, add_special_tokens=False)
+                kept_a = tokenizer.decode(hist_ids_a[-shared_avail:], skip_special_tokens=False)
+                kept_b = tokenizer.decode(hist_ids_b[-shared_avail:], skip_special_tokens=False)
+                cand_a = pa + note + kept_a + sa
+                cand_b = pb + note + kept_b + sb
+                over = max(
+                    len(tokenizer.encode(cand_a, add_special_tokens=False)) - max_length,
+                    len(tokenizer.encode(cand_b, add_special_tokens=False)) - max_length,
+                    0,
+                )
+                if over > 0:
+                    shrink = over + 4
+                    if shared_avail > shrink:
+                        kept_a = tokenizer.decode(hist_ids_a[-(shared_avail - shrink):], skip_special_tokens=False)
+                        kept_b = tokenizer.decode(hist_ids_b[-(shared_avail - shrink):], skip_special_tokens=False)
+                        cand_a = pa + note + kept_a + sa
+                        cand_b = pb + note + kept_b + sb
+                    else:
+                        cand_a = pa + note + sa
+                        cand_b = pb + note + sb
+                return cand_a, cand_b
+        return (
+            cls.truncate_search_prompt_middle(prompt_a, tokenizer, max_length),
+            cls.truncate_search_prompt_middle(prompt_b, tokenizer, max_length),
         )
 
     def preprocess_single_sample(
@@ -176,6 +277,12 @@ class TrajectoryCollector:
                                                                                 self.processor.image_token)
 
         else:
+            if self.config.data.truncation == "left":
+                prompt_with_chat_template = self.truncate_search_prompt_middle(
+                    prompt_with_chat_template,
+                    self.tokenizer,
+                    int(self.config.data.max_prompt_length),
+                )
             raw_prompt = prompt_with_chat_template
         
         input_ids, attention_mask = verl_F.tokenize_and_postprocess_data(prompt=prompt_with_chat_template,
@@ -296,11 +403,15 @@ class TrajectoryCollector:
         input_rows = []
         attention_rows = []
         position_rows = []
+        max_len = int(self.config.data.max_prompt_length)
+        use_middle_guard = self.config.data.truncation == "left"
         for prompt_text in prompt_texts:
+            if use_middle_guard:
+                prompt_text = self.truncate_search_prompt_middle(prompt_text, self.tokenizer, max_len)
             input_ids, attention_mask = verl_F.tokenize_and_postprocess_data(
                 prompt=prompt_text,
                 tokenizer=self.tokenizer,
-                max_length=self.config.data.max_prompt_length,
+                max_length=max_len,
                 pad_token_id=self.tokenizer.pad_token_id,
                 left_pad=True,
                 truncation=self.config.data.truncation,
@@ -424,6 +535,7 @@ class TrajectoryCollector:
         use_edge_distillation = self._is_edge_distillation_enabled(is_train, global_step=global_step)
         experience_injection_mask = self._build_experience_injection_mask_for_rollout(batch_size, is_train, global_step=global_step)
         envs.set_experience_injection_mask(experience_injection_mask)
+        from agent_system.tree.core import tree_enabled
         envs.skip_experience_retrieval = not is_train and not self._is_memory_injection_enabled_for_val()
 
         # Initial observations from the environment.  The injection mask must
@@ -472,11 +584,25 @@ class TrajectoryCollector:
 
             batch_input.meta_info = gen_batch.meta_info
 
-            # pad to be divisible by dp_size
-            batch_input_padded, pad_size = pad_dataproto_to_divisor(batch_input, actor_rollout_wg.world_size)
-            batch_output_padded = actor_rollout_wg.generate_sequences(batch_input_padded)
-            # # unpad
-            batch_output = unpad_dataproto(batch_output_padded, pad_size=pad_size)
+            # P2-13b: Only send still-active environments to vLLM generate_sequences
+            # to avoid wasting 30-50% of multi-turn validation compute on already-done envs.
+            if active_masks.all():
+                batch_input_padded, pad_size = pad_dataproto_to_divisor(batch_input, actor_rollout_wg.world_size)
+                batch_output_padded = actor_rollout_wg.generate_sequences(batch_input_padded)
+                batch_output = unpad_dataproto(batch_output_padded, pad_size=pad_size)
+            else:
+                active_indices = np.nonzero(active_masks)[0]
+                active_input = batch_input.select_idxs(active_indices)
+                active_input.meta_info = batch_input.meta_info
+                active_padded, pad_size = pad_dataproto_to_divisor(active_input, actor_rollout_wg.world_size)
+                active_output_padded = actor_rollout_wg.generate_sequences(active_padded)
+                active_output = unpad_dataproto(active_output_padded, pad_size=pad_size)
+                scatter_indices = np.zeros(batch_size, dtype=np.int64)
+                scatter_indices[active_indices] = np.arange(len(active_indices), dtype=np.int64)
+                batch_output = active_output.select_idxs(scatter_indices)
+                inactive_t = torch.as_tensor(~active_masks, dtype=torch.bool, device=batch_output.batch["responses"].device)
+                pad_id = self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None else 0
+                batch_output.batch["responses"][inactive_t] = pad_id
 
             batch.non_tensor_batch['uid'] = uid_batch
             batch.non_tensor_batch['traj_uid'] = traj_uid
@@ -493,6 +619,8 @@ class TrajectoryCollector:
                 self._attach_edge_teacher_inputs(batch=batch, envs=envs, obs=obs)
             
             text_actions = self.tokenizer.batch_decode(batch.batch['responses'], skip_special_tokens=True)
+            if not active_masks.all():
+                text_actions = [txt if active_masks[i] else "" for i, txt in enumerate(text_actions)]
             
             next_obs, rewards, dones, infos = envs.step(text_actions)
 
@@ -639,6 +767,24 @@ class TrajectoryCollector:
         Returns:
             DataProto: Final collected trajectory data with metadata.
         """
+        import os
+        if is_train and os.environ.get("T066_REPLAY_TREE"):
+            import torch
+            from agent_system.tree.runner import pack_training_rows
+            tree = torch.load(os.environ["T066_REPLAY_TREE"], map_location="cpu", weights_only=False)
+            batch = pack_training_rows(
+                self, tree, tree.expanded_rows(),
+                success_sft=bool(self.config.actor_rollout_ref.actor.get("success_sft", {}).get("enable", False)),
+            )
+            if self.config.env.tree_experience.get("dedup_shared_prefix", False):
+                from agent_system.tree.question_batches import prepare_dedup_batch
+                batch = prepare_dedup_batch(batch, tree, actor_rollout_wg.world_size)
+            self.last_tree = tree
+            return batch
+        from agent_system.tree.core import tree_enabled
+        if is_train and tree_enabled(self.config, gen_batch.meta_info.get("global_step", 0)):
+            from agent_system.tree.runner import tree_multi_turn_loop
+            return tree_multi_turn_loop(self, gen_batch, actor_rollout_wg, envs)
         if is_train:
             gen_batch = gen_batch.repeat(repeat_times=self.config.env.rollout.n, interleave=True)
             

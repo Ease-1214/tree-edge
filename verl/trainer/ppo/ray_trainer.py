@@ -1,3 +1,4 @@
+from pathlib import Path
 # Copyright 2024 Bytedance Ltd. and/or its affiliates
 # Copyright 2023-2024 SGLang Team
 # Copyright 2025 ModelBest Inc. and/or its affiliates
@@ -199,27 +200,26 @@ def apply_kl_penalty(data: DataProto, kl_ctrl: core_algos.AdaptiveKLController, 
 
 def apply_invalid_action_penalty(data: DataProto, invalid_action_penalty_coef=float):
     reward_tensor = data.batch['token_level_scores']
-    if 'step_rewards' in data.batch.keys():
-        step_rewards = data.batch['step_rewards']
-    for i in range(len(data)):
-        data_item = data[i]  # DataProtoItem
-
-        prompt_ids = data_item.batch['prompts']
-
-        prompt_length = prompt_ids.shape[-1]
-
-        valid_response_length = data_item.batch['attention_mask'][prompt_length:].sum()
-
-        action_valids = data_item.non_tensor_batch['is_action_valid'].astype(np.float32)
-        action_invalids = torch.tensor(1 - action_valids, dtype=torch.float32, device=prompt_ids.device).squeeze(0)
-        # invalid action penalty
-        # assert reward_tensor[i, valid_response_length - 1] != 0.0, f'i={i}'
-        reward_tensor[i, valid_response_length - 1] -= invalid_action_penalty_coef * action_invalids
-
+    action_valids_np = data.non_tensor_batch['is_action_valid'].astype(np.float32)
+    if len(data) > 0:
+        prompt_length = data.batch['prompts'].shape[-1]
+        valid_response_lengths = data.batch['attention_mask'][:, prompt_length:].sum(dim=-1)
+        action_invalids = torch.as_tensor(
+            1.0 - action_valids_np, dtype=torch.float32, device=reward_tensor.device
+        ).reshape(-1)
+        row_indices = torch.arange(len(data), device=reward_tensor.device)
+        col_indices = (valid_response_lengths - 1).clamp(min=0, max=reward_tensor.size(1) - 1)
+        reward_tensor[row_indices, col_indices] -= float(invalid_action_penalty_coef) * action_invalids
         if 'step_rewards' in data.batch.keys():
-            step_rewards[i] -= invalid_action_penalty_coef * action_invalids
-    
-    valid_action_ratio = np.mean(data.non_tensor_batch['is_action_valid'].astype(np.float32)).item()
+            data.batch['step_rewards'] -= float(invalid_action_penalty_coef) * action_invalids
+    if "w_tok" in data.batch.keys():
+        w = data.batch["w_tok"].detach().cpu().numpy().astype(np.float64)
+        if "is_padding_copy" in data.batch.keys():
+            w = w * (~data.batch["is_padding_copy"].detach().cpu().numpy().astype(bool))
+        w_sum = float(w.sum())
+        valid_action_ratio = float((action_valids_np * w).sum() / w_sum) if w_sum > 0 else float(np.mean(action_valids_np))
+    else:
+        valid_action_ratio = np.mean(action_valids_np).item()
     metrics = {'episode/valid_action_ratio': valid_action_ratio}
     return data, metrics
 
@@ -617,6 +617,11 @@ class RayPPOTrainer:
             collate_fn=collate_fn,
         )
 
+        # T70: both validation datasets share the same Actor GPUs synchronously.
+        if self.config.trainer.get("t70_test6125_file", None):
+            from agent_system.tree.t70_inprocess_eval import configure_t70_test_dataloader
+            configure_t70_test_dataloader(self, collate_fn)
+
         assert len(self.train_dataloader) >= 1, "Train dataloader is empty!"
         assert len(self.val_dataloader) >= 1, "Validation dataloader is empty!"
 
@@ -892,12 +897,24 @@ class RayPPOTrainer:
             # test_output_gen_batch = unpad_dataproto(test_output_gen_batch_padded, pad_size=pad_size)
 
             ################ agent-environment loop ###############
-            test_output_gen_batch = self.traj_collector.multi_turn_loop(
-                                                    gen_batch=test_gen_batch,
-                                                    actor_rollout_wg=self.actor_rollout_wg,
-                                                    envs=self.val_envs,
-                                                    is_train=False,
-                                                    )
+            _val_keep_awake = (
+                not self.async_rollout_mode
+                and os.environ.get("T79_KEEP_VLLM_AWAKE", "1") != "0"
+                and hasattr(self.actor_rollout_wg, "begin_rollout_session")
+                and hasattr(self.actor_rollout_wg, "end_rollout_session")
+            )
+            if _val_keep_awake:
+                self.actor_rollout_wg.begin_rollout_session()
+            try:
+                test_output_gen_batch = self.traj_collector.multi_turn_loop(
+                                                        gen_batch=test_gen_batch,
+                                                        actor_rollout_wg=self.actor_rollout_wg,
+                                                        envs=self.val_envs,
+                                                        is_train=False,
+                                                        )
+            finally:
+                if _val_keep_awake:
+                    self.actor_rollout_wg.end_rollout_session()
             print('validation generation end')
             del test_batch
             test_batch = test_output_gen_batch
@@ -910,7 +927,7 @@ class RayPPOTrainer:
                 sample_inputs.append(self.tokenizer.decode(test_batch.batch["prompts"][indices[0]], skip_special_tokens=True))
                 sample_outputs.append("\n".join(self.tokenizer.decode(test_batch.batch["responses"][index], skip_special_tokens=True) for index in indices))
                 sample_scores.append(float(test_batch.non_tensor_batch["episode_rewards"][indices[0]]))
-            if self.config.env.env_name == "search":
+            if "search" in str(self.config.env.env_name).lower():
                 trajectory_reward_list.append(test_batch.non_tensor_batch["episode_rewards"])
 
             # test_batch = test_batch.union(test_output_gen_batch)
@@ -981,21 +998,21 @@ class RayPPOTrainer:
         response_lengths = np.concatenate(response_length_list, axis=0)
         success_rate = {k: np.mean(v) for k, v in success_rate_dict.items()}
 
-        # evaluate test_score based on data source
-        data_source_reward = {}
-        for i in range(reward_tensor.shape[0]):
-            data_source = data_sources[i]
-            if data_source not in data_source_reward:
-                data_source_reward[data_source] = []
-            data_source_reward[data_source].append(reward_tensor[i].item())
-
-        # evaluate tool call based on data source
-        # the values in tool_callings represent the tool call count for each trajectory; however, since the batch is expanded by step, we only need to take one value for each unique trajectories.
+        # Deduplicate per trajectory so multi-turn trajectories contribute once.
         data_source_tool_calling = {}
         unique_traj_uid, unique_idx = np.unique(traj_uids, return_index=True)
         unique_data_sources = data_sources[unique_idx]
         unique_tool_callings = tool_callings[unique_idx]
         unique_episode_lengths = episode_lengths[unique_idx]
+
+        # evaluate test_score based on data source (per unique trajectory)
+        data_source_reward = {}
+        unique_rewards = reward_tensor[unique_idx]
+        for i in range(unique_rewards.shape[0]):
+            data_source = unique_data_sources[i]
+            if data_source not in data_source_reward:
+                data_source_reward[data_source] = []
+            data_source_reward[data_source].append(unique_rewards[i].item())
 
         for i in range(unique_tool_callings.shape[0]):
             data_source = unique_data_sources[i]
@@ -1034,13 +1051,18 @@ class RayPPOTrainer:
             metric_dict[f'val/{k}'] = v
 
         # Search strict EM counts each trajectory once, including a smaller final batch.
-        if self.config.env.env_name == "search":
+        if "search" in str(self.config.env.env_name).lower():
             trajectory_rewards = np.concatenate(trajectory_reward_list)[unique_idx]
             trajectory_success = (trajectory_rewards >= 1.0).astype(float)
             metric_dict["val/strict_em"] = float(trajectory_success.mean())
             metric_dict["val/success_rate"] = metric_dict["val/strict_em"]
+            metric_dict["val/question_count"] = int(len(unique_traj_uid))
+            source_success = []
             for source in np.unique(unique_data_sources):
-                metric_dict[f"val/{source}_success_rate"] = float(trajectory_success[unique_data_sources == source].mean())
+                score = float(trajectory_success[unique_data_sources == source].mean())
+                metric_dict[f"val/{source}_success_rate"] = score
+                source_success.append(score)
+            metric_dict["val/macro_em"] = float(np.mean(source_success))
 
         # Experience evolution is intentionally not driven by validation/test
         # trajectories.  Dynamic experience updates happen from training rollouts in
@@ -1218,6 +1240,7 @@ class RayPPOTrainer:
     def _update_experiences_from_training_rollouts(self, batch: DataProto):
         """Update the V2 experience bank from exact same-anchor contrasts."""
         update_config = self.config.env.experience_memory
+        reflector_metrics = {"reflector/failed": 0.0, "reflector/submitted": 0.0, "reflector/skip_reason": 3.0}
 
         update_frequency = int(update_config.get('update_frequency', 1))
         if update_frequency > 1 and self.global_steps % update_frequency != 0:
@@ -1225,12 +1248,12 @@ class RayPPOTrainer:
                 f"[ExperienceUpdate] Skip at step {self.global_steps}; "
                 f"update_frequency={update_frequency}"
             )
-            return
+            return reflector_metrics
 
         retrieval_memory = self._get_experience_bank()
         if retrieval_memory is None:
             print("[ExperienceUpdate] No retrieval_memory found in envs")
-            return
+            return reflector_metrics
 
         gain_metrics, contrast_examples = self._update_experience_gain_from_batch(
             batch=batch,
@@ -1244,11 +1267,11 @@ class RayPPOTrainer:
         else:
             print("[ExperienceUpdate] No success-rate metadata found")
 
-        self._update_experiences_from_contrasts(
+        reflector_metrics.update(self._update_experiences_from_contrasts(
             contrast_examples=contrast_examples,
             success_rate=success_rate,
             retrieval_memory=retrieval_memory,
-        )
+        ) or {})
 
         save_dir = self.config.trainer.get('default_local_dir', './outputs')
         save_path = os.path.join(save_dir, f'updated_experiences_step{self.global_steps}.json')
@@ -1259,6 +1282,8 @@ class RayPPOTrainer:
             retrieval_memory.save_experiences(canonical_path)
             print(f"[ExperienceUpdate] Saved canonical experience bank to {canonical_path}")
         self._sync_experiences_to_retrieval_server(retrieval_memory, path=save_path)
+
+        return reflector_metrics
 
     def _get_experience_bank(self):
         if hasattr(self, 'envs') and hasattr(self.envs, 'retrieval_memory'):
@@ -1532,7 +1557,7 @@ class RayPPOTrainer:
 
     def _run_dynamic_experience_management(self, batch: DataProto) -> dict:
         """Run the training-period experience lifecycle at a fixed interval."""
-        metrics = {"experience_management/enabled": 1.0}
+        metrics = {"experience_management/enabled": 1.0, "reflector/failed": 0.0, "reflector/submitted": 0.0, "reflector/skip_reason": 3.0}
         update_config = self.config.env.get("experience_memory", {}) or {}
         management = self._dynamic_management_config()
         interval = self._dynamic_management_interval()
@@ -1601,11 +1626,11 @@ class RayPPOTrainer:
         # legacy +/-1 updater, avoiding a second update of the same utility.
         if credits and self._is_experience_evolution_enabled():
             success_rate = self._collect_training_success_rates(batch)
-            self._update_experiences_from_contrasts(
+            metrics.update(self._update_experiences_from_contrasts(
                 contrast_examples=contrasts,
                 success_rate=success_rate,
                 retrieval_memory=retrieval_memory,
-            )
+            ) or {})
             metrics["experience_management/evolution_contrasts"] = float(len(contrasts))
 
         evictions = {"removed": [], "warnings": []}
@@ -1672,7 +1697,10 @@ class RayPPOTrainer:
         task_type = task_type_col[exp_idx] if task_type_col is not None else self._detect_task_type_from_input(str(task or anchor_obs))
         admissible = non_tensor.get("admissible_actions", [None] * len(batch))[exp_idx]
 
+        traj_col = non_tensor.get("traj_uid", None)
         return {
+            "traj_uid": None if traj_col is None else str(traj_col[exp_idx]),
+            "no_exp_traj_uid": None if traj_col is None else str(traj_col[no_exp_idx]),
             "task": str(task or ""),
             "task_type": str(task_type or "unknown"),
             "anchor_obs": str(anchor_obs),
@@ -1720,6 +1748,8 @@ class RayPPOTrainer:
             return value.tolist()
         return value
 
+    # NOTE: Legacy v1 non-tree EDGE hook (active ONLY when env.tree_experience.enable=False).
+    # Live Tree-EDGE updates run in agent_system/tree/training.py::manage_tree_experiences.
     def _update_experiences_from_contrasts(
         self,
         *,
@@ -1728,6 +1758,7 @@ class RayPPOTrainer:
         retrieval_memory,
     ):
         update_config = self.config.env.experience_memory
+        metrics = {"reflector/failed": 0.0, "reflector/submitted": 0.0, "reflector/skip_reason": 1.0}
         threshold = update_config.get('update_threshold', 0.5)
 
         needs_update = bool(contrast_examples)
@@ -1736,7 +1767,8 @@ class RayPPOTrainer:
 
         if not needs_update:
             print("[ExperienceUpdate] No useful same-anchor contrast selected for LLM update")
-            return
+            metrics["reflector/skip_reason"] = 2.0 if contrast_examples else 1.0
+            return metrics
 
         max_examples = int(update_config.get('max_failed_trajectories', 10))
         contrast_examples = contrast_examples[:max_examples]
@@ -1761,14 +1793,36 @@ class RayPPOTrainer:
             current_experiences=retrieval_memory.experiences,
         )
 
+        metrics.update({
+            "reflector/failed": float(not getattr(self.experience_updater, "last_update_succeeded", False)),
+            "reflector/submitted": float(len(contrast_examples)),
+            "reflector/skip_reason": 0.0,
+        })
+        status = dict(step=int(self.global_steps), metrics=metrics,
+            failure_reason=getattr(self.experience_updater, "last_failure_reason", None))
+        status_path = Path(self.config.trainer.default_local_dir) / f"reflector_status_step{self.global_steps}.json"
+        status_path.parent.mkdir(parents=True, exist_ok=True)
+        status_path.write_text(json.dumps(status))
         if new_experiences:
             for exp in new_experiences:
-                exp.setdefault("evidence", {})
-                exp["evidence"].setdefault("last_updated_step", self.global_steps)
+                # Overwrite (not setdefault): the LLM returns last_updated_step=null, which
+                # left created_at_step at 0 and disabled the recent-experience protection.
+                evidence = exp.get("evidence")
+                if not isinstance(evidence, dict):
+                    evidence = {}
+                exp["evidence"] = evidence
+                evidence["last_updated_step"] = self.global_steps
+                evidence["positive_gain_count"] = 0
+                evidence["negative_gain_count"] = 0
+                if not isinstance(evidence.get("source_traj_uids"), list):
+                    evidence["source_traj_uids"] = []
+                exp["created_at_step"] = self.global_steps
             added = retrieval_memory.upsert_experiences(new_experiences)
             print(f"[ExperienceUpdate] Upserted {added} generated experiences")
         else:
             print("[ExperienceUpdate] No new experiences generated")
+
+        return metrics
 
     def _collect_training_success_rates(self, batch: DataProto) -> dict:
         """Collect per-step training success rates from rollout metadata."""
@@ -1805,7 +1859,7 @@ class RayPPOTrainer:
     @staticmethod
     def _is_success_rate_key(key: str) -> bool:
         key = str(key)
-        return key == 'success_rate' or key.endswith('_success_rate')
+        return key == 'success_rate' or key.endswith('_success_rate') or key.startswith('webshop_task_score')
 
     def _detect_task_type_from_input(self, inp: str) -> str:
         """从输入中检测任务类型"""
@@ -1936,6 +1990,9 @@ class RayPPOTrainer:
         dataloader_state_dict = self.train_dataloader.state_dict()
         torch.save(dataloader_state_dict, dataloader_local_path)
 
+        from agent_system.tree.training import save_tree_checkpoint
+        save_tree_checkpoint(self, local_global_step_folder)
+
         # latest checkpointed iteration tracker (for atomic usage)
         if update_latest_tracker:
             local_latest_checkpointed_iteration = os.path.join(self.config.trainer.default_local_dir, "latest_checkpointed_iteration.txt")
@@ -2003,6 +2060,8 @@ class RayPPOTrainer:
                 if not os.path.isabs(global_step_folder):
                     working_dir = os.getcwd()
                     global_step_folder = os.path.join(working_dir, global_step_folder)
+        global_step_folder = str(global_step_folder).rstrip("/\\")
+        self._loaded_checkpoint_folder = global_step_folder
         print(f"Load from checkpoint folder: {global_step_folder}")
         # set global step
         self.global_steps = int(global_step_folder.split("global_step_")[-1])
@@ -2029,6 +2088,8 @@ class RayPPOTrainer:
 
     def _balance_batch(self, batch: DataProto, metrics, logging_prefix="global_seqlen"):
         """Reorder the data on single controller such that each dp rank gets similar total tokens"""
+        if batch.meta_info.get("dedup_shared_prefix", False):
+            return
         attention_mask = batch.batch["attention_mask"]
         batch_size = attention_mask.shape[0]
         global_seqlen_lst = batch.batch["attention_mask"].view(batch_size, -1).sum(-1).tolist()  # (train_batch_size,)
@@ -2062,6 +2123,12 @@ class RayPPOTrainer:
 
         # load checkpoint before doing anything
         self._load_checkpoint()
+        # T72 monitoring only: make the run visible before a long first
+        # rollout/optimizer step. Normal GRPO metrics still log per Step.
+        if os.environ.get("T72_WANDB_STARTUP_HEARTBEAT") == "1":
+            logger.log(data={"run/initialized": 1.0, "run/resumed_step": float(self.global_steps)}, step=self.global_steps)
+        from agent_system.tree.training import restore_tree_state
+        restore_tree_state(self)
         self._load_best_checkpoint_score()
         if self.config.env.get("use_experience_memory", False):
             retrieval_memory = getattr(self.envs, "retrieval_memory", None)
@@ -2074,7 +2141,16 @@ class RayPPOTrainer:
             assert val_metrics, f"{val_metrics=}"
             self._maybe_save_best_checkpoint(val_metrics)
             pprint(f"Initial validation metrics: {val_metrics}")
-            logger.log(data=val_metrics, step=self.global_steps)
+            # T70 initial baseline uses Dev1000 only. Test6125 begins at step 50.
+            wandb_val_metrics = val_metrics
+            if (
+                self.config.env.get("tree_experience", {}).get("enable", False)
+                and os.environ.get("WANDB_LOG_RAW_METRICS", "0") != "1"
+            ):
+                from agent_system.tree.metrics import build_clean_wandb_metrics
+
+                wandb_val_metrics = build_clean_wandb_metrics(val_metrics)
+            logger.log(data=wandb_val_metrics, step=self.global_steps)
             if self.config.trainer.get("val_only", False):
                 return
 
@@ -2121,12 +2197,24 @@ class RayPPOTrainer:
 
                         ################ agent-environment loop ###############
                         gen_batch.meta_info["global_step"] = self.global_steps
-                        gen_batch_output = self.traj_collector.multi_turn_loop(
-                                                                gen_batch=gen_batch,
-                                                                actor_rollout_wg=self.actor_rollout_wg,
-                                                                envs=self.envs,
-                                                                is_train=True,
-                                                                )
+                        _keep_awake = (
+                            not self.async_rollout_mode
+                            and os.environ.get("T79_KEEP_VLLM_AWAKE", "1") != "0"
+                            and hasattr(self.actor_rollout_wg, "begin_rollout_session")
+                            and hasattr(self.actor_rollout_wg, "end_rollout_session")
+                        )
+                        if _keep_awake:
+                            self.actor_rollout_wg.begin_rollout_session()
+                        try:
+                            gen_batch_output = self.traj_collector.multi_turn_loop(
+                                                                    gen_batch=gen_batch,
+                                                                    actor_rollout_wg=self.actor_rollout_wg,
+                                                                    envs=self.envs,
+                                                                    is_train=True,
+                                                                    )
+                        finally:
+                            if _keep_awake:
+                                self.actor_rollout_wg.end_rollout_session()
                     if self.config.algorithm.adv_estimator == AdvantageEstimator.REMAX:
                         with _timer("gen_max", timing_raw):
                             gen_baseline_batch = deepcopy(gen_batch)
@@ -2150,7 +2238,16 @@ class RayPPOTrainer:
                     del batch
                     batch = gen_batch_output
 
-                    if self._is_dynamic_experience_management_enabled():
+                    tree_mode = bool(batch.meta_info.get("tree_mode", False))
+                    tree_configured = bool(self.config.env.get("tree_experience", {}).get("enable", False))
+                    if tree_mode and not os.environ.get("T066_REPLAY_TREE"):
+                        from agent_system.tree.training import manage_tree_experiences
+                        with _timer("experience_management", timing_raw):
+                            metrics.update(manage_tree_experiences(self, self.traj_collector.last_tree))
+                    elif tree_configured:
+                        metrics.update({"tree/mode": 0., "bank/added": 0., "bank/deleted_negative": 0.,
+                            "bank/deleted_capacity": 0., "kd/canonical_rows": 0., "perf/edge_teacher_row_fraction": 0.})
+                    elif self._is_dynamic_experience_management_enabled():
                         # This must run before adjust_batch/balance_batch while
                         # rollout uid/traj_uid and exp-rollout A/B metadata are
                         # still intact.  Validation never invokes this hook.
@@ -2158,7 +2255,7 @@ class RayPPOTrainer:
                             metrics.update(self._run_dynamic_experience_management(batch))
                     elif self._is_experience_evolution_enabled():
                         with _timer("experience_evolution", timing_raw):
-                            self._update_experiences_from_training_rollouts(batch)
+                            metrics.update(self._update_experiences_from_training_rollouts(batch) or {})
 
                     if self.config.algorithm.adv_estimator == AdvantageEstimator.GiGPO:
                         step_rewards_tensor = core_gigpo.compute_step_discounted_returns(
@@ -2170,6 +2267,14 @@ class RayPPOTrainer:
                     batch = adjust_batch(self.config, batch)
 
                     batch.batch["response_mask"] = compute_response_mask(batch)
+                    if tree_mode:
+                        batch.batch["response_mask"] *= (~batch.batch["is_padding_copy"]).unsqueeze(-1)
+                        metrics["actor/real_rows"] = float((~batch.batch["is_padding_copy"]).sum())
+                        metrics["actor/padded_rows"] = float(batch.batch["is_padding_copy"].sum())
+                    else:
+                        metrics["actor/real_rows"] = float(len(batch))
+                        metrics["actor/padded_rows"] = 0.
+                    metrics["actor/effective_mini_batch_rows_global"] = self.config.actor_rollout_ref.actor.ppo_mini_batch_size
                     # balance the number of valid tokens on each dp rank.
                     # Note that this breaks the order of data inside the batch.
                     # Please take care when you implement group based adv computation such as GRPO and rloo
@@ -2190,9 +2295,11 @@ class RayPPOTrainer:
                         else:
                             reward_tensor, reward_extra_infos_dict = compute_reward(batch, self.reward_fn)
 
-                    # recompute old_log_probs
+                    # recompute old_log_probs (pre-select minimal RPC keys to avoid sending ~1.5GB extra tensors)
                     with _timer("old_log_prob", timing_raw):
-                        old_log_prob = self.actor_rollout_wg.compute_log_prob(batch)
+                        _lp_keys = [k for k in ("input_ids", "attention_mask", "position_ids", "responses", "response_mask", "loss_mask", "is_padding_copy", "A_pos", "A_neg", "tree_advantage") if k in batch.batch.keys()]
+                        _lp_batch = batch.select(batch_keys=_lp_keys, non_tensor_batch_keys=[], deepcopy=False) if _lp_keys else batch
+                        old_log_prob = self.actor_rollout_wg.compute_log_prob(_lp_batch)
                         entropys = old_log_prob.batch["entropys"]
                         response_masks = batch.batch["response_mask"]
                         loss_agg_mode = self.config.actor_rollout_ref.actor.loss_agg_mode
@@ -2210,6 +2317,11 @@ class RayPPOTrainer:
                             responses = batch.batch["responses"]
                             response_length = responses.size(1)
                             response_mask = attention_mask[:, -response_length:]
+                            # A1 parity: exclude zero-PG rows whose actor old_log_probs were skipped (0.0)
+                            if tree_mode:
+                                _computed_row = actor_old_log_probs.ne(0).any(dim=-1)
+                                if bool(_computed_row.any()):
+                                    response_mask = response_mask * _computed_row.unsqueeze(-1).to(response_mask.dtype)
 
                             rollout_probs = torch.exp(rollout_old_log_probs)
                             actor_probs = torch.exp(actor_old_log_probs)
@@ -2229,10 +2341,12 @@ class RayPPOTrainer:
                     if self.use_reference_policy:
                         # compute reference log_prob
                         with _timer("ref", timing_raw):
+                            _ref_keys = [k for k in ("input_ids", "attention_mask", "position_ids", "responses", "response_mask", "loss_mask", "is_padding_copy") if k in batch.batch.keys()]
+                            _ref_batch = batch.select(batch_keys=_ref_keys, non_tensor_batch_keys=[], deepcopy=False) if _ref_keys else batch
                             if not self.ref_in_actor:
-                                ref_log_prob = self.ref_policy_wg.compute_ref_log_prob(batch)
+                                ref_log_prob = self.ref_policy_wg.compute_ref_log_prob(_ref_batch)
                             else:
-                                ref_log_prob = self.actor_rollout_wg.compute_ref_log_prob(batch)
+                                ref_log_prob = self.actor_rollout_wg.compute_ref_log_prob(_ref_batch)
                             batch = batch.union(ref_log_prob)
 
                     # compute values
@@ -2270,26 +2384,39 @@ class RayPPOTrainer:
 
                         norm_adv_by_std_in_grpo = self.config.algorithm.get("norm_adv_by_std_in_grpo", True)  # GRPO adv normalization factor
 
-                        batch = compute_advantage(
-                            batch,
-                            adv_estimator=self.config.algorithm.adv_estimator,
-                            gamma=self.config.algorithm.gamma,
-                            lam=self.config.algorithm.lam,
-                            num_repeat=self.config.actor_rollout_ref.rollout.n,
-                            norm_adv_by_std_in_grpo=norm_adv_by_std_in_grpo,
-                            multi_turn=self.config.actor_rollout_ref.rollout.multi_turn.enable,
-                            use_pf_ppo=self.config.algorithm.use_pf_ppo,
-                            pf_ppo_reweight_method=self.config.algorithm.pf_ppo.reweight_method,
-                            pf_ppo_weight_pow=self.config.algorithm.pf_ppo.weight_pow,
-                            step_advantage_w=self.config.algorithm.gigpo.step_advantage_w,
-                            gigpo_mode=self.config.algorithm.gigpo.mode,
-                            gigpo_enable_similarity= self.config.algorithm.gigpo.enable_similarity,
-                            gigpo_similarity_thresh=self.config.algorithm.gigpo.similarity_thresh,
-                        )
+                        if tree_mode:
+                            batch.batch["advantages"] = batch.batch["tree_advantage"].unsqueeze(-1) * batch.batch["response_mask"]
+                            batch.batch["returns"] = batch.batch["advantages"].clone()
+                        else:
+                            batch = compute_advantage(
+                                batch,
+                                adv_estimator=self.config.algorithm.adv_estimator,
+                                gamma=self.config.algorithm.gamma,
+                                lam=self.config.algorithm.lam,
+                                num_repeat=self.config.actor_rollout_ref.rollout.n,
+                                norm_adv_by_std_in_grpo=norm_adv_by_std_in_grpo,
+                                multi_turn=self.config.actor_rollout_ref.rollout.multi_turn.enable,
+                                use_pf_ppo=self.config.algorithm.use_pf_ppo,
+                                pf_ppo_reweight_method=self.config.algorithm.pf_ppo.reweight_method,
+                                pf_ppo_weight_pow=self.config.algorithm.pf_ppo.weight_pow,
+                                step_advantage_w=self.config.algorithm.gigpo.step_advantage_w,
+                                gigpo_mode=self.config.algorithm.gigpo.mode,
+                                gigpo_enable_similarity= self.config.algorithm.gigpo.enable_similarity,
+                                gigpo_similarity_thresh=self.config.algorithm.gigpo.similarity_thresh,
+                            )
 
-                        if self._is_edge_distillation_enabled():
+                        if not tree_mode and self._is_edge_distillation_enabled():
                             batch, edge_metrics = self._compute_edge_distillation_weights(batch)
                             metrics.update(edge_metrics)
+
+                    if tree_mode and (
+                        self.global_steps == 1
+                        or os.environ.get("ENABLE_TREE_TOKEN_AUDIT", "0") == "1"
+                    ):
+                        from agent_system.tree.runner import audit_training_tokens
+                        trace_dir = Path(self.config.trainer.default_local_dir).parent / "tree-private"
+                        metrics.update(audit_training_tokens(batch, self.traj_collector.last_tree,
+                            self.global_steps, trace_dir / f"token-audit-step{self.global_steps}.json"))
 
                     # update critic
                     if self.use_critic:
@@ -2303,9 +2430,20 @@ class RayPPOTrainer:
                         # update actor
                         with _timer("update_actor", timing_raw):
                             batch.meta_info["multi_turn"] = self.config.actor_rollout_ref.rollout.multi_turn.enable
+                            batch.meta_info["global_step"] = int(self.global_steps)
+                            batch.meta_info["gradient_diagnostic_dir"] = str(Path(self.config.trainer.default_local_dir).parent / "diagnostics")
                             actor_output = self.actor_rollout_wg.update_actor(batch)
                         actor_output_metrics = reduce_metrics(actor_output.meta_info["metrics"])
                         metrics.update(actor_output_metrics)
+
+                    if os.environ.get("T066_REPLAY_TREE"):
+                        output = os.environ["T066_REPLAY_OUTPUT"]
+                        self.actor_rollout_wg.save_checkpoint(output, global_step=self.global_steps)
+                        from pathlib import Path as ReplayPath
+                        import json as replay_json
+                        ReplayPath(output, "replay_metrics.json").write_text(replay_json.dumps(dict(metrics=metrics,timing=timing_raw),default=lambda value:float(value),indent=2))
+                        logger.finish()
+                        return
 
                     # Log rollout generations if enabled
                     rollout_data_dir = self.config.trainer.get("rollout_data_dir", None)
@@ -2317,18 +2455,25 @@ class RayPPOTrainer:
                                 dump_path=rollout_data_dir,
                             )
 
-                    # validate
-                    if self.val_reward_fn is not None and self.config.trainer.test_freq > 0 and (is_last_step or self.global_steps % self.config.trainer.test_freq == 0):
-                        with _timer("testing", timing_raw):
-                            val_metrics: dict = self._validate()
-                            self._maybe_save_best_checkpoint(val_metrics)
-                            if is_last_step:
-                                last_val_metrics = val_metrics
-                        metrics.update(val_metrics)
-
+                    # save checkpoint before long validation so training progress is never lost if validation crashes
                     if self.config.trainer.save_freq > 0 and (is_last_step or self.global_steps % self.config.trainer.save_freq == 0):
                         with _timer("save_checkpoint", timing_raw):
                             self._save_checkpoint()
+
+                # validate outside step timer so validation duration does not spike step_time_s
+                if self.val_reward_fn is not None and self.config.trainer.test_freq > 0 and (is_last_step or self.global_steps % self.config.trainer.test_freq == 0):
+                    with _timer("testing", timing_raw):
+                        val_metrics: dict = self._validate()
+                        if getattr(self, "t70_test6125_dataloader", None):
+                            from agent_system.tree.t70_inprocess_eval import (
+                                run_t70_test6125, t70_test6125_due,
+                            )
+                            if t70_test6125_due(self, is_last_step=is_last_step):
+                                val_metrics.update(run_t70_test6125(self))
+                        self._maybe_save_best_checkpoint(val_metrics)
+                        if is_last_step:
+                            last_val_metrics = val_metrics
+                    metrics.update(val_metrics)
 
                 # training metrics
                 metrics.update(
@@ -2344,12 +2489,22 @@ class RayPPOTrainer:
                 n_gpus = self.resource_pool_manager.get_n_gpus()
                 metrics.update(compute_throughout_metrics(batch=batch, timing_raw=timing_raw, n_gpus=n_gpus))
 
+                tree_enabled = self.config.env.get("tree_experience", {}).get("enable", False)
+                wandb_metrics = metrics
+                if tree_enabled and os.environ.get("WANDB_LOG_RAW_METRICS", "0") != "1":
+                    from agent_system.tree.metrics import build_clean_wandb_metrics
+                    wandb_metrics = build_clean_wandb_metrics(metrics)
                 # TODO: make a canonical logger that supports various backend
-                logger.log(data=metrics, step=self.global_steps)
+                if tree_enabled:
+                    import json
+                    with open(Path(self.config.trainer.default_local_dir).parent / "step_metrics.jsonl", "a") as handle:
+                        handle.write(json.dumps(metrics, default=lambda value: float(value)) + "\n")
+                logger.log(data=wandb_metrics, step=self.global_steps)
 
                 progress_bar.update(1)
                 self.global_steps += 1
                 if is_last_step:
                     pprint(f"Final validation metrics: {last_val_metrics}")
                     progress_bar.close()
+                    logger.finish()  # flush W&B before Ray shuts workers down
                     return

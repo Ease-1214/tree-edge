@@ -34,6 +34,14 @@ from .base import BaseMemory
 from .task_extraction import extract_short_task_for_retrieval
 
 DEFAULT_UTILITY = 0.0
+
+def _norm_experience_scope(task_type: Any) -> str:
+    t = str(task_type or "").strip().lower()
+    if t == "pick_and_place":
+        return "pick_and_place_simple"
+    if t in ("", "general", "unknown", "all", "alfworld_general", "alfworld_unknown"):
+        return "general"
+    return t
 DEFAULT_RETRIEVAL_COUNT = 0
 DEFAULT_LAST_RETRIEVAL_STEP = 0
 DEFAULT_CREATED_AT_STEP = 0
@@ -59,9 +67,9 @@ _TASK_QUERY_HINTS = {
     "pick_cool_then_place_in_recep": "cool the target object and place it in the receptacle",
     "pick_clean_then_place_in_recep": "clean the target object and place it in the receptacle",
     "examine": "examine the object carefully",
-    "general": "general ALFWorld interaction and action parsing",
-    "unknown": "general ALFWorld interaction and action parsing",
-    "all": "general ALFWorld interaction and action parsing",
+    "general": "answer an open-domain question by searching and verifying evidence",
+    "unknown": "answer an open-domain question by searching and verifying evidence",
+    "all": "answer an open-domain question by searching and verifying evidence",
     "apparel": "shop for clothing with the requested material, size, color, fit, and price",
     "footwear": "shop for shoes or other footwear with the requested size, color, use, and price",
     "home_decor": "shop for a home item with the requested dimensions, material, pattern, and color",
@@ -73,6 +81,12 @@ _TASK_QUERY_HINTS = {
     "entity_attribute_lookup": "look up a named entity's occupation, nationality, birthplace, genre, or language",
     "multi_hop_reasoning": "answer a multi-hop question by resolving an intermediate entity before the final relation",
     "comparison": "compare two entities using the same requested attribute",
+    "temporal": "answer a time-sensitive question using the relevant year, release date, or temporal order",
+    "numeric": "extract an exact number, date, duration, rank, or population with matching unit and year",
+    "list_intersection": "find the entity that satisfies two separate conditions by searching the rarer condition first",
+    "source_identification": "identify who wrote, directed, composed, performed, or published a named work",
+    "location_chain": "resolve an intermediate institution or venue before looking up its city, region, or country",
+    "answer_normalization": "return the shortest unambiguous canonical name or value supported by the evidence",
 }
 
 
@@ -138,6 +152,9 @@ def _template_terms(value: Any) -> set[str]:
     return {term for term in terms if term not in stopwords}
 
 
+_UNSET = object()
+
+
 class ExperienceMemory(BaseMemory):
     """
     Experience bank with task and step pools.
@@ -164,11 +181,12 @@ class ExperienceMemory(BaseMemory):
         experience_text_for_retrieval: str = "full",
         load_initial_experiences: bool = True,
         similarity_threshold: Optional[float] = None,
+        step_similarity_threshold: Any = _UNSET,
         experience_retrieval_timeout: int = 60,
         experience_generation_mode: str = "task_step",
         retrieval_top_2k: Optional[int] = None,
         retrieval_alpha: Optional[float] = None,
-        retrieval_ucb_c: float = 0.5,
+        retrieval_ucb_c: float = 0.15,
         eviction_enabled: bool = False,
     ):
         if retrieval_mode not in ("template", "embedding"):
@@ -214,6 +232,9 @@ class ExperienceMemory(BaseMemory):
             )
         self._experience_text_for_retrieval = experience_text_for_retrieval
         self.similarity_threshold = similarity_threshold
+        self.step_similarity_threshold = (
+            similarity_threshold if step_similarity_threshold is _UNSET else step_similarity_threshold
+        )
         self._retrieval_timeout = max(1, int(experience_retrieval_timeout))
         self.experience_generation_mode = (experience_generation_mode or "task_step").lower().strip()
         if self.experience_generation_mode not in ("task_only", "step_only", "task_step"):
@@ -264,13 +285,20 @@ class ExperienceMemory(BaseMemory):
 
     def _legacy_bank_to_new_schema(self, loaded: Dict[str, Any]) -> Dict[str, Any]:
         experiences = list(loaded.get("experiences") or [])
-        step_experiences = [
-            self._legacy_experience_to_step_experience(exp, idx)
-            for idx, exp in enumerate(experiences, start=1)
-            if isinstance(exp, dict)
-        ]
-        task_experiences = self._synthesise_task_experiences(step_experiences)
         metadata = deepcopy(loaded.get("metadata") or {})
+        env = str(metadata.get("env") or "").lower()
+        task_experiences: List[Dict[str, Any]] = []
+        step_experiences: List[Dict[str, Any]] = []
+        for idx, exp in enumerate(experiences, start=1):
+            if not isinstance(exp, dict):
+                continue
+            converted = self._legacy_experience_to_step_experience(exp, idx)
+            if str(exp.get("experience_type") or "").lower() == "task":
+                task_experiences.append(converted)
+            else:
+                step_experiences.append(converted)
+        if not task_experiences and env != "search":
+            task_experiences = self._synthesise_task_experiences(step_experiences)
         metadata.update(
             {
                 "migration_source": "legacy_experiences",
@@ -288,7 +316,7 @@ class ExperienceMemory(BaseMemory):
 
     def _canonical_task_query(self, task_type: str) -> str:
         hint = _TASK_QUERY_HINTS.get(task_type, task_type.replace("_", " ").strip())
-        return hint or "general ALFWorld interaction"
+        return hint or "answer an open-domain question by searching and verifying evidence"
 
     def _legacy_experience_to_step_experience(
         self,
@@ -318,18 +346,29 @@ class ExperienceMemory(BaseMemory):
                 ]
                 if part
             )
-        title = trigger or recommended_action or self._canonical_task_query(task_type)
-        principle = ". ".join(
-            part
-            for part in [recommended_action, f"Avoid {avoid_action}" if avoid_action else "", expected_effect]
-            if part
-        )
-        when_to_apply = ". ".join(
-            part
-            for part in [f"Task type: {task_type}", trigger, " ".join(state_cues)]
-            if part
-        )
-        return {
+        def _clean_clause(s: str) -> str:
+            return re.sub(r"\s+", " ", str(s or "")).strip().rstrip(". ;")
+
+        clean_trigger = _clean_clause(trigger)
+        clean_do = _clean_clause(recommended_action)
+        clean_avoid_raw = _clean_clause(avoid_action)
+        clean_expect = _clean_clause(expected_effect)
+        clean_cues = "; ".join(_clean_clause(c) for c in state_cues if _clean_clause(c))
+
+        title = clean_trigger or clean_do or self._canonical_task_query(task_type)
+        from agent_system.memory.unified_reflector import assemble_principle
+        base_principle = assemble_principle(clean_do, clean_avoid_raw)
+        if base_principle and clean_expect:
+            principle = f"{base_principle.rstrip('. ')}. {clean_expect}."
+        elif base_principle:
+            principle = base_principle if base_principle[-1] in ".!?" else f"{base_principle}."
+        elif clean_expect:
+            principle = f"{clean_expect}."
+        else:
+            principle = ""
+        when_parts = [p for p in (clean_trigger, clean_cues) if p]
+        when_to_apply = (". ".join(when_parts) + ".") if when_parts else f"Task type: {task_type}."
+        out_entry = {
             "experience_id": exp_id,
             "task_type": task_type,
             "title": title,
@@ -352,6 +391,10 @@ class ExperienceMemory(BaseMemory):
                 "last_updated_step": evidence.get("last_updated_step"),
             },
         }
+        _ps = str(experience.get("phase_scope") or "").strip().lower()
+        if _ps:
+            out_entry["phase_scope"] = _ps
+        return out_entry
 
     def _synthesise_task_experiences(self, step_experiences: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if not step_experiences:
@@ -416,27 +459,53 @@ class ExperienceMemory(BaseMemory):
             self._normalize_experience_meta(experience)
         for experience in self.experiences.get("step_experiences", []):
             self._normalize_experience_meta(experience)
+        self.reserve_experience_ids()
 
     def _experience_identifier(self, experience: Dict[str, Any]) -> str:
         return str(experience.get("experience_id") or "")
 
-    def _next_task_experience_id(self) -> str:
-        max_idx = 0
-        pattern = re.compile(r"^task_(\d+)$")
-        for experience in self.experiences.get("task_experiences", []):
-            match = pattern.match(str(experience.get("experience_id", "")))
+    _EXPERIENCE_ID_PREFIXES = ("task", "step", "exp")
+    _EXPERIENCE_ID_WATERMARK_KEY = "experience_id_high_watermarks"
+
+    def reserve_experience_ids(self, historical_ids=()) -> None:
+        """Persist monotonic ID high-water marks, even after deletion.
+
+        Legacy checkpoints may lack the counter. Active IDs and IDs from the
+        tree's historical evidence provide a lower bound for those checkpoints.
+        The counters live in bank metadata, so they survive save/restore.
+        """
+        metadata = self.experiences.setdefault("metadata", {})
+        stored = metadata.get(self._EXPERIENCE_ID_WATERMARK_KEY)
+        if not isinstance(stored, dict):
+            stored = {}
+        marks = {}
+        for prefix in self._EXPERIENCE_ID_PREFIXES:
+            try:
+                marks[prefix] = max(0, int(stored.get(prefix, 0) or 0))
+            except (TypeError, ValueError):
+                marks[prefix] = 0
+        all_ids = self._get_all_experience_ids()
+        all_ids.update(str(item) for item in historical_ids)
+        for eid in all_ids:
+            match = re.fullmatch(r"(task|step|exp)_(\d+)", eid)
             if match:
-                max_idx = max(max_idx, int(match.group(1)))
-        return f"task_{max_idx + 1:06d}"
+                prefix, number = match.group(1), int(match.group(2))
+                marks[prefix] = max(marks[prefix], number)
+        metadata[self._EXPERIENCE_ID_WATERMARK_KEY] = marks
+
+    def _next_experience_id(self, prefix: str) -> str:
+        if prefix not in self._EXPERIENCE_ID_PREFIXES:
+            raise ValueError("Unsupported experience ID prefix: " + prefix)
+        self.reserve_experience_ids()
+        marks = self.experiences["metadata"][self._EXPERIENCE_ID_WATERMARK_KEY]
+        marks[prefix] += 1
+        return f"{prefix}_{marks[prefix]:06d}"
+
+    def _next_task_experience_id(self) -> str:
+        return self._next_experience_id("task")
 
     def _next_step_experience_id(self) -> str:
-        max_idx = 0
-        pattern = re.compile(r"^step_(\d+)$")
-        for experience in self.experiences.get("step_experiences", []):
-            match = pattern.match(str(experience.get("experience_id", "")))
-            if match:
-                max_idx = max(max_idx, int(match.group(1)))
-        return f"step_{max_idx + 1:06d}"
+        return self._next_experience_id("step")
 
     def _experience_content_fingerprint(self, experience: Dict[str, Any]) -> str:
         return "\x00".join(
@@ -446,6 +515,7 @@ class ExperienceMemory(BaseMemory):
                 _normalise_text(experience.get("principle")),
                 _normalise_text(experience.get("when_to_apply")),
                 _normalise_text(experience.get("task_type")),
+                _normalise_text(experience.get("phase_scope")),
             ]
         )
 
@@ -493,6 +563,8 @@ class ExperienceMemory(BaseMemory):
                 self._embedding_models = [
                     SentenceTransformer(self.embedding_model_path, device=f"cuda:{i}") for i in range(n)
                 ]
+                for m in self._embedding_models:
+                    self._maybe_cast_embedding_model(m)
                 self._embedding_model = self._embedding_models[0]
                 print(f"[ExperienceMemory] {n} embedding models ready.")
             return self._embedding_models[0]
@@ -500,8 +572,197 @@ class ExperienceMemory(BaseMemory):
         if self._embedding_model is None:
             print(f"[ExperienceMemory] Loading embedding model: {self.embedding_model_path} on {target_device}")
             self._embedding_model = SentenceTransformer(self.embedding_model_path, device=target_device)
+            self._maybe_cast_embedding_model(self._embedding_model)
             print(f"[ExperienceMemory] Embedding model ready on {target_device}.")
         return self._embedding_model
+
+    def _maybe_cast_embedding_model(self, model) -> None:
+        """Run the frozen embedding encoder in bf16 by default (EDGE_EMBED_DTYPE=fp32 to disable).
+
+        Halves activation memory and roughly doubles throughput; cosine scores move at the
+        ~1e-3 level, which only reorders near-ties.  Applied identically to every method.
+        """
+        dtype_name = os.environ.get("EDGE_EMBED_DTYPE", "bf16").lower()
+        if dtype_name in ("fp32", "float32", "none", ""):
+            return
+        try:
+            import torch
+            dtype = {"bf16": torch.bfloat16, "bfloat16": torch.bfloat16,
+                     "fp16": torch.float16, "float16": torch.float16}[dtype_name]
+            if str(getattr(model, "device", "cpu")).startswith("cuda"):
+                model.to(dtype)
+                print(f"T062_EMBED_DTYPE {dtype_name}", flush=True)
+        except Exception as exc:  # keep fp32 rather than failing the run
+            print(f"T062_EMBED_DTYPE_FALLBACK fp32 reason={exc!r}", flush=True)
+
+    def _embed_mem_cap(self, model) -> None:
+        """Optional hard memory cap for the embedding process (EDGE_EMBED_MEM_GB).
+
+        With a cap, an oversized batch raises OOM early and is split, instead of growing
+        into memory that another process on the same GPU (e.g. a shared retriever) needs.
+        """
+        if getattr(self, "_embed_mem_cap_done", False):
+            return
+        self._embed_mem_cap_done = True
+        cap_gb = float(os.environ.get("EDGE_EMBED_MEM_GB", "0") or 0)
+        if cap_gb <= 0:
+            return
+        try:
+            import torch
+            dev = torch.device(str(model.device))
+            if dev.type != "cuda":
+                return
+            total = torch.cuda.get_device_properties(dev).total_memory
+            frac = min(1.0, cap_gb * (1 << 30) / total)
+            torch.cuda.set_per_process_memory_fraction(frac, dev)
+            print(f"T062_EMBED_MEM_CAP gb={cap_gb} frac={frac:.3f}", flush=True)
+        except Exception as exc:
+            print(f"T062_EMBED_MEM_CAP_SKIPPED reason={exc!r}", flush=True)
+
+    def _encode_dynamic(self, model, texts: List[str], normalize_embeddings: bool = True):
+        """Token-budget dynamic batching with exact-duplicate dedupe and OOM split-retry.
+
+        * duplicates in one call are encoded once (many forks share the same query text);
+        * texts are sorted by token length and packed so that batch_rows * longest_row stays
+          under a padded-token budget (EDGE_EMBED_TOKEN_BUDGET, default 32768) and at most
+          EDGE_EMBED_MAX_ROWS rows (default 256): short queries go in big batches, long
+          observations in small ones;
+        * on CUDA OOM the offending batch is halved and retried (down to one row) and the
+          budget is lowered for later calls; it creeps back up after clean batches, so a
+          single spike does not slow the rest of the run.
+        Output rows are identical in content and order to model.encode(texts).
+        """
+        import numpy as np
+
+        n = len(texts)
+        if n == 0:
+            return np.array([]).reshape(0, 0)
+        self._embed_mem_cap(model)
+
+        uniq_index: Dict[str, int] = {}
+        uniq_texts: List[str] = []
+        inverse = np.empty(n, dtype=np.int64)
+        for i, t in enumerate(texts):
+            j = uniq_index.get(t)
+            if j is None:
+                j = len(uniq_texts)
+                uniq_index[t] = j
+                uniq_texts.append(t)
+            inverse[i] = j
+
+        max_len = int(getattr(model, "max_seq_length", 0) or 0) or 8192
+        try:
+            tok = model.tokenizer(uniq_texts, add_special_tokens=True, truncation=True,
+                                  max_length=max_len, return_attention_mask=False,
+                                  return_token_type_ids=False)["input_ids"]
+            lengths = [len(x) for x in tok]
+        except Exception:
+            lengths = [min(max_len, len(t) // 3 + 8) for t in uniq_texts]  # rough fallback
+        order = sorted(range(len(uniq_texts)), key=lambda k: -lengths[k])
+
+        base_budget = int(os.environ.get("EDGE_EMBED_TOKEN_BUDGET", "32768"))
+        max_rows = int(os.environ.get("EDGE_EMBED_MAX_ROWS", "256"))
+        if not hasattr(self, "_embed_budget"):
+            self._embed_budget = base_budget
+            self._embed_clean = 0
+
+        batches: List[List[int]] = []
+        cur: List[int] = []
+        cur_max = 0
+        for k in order:
+            L = max(1, lengths[k])
+            new_max = max(cur_max, L)
+            if cur and (len(cur) + 1 > max_rows or (len(cur) + 1) * new_max > self._embed_budget):
+                batches.append(cur)
+                cur, new_max = [], L
+            cur.append(k)
+            cur_max = new_max
+        if cur:
+            batches.append(cur)
+
+        out: List[Optional[Any]] = [None] * len(uniq_texts)
+        stack = list(reversed(batches))
+        splits = 0
+        while stack:
+            idx = stack.pop()
+            try:
+                embs = model.encode(
+                    [uniq_texts[k] for k in idx],
+                    batch_size=len(idx),
+                    normalize_embeddings=normalize_embeddings,
+                    show_progress_bar=False,
+                    convert_to_numpy=True,
+                )
+            except Exception as exc:
+                if "out of memory" not in str(exc).lower() or len(idx) == 1:
+                    raise
+                import torch
+                torch.cuda.empty_cache()
+                splits += 1
+                padded = len(idx) * max(lengths[k] for k in idx)
+                self._embed_budget = max(512, min(self._embed_budget, padded // 2))
+                self._embed_clean = 0
+                half = len(idx) // 2
+                stack.append(idx[half:])
+                stack.append(idx[:half])
+                continue
+            for row, k in enumerate(idx):
+                out[k] = embs[row]
+            self._embed_clean += 1
+            if self._embed_budget < base_budget and self._embed_clean >= 32:
+                self._embed_budget = min(base_budget, int(self._embed_budget * 1.25))
+                self._embed_clean = 0
+
+        if splits:
+            print(f"T062_EMBED_OOM_SPLIT splits={splits} budget_now={self._embed_budget}", flush=True)
+        uniq = np.stack([np.asarray(e, dtype=np.float32) for e in out], axis=0)
+        return uniq[inverse]
+
+    def _encode_remote(self, base_url: str, texts: List[str], normalize_embeddings: bool = True):
+        """Encode through the shared stateless embedding service (EDGE_EMBED_URL).
+
+        Retries transient failures; never silently falls back to a local model, because
+        that would load the encoder onto a training GPU.
+        """
+        import base64
+        import time
+        import numpy as np
+
+        url = base_url.rstrip("/") + "/embed"
+        session = self._get_http_session(base_url)
+        payload = {
+            "texts": list(texts),
+            "normalize": bool(normalize_embeddings),
+            "client": os.environ.get("EDGE_EMBED_CLIENT", ""),
+        }
+        timeout = float(os.environ.get("EDGE_EMBED_TIMEOUT", "600"))
+        last_exc = None
+        max_attempts = max(1, int(os.environ.get("EDGE_EMBED_RETRIES", "5")))
+        body = None
+        result = None
+        for attempt in range(max_attempts):
+            try:
+                resp = session.post(url, json=payload, timeout=timeout)
+                resp.raise_for_status()
+                body = resp.json()
+                arr = np.frombuffer(base64.b64decode(body["data"]), dtype=np.float32)
+                result = arr.reshape(body["shape"]).copy()
+                break
+            except Exception as exc:  # network blip or server restart
+                last_exc = exc
+                if attempt + 1 < max_attempts:
+                    time.sleep(min(30.0, 2.0 * (attempt + 1)))
+        if result is None:
+            raise RuntimeError(f"embedding service {url} failed after retries: {last_exc!r}")
+        audit_path = os.environ.get("EDGE_EMBED_REQUEST_LOG", "")
+        if audit_path:
+            try:
+                with open(audit_path, "a") as handle:
+                    handle.write(json.dumps(dict(texts=list(texts), rows=len(texts),
+                        seconds=body.get("seconds"), client=payload["client"])) + "\n")
+            except OSError:
+                pass
+        return result
 
     def _encode_texts(self, texts: List[str], normalize_embeddings: bool = True):
         import faulthandler
@@ -523,6 +784,10 @@ class ExperienceMemory(BaseMemory):
         if not texts:
             return np.array([]).reshape(0, 0)
 
+        remote = os.environ.get("EDGE_EMBED_URL", "").strip()
+        if remote:
+            return self._encode_remote(remote, texts, normalize_embeddings)
+
         # Initialise before choosing the execution path.  Without this call,
         # the first (usually full-bank) encoding request would create multiple
         # models but still run entirely on cuda:0; only later requests would
@@ -539,12 +804,7 @@ class ExperienceMemory(BaseMemory):
             def _encode_one(model, batch_texts):
                 if not batch_texts:
                     return None
-                return model.encode(
-                    batch_texts,
-                    normalize_embeddings=normalize_embeddings,
-                    show_progress_bar=False,
-                    convert_to_numpy=True,
-                )
+                return self._encode_dynamic(model, batch_texts, normalize_embeddings)
 
             outputs: List[Optional[Any]] = [None] * n_models
             with ThreadPoolExecutor(max_workers=n_models) as executor:
@@ -565,12 +825,7 @@ class ExperienceMemory(BaseMemory):
                 merged = np.expand_dims(merged, axis=0)
             return merged
 
-        embeddings = model.encode(
-            texts,
-            normalize_embeddings=normalize_embeddings,
-            show_progress_bar=False,
-            convert_to_numpy=True,
-        )
+        embeddings = self._encode_dynamic(model, texts, normalize_embeddings)
         if hasattr(embeddings, "shape") and len(embeddings.shape) == 1:
             embeddings = np.expand_dims(embeddings, axis=0)
         return embeddings
@@ -582,7 +837,7 @@ class ExperienceMemory(BaseMemory):
         attr = "_task_experience_embeddings_cache" if pool == "task_experiences" else "_step_experience_embeddings_cache"
         existing = getattr(self, attr, None)
         if not items:
-            if existing is None:
+            if existing is None or len(existing.get("items", [])) > 0:
                 cache = {"items": [], "texts": [], "embeddings": np.array([]).reshape(0, 0)}
                 setattr(self, attr, cache)
                 return cache
@@ -636,29 +891,30 @@ class ExperienceMemory(BaseMemory):
     ) -> List[int]:
         import numpy as np
 
+        if not indices_2k:
+            return []
+        candidates = list(indices_2k)
         items = self.experiences.get(pool_name, [])
-        alpha = self._retrieval_alpha
-        c = self._retrieval_ucb_c
-        if alpha is None or not indices_2k:
-            return list(indices_2k[:top_k])
-        N = sum(int(s.get("retrieval_count", 0)) for s in items)
-        log_N = math.log(max(2, 1 + N)) if N >= 0 else math.log(2)
-        scored: List[Tuple[float, int]] = []
-        for idx in indices_2k:
+        if self._retrieval_alpha is None:
+            ranked_noalpha = sorted(
+                candidates,
+                key=lambda idx: (
+                    -float(sims_1d[idx]),
+                    str((items[idx].get("experience_id") if 0 <= idx < len(items) else "") or ""),
+                ),
+            )
+            return ranked_noalpha[:top_k]
+        scored: List[Tuple[float, float, str, int]] = []
+        for idx in candidates:
             sim = float(sims_1d[idx])
-            sim_norm = (sim + 1.0) / 2.0 if sim >= -1 else 0.0
-            experience = items[idx] if 0 <= idx < len(items) else {}
-            self._normalize_experience_meta(experience)
-            u = float(experience.get("utility", 0))
-            n = int(experience.get("retrieval_count", 0))
-            denom = 1 + n
-            exploration_bonus = c * (math.sqrt(log_N / denom) if log_N > 0 and denom > 0 else 0.0)
-            score = alpha * sim_norm + (1.0 - alpha) * (u + exploration_bonus)
+            meta = self._get_experience_ranking_meta(pool_name, idx, sim)
+            score = float(meta.get("retrieval_score", sim))
             if math.isnan(score) or math.isinf(score):
-                score = float(u)
-            scored.append((score, idx))
-        scored.sort(key=lambda x: -x[0])
-        return [idx for _, idx in scored[:top_k]]
+                score = float(meta.get("utility", 0.0))
+            eid = str((items[idx].get("experience_id") if 0 <= idx < len(items) else "") or "")
+            scored.append((score, sim, eid, idx))
+        scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+        return [idx for _, _, _, idx in scored[:top_k]]
 
     def _get_experience_ranking_meta(self, pool_name: str, idx: int, sim_val: float) -> Dict[str, Any]:
         items = self.experiences.get(pool_name, [])
@@ -806,6 +1062,8 @@ class ExperienceMemory(BaseMemory):
         query_texts: List[str],
         task_types: List[str],
         top_k: int,
+        semantic_candidate_k: Optional[int] = None,
+        scope_filter_task_types: Optional[Sequence[Optional[str]]] = None,
     ) -> List[Dict[str, Any]]:
         import numpy as np
 
@@ -827,23 +1085,64 @@ class ExperienceMemory(BaseMemory):
             query_embs = np.expand_dims(query_embs, axis=0)
 
         sims = cache["embeddings"] @ query_embs.T
-        top_2k = self._retrieval_top_2k if self._retrieval_top_2k is not None else max(2 * top_k, top_k + 1)
+        # Tree-specific two-stage retrieval explicitly asks for only K
+        # similarity-ranked candidates before utility/UCB reranking.
+        # Keep the original wider candidate set for all other callers.
+        top_2k = (
+            int(semantic_candidate_k) if semantic_candidate_k is not None
+            else self._retrieval_top_2k if self._retrieval_top_2k is not None
+            else max(2 * top_k, top_k + 1)
+        )
         top_2k = min(top_2k, len(cache["items"]))
 
         out = []
+        pool_threshold = (
+            self.step_similarity_threshold
+            if pool_name == "step_experiences"
+            else self.similarity_threshold
+        )
+        pool_items = cache["items"]
         for j, query in enumerate(query_texts):
             s = np.asarray(sims[:, j]).ravel()
-            idx_2k = np.lexsort((-np.arange(len(s)), -s))[:top_2k].tolist()
-            if self._retrieval_alpha is not None:
-                idx_final = self._apply_simutil_ucb(pool_name, idx_2k, s, top_k)
+            eligible = range(len(s))
+            if scope_filter_task_types is not None and j < len(scope_filter_task_types):
+                raw_q_scope = str(scope_filter_task_types[j] or "").strip().lower()
+                if "@" in raw_q_scope:
+                    q_base, q_phase = raw_q_scope.split("@", 1)
+                    q_scope = _norm_experience_scope(q_base)
+                else:
+                    q_scope, q_phase = _norm_experience_scope(raw_q_scope), ""
+                def _scope_match(item_obj: Dict[str, Any]) -> bool:
+                    it_scope = _norm_experience_scope(item_obj.get("task_type"))
+                    if q_scope != "general" and it_scope != "general" and it_scope != q_scope:
+                        return False
+                    it_phase = str(item_obj.get("phase_scope") or "").strip().lower()
+                    if q_phase:
+                        if it_phase and it_phase not in ("any", q_phase):
+                            return False
+                    elif q_scope == "general" and it_phase and it_phase != "any":
+                        return False
+                    return True
+                eligible = [i for i in range(len(s)) if _scope_match(pool_items[i])]
+            if pool_threshold is not None:
+                # Threshold gating (CoSAC Eq. D.1 style): keep all scope-matched
+                # candidates passing the similarity gate and rank all of them by
+                # similarity + utility + UCB without a redundant Top-2K cap.
+                idx_candidates = [i for i in eligible if float(s[int(i)]) >= pool_threshold]
             else:
-                idx_final = idx_2k[:top_k]
+                # No-threshold EDGE fallback: cap semantic candidates to Top-2K
+                # before UCB ranking so irrelevant low-similarity cards cannot win.
+                idx_candidates = sorted(
+                    eligible,
+                    key=lambda i: (-float(s[i]), str((pool_items[i].get("experience_id") if 0 <= i < len(pool_items) else "") or "")),
+                )[:top_2k]
+            idx_final = self._apply_simutil_ucb(pool_name, idx_candidates, s, top_k)
             experiences = []
             for i in idx_final:
                 sk = dict(cache["items"][int(i)])
                 sk["similarity"] = float(s[int(i)])
                 sk.update(self._get_experience_ranking_meta(pool_name, int(i), float(s[int(i)])))
-                if self.similarity_threshold is None or sk["similarity"] >= self.similarity_threshold:
+                if pool_threshold is None or sk["similarity"] >= pool_threshold:
                     experiences.append(sk)
             out.append(
                 {
@@ -888,16 +1187,20 @@ class ExperienceMemory(BaseMemory):
     def retrieve_task_experiences_batch(
         self,
         task_descriptions: List[str],
-        top_k: int = 6,
+        top_k: Optional[int] = None,
         **kwargs,
     ) -> List[Dict[str, Any]]:
         pool = "task_experiences"
         task_descriptions = [extract_short_task_for_retrieval(t or "") for t in task_descriptions]
         task_types = [self._detect_task_type(t) for t in task_descriptions]
+        effective_top_k = kwargs.get("task_specific_top_k") or (top_k if top_k is not None else (self.task_specific_top_k or 6))
 
-        if self.retrieval_mode == "embedding" and self._retrieval_service_urls:
-            effective_top_k = kwargs.get("task_specific_top_k") or self.task_specific_top_k or top_k
-            return self._remote_retrieve_batch(task_descriptions, top_k=effective_top_k, pool=pool)
+        if getattr(self, "retrieval_mode", None) == "embedding" and self._retrieval_service_urls:
+            return self._remote_retrieve_batch(
+                task_descriptions, top_k=effective_top_k, pool=pool,
+                semantic_candidate_k=kwargs.get("semantic_candidate_k"),
+                scope_filter_task_types=kwargs.get("scope_filter_task_types"),
+            )
 
         if not self.experiences.get(pool):
             return [
@@ -914,10 +1217,12 @@ class ExperienceMemory(BaseMemory):
                 for query in task_descriptions
             ]
 
-        effective_top_k = kwargs.get("task_specific_top_k") or self.task_specific_top_k or top_k
-
-        if self.retrieval_mode == "embedding":
-            raw = self._embedding_retrieve_pool(pool, task_descriptions, task_types, effective_top_k)
+        if getattr(self, "retrieval_mode", None) == "embedding":
+            raw = self._embedding_retrieve_pool(
+                pool, task_descriptions, task_types, effective_top_k,
+                semantic_candidate_k=kwargs.get("semantic_candidate_k"),
+                scope_filter_task_types=kwargs.get("scope_filter_task_types"),
+            )
             return [
                 self._pack_combined_result(
                     task_experiences=item["task_experiences"],
@@ -948,8 +1253,12 @@ class ExperienceMemory(BaseMemory):
         query_texts = [query or "" for query in query_texts]
         task_types = [self._detect_task_type(query) for query in query_texts]
 
-        if self.retrieval_mode == "embedding" and self._retrieval_service_urls:
-            return self._remote_retrieve_batch(query_texts, top_k=top_k, pool=pool)
+        if getattr(self, "retrieval_mode", None) == "embedding" and self._retrieval_service_urls:
+            return self._remote_retrieve_batch(
+                query_texts, top_k=top_k, pool=pool,
+                semantic_candidate_k=kwargs.get("semantic_candidate_k"),
+                scope_filter_task_types=kwargs.get("scope_filter_task_types"),
+            )
 
         if not self.experiences.get(pool):
             return [
@@ -966,8 +1275,12 @@ class ExperienceMemory(BaseMemory):
                 for query in query_texts
             ]
 
-        if self.retrieval_mode == "embedding":
-            raw = self._embedding_retrieve_pool(pool, query_texts, task_types, top_k)
+        if getattr(self, "retrieval_mode", None) == "embedding":
+            raw = self._embedding_retrieve_pool(
+                pool, query_texts, task_types, top_k,
+                semantic_candidate_k=kwargs.get("semantic_candidate_k"),
+                scope_filter_task_types=kwargs.get("scope_filter_task_types"),
+            )
             return [
                 self._pack_combined_result(
                     task_experiences=[],
@@ -1070,17 +1383,34 @@ class ExperienceMemory(BaseMemory):
             u = u.rstrip("/")
             return u if "/retrieve_batch" in u else f"{u}/retrieve_batch"
 
-        def _request_one(url: str, queries: List[str], pool: Optional[str] = None) -> List[Dict[str, Any]]:
+        def _request_one(
+            url: str,
+            queries: List[str],
+            pool: Optional[str] = None,
+            scope_chunk: Optional[List[Any]] = None,
+        ) -> List[Dict[str, Any]]:
             # New servers use candidate_k for semantic candidate retrieval and
             # leave top_k as the final client-facing size.  Older deployments
             # ignore the extra field and safely return their normal top_k.
-            candidate_k = self._retrieval_top_2k
-            if candidate_k is None:
-                candidate_k = top_k
-            try:
-                candidate_k = max(int(candidate_k), int(top_k))
-            except (TypeError, ValueError):
-                candidate_k = top_k
+            pool_threshold_req = (
+                self.step_similarity_threshold
+                if pool == "step_experiences"
+                else self.similarity_threshold
+            )
+            if pool_threshold_req is not None and pool in ("task_experiences", "step_experiences"):
+                # With threshold gating active, retrieve the full pool so all
+                # scope-matched, above-threshold candidates enter UCB ranking.
+                candidate_k = max(len(self.experiences.get(pool, []) or []), int(top_k))
+            else:
+                candidate_k = kwargs.get("semantic_candidate_k")
+                if candidate_k is None:
+                    candidate_k = self._retrieval_top_2k
+                if candidate_k is None:
+                    candidate_k = top_k
+                try:
+                    candidate_k = max(int(candidate_k), int(top_k))
+                except (TypeError, ValueError):
+                    candidate_k = top_k
             payload = {
                 "queries": queries,
                 "top_k": top_k,
@@ -1090,6 +1420,8 @@ class ExperienceMemory(BaseMemory):
             }
             if pool is not None:
                 payload["pool"] = pool
+            if scope_chunk is not None:
+                payload["scope_filter_task_types"] = list(scope_chunk)
             session = self._get_http_session(url)
             resp = session.post(url, json=payload, timeout=timeout)
             resp.raise_for_status()
@@ -1110,11 +1442,23 @@ class ExperienceMemory(BaseMemory):
             chunks.append([])
         chunks = chunks[:n]
 
+        raw_scopes = kwargs.get("scope_filter_task_types")
+        if raw_scopes is not None:
+            scopes_list = list(raw_scopes)
+            scope_chunks: List[Optional[List[Any]]] = [
+                scopes_list[i : i + chunk_size] for i in range(0, size, chunk_size)
+            ]
+            while len(scope_chunks) < n:
+                scope_chunks.append([])
+            scope_chunks = scope_chunks[:n]
+        else:
+            scope_chunks = [None] * n
+
         results_by_idx: List[Optional[List[Dict[str, Any]]]] = [None] * n
         with ThreadPoolExecutor(max_workers=n) as executor:
             pool = kwargs.get("pool")
             futures = {
-                executor.submit(_request_one, _normalize_url(urls[i]), chunks[i], pool): i
+                executor.submit(_request_one, _normalize_url(urls[i]), chunks[i], pool, scope_chunks[i]): i
                 for i in range(n)
                 if chunks[i]
             }
@@ -1136,15 +1480,56 @@ class ExperienceMemory(BaseMemory):
                 experience_id = self._experience_identifier(experience)
                 if experience_id:
                     experience_id_to_idx[experience_id] = idx
-            for item in out:
+            pool_threshold = (
+                self.step_similarity_threshold
+                if pool_key == "step_experiences"
+                else self.similarity_threshold
+            )
+            scope_filter_task_types = kwargs.get("scope_filter_task_types")
+            for q_idx, item in enumerate(out):
                 experiences = list(item.get(pool_key, []) or [])
-                if self.similarity_threshold is not None:
+                if scope_filter_task_types is not None and q_idx < len(scope_filter_task_types):
+                    raw_q_scope = str(scope_filter_task_types[q_idx] or "").strip().lower()
+                    if "@" in raw_q_scope:
+                        q_base, q_phase = raw_q_scope.split("@", 1)
+                        q_scope = _norm_experience_scope(q_base)
+                    else:
+                        q_scope, q_phase = _norm_experience_scope(raw_q_scope), ""
+
+                    def _remote_scope_match(item_obj: Dict[str, Any]) -> bool:
+                        it_scope = _norm_experience_scope(item_obj.get("task_type"))
+                        if q_scope != "general" and it_scope != "general" and it_scope != q_scope:
+                            return False
+                        it_phase = str(item_obj.get("phase_scope") or "").strip().lower()
+                        if q_phase:
+                            if it_phase and it_phase not in ("any", q_phase):
+                                return False
+                        elif q_scope == "general" and it_phase and it_phase != "any":
+                            return False
+                        return True
+
+                    experiences = [sk for sk in experiences if _remote_scope_match(sk)]
+                if pool_threshold is not None:
                     experiences = [
                         sk for sk in experiences
-                        if sk.get("similarity") is not None and float(sk.get("similarity")) >= self.similarity_threshold
+                        if sk.get("similarity") is not None and float(sk.get("similarity")) >= pool_threshold
+                    ]
+                # When this process owns the authoritative training bank (dynamic
+                # management / eviction enabled, or local pool populated), drop any
+                # remote candidate whose ID is no longer in the current local pool so
+                # locally evicted cards cannot resurface after a failed remote sync.
+                local_bank_authoritative = bool(
+                    self._eviction_enabled
+                    or self._retrieval_alpha is not None
+                    or experience_id_to_idx
+                )
+                if local_bank_authoritative:
+                    experiences = [
+                        sk for sk in experiences
+                        if sk.get("experience_id") is not None and sk.get("experience_id") in experience_id_to_idx
                     ]
                 for sk in experiences:
-                    sid = sk.get("experience_id") or sk.get("experience_id")
+                    sid = sk.get("experience_id")
                     sim = sk.get("similarity")
                     if sim is None:
                         continue
@@ -1164,6 +1549,13 @@ class ExperienceMemory(BaseMemory):
                     experiences.sort(
                         key=lambda experience: (
                             -float(experience.get("retrieval_score", float("-inf"))),
+                            -float(experience.get("similarity", float("-inf"))),
+                            str(experience.get("experience_id") or ""),
+                        )
+                    )
+                else:
+                    experiences.sort(
+                        key=lambda experience: (
                             -float(experience.get("similarity", float("-inf"))),
                             str(experience.get("experience_id") or ""),
                         )
@@ -1195,17 +1587,36 @@ class ExperienceMemory(BaseMemory):
             return None
         lines = [title]
         for experience in experiences:
-            heading = experience.get("title") or experience.get("principle") or experience.get("when_to_apply") or ""
-            principle = experience.get("principle", "")
-            when_to_apply = experience.get("when_to_apply", "")
-            if heading and principle:
-                lines.append(f"- **{heading}**: {principle}")
-            elif heading:
-                lines.append(f"- **{heading}**")
-            elif principle:
-                lines.append(f"- {principle}")
-            if when_to_apply:
-                lines.append(f"  _When to apply: {when_to_apply}_")
+            trigger = re.sub(r"\s+", " ", str(experience.get("trigger") or "")).strip().rstrip(". ;")
+            do_act = re.sub(r"\s+", " ", str(experience.get("recommended_action") or "")).strip().rstrip(". ;")
+            avoid_raw = re.sub(r"\s+", " ", str(experience.get("avoid_action") or "")).strip().rstrip(". ;")
+            avoid_clean = re.sub(r"^(?:avoid|do\s+not|don['’]t|never)[:\s]+", "", avoid_raw, flags=re.I).strip()
+            if trigger or do_act:
+                when_line = trigger or re.sub(r"\s+", " ", str(experience.get("when_to_apply") or experience.get("title") or "")).strip().rstrip(". ;")
+                when_line = re.sub(r"^(?:if|when)\s+", "", when_line, flags=re.I).strip()
+                if len(when_line) >= 2 and when_line[0].isupper() and when_line[1].islower():
+                    when_line = when_line[0].lower() + when_line[1:]
+                if when_line and do_act:
+                    tip_line = f"- If {when_line}: {do_act}."
+                elif when_line:
+                    tip_line = f"- {when_line}."
+                else:
+                    tip_line = f"- {do_act}."
+                if avoid_clean:
+                    tip_line += f" (Avoid: {avoid_clean}.)"
+                lines.append(tip_line)
+            else:
+                heading = (experience.get("title") or experience.get("when_to_apply") or "").strip()
+                principle = (experience.get("principle") or "").strip()
+                when_to_apply = (experience.get("when_to_apply") or "").strip()
+                if heading and principle:
+                    lines.append(f"- **{heading}**: {principle}")
+                elif heading:
+                    lines.append(f"- **{heading}**")
+                elif principle:
+                    lines.append(f"- {principle}")
+                if when_to_apply and _normalise_text(when_to_apply.rstrip(".")) != _normalise_text(heading.rstrip(".")):
+                    lines.append(f"  _When to apply: {when_to_apply}_")
         return "\n".join(lines)
 
     def format_for_prompt(self, retrieved_memories: Dict[str, Any]) -> str:
@@ -1232,13 +1643,15 @@ class ExperienceMemory(BaseMemory):
             return "\n".join(lines)
 
         sections = []
-        task_section = self._format_experience_section("### Task-level experience (for this kind of task)", task_experiences or [])
+        task_section = self._format_experience_section("### Task-level tips", task_experiences or [])
         if task_section:
             sections.append(task_section)
-        step_section = self._format_experience_section("### Step-level experience (relevant to current situation)", step_experiences or [])
+        step_section = self._format_experience_section("### Step-level tips", step_experiences or [])
         if step_section:
             sections.append(step_section)
-        return "\n\n".join(sections) if sections else "No relevant experiences found for this task."
+        if not sections:
+            return "No relevant experiences found for this task."
+        return "\n\n".join(sections)
 
     # ------------------------------------------------------------------ #
     # Update / persistence                                                #
@@ -1262,19 +1675,16 @@ class ExperienceMemory(BaseMemory):
             for experience in self.experiences.get("task_experiences", []) + self.experiences.get("step_experiences", [])
         }
         added = 0
+        cache_invalidated = False
 
         def _append_experience(pool_name: str, experience: Dict[str, Any]) -> None:
-            nonlocal added
+            nonlocal added, cache_invalidated
             clean = deepcopy(experience)
             clean.setdefault("task_type", "unknown")
             clean.setdefault("utility", DEFAULT_UTILITY)
             clean.setdefault("retrieval_count", DEFAULT_RETRIEVAL_COUNT)
             clean.setdefault("last_retrieval_step", DEFAULT_LAST_RETRIEVAL_STEP)
             clean.setdefault("created_at_step", DEFAULT_CREATED_AT_STEP)
-            if pool_name == "task_experiences":
-                clean["experience_id"] = clean.get("experience_id") or self._next_task_experience_id()
-            else:
-                clean["experience_id"] = clean.get("experience_id") or self._next_step_experience_id()
             fp = self._experience_content_fingerprint(clean)
             if fp in existing:
                 target = existing[fp]
@@ -1290,9 +1700,33 @@ class ExperienceMemory(BaseMemory):
                 )
                 if "evidence" in clean:
                     self._merge_evidence(target, clean.get("evidence", {}))
+                cache_invalidated = True
                 return
+
+
+            attr = "_task_experience_embeddings_cache" if pool_name == "task_experiences" else "_step_experience_embeddings_cache"
+
+            # Do not allow an old/deleted ID (including legacy exp IDs) to
+            # refer to a new lifecycle. Fresh generated experiences normally
+            # omit the ID; provided IDs are accepted only if never reserved.
+            self.reserve_experience_ids()
+            supplied = str(clean.get("experience_id") or "")
+            match = re.fullmatch(r"(task|step|exp)_(\d+)", supplied)
+            marks = self.experiences["metadata"][self._EXPERIENCE_ID_WATERMARK_KEY]
+            if match:
+                prefix = match.group(1)
+                reserved = int(match.group(2)) <= marks[prefix]
+            else:
+                prefix = "task" if pool_name == "task_experiences" else "step"
+                reserved = supplied in self._get_all_experience_ids()
+            if not supplied or reserved:
+                clean["experience_id"] = self._next_experience_id(prefix)
+            else:
+                clean["experience_id"] = supplied
+                self.reserve_experience_ids([supplied])
             self.experiences.setdefault(pool_name, []).append(clean)
             existing[fp] = clean
+            setattr(self, attr, None)
             added += 1
 
         for experience in task_experiences:
@@ -1300,9 +1734,10 @@ class ExperienceMemory(BaseMemory):
         for experience in step_experiences:
             _append_experience("step_experiences", experience)
 
-        if added:
-            self._task_experience_embeddings_cache = None
-            self._step_experience_embeddings_cache = None
+        if added or cache_invalidated:
+            if cache_invalidated:
+                self._task_experience_embeddings_cache = None
+                self._step_experience_embeddings_cache = None
             self._query_cache.clear()
             self._normalize_all_experience_meta()
         return added
@@ -1478,23 +1913,14 @@ class ExperienceMemory(BaseMemory):
                 evidence["negative_gain_count"] = int(evidence.get("negative_gain_count", 0) or 0) + negative
                 evidence["neutral_gain_count"] = int(evidence.get("neutral_gain_count", 0) or 0) + neutral
                 evidence["utility_update_count"] = int(evidence.get("utility_update_count", 0) or 0) + 1
+                evidence.setdefault("consecutive_negative_windows", 0)
+                evidence.setdefault("last_negative_management_step", None)
                 if credit < 0.0:
-                    previous_negative_step = evidence.get("last_negative_management_step")
-                    is_adjacent_negative = management_interval_steps is None
-                    if management_interval_steps is not None and previous_negative_step is not None:
-                        try:
-                            is_adjacent_negative = (
-                                int(global_step) - int(previous_negative_step) == management_interval_steps
-                            )
-                        except (TypeError, ValueError):
-                            is_adjacent_negative = False
                     evidence["consecutive_negative_windows"] = (
                         int(evidence.get("consecutive_negative_windows", 0) or 0) + 1
-                        if is_adjacent_negative
-                        else 1
                     )
                     evidence["last_negative_management_step"] = int(global_step)
-                else:
+                elif credit > 0.0:
                     evidence["consecutive_negative_windows"] = 0
                     evidence["last_negative_management_step"] = None
                 evidence["last_updated_step"] = int(global_step)
@@ -1562,6 +1988,19 @@ class ExperienceMemory(BaseMemory):
         import numpy as np
 
         new_experiences = self._coerce_bank_schema(new_experiences)
+        # The local bank can be replaced by an older management snapshot.
+        # Never roll back the ID counter while this process is alive.
+        prior = (self.experiences.get("metadata") or {}).get(
+            self._EXPERIENCE_ID_WATERMARK_KEY, {}
+        )
+        marks = new_experiences.setdefault("metadata", {}).setdefault(
+            self._EXPERIENCE_ID_WATERMARK_KEY, {}
+        )
+        if isinstance(prior, dict) and isinstance(marks, dict):
+            for prefix in self._EXPERIENCE_ID_PREFIXES:
+                marks[prefix] = max(
+                    int(marks.get(prefix, 0) or 0), int(prior.get(prefix, 0) or 0)
+                )
         for pool, attr in [("task_experiences", "_task_experience_embeddings_cache"), ("step_experiences", "_step_experience_embeddings_cache")]:
             new_items = new_experiences.get(pool, [])
             existing = getattr(self, attr, None)
@@ -1646,6 +2085,8 @@ class ExperienceMemory(BaseMemory):
         min_exposures: int = 0,
         utility_threshold: Optional[float] = None,
         negative_windows: int = 0,
+        eviction_logic: str = "or",
+        hard_negative_enabled: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """Evict stale experiences and, if necessary, trim pools by UCB retention.
 
@@ -1714,23 +2155,67 @@ class ExperienceMemory(BaseMemory):
                         sort_key = u
                     evidence = experience.get("evidence") or {}
                     consecutive_negative = int(evidence.get("consecutive_negative_windows", 0) or 0)
-                    if (
-                        utility_threshold is not None
-                        and n >= min_exposures
-                        and u <= utility_threshold
-                        and consecutive_negative >= negative_windows
-                    ):
-                        hard_candidates.append((u, idx, experience, sort_key))
+                    _logic = str(eviction_logic or "or").strip().lower()
+                    _run_hard_neg = (
+                        bool(hard_negative_enabled)
+                        if hard_negative_enabled is not None
+                        else (utility_threshold is not None or negative_windows > 0)
+                    )
+                    _trigger = None
+                    if _run_hard_neg:
+                        if utility_threshold is not None and _logic == "and":
+                            # Legacy EDGE-style explicit fixed threshold + AND mode.
+                            _is_hard_neg = (
+                                n >= min_exposures
+                                and negative_windows > 0
+                                and u <= utility_threshold
+                                and consecutive_negative >= negative_windows
+                            )
+                            if _is_hard_neg:
+                                _trigger = "both"
+                        else:
+                            # Unified scale-free Tree-EDGE dual-track eviction:
+                            # Track 1 (stat): recent paired question upper_2se < 0 (n_q >= min_exposures)
+                            # Track 2 (streak): EMA u < 0 over consecutive active negative windows
+                            qstats = evidence.get("tree_question_statistics") or {}
+                            try:
+                                n_q = int(qstats.get("n", 0) or 0)
+                            except (TypeError, ValueError):
+                                n_q = 0
+                            upper_2se = qstats.get("upper_2se")
+                            _by_stat = (
+                                n_q >= min_exposures
+                                and upper_2se is not None
+                                and math.isfinite(float(upper_2se))
+                                and float(upper_2se) < 0.0
+                            )
+                            _by_streak = (
+                                n >= min_exposures
+                                and negative_windows > 0
+                                and consecutive_negative >= negative_windows
+                                and u < 0.0
+                            )
+                            _is_hard_neg = _by_stat or _by_streak
+                            if _by_stat and _by_streak:
+                                _trigger = "both"
+                            elif _by_stat:
+                                _trigger = "stat"
+                            elif _by_streak:
+                                _trigger = "streak"
+                    else:
+                        _is_hard_neg = False
+                    if _is_hard_neg:
+                        hard_candidates.append((u, idx, experience, sort_key, _trigger))
                     else:
                         capacity_candidates.append((sort_key, idx, experience, sort_key))
                 except (TypeError, ValueError):
                     continue
             hard_candidates.sort(key=lambda item: (item[0], item[1]))
-            picked: List[Tuple[float, int, Dict[str, Any], float, str]] = [
-                (utility, idx, experience, retain_score, "hard_negative_utility")
-                for utility, idx, experience, retain_score in hard_candidates
+            picked = [
+                (utility, idx, experience, retain_score, "hard_negative_utility", trigger)
+                for utility, idx, experience, retain_score, trigger in hard_candidates
             ]
-            removed_indices = {idx for _, idx, _, _, _ in picked}
+            removed_indices = {idx for _, idx, _, _, _, _ in picked}
 
             remaining_count = len(pool) - len(removed_indices)
             if max_size is not None and max_size >= 0 and remaining_count > max_size:
@@ -1738,7 +2223,7 @@ class ExperienceMemory(BaseMemory):
                 capacity_candidates.sort(key=lambda item: (item[0], item[1]))
                 capacity_picked = capacity_candidates[:excess]
                 picked.extend(
-                    (retain_score, idx, experience, retain_score, "capacity_retain_score")
+                    (retain_score, idx, experience, retain_score, "capacity_retain_score", None)
                     for retain_score, idx, experience, _ in capacity_picked
                 )
                 removed_indices.update(idx for _, idx, _, _ in capacity_picked)
@@ -1748,7 +2233,7 @@ class ExperienceMemory(BaseMemory):
                         f"(protected by recent_steps={protect_recent_steps}); pool may stay above max."
                     )
 
-            for _, idx, experience, retain_score, reason in picked:
+            for _, idx, experience, retain_score, reason, trigger in picked:
                 evidence = experience.get("evidence") or {}
                 out["removed"].append(
                     {
@@ -1759,9 +2244,14 @@ class ExperienceMemory(BaseMemory):
                         "retrieval_count": int(experience.get("retrieval_count", 0)),
                         "exposure": int(experience.get("retrieval_count", 0)),
                         "consecutive_negative_windows": int(evidence.get("consecutive_negative_windows", 0) or 0),
+                        "last_negative_window_reason": evidence.get("last_negative_window_reason"),
                         "created_at_step": int(experience.get("created_at_step", 0) or 0),
                         "retain_score": float(retain_score),
                         "reason": reason,
+                        "hard_neg_trigger": trigger,
+                        "title": str(experience.get("title") or "").strip()[:120],
+                        "when_to_apply": str(experience.get("when_to_apply") or "").strip()[:200],
+                        "principle": str(experience.get("principle") or "").strip()[:240],
                     }
                 )
             if removed_indices:
@@ -1777,12 +2267,56 @@ class ExperienceMemory(BaseMemory):
         _evict_pool("step_experiences", max_step_experiences)
         return out
 
+    def find_experience_by_id(self, experience_id: str) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
+        """Locate an experience by its stable ID and return (kind, experience) where kind is 'task' or 'step'."""
+        target = str(experience_id or "").strip()
+        if not target:
+            return None, None
+        for kind, pool_name in (("task", "task_experiences"), ("step", "step_experiences")):
+            for exp in self.experiences.get(pool_name, []):
+                if isinstance(exp, dict) and self._experience_identifier(exp) == target:
+                    return kind, exp
+        return None, None
+
+    def remove_experience_by_id(
+        self,
+        experience_id: str,
+        *,
+        expected_pool: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Remove a single experience by ID while preserving ID high-water marks and cache coherence."""
+        target = str(experience_id or "").strip()
+        if not target:
+            return None
+        self.reserve_experience_ids()
+        pools = (
+            (expected_pool,)
+            if expected_pool in ("task_experiences", "step_experiences")
+            else ("task_experiences", "step_experiences")
+        )
+        for pool_name in pools:
+            pool = self.experiences.get(pool_name, [])
+            for idx, exp in enumerate(pool):
+                if isinstance(exp, dict) and self._experience_identifier(exp) == target:
+                    removed = pool.pop(idx)
+                    if pool_name == "task_experiences":
+                        self._task_experience_embeddings_cache = None
+                    else:
+                        self._step_experience_embeddings_cache = None
+                    self._query_cache.clear()
+                    return removed
+        return None
+
     def save_experiences(self, path: str):
         d = os.path.dirname(path)
         if d:
             os.makedirs(d, exist_ok=True)
-        with open(path, "w") as f:
+        tmp_path = f"{path}.tmp.{os.getpid()}"
+        with open(tmp_path, "w") as f:
             json.dump(self.experiences, f, indent=2, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
         print(f"[ExperienceMemory] Saved {len(self)} experiences to {path}")
 
     def load_experiences(self, path: str) -> bool:
@@ -1791,7 +2325,19 @@ class ExperienceMemory(BaseMemory):
         try:
             with open(path, "r") as f:
                 loaded = json.load(f)
+            old_marks = (self.experiences.get("metadata") or {}).get(
+                self._EXPERIENCE_ID_WATERMARK_KEY, {}
+            )
             self.experiences = self._coerce_bank_schema(loaded)
+            if isinstance(old_marks, dict):
+                marks = self.experiences["metadata"].setdefault(
+                    self._EXPERIENCE_ID_WATERMARK_KEY, {}
+                )
+                for prefix in self._EXPERIENCE_ID_PREFIXES:
+                    marks[prefix] = max(
+                        int(marks.get(prefix, 0) or 0),
+                        int(old_marks.get(prefix, 0) or 0),
+                    )
             self._normalize_all_experience_meta()
             self._task_experience_embeddings_cache = None
             self._step_experience_embeddings_cache = None

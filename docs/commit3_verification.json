@@ -1,0 +1,142 @@
+{
+  "1_paired_and_zero_success_materials": {
+    "counts_by_domain": {
+      "A": {
+        "paired": 31,
+        "same_step0": 6,
+        "both_sides_have_wins": 4
+      },
+      "W": {
+        "paired": 69,
+        "same_step0": 11,
+        "both_sides_have_wins": 4,
+        "zero_success": 4
+      },
+      "Q": {
+        "paired": 12,
+        "same_step0": 0,
+        "both_sides_have_wins": 0
+      }
+    },
+    "total_paired": 112,
+    "total_same_step0": 17,
+    "same_step0_offset_distribution": {
+      "offset_1": 16,
+      "offset_2": 1
+    },
+    "webshop_s5_zero_success_scores": [
+      {
+        "step": 5,
+        "example": 4,
+        "representative_env_score": 0.5555555555555556
+      },
+      {
+        "step": 5,
+        "example": 5,
+        "representative_env_score": 0.03333333333333333
+      },
+      {
+        "step": 5,
+        "example": 6,
+        "representative_env_score": 0.0
+      },
+      {
+        "step": 5,
+        "example": 7,
+        "representative_env_score": 0.6666666666666666
+      }
+    ],
+    "alfworld_s15_9_prior_shared_exps": [
+      "step_000001"
+    ],
+    "alfworld_s15_3_header_excerpt": [
+      "",
+      "Example 3:",
+      "Task: examine the statue with the desklamp. (task_type=look_at_obj_in_light)",
+      "Fork depth: root=1 (initial planning before milestones; extract a task-level experience if a non-obvious search/disambiguation pattern exists)",
+      "Observation at fork (card-injection state): -= Welcome to TextWorld, ALFRED! =- You are in the middle of a room. Looking quickly around you, you see a armchair 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, a sidetable 3, a sidetable 2, a sidetable 1, and a sofa 1. Your task is to: examine the statue with the desklamp.",
+      "Experiences added to RIGHT at this fork: none",
+      "First action at fork (offset +0) -> LEFT: go to shelf 1 (receipt: You arrive at shelf 1. On the shelf 1, you see a vase 3, and a vase 2.)",
+      "First action at fork (offset +0) -> RIGHT: inventory (receipt: You are not carrying anything.)",
+      "Subtree outcomes: LEFT exact_wins=1/2, recursive_value=0.50 | RIGHT exact_wins=2/2, recursive_value=1.00 (higher_return=RIGHT, delta=+0.50)",
+      "Note: Both branches contain winning leaves (1/2 vs 2/2); evaluate reliability/efficiency rather than treating the lower-return side as impossible.",
+      "Higher-return representative trajectory (RIGHT branch, from fork to episode end):",
+      "  Step 1: inventory -> You are not carrying anything.",
+      "  Step 2: go to diningtable 1 -> You arrive at diningtable 1. On the diningtable 1, you see a box 1.",
+      "  Step 3: go to drawer 1 -> You arrive at drawer 1. The drawer 1 is closed."
+    ]
+  },
+  "2_observation_caps": {
+    "alfworld_400_cap": {
+      "total_turns": 2541,
+      "clipped_at_180": 98,
+      "clipped_at_400": 0
+    },
+    "webshop_1200_cap": {
+      "locatable_next_clicks": 697,
+      "visible_at_240": 411,
+      "visible_at_1200": 697
+    }
+  },
+  "3_webshop_d4_home_vs_results": {
+    "backtrack_to_init_transition_scope": "init",
+    "backtrack_to_results_transition_scope": "search_results",
+    "separate_metrics": [
+      "webshop_phase/trans_backtrack_init",
+      "webshop_phase/trans_backtrack_results"
+    ]
+  },
+  "4_independent_webshop_s25_live_1200_check": {
+    "window": "WebShop_S25_independent",
+    "model": "gpt-6.1-sol",
+    "prompt_chars": 112151,
+    "prompt_tokens": 42534,
+    "completion_tokens": 368,
+    "total_tokens": 42902,
+    "finish_reason": "stop",
+    "parse_succeeded": true,
+    "raw_proposed_count": 1,
+    "accepted_count": 1,
+    "rejected_count": 0,
+    "accepted_cards": [
+      {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "item_page",
+        "trigger": "The item displays a price range entirely below the requested price cap.",
+        "recommended_action": "Compare the range's upper endpoint with the cap; if it is strictly lower, the displayed range satisfies the price constraint. Proceed to the next unselected required option.",
+        "avoid_action": "Clicking price text as a control",
+        "retrieval_text": "An item page displays a price range whose maximum is below the goal's price cap and has required options awaiting selection.",
+        "source_examples": [
+          4,
+          5,
+          6
+        ],
+        "experience_id": "",
+        "expected_effect": "",
+        "state_cues": [],
+        "evidence": {
+          "source_examples": [
+            4,
+            5,
+            6
+          ],
+          "source_traj_uids": [
+            "s23:q10:tree:leaf1",
+            "s23:q10:tree:leaf2",
+            "s22:q10:tree:leaf1",
+            "s22:q10:tree:leaf4",
+            "s23:q7:tree:leaf3",
+            "s23:q7:tree:leaf5"
+          ]
+        },
+        "title": "The item displays a price range entirely below the requested price cap.",
+        "when_to_apply": "The item displays a price range entirely below the requested price cap.",
+        "principle": "Compare the range's upper endpoint with the cap; if it is strictly lower, the displayed range satisfies the price constraint. Proceed to the next unselected required option. Avoid Clicking price text as a control",
+        "retrieval_obs": "An item page displays a price range whose maximum is below the goal's price cap and has required options awaiting selection."
+      }
+    ]
+  },
+  "remote_pytest_suite": ".................................                                        [100%]\n=============================== warnings summary ===============================\ntests/tree/test_webshop_phase_tree.py::test_13_p1_4_val_task_score_key_and_p1_7_clone_url_sid\n  /home/zehao/.conda/envs/tree-edge/lib/python3.11/site-packages/ray/util/state/util.py:54: DeprecationWarning: Ray state API is no longer experimental. Please import from `ray.util.state`. instead. Importing from `ray.experimental` will be deprecated in future releases. \n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1 warning in 8.37s"
+}

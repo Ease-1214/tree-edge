@@ -34,6 +34,7 @@ class RetrieveBatchRequest(BaseModel):
     # their final requested result size.
     candidate_k: Optional[int] = None
     pool: Optional[str] = None
+    scope_filter_task_types: Optional[List[Optional[str]]] = None
     task_specific_top_k: Optional[int] = None
     experience_text_for_retrieval: Optional[str] = None
 
@@ -52,12 +53,15 @@ def retrieve_batch_endpoint(request: RetrieveBatchRequest):
         f"candidate_k={request.candidate_k}",
         flush=True,
     )
+    if request.scope_filter_task_types is not None and len(request.scope_filter_task_types) != len(request.queries):
+        raise HTTPException(status_code=400, detail="Expected one retrieval scope per query")
     candidate_k = request.candidate_k if request.candidate_k is not None else request.top_k
     candidate_k = max(int(request.top_k), int(candidate_k))
     result = _experience_memory.retrieve_batch(
         request.queries or [],
         top_k=candidate_k,
         pool=request.pool,
+        scope_filter_task_types=request.scope_filter_task_types,
         # retrieve_task_experiences_batch normally lets task_specific_top_k replace
         # top_k.  On this server that would accidentally shrink the semantic
         # candidate set before the client can apply utility/UCB.

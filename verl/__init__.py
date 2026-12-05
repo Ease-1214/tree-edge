@@ -58,3 +58,40 @@ if is_npu_available:
         raise ImportError(
             f"package {package_name} is not installed, please run pip install {package_name}=={required_version_spec}"
         ) from e
+
+
+def _install_vllm_device_and_backend_guard():
+    max_nvml = os.environ.get("VERL_MAX_NVML_DEVICES", "").strip()
+    dist_backend = os.environ.get("VERL_DIST_BACKEND", "").strip()
+    # Strict zero-import no-op on healthy servers unless explicitly opted in.
+    if not max_nvml and not dist_backend:
+        return
+
+    if max_nvml:
+        try:
+            import vllm.third_party.pynvml as _pynvml
+        except Exception:
+            _pynvml = None
+
+        if _pynvml is not None and not getattr(_pynvml.nvmlDeviceGetCount, "_verl_fault_guarded", False):
+            _orig_count = _pynvml.nvmlDeviceGetCount
+
+            def _safe_nvml_device_count():
+                cap = os.environ.get("VERL_MAX_NVML_DEVICES", "").strip()
+                if cap.isdigit() and int(cap) > 0:
+                    return int(cap)
+                return _orig_count()
+
+            _safe_nvml_device_count._verl_fault_guarded = True
+            _pynvml.nvmlDeviceGetCount = _safe_nvml_device_count
+    if dist_backend:
+        try:
+            import vllm.platforms.cuda as _vcuda
+            _vcuda.CudaPlatformBase.dist_backend = dist_backend
+            _vcuda.NvmlCudaPlatform.dist_backend = dist_backend
+            _vcuda.NonNvmlCudaPlatform.dist_backend = dist_backend
+        except Exception:
+            pass
+
+
+_install_vllm_device_and_backend_guard()

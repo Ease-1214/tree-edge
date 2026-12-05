@@ -14,4 +14,10 @@
 # limitations under the License.
 
 from .projection import webshop_projection
-from .envs import build_webshop_envs
+
+
+def __getattr__(name):
+    if name == "build_webshop_envs":
+        from .envs import build_webshop_envs
+        return build_webshop_envs
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

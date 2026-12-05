@@ -1,0 +1,298 @@
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    _target_: hydra._internal.core_plugins.basic_sweeper.BasicSweeper
+    max_batch_size: null
+    params: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: RUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra.mode=RUN
+    task:
+    - +ray_init.dashboard_port=8266
+    - algorithm.adv_estimator=grpo
+    - data.train_files=/home/zehao/data/verl-agent/tree-edge-webshop-1.5b-v1/text/train.parquet
+    - data.val_files=/home/zehao/data/verl-agent/tree-edge-webshop-1.5b-v1/text/test.parquet
+    - data.train_batch_size=16
+    - data.val_batch_size=128
+    - data.max_prompt_length=3072
+    - data.max_response_length=512
+    - data.filter_overlong_prompts=True
+    - data.truncation=left
+    - data.return_raw_chat=True
+    - actor_rollout_ref.model.path=/home/zehao/model/Qwen2.5-1.5B-Instruct
+    - actor_rollout_ref.model.init_seed=0
+    - actor_rollout_ref.model.lora_rank=64
+    - actor_rollout_ref.model.lora_alpha=128
+    - actor_rollout_ref.model.target_modules=[q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj]
+    - actor_rollout_ref.model.lora_adapter_dtype=fp32
+    - actor_rollout_ref.model.use_remove_padding=True
+    - actor_rollout_ref.model.use_liger=False
+    - actor_rollout_ref.model.enable_gradient_checkpointing=True
+    - actor_rollout_ref.actor.checkpoint.contents=[lora_adapter]
+    - actor_rollout_ref.actor.optim.lr=2e-5
+    - actor_rollout_ref.actor.optim.warmup_style=constant
+    - actor_rollout_ref.actor.optim.lr_warmup_steps=-1
+    - actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.1
+    - actor_rollout_ref.actor.ppo_mini_batch_size=128
+    - actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=4
+    - actor_rollout_ref.actor.use_dynamic_bsz=True
+    - actor_rollout_ref.actor.ppo_max_token_len_per_gpu=10240
+    - actor_rollout_ref.actor.response_only_logits=True
+    - actor_rollout_ref.actor.entropy_coeff=0
+    - actor_rollout_ref.actor.use_kl_loss=True
+    - actor_rollout_ref.actor.kl_loss_coef=0.001
+    - actor_rollout_ref.actor.kl_loss_type=low_var_kl
+    - actor_rollout_ref.actor.fsdp_config.fsdp_size=1
+    - actor_rollout_ref.actor.fsdp_config.model_dtype=bfloat16
+    - actor_rollout_ref.actor.fsdp_config.param_offload=False
+    - actor_rollout_ref.actor.fsdp_config.optimizer_offload=False
+    - actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=4
+    - actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=24576
+    - actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=4
+    - actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=24576
+    - actor_rollout_ref.rollout.tensor_model_parallel_size=1
+    - actor_rollout_ref.rollout.name=vllm
+    - actor_rollout_ref.rollout.load_format=safetensors
+    - actor_rollout_ref.rollout.gpu_memory_utilization=0.38
+    - actor_rollout_ref.rollout.enable_chunked_prefill=False
+    - actor_rollout_ref.rollout.enforce_eager=False
+    - actor_rollout_ref.rollout.free_cache_engine=True
+    - actor_rollout_ref.rollout.val_kwargs.temperature=0.4
+    - actor_rollout_ref.rollout.val_kwargs.do_sample=True
+    - actor_rollout_ref.actor.use_invalid_action_penalty=True
+    - actor_rollout_ref.actor.invalid_action_penalty_coef=0.1
+    - actor_rollout_ref.actor.edge_distillation.enable=True
+    - actor_rollout_ref.actor.edge_distillation.token_selection=teacher_topk
+    - actor_rollout_ref.actor.edge_distillation.top_k=20
+    - actor_rollout_ref.actor.edge_distillation.coef=0.20
+    - actor_rollout_ref.actor.edge_distillation.token_kl_clip=2.0
+    - actor_rollout_ref.actor.edge_distillation.path_tier=2
+    - actor_rollout_ref.actor.edge_distillation.normalization=active_kd_tokens
+    - actor_rollout_ref.actor.success_sft.enable=True
+    - actor_rollout_ref.actor.success_sft.coef=0.05
+    - actor_rollout_ref.actor.success_sft.experience_only=False
+    - algorithm.use_kl_in_reward=False
+    - env.env_name=Webshop
+    - env.webshop.use_small=True
+    - env.webshop.human_goals=False
+    - env.seed=0
+    - env.max_steps=15
+    - env.history_length=2
+    - env.rollout.n=1
+    - env.use_experience_memory=True
+    - env.experience_memory.retrieval_mode=embedding
+    - env.experience_memory.embedding_model_path=/home/zehao/Qwen3-Embedding-0.6B
+    - env.experience_memory.load_initial_experiences=False
+    - env.experience_memory.inject_memory_in_val=False
+    - env.experience_memory.similarity_threshold=0.35
+    - env.experience_memory.step_similarity_threshold=0.35
+    - env.experience_memory.top_k=6
+    - env.experience_memory.task_specific_top_k=6
+    - env.experience_memory.enable_experience_evolution=True
+    - env.experience_memory.enable_dynamic_management=True
+    - env.experience_memory.update_frequency=5
+    - env.experience_memory.max_new_experiences=6
+    - env.experience_memory.max_new_task_experiences=2
+    - env.experience_memory.max_new_step_experiences=4
+    - env.experience_memory.max_completion_tokens=4096
+    - env.experience_memory.experience_update_base_url=http://127.0.0.1:29663/v1
+    - env.experience_memory.experience_update_model=gpt-6.1-sol
+    - env.experience_memory.management.retrieval_alpha=0.5
+    - env.experience_memory.management.retrieval_ucb_c=0.15
+    - env.experience_memory.management.eviction_utility_threshold=null
+    - env.experience_memory.management.eviction_min_exposures=10
+    - env.experience_memory.management.replace_min_exposures=15
+    - env.experience_memory.management.eviction_negative_windows=4
+    - env.experience_memory.management.eviction_logic=or
+    - env.experience_memory.management.eviction_protect_recent_steps=15
+    - env.experience_memory.management.eviction_max_task_experiences=200
+    - env.experience_memory.management.eviction_max_step_experiences=200
+    - env.tree_experience.enable=True
+    - env.tree_experience.mode=webshop_phase
+    - env.tree_experience.webshop_server_urls=[http://127.0.0.1:29671,http://127.0.0.1:29672,http://127.0.0.1:29673,http://127.0.0.1:29674]
+    - env.tree_experience.webshop_reward_mode=binary
+    - env.tree_experience.sft_reward_threshold=0.0
+    - env.tree_experience.opsd_min_delta=0.0
+    - env.tree_experience.opsd_min_right_value=0.0
+    - env.tree_experience.conditional_natural.enable=True
+    - env.tree_experience.conditional_natural.natural_rollouts=4
+    - env.tree_experience.conditional_natural.max_trigger_pass=3
+    - env.tree_experience.max_leaves_per_question=16
+    - env.tree_experience.max_fork_depth=4
+    - env.tree_experience.allow_noexp_fork=True
+    - env.tree_experience.task_top_k=6
+    - env.tree_experience.step_top_k=6
+    - env.tree_experience.task_inject_k=1
+    - env.tree_experience.step_inject_k=1
+    - env.tree_experience.opsd_max_steps_per_phase=0
+    - env.tree_experience.opsd_skip_phase1=False
+    - env.tree_experience.sft_length_normalize=True
+    - env.tree_experience.sft_difficulty_weighting=True
+    - env.tree_experience.utility_update_interval=5
+    - env.tree_experience.utility_ema_beta=0.15
+    - env.tree_experience.utility_ema_min_full_samples=5
+    - env.tree_experience.protect_recent_steps=15
+    - env.tree_experience.reflector_include_positive_rescues=True
+    - env.tree_experience.reflector_zero_success_quota=0
+    - env.tree_experience.dedup_shared_prefix=True
+    - env.tree_experience.dedup_batching=node_mixed
+    - env.tree_experience.dedup_max_minibatches=0
+    - env.tree_experience.dedup_expanded_batch_size=128
+    - env.tree_experience.consolidate_kd_first_mb=True
+    - trainer.critic_warmup=0
+    - trainer.logger=[console,wandb]
+    - trainer.project_name=tree-edge-webshop
+    - trainer.experiment_name=tree-edge-webshop-1.5b-v1
+    - trainer.default_local_dir=/home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1/checkpoints
+    - trainer.n_gpus_per_node=4
+    - trainer.nnodes=1
+    - trainer.save_freq=5
+    - trainer.test_freq=10
+    - trainer.total_epochs=150
+    - trainer.val_before_train=False
+    - trainer.resume_mode=auto
+    - trainer.experiment_name=tree-edge-webshop-1.5b-v1-s15
+  job:
+    name: main_ppo
+    chdir: null
+    override_dirname: +ray_init.dashboard_port=8266,actor_rollout_ref.actor.checkpoint.contents=[lora_adapter],actor_rollout_ref.actor.edge_distillation.coef=0.20,actor_rollout_ref.actor.edge_distillation.enable=True,actor_rollout_ref.actor.edge_distillation.normalization=active_kd_tokens,actor_rollout_ref.actor.edge_distillation.path_tier=2,actor_rollout_ref.actor.edge_distillation.token_kl_clip=2.0,actor_rollout_ref.actor.edge_distillation.token_selection=teacher_topk,actor_rollout_ref.actor.edge_distillation.top_k=20,actor_rollout_ref.actor.entropy_coeff=0,actor_rollout_ref.actor.fsdp_config.fsdp_size=1,actor_rollout_ref.actor.fsdp_config.model_dtype=bfloat16,actor_rollout_ref.actor.fsdp_config.optimizer_offload=False,actor_rollout_ref.actor.fsdp_config.param_offload=False,actor_rollout_ref.actor.invalid_action_penalty_coef=0.1,actor_rollout_ref.actor.kl_loss_coef=0.001,actor_rollout_ref.actor.kl_loss_type=low_var_kl,actor_rollout_ref.actor.optim.lr=2e-5,actor_rollout_ref.actor.optim.lr_warmup_steps=-1,actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.1,actor_rollout_ref.actor.optim.warmup_style=constant,actor_rollout_ref.actor.ppo_max_token_len_per_gpu=10240,actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=4,actor_rollout_ref.actor.ppo_mini_batch_size=128,actor_rollout_ref.actor.response_only_logits=True,actor_rollout_ref.actor.success_sft.coef=0.05,actor_rollout_ref.actor.success_sft.enable=True,actor_rollout_ref.actor.success_sft.experience_only=False,actor_rollout_ref.actor.use_dynamic_bsz=True,actor_rollout_ref.actor.use_invalid_action_penalty=True,actor_rollout_ref.actor.use_kl_loss=True,actor_rollout_ref.model.enable_gradient_checkpointing=True,actor_rollout_ref.model.init_seed=0,actor_rollout_ref.model.lora_adapter_dtype=fp32,actor_rollout_ref.model.lora_alpha=128,actor_rollout_ref.model.lora_rank=64,actor_rollout_ref.model.path=/home/zehao/model/Qwen2.5-1.5B-Instruct,actor_rollout_ref.model.target_modules=[q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj],actor_rollout_ref.model.use_liger=False,actor_rollout_ref.model.use_remove_padding=True,actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=24576,actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=4,actor_rollout_ref.rollout.enable_chunked_prefill=False,actor_rollout_ref.rollout.enforce_eager=False,actor_rollout_ref.rollout.free_cache_engine=True,actor_rollout_ref.rollout.gpu_memory_utilization=0.38,actor_rollout_ref.rollout.load_format=safetensors,actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=24576,actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=4,actor_rollout_ref.rollout.name=vllm,actor_rollout_ref.rollout.tensor_model_parallel_size=1,actor_rollout_ref.rollout.val_kwargs.do_sample=True,actor_rollout_ref.rollout.val_kwargs.temperature=0.4,algorithm.adv_estimator=grpo,algorithm.use_kl_in_reward=False,data.filter_overlong_prompts=True,data.max_prompt_length=3072,data.max_response_length=512,data.return_raw_chat=True,data.train_batch_size=16,data.train_files=/home/zehao/data/verl-agent/tree-edge-webshop-1.5b-v1/text/train.parquet,data.truncation=left,data.val_batch_size=128,data.val_files=/home/zehao/data/verl-agent/tree-edge-webshop-1.5b-v1/text/test.parquet,env.env_name=Webshop,env.experience_memory.embedding_model_path=/home/zehao/Qwen3-Embedding-0.6B,env.experience_memory.enable_dynamic_management=True,env.experience_memory.enable_experience_evolution=True,env.experience_memory.experience_update_base_url=http://127.0.0.1:29663/v1,env.experience_memory.experience_update_model=gpt-6.1-sol,env.experience_memory.inject_memory_in_val=False,env.experience_memory.load_initial_experiences=False,env.experience_memory.management.eviction_logic=or,env.experience_memory.management.eviction_max_step_experiences=200,env.experience_memory.management.eviction_max_task_experiences=200,env.experience_memory.management.eviction_min_exposures=10,env.experience_memory.management.eviction_negative_windows=4,env.experience_memory.management.eviction_protect_recent_steps=15,env.experience_memory.management.eviction_utility_threshold=null,env.experience_memory.management.replace_min_exposures=15,env.experience_memory.management.retrieval_alpha=0.5,env.experience_memory.management.retrieval_ucb_c=0.15,env.experience_memory.max_completion_tokens=4096,env.experience_memory.max_new_experiences=6,env.experience_memory.max_new_step_experiences=4,env.experience_memory.max_new_task_experiences=2,env.experience_memory.retrieval_mode=embedding,env.experience_memory.similarity_threshold=0.35,env.experience_memory.step_similarity_threshold=0.35,env.experience_memory.task_specific_top_k=6,env.experience_memory.top_k=6,env.experience_memory.update_frequency=5,env.history_length=2,env.max_steps=15,env.rollout.n=1,env.seed=0,env.tree_experience.allow_noexp_fork=True,env.tree_experience.conditional_natural.enable=True,env.tree_experience.conditional_natural.max_trigger_pass=3,env.tree_experience.conditional_natural.natural_rollouts=4,env.tree_experience.consolidate_kd_first_mb=True,env.tree_experience.dedup_batching=node_mixed,env.tree_experience.dedup_expanded_batch_size=128,env.tree_experience.dedup_max_minibatches=0,env.tree_experience.dedup_shared_prefix=True,env.tree_experience.enable=True,env.tree_experience.max_fork_depth=4,env.tree_experience.max_leaves_per_question=16,env.tree_experience.mode=webshop_phase,env.tree_experience.opsd_max_steps_per_phase=0,env.tree_experience.opsd_min_delta=0.0,env.tree_experience.opsd_min_right_value=0.0,env.tree_experience.opsd_skip_phase1=False,env.tree_experience.protect_recent_steps=15,env.tree_experience.reflector_include_positive_rescues=True,env.tree_experience.reflector_zero_success_quota=0,env.tree_experience.sft_difficulty_weighting=True,env.tree_experience.sft_length_normalize=True,env.tree_experience.sft_reward_threshold=0.0,env.tree_experience.step_inject_k=1,env.tree_experience.step_top_k=6,env.tree_experience.task_inject_k=1,env.tree_experience.task_top_k=6,env.tree_experience.utility_ema_beta=0.15,env.tree_experience.utility_ema_min_full_samples=5,env.tree_experience.utility_update_interval=5,env.tree_experience.webshop_reward_mode=binary,env.tree_experience.webshop_server_urls=[http://127.0.0.1:29671,http://127.0.0.1:29672,http://127.0.0.1:29673,http://127.0.0.1:29674],env.use_experience_memory=True,env.webshop.human_goals=False,env.webshop.use_small=True,trainer.critic_warmup=0,trainer.default_local_dir=/home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1/checkpoints,trainer.experiment_name=tree-edge-webshop-1.5b-v1,trainer.experiment_name=tree-edge-webshop-1.5b-v1-s15,trainer.logger=[console,wandb],trainer.n_gpus_per_node=4,trainer.nnodes=1,trainer.project_name=tree-edge-webshop,trainer.resume_mode=auto,trainer.save_freq=5,trainer.test_freq=10,trainer.total_epochs=150,trainer.val_before_train=False
+    id: ???
+    num: ???
+    config_name: ppo_trainer
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.8
+    version_base: '1.3'
+    cwd: /home/zehao/tree-edge
+    config_sources:
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: /home/zehao/tree-edge/verl/trainer/config
+      schema: file
+      provider: main
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /home/zehao/tree-edge/outputs/2026-12-03/01-31-28
+    choices:
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: default
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: basic
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false

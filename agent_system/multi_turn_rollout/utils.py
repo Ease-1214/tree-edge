@@ -119,11 +119,41 @@ def adjust_batch(config, data: DataProto, mode="copy") -> DataProto:
         adjusted_batch = DataProto(batch=tensor_data, non_tensor_batch=non_tensor_data, meta_info=data.meta_info)
         del data
     elif mode == "copy":
-        to_add = size_divisor - remainder
-        dup_indices = np.random.choice(bs, to_add, replace=False)
-        dup_proto = data.select_idxs(dup_indices)
+        def _zero_padding_fields(proto: DataProto) -> None:
+            if "is_padding_copy" in proto.batch:
+                proto.batch["is_padding_copy"][:] = True
+            if "kd_canonical" in proto.batch:
+                proto.batch["kd_canonical"][:] = False
+            for _zkey in (
+                "kd_weight", "edge_distill_weight", "sft_weight",
+                "w_tok", "A_pos", "A_neg",
+                "positive_adv_count", "negative_adv_count", "advantages",
+            ):
+                if _zkey in proto.batch:
+                    proto.batch[_zkey][:] = 0
 
-        adjusted_batch = DataProto.concat([data, dup_proto])
+        if data.meta_info.get("dedup_shared_prefix", False) and world_size >= 1 and bs % world_size == 0:
+            # Preserve per-rank dedup_mini layout by padding inside each rank chunk
+            # instead of appending at the global tail (which shifts rank boundaries).
+            per_rank_divisor = max(1, size_divisor // world_size)
+            chunks = data.chunk(world_size)
+            padded_chunks = []
+            for chunk in chunks:
+                c_len = len(chunk)
+                c_rem = c_len % per_rank_divisor
+                if c_rem != 0:
+                    c_add = per_rank_divisor - c_rem
+                    dup_proto = chunk.select_idxs([c_len - 1] * c_add)
+                    _zero_padding_fields(dup_proto)
+                    chunk = DataProto.concat([chunk, dup_proto])
+                padded_chunks.append(chunk)
+            adjusted_batch = DataProto.concat(padded_chunks)
+        else:
+            to_add = size_divisor - remainder
+            dup_indices = np.random.choice(bs, to_add, replace=to_add > bs)
+            dup_proto = data.select_idxs(dup_indices)
+            _zero_padding_fields(dup_proto)
+            adjusted_batch = DataProto.concat([data, dup_proto])
     else:
         raise ValueError(f"Unsupported mode: {mode}")
 

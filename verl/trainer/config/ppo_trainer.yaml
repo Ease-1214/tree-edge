@@ -28,6 +28,7 @@ actor_rollout_ref:
   hybrid_engine: True
   model:
     init_seed: null # Explicitly set by reproducible LoRA profiles.
+    lora_adapter_dtype: fp32 # T062: trainable LoRA weights stay fp32 even when the frozen base is bf16
     path: ~/models/deepseek-llm-7b-chat
     use_shm: False
     external_lib: null
@@ -48,6 +49,8 @@ actor_rollout_ref:
     ppo_micro_batch_size_per_gpu: null
     use_dynamic_bsz: False
     ppo_max_token_len_per_gpu: 16384 # n * ${data.max_prompt_length} + ${data.max_response_length}
+    response_only_logits: False # T062: apply lm_head only at response predictor positions (same values, less memory)
+    edge_teacher_active_only: True # T062: EDGE teacher forward only on gate-active rows (others are masked out of the loss)
     grad_clip: 1.0
     # pg_losses2 = -advantages * torch.clamp(ratio, 1 - cliprange_low, 1 + cliprange_high)
     clip_ratio: 0.2 # default value if clip_ratio_low and clip_ratio_high are not specified
@@ -67,6 +70,10 @@ actor_rollout_ref:
     ulysses_sequence_parallel_size: 1 # sp size
     policy_loss:
       loss_mode: "vanilla"
+    success_sft:
+      enable: False
+      coef: 0.05
+      experience_only: False
     edge_distillation:
       enable: False
       coef: 1.0
@@ -74,6 +81,9 @@ actor_rollout_ref:
       # ``teacher_topk`` distils the teacher's top-k support with a restricted
       # reverse KL.  It is currently implemented by the FSDP actor only.
       token_selection: sampled # sampled | teacher_topk
+      normalization: active_kd_tokens
+      path_tier: 2
+      token_kl_clip: null
       top_k: 20
       require_positive_gain: True
       target: w_o_experience_only
@@ -83,12 +93,14 @@ actor_rollout_ref:
       lr: 1e-6
       lr_warmup_steps: -1 # Prioritized. Negative values mean delegating to lr_warmup_steps_ratio.
       lr_warmup_steps_ratio: 0.  # the total steps will be injected during runtime
-      min_lr_ratio: 0.0   # only used with cosine lr scheduler, default to 0.0
+      min_lr_ratio: 0.0   # only used with cosine/wsd lr scheduler, default to 0.0
+      decay_ratio: 0.3    # only used with wsd lr scheduler, fraction of total steps for tail cosine decay
       num_cycles: 0.5     # only used with cosine lr scheduler, default to 0.5
-      warmup_style: constant  # select from constant/cosine
+      warmup_style: constant  # select from constant/cosine/wsd
       total_training_steps: -1  # must be override by program
       weight_decay: 0.01
     fsdp_config:
+      model_dtype: null # T062: null keeps verl default (fp32 actor); bf16 stores the frozen LoRA base in bf16
       wrap_policy:
         # transformer_layer_cls_to_wrap: None
         min_num_params: 0
@@ -308,6 +320,45 @@ env:
   max_steps: 50
   history_length: 2
   use_experience_memory: False
+  tree_experience:
+    dedup_shared_prefix: False
+    enable: False
+    conditional_natural:
+      enable: False
+      natural_rollouts: 4
+      max_trigger_pass: 1
+    task_top_k: 4
+    step_top_k: 6
+    task_inject_k: 1
+    step_inject_k: 1
+    max_forks_per_question: 0
+    max_fork_depth: 0
+    utility_update_interval: 5
+    utility_ema_beta: 0.15
+    utility_ema_min_full_samples: 5
+    reflector_balance_action_families: True
+    reflector_include_positive_rescues: False
+    protect_recent_steps: 15
+    sft_difficulty_weighting: False
+    allow_noexp_fork: False
+    consolidate_kd_first_mb: False
+    dedup_batching: question_grouped
+    dedup_max_minibatches: 6
+    dedup_expanded_batch_size: 256
+    semantic_candidate_k: 0
+    mode: search
+    alfworld_server_urls: []
+    webshop_server_urls: []
+    webshop_reward_mode: binary
+    sft_reward_threshold: 0.0
+    opsd_min_delta: 0.0
+    opsd_min_right_value: 0.0
+    max_leaves_per_question: 8
+    opsd_max_steps_per_phase: 1
+    opsd_skip_phase1: False
+    sft_length_normalize: False
+    branch_return_gamma: 1.0
+    reflector_zero_success_quota: 0
   experience_memory:
     experiences_json_path: null
     retrieval_mode: template
@@ -322,6 +373,7 @@ env:
     experience_retrieval_reload_mode: inline
     save_to_canonical_path: True
     similarity_threshold: null
+    step_similarity_threshold: null
     task_specific_top_k: null
     top_k: 6
     top_k_task: null
@@ -344,14 +396,18 @@ env:
       # utility/UCB final ordering locally, including with a remote server.
       retrieval_top_2k: 2000
       retrieval_alpha: 0.5
-      retrieval_ucb_c: 0.5
+      retrieval_ucb_c: 0.15
       eviction_enabled: True
+      # EDGE original fingerprint dedup on upsert; no embedding threshold or LLM.
+      # EDGE-style independent T/S pool capacity limits.
       eviction_max_task_experiences: 200
       eviction_max_step_experiences: 200
-      eviction_min_exposures: 5
-      eviction_utility_threshold: -0.25
-      eviction_negative_windows: 2
-      eviction_protect_recent_steps: 20
+      eviction_min_exposures: 10
+      replace_min_exposures: 15
+      eviction_utility_threshold: null
+      eviction_negative_windows: 4
+      eviction_logic: or
+      eviction_protect_recent_steps: 15
       eviction_score_c: 1.0
       # Dynamic-management snapshots are written to the run directory.  Do
       # not overwrite the initial/canonical bank unless explicitly requested.
@@ -359,7 +415,9 @@ env:
     update_threshold: 0.5
     update_frequency: 1
     max_new_experiences: 3
-    max_failed_trajectories: 10
+    max_new_task_experiences: null
+    max_new_step_experiences: null
+    max_failed_trajectories: 12  # legacy v1 non-tree cap; Tree-EDGE uses reflector_selection_v3
     max_completion_tokens: 2048
     experience_update_api_key: null
     experience_update_base_url: null

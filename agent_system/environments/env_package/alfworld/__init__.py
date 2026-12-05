@@ -14,4 +14,10 @@
 # limitations under the License.
 
 from .projection import alfworld_projection
-from .envs import build_alfworld_envs
+
+
+def __getattr__(name):
+    if name == "build_alfworld_envs":
+        from .envs import build_alfworld_envs
+        return build_alfworld_envs
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

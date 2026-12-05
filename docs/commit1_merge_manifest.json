@@ -1,0 +1,71 @@
+{
+  "repository": "tree-edge-unified",
+  "commit_stage": "commit_1_baseline_unification",
+  "domain_entrypoints": {
+    "search_qa": {
+      "outer_launcher": "scripts/start_search_7b_31.sh",
+      "inner_launcher": "examples/grpo_trainer/run_t79.sh",
+      "runner_entry": "agent_system.tree.runner:tree_multi_turn_loop (mode=search)",
+      "reflector_entry": "agent_system.memory.experience_updater:ExperienceUpdater._build_search_analysis_prompt",
+      "projection_entry": "agent_system.environments.env_package.search.projection:search_projection",
+      "bank_capacity": {
+        "max_task": 200,
+        "max_step": 200
+      },
+      "synthesis_quota": {
+        "max_task": 2,
+        "max_step": 4
+      },
+      "reflector_window": {
+        "k": 12,
+        "per_bucket": 4
+      },
+      "kd_denominator": "weighted_active.sum() == active.sum() under unit Search weights (w=1.0)"
+    },
+    "alfworld": {
+      "outer_launcher": "scripts/start_alfworld_1.5b_248.sh",
+      "inner_launcher": "examples/grpo_trainer/run_alfworld_phase_tree_1.5b.sh",
+      "runner_entry": "agent_system.tree.alfworld_phase_runner:alfworld_phase_tree_loop (mode=alfworld_phase)",
+      "reflector_entry": "agent_system.memory.alfworld_reflector_v3:build_alfworld_v3_analysis_prompt",
+      "projection_entry": "agent_system.environments.env_package.alfworld.projection:alfworld_projection (strict end_idx > start_idx)",
+      "bank_capacity": {
+        "max_task": 200,
+        "max_step": 200
+      },
+      "synthesis_quota": {
+        "max_task": 1,
+        "max_step": 2
+      },
+      "reflector_window": {
+        "k": 10,
+        "per_bucket": 3
+      },
+      "kd_denominator": "weighted_active.sum() across multi-step phase nodes (sum of per_step_w == 1.0 per fork)"
+    },
+    "webshop": {
+      "outer_launcher": "scripts/start_webshop_1.5b_251.sh",
+      "inner_launcher": "scripts/start_webshop_1.5b_251.sh (direct main_ppo)",
+      "runner_entry": "agent_system.tree.webshop_phase_runner:webshop_phase_tree_loop (mode=webshop_phase)",
+      "reflector_entry": "agent_system.memory.webshop_reflector_v3:build_webshop_v3_analysis_prompt",
+      "projection_entry": "agent_system.environments.env_package.webshop.projection:webshop_projection (strict end_idx > start_idx)",
+      "bank_capacity": {
+        "max_task": 200,
+        "max_step": 200
+      },
+      "synthesis_quota": {
+        "max_task": 2,
+        "max_step": 2
+      },
+      "reflector_window": {
+        "k": 9,
+        "per_bucket": 3
+      },
+      "kd_denominator": "weighted_active.sum() across multi-step phase nodes (sum of per_step_w == 1.0 per fork)"
+    }
+  },
+  "source_mirror_roots": {
+    "A": "C:\\Users\\12538\\Documents\\Codex\\2026-11-30\\ai-1-2-3-4-5\\work\\v32_independent\\tree-edge-alfworld-v3.2",
+    "W": "C:\\Users\\12538\\Documents\\Codex\\2026-11-30\\ai-1-2-3-4-5\\work\\v32_independent\\tree-edge-webshop-v3.2",
+    "Q": "C:\\Users\\12538\\Documents\\Codex\\2026-11-30\\ai-1-2-3-4-5\\work\\v32_independent\\tree-edge-t79-v3.2"
+  }
+}

@@ -33,6 +33,8 @@ Your question: {task_description}
 
 {retrieved_memories}
 
+Note: Any tips above are optional background guidance. Apply silently if helpful; never mention, quote, or evaluate them in <think>, <search>, or <answer>.
+
 Now it's your turn to respond for the current step.
 You should first conduct reasoning process. This process MUST be enclosed within <think> </think> tags.
 After completing your reasoning, choose only one of the following actions (do not perform both):
@@ -62,6 +64,8 @@ Your question: {task_description}
 ## Retrieved Relevant Experience
 
 {retrieved_memories}
+
+Note: Any tips above are optional background guidance. Apply silently if helpful; never mention, quote, or evaluate them in <think>, <search>, or <answer>.
 
 Prior to this step, you have already taken {step_count} step(s). Below is the interaction history where <search> </search> wrapped your past search queries and <information> </information> wrapped the corresponding search results returned by the external search engine. History:
 {memory_context}

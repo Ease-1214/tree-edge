@@ -34,7 +34,7 @@ def _experience_memory_kwargs(som_cfg):
         experiences_path = None
 
     mgmt_cfg = (som_cfg.get("management") or {}) if som_cfg.get("enable_dynamic_management", False) else {}
-    return {
+    kwargs = {
         "experiences_json_path": experiences_path,
         "retrieval_mode": som_cfg.get('retrieval_mode', 'template'),
         "embedding_model_path": som_cfg.get('embedding_model_path', None),
@@ -49,9 +49,13 @@ def _experience_memory_kwargs(som_cfg):
         "experience_generation_mode": som_cfg.get('experience_generation_mode', 'task_step'),
         "retrieval_top_2k": mgmt_cfg.get('retrieval_top_2k', som_cfg.get('retrieval_top_2k', None)),
         "retrieval_alpha": mgmt_cfg.get('retrieval_alpha', som_cfg.get('retrieval_alpha', None)),
-        "retrieval_ucb_c": mgmt_cfg.get('retrieval_ucb_c', som_cfg.get('retrieval_ucb_c', 0.5)),
+        "retrieval_ucb_c": mgmt_cfg.get('retrieval_ucb_c', som_cfg.get('retrieval_ucb_c', 0.15)),
         "eviction_enabled": mgmt_cfg.get('eviction_enabled', som_cfg.get('eviction_enabled', False)),
     }
+    _step_th = som_cfg.get('step_similarity_threshold', None)
+    if _step_th is not None:
+        kwargs["step_similarity_threshold"] = _step_th
+    return kwargs
 
 
 def _normalise_experience_generation_mode(mem_config) -> str:
@@ -400,11 +404,12 @@ class SearchEnvironmentManager(EnvironmentManagerBase):
             
 
 class AlfWorldEnvironmentManager(EnvironmentManagerBase):
-    def __init__(self, envs, projection_f, config):
+    def __init__(self, envs, projection_f, config, skip_experience_retrieval: bool = False):
         self.memory = SimpleMemory()
+        self.skip_experience_retrieval = bool(skip_experience_retrieval)
 
         # Add retrieval memory or experience memory if configured
-        if config.env.get('use_experience_memory', False):
+        if not self.skip_experience_retrieval and config.env.get('use_experience_memory', False):
             from agent_system.memory import ExperienceMemory
             som_cfg = config.env.experience_memory
             self.retrieval_memory = ExperienceMemory(
@@ -504,6 +509,9 @@ class AlfWorldEnvironmentManager(EnvironmentManagerBase):
         return next_observations, rewards, dones, infos
 
     def _retrieve_task_experiences_on_reset(self, batch_size: int) -> None:
+        if getattr(self, "skip_experience_retrieval", False):
+            self.retrieved_memories = None
+            return
         if self.retrieval_memory is None or not self._use_state_aware_experience_bank():
             return
         mem_config = self.config.env.experience_memory
@@ -527,6 +535,9 @@ class AlfWorldEnvironmentManager(EnvironmentManagerBase):
             ]
 
     def _retrieve_step_experiences_for_observations(self, text_obs: List[str]) -> None:
+        if getattr(self, "skip_experience_retrieval", False):
+            self.retrieved_memories = None
+            return
         if self.retrieval_memory is None or not self._use_state_aware_experience_bank():
             return
         mem_config = self.config.env.experience_memory
@@ -636,7 +647,7 @@ class AlfWorldEnvironmentManager(EnvironmentManagerBase):
             elif use_retrieval:
                 obs = ALFWORLD_TEMPLATE_WITH_MEMORY.format(
                     task_description=self.tasks[i],
-                    retrieved_memories=memory_context,
+                    retrieved_experiences=memory_context,
                     step_count=len(self.memory[i]),
                     history_length=history_len,
                     action_history=action_history,
@@ -687,7 +698,7 @@ class AlfWorldEnvironmentManager(EnvironmentManagerBase):
             if init or self.config.env.history_length <= 0:
                 obs = ALFWORLD_TEMPLATE_WITH_MEMORY.format(
                     task_description=self.tasks[i],
-                    retrieved_memories=memory_context,
+                    retrieved_experiences=memory_context,
                     step_count=0,
                     history_length=0,
                     action_history="",
@@ -698,7 +709,7 @@ class AlfWorldEnvironmentManager(EnvironmentManagerBase):
             else:
                 obs = ALFWORLD_TEMPLATE_WITH_MEMORY.format(
                     task_description=self.tasks[i],
-                    retrieved_memories=memory_context,
+                    retrieved_experiences=memory_context,
                     step_count=len(self.memory[i]),
                     history_length=valid_lens[i],
                     action_history=action_history,
@@ -908,11 +919,12 @@ class GymCardEnvironmentManager(EnvironmentManagerBase):
 
 
 class WebshopEnvironmentManager(EnvironmentManagerBase):
-    def __init__(self, envs, projection_f, config):
+    def __init__(self, envs, projection_f, config, skip_experience_retrieval: bool = False):
         self.memory = SimpleMemory()
+        self.skip_experience_retrieval = bool(skip_experience_retrieval)
 
         # Experience memory (same interface as AlfWorldEnvironmentManager)
-        if config.env.get('use_experience_memory', False):
+        if config.env.get('use_experience_memory', False) and not self.skip_experience_retrieval:
             from agent_system.memory import ExperienceMemory
             som_cfg = config.env.experience_memory
             self.retrieval_memory = ExperienceMemory(
@@ -1164,7 +1176,7 @@ class WebshopEnvironmentManager(EnvironmentManagerBase):
                 won_value = float(info['won'])
                 score_value = float(info['task_score'])
                 success['success_rate'].append(won_value)
-                success['webshop_task_score (not success_rate)'].append(score_value)
+                success['webshop_task_score'].append(score_value)
                 return
 
 class AppWorldEnvironmentManager(EnvironmentManagerBase):
@@ -1290,12 +1302,25 @@ def make_envs(config):
         env_kwargs = {
             'eval_dataset': config.env.alfworld.eval_dataset, # 'eval_in_distribution' or 'eval_out_of_distribution'
         }
-        _envs = build_alfworld_envs(alf_config_path, config.env.seed, config.data.train_batch_size, group_n, is_train=True, env_kwargs=env_kwargs, resources_per_worker=resources_per_worker)
+        _te_cfg = config.env.get("tree_experience", {}) or {}
+        _use_http_phase = bool(_te_cfg.get("enable", False)) and str(_te_cfg.get("mode", "search")).lower() == "alfworld_phase"
+        if _use_http_phase:
+            # Opt-2: ALFWorld Phase-Tree training runs through HTTP microservice pool;
+            # skip launching 16 idle Ray+Torch train workers (~7 GB RAM + ~15s startup saved).
+            _envs = None
+        else:
+            _envs = build_alfworld_envs(alf_config_path, config.env.seed, config.data.train_batch_size, group_n, is_train=True, env_kwargs=env_kwargs, resources_per_worker=resources_per_worker)
         _val_envs = build_alfworld_envs(alf_config_path, config.env.seed + 1000, config.data.val_batch_size, 1, is_train=False, env_kwargs=env_kwargs, resources_per_worker=resources_per_worker)
         
         projection_f = partial(alfworld_projection)
         envs = AlfWorldEnvironmentManager(_envs, projection_f, config)
-        val_envs = AlfWorldEnvironmentManager(_val_envs, projection_f, config)
+        _inject_val = bool((config.env.get("experience_memory", {}) or {}).get("inject_memory_in_val", False))
+        val_envs = AlfWorldEnvironmentManager(
+            _val_envs,
+            projection_f,
+            config,
+            skip_experience_retrieval=(not _inject_val),
+        )
         return envs, val_envs
     elif "sokoban" in config.env.env_name.lower():
         from agent_system.environments.env_package.sokoban import build_sokoban_envs, sokoban_projection
@@ -1327,6 +1352,36 @@ def make_envs(config):
                     'file_path': file_path,
                     'attr_path': attr_path
                     }
+        _te_cfg = config.env.get("tree_experience", {}) or {}
+        _use_http_ws = bool(_te_cfg.get("enable", False)) and str(_te_cfg.get("mode", "search")).lower() == "webshop_phase"
+        if _use_http_ws:
+            import sys as _sys
+            _ws_svc = "/home/zehao/echo-collab/T079/env_services/webshop"
+            if _ws_svc not in _sys.path:
+                _sys.path.insert(0, _ws_svc)
+            from http_webshop_env import build_http_webshop_envs
+            _envs = None
+            _ws_urls = list(_te_cfg.get("webshop_server_urls", []) or [])
+            _val_envs = build_http_webshop_envs(
+                seed=config.env.seed + 1000,
+                env_num=config.data.val_batch_size,
+                group_n=1,
+                resources_per_worker=resources_per_worker,
+                is_train=False,
+                env_kwargs=env_kwargs,
+                server_urls=_ws_urls or None,
+            )
+            projection_f = partial(webshop_projection)
+            envs = WebshopEnvironmentManager(_envs, projection_f, config)
+            _inject_val = bool((config.env.get("experience_memory", {}) or {}).get("inject_memory_in_val", False))
+            val_envs = WebshopEnvironmentManager(
+                _val_envs,
+                projection_f,
+                config,
+                skip_experience_retrieval=(not _inject_val),
+            )
+            return envs, val_envs
+
         _envs = build_webshop_envs(seed=config.env.seed, env_num=config.data.train_batch_size, group_n=group_n, is_train=True, env_kwargs=env_kwargs, resources_per_worker=resources_per_worker)
         _val_envs = build_webshop_envs(seed=config.env.seed + 1000, env_num=config.data.val_batch_size, group_n=1, is_train=False, env_kwargs=env_kwargs, resources_per_worker=resources_per_worker)
 

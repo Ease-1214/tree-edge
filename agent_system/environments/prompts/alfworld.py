@@ -30,6 +30,7 @@ You are an expert agent operating in the ALFRED Embodied Environment. Your task 
 ## Retrieved Relevant Experience
 
 {retrieved_memories}
+Apply these tips silently if helpful; never mention, quote, or evaluate them in <think> or <action>.
 
 ## Current Progress
 
@@ -43,10 +44,6 @@ Once you've finished your reasoning, you should choose an admissible action for 
 
 ALFWORLD_TEMPLATE = """
 You are an expert agent operating in the ALFRED Embodied Environment. Your task is to: {task_description}
-
-## Retrieved Relevant Experience
-
-No external general and task-specific experiences are provided. Use your learned strategy and current observation.
 
 ## Current Progress
 
@@ -65,7 +62,7 @@ You are an expert agent operating in the ALFRED Embodied Environment. Your task 
 ## Retrieved Relevant Experience
 
 {retrieved_experiences}
-Warning: These experiences may be outdated. Use them only if they align with your current observation.
+Apply these tips silently if helpful; never mention, quote, or evaluate them in <think> or <action>.
 
 ## Current Progress
 

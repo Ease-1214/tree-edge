@@ -106,12 +106,17 @@ class ActorRolloutRefWorker(Worker):
     def __init__(self, config: DictConfig, role: str):
         super().__init__()
         self.config = config
+        self._rollout_session_active = False
         import torch.distributed
 
         if not torch.distributed.is_initialized():
             rank = int(os.environ.get("RANK", 0))
             world_size = int(os.environ.get("WORLD_SIZE", 1))
-            torch.distributed.init_process_group(backend="cpu:gloo,cuda:nccl" if is_cuda_available else "cpu:gloo,npu:hccl", rank=rank, world_size=world_size)
+            torch.distributed.init_process_group(backend=os.getenv("VERL_DIST_BACKEND") or ("cpu:gloo,cuda:nccl" if is_cuda_available else "cpu:gloo,npu:hccl"), rank=rank, world_size=world_size)
+
+        if torch.cuda.is_available():
+            torch.backends.cuda.matmul.allow_tf32 = True
+            torch.backends.cudnn.allow_tf32 = True
 
         # build device mesh for FSDP
         world_size = torch.distributed.get_world_size()
@@ -248,9 +253,25 @@ class ActorRolloutRefWorker(Worker):
 
             # Apply Liger kernel to the model if use_liger is set to True
             if use_liger:
-                from liger_kernel.transformers.monkey_patch import _apply_liger_kernel_to_instance
-
-                _apply_liger_kernel_to_instance(model=actor_module)
+                _mtype = getattr(getattr(actor_module, "config", None), "model_type", "")
+                if _mtype == "qwen2":
+                    from liger_kernel.transformers.monkey_patch import apply_liger_kernel_to_qwen2
+                    apply_liger_kernel_to_qwen2(
+                        rope=True,
+                        rms_norm=True,
+                        swiglu=True,
+                        cross_entropy=False,
+                        fused_linear_cross_entropy=False,
+                        model=actor_module,
+                    )
+                    print("T79_LIGER_QWEN2 enabled (rope+rms_norm+swiglu, fused_ce=False)", flush=True)
+                else:
+                    from liger_kernel.transformers.monkey_patch import _apply_liger_kernel_to_instance
+                    _apply_liger_kernel_to_instance(
+                        model=actor_module,
+                        cross_entropy=False,
+                        fused_linear_cross_entropy=False,
+                    )
 
             fused_kernel_options = self.config.model.get("fused_kernel_options", None)
             fused_kernels_backend = "torch"
@@ -283,6 +304,21 @@ class ActorRolloutRefWorker(Worker):
                     'bias': "none"
                 }
                 actor_module = get_peft_model(actor_module, LoraConfig(**lora_config))
+                # T062: when the frozen base is stored in bf16 (fsdp_config.model_dtype=bf16),
+                # keep the trainable LoRA weights (and hence the AdamW states) in fp32.
+                # With an fp32 base this is a no-op, so the T061 behaviour is unchanged.
+                lora_adapter_dtype = self.config.model.get("lora_adapter_dtype", "fp32")
+                if lora_adapter_dtype is not None:
+                    adapter_dtype = PrecisionType.to_dtype(lora_adapter_dtype)
+                    cast_count = 0
+                    for _, param in actor_module.named_parameters():
+                        if param.requires_grad and param.dtype != adapter_dtype:
+                            param.data = param.data.to(adapter_dtype)
+                            cast_count += 1
+                    if self.rank == 0:
+                        trainable_dtypes = sorted({str(p.dtype) for p in actor_module.parameters() if p.requires_grad})
+                        frozen_dtypes = sorted({str(p.dtype) for p in actor_module.parameters() if not p.requires_grad})
+                        print(f"T062_LORA_DTYPE base={frozen_dtypes} adapter={trainable_dtypes} cast={cast_count}", flush=True)
         torch.distributed.barrier()
 
         if self.rank == 0:
@@ -319,7 +355,27 @@ class ActorRolloutRefWorker(Worker):
         # We force turn off CPUOffload for actor because it causes incorrect results when using grad accumulation
         cpu_offload = None if role == "actor" else CPUOffload(offload_params=True)
         fsdp_strategy = self.config.actor.strategy
-        if fsdp_strategy == "fsdp":
+        from torch.distributed.fsdp import ShardingStrategy as _FSDPShardingStrategy
+        _is_noshard_mesh = (
+            sharding_strategy == _FSDPShardingStrategy.NO_SHARD
+            or (fsdp_mesh.ndim == 2 and fsdp_mesh.size(1) == 1)
+            or fsdp_mesh.size() == 1
+        )
+        _use_flat_noshard_lora = (
+            fsdp_strategy == "fsdp"
+            and role == "actor"
+            and self._is_lora
+            and _is_noshard_mesh
+            and cpu_offload is None
+            and not self._is_offload_param
+            and os.environ.get("T79_NO_SHARD_FLAT_LORA", "0") == "1"
+        )
+        if _use_flat_noshard_lora:
+            from verl.utils.replica_sync import NoShardLoraReplica
+            actor_module = actor_module.to(get_torch_device().current_device())
+            actor_module_fsdp = NoShardLoraReplica(actor_module, param_dtype=param_dtype)
+            print("T79_NO_SHARD_FLAT_LORA enabled (bypassed redundant per-LoRA NO_SHARD FSDP wrappers)", flush=True)
+        elif fsdp_strategy == "fsdp":
             actor_module_fsdp = FSDP(
                 actor_module,
                 cpu_offload=cpu_offload,
@@ -363,7 +419,7 @@ class ActorRolloutRefWorker(Worker):
 
         # TODO: add more optimizer args into config
         if role == "actor" and optim_config is not None:
-            from verl.utils.torch_functional import get_constant_schedule_with_warmup, get_cosine_schedule_with_warmup
+            from verl.utils.torch_functional import get_constant_schedule_with_warmup, get_cosine_schedule_with_warmup, get_wsd_schedule_with_warmup
 
             actor_optimizer = optim.AdamW(
                 actor_module_fsdp.parameters(),
@@ -387,6 +443,15 @@ class ActorRolloutRefWorker(Worker):
                 actor_lr_scheduler = get_constant_schedule_with_warmup(optimizer=actor_optimizer, num_warmup_steps=num_warmup_steps)
             elif warmup_style == "cosine":
                 actor_lr_scheduler = get_cosine_schedule_with_warmup(optimizer=actor_optimizer, num_warmup_steps=num_warmup_steps, num_training_steps=total_steps, min_lr_ratio=min_lr_ratio, num_cycles=num_cycles)
+            elif warmup_style == "wsd":
+                decay_ratio = float(optim_config.get("decay_ratio", 0.3))
+                actor_lr_scheduler = get_wsd_schedule_with_warmup(
+                    optimizer=actor_optimizer,
+                    num_warmup_steps=num_warmup_steps,
+                    num_training_steps=total_steps,
+                    decay_ratio=decay_ratio,
+                    min_lr_ratio=min_lr_ratio,
+                )
             else:
                 raise NotImplementedError(f"Warmup style {warmup_style} is not supported")
 
@@ -551,7 +616,7 @@ class ActorRolloutRefWorker(Worker):
             )
 
             # get the original unwrapped module
-            if fsdp_version(self.actor_module_fsdp) == 1:
+            if fsdp_version(self.actor_module_fsdp) == 1 or getattr(self.actor_module_fsdp, "_explicit_replica_sync", False):
                 self.actor_module = self.actor_module_fsdp._fsdp_wrapped_module
 
             if self._is_offload_param:
@@ -603,8 +668,9 @@ class ActorRolloutRefWorker(Worker):
 
     @register(dispatch_mode=Dispatch.DP_COMPUTE_PROTO)
     def update_actor(self, data: DataProto):
-        # Support all hardwares
-        data = data.to(get_torch_device().current_device())
+        # Keep full shard on CPU when T79_CPU_SHARD_ACTOR=1 (-1.0 GiB VRAM; dp_actor slices microbatches to GPU)
+        if os.environ.get("T79_CPU_SHARD_ACTOR", "1") != "1":
+            data = data.to(get_torch_device().current_device())
 
         assert self._is_actor
         if self._is_offload_param:
@@ -664,7 +730,9 @@ class ActorRolloutRefWorker(Worker):
             print(f"T061_STAGE rank={self.rank} stage=actor_update seconds={delta_time} peak_GiB={torch.cuda.max_memory_allocated()/1024**3}", flush=True)
             if os.environ.get("EDGE_SMOKE_AUDIT") == "1":
                 import hashlib
-                with FSDP.summon_full_params(self.actor_module_fsdp, writeback=False):
+                from contextlib import nullcontext
+                _summon_ctx = FSDP.summon_full_params(self.actor_module_fsdp, writeback=False) if isinstance(self.actor_module_fsdp, FSDP) else nullcontext()
+                with _summon_ctx:
                     checksum = hashlib.sha256()
                     for name, parameter in sorted(self.actor_module_fsdp.named_parameters()):
                         if name.endswith((".lora_A.default.weight", ".lora_B.default.weight")):
@@ -682,9 +750,13 @@ class ActorRolloutRefWorker(Worker):
 
             lr = self.actor_lr_scheduler.get_last_lr()[0]
             metrics["actor/lr"] = lr
+            metrics["ckpt/optimizer_restored"] = float(getattr(self.checkpoint_manager, "optimizer_restored", False))
             self.actor_lr_scheduler.step()
 
             # TODO: here, we should return all metrics
+            if data.meta_info.get("tree_mode", False):
+                from agent_system.tree.metrics import gather_tree_metrics
+                metrics = gather_tree_metrics(metrics)
             output = DataProto(meta_info={"metrics": metrics})
 
             output = self.ulysses_sharding_manager.postprocess_data(data=output)
@@ -714,7 +786,9 @@ class ActorRolloutRefWorker(Worker):
             "pad_token_id": self.generation_config.pad_token_id if self.generation_config is not None else self.tokenizer.pad_token_id,
         }
         prompts.meta_info.update(meta_info)
-        with self.rollout_sharding_manager:
+        from contextlib import nullcontext
+        _mgr_ctx = nullcontext() if getattr(self, "_rollout_session_active", False) else self.rollout_sharding_manager
+        with _mgr_ctx:
             log_gpu_memory_usage("After entering rollout sharding manager", logger=logger)
 
             prompts = self.rollout_sharding_manager.preprocess_data(prompts)
@@ -726,10 +800,30 @@ class ActorRolloutRefWorker(Worker):
 
         output = output.to("cpu")
 
-        # clear kv cache
-        get_torch_device().empty_cache()
+        # clear kv cache (deferred to end_rollout_session when keeping vLLM awake across turns)
+        if not getattr(self, "_rollout_session_active", False):
+            get_torch_device().empty_cache()
         print(f"T061_STAGE rank={self.rank} stage=rollout seconds={time.perf_counter()-stage_start} peak_GiB={torch.cuda.max_memory_allocated()/1024**3}", flush=True)
         return output
+
+    @register(dispatch_mode=Dispatch.ONE_TO_ALL)
+    def begin_rollout_session(self):
+        """A3: Keep vLLM awake + LoRA synced across all turns in a single gen step."""
+        assert self._is_rollout
+        if not getattr(self, "_rollout_session_active", False):
+            self.rollout_sharding_manager.__enter__()
+            self._rollout_session_active = True
+
+    @register(dispatch_mode=Dispatch.ONE_TO_ALL)
+    def end_rollout_session(self):
+        """A3: Sleep vLLM and restore actor train mode once after all turns finish."""
+        assert self._is_rollout
+        if getattr(self, "_rollout_session_active", False):
+            try:
+                self.rollout_sharding_manager.__exit__(None, None, None)
+            finally:
+                self._rollout_session_active = False
+                get_torch_device().empty_cache()
 
 
     @register(dispatch_mode=Dispatch.DP_COMPUTE_PROTO)
@@ -747,17 +841,37 @@ class ActorRolloutRefWorker(Worker):
         from contextlib import nullcontext
         is_lora = data.meta_info.pop("is_lora", False)
         adapter_ctx = self.actor.actor_module.disable_adapter() if is_lora else nullcontext()
+        is_tree_mode = bool(data.meta_info.get("tree_mode", False))
+        dedup_mode = bool(data.meta_info.get("dedup_shared_prefix", False))
+        log_prob_keys = ["responses", "input_ids", "attention_mask", "position_ids"]
+        if is_tree_mode and not is_lora:
+            for extra_k in (
+                "is_padding_copy", "A_pos", "A_neg", "tree_advantage",
+                "edge_distill_weight", "kd_canonical", "kd_path_has_T", "sft_weight",
+            ):
+                if extra_k in data.batch:
+                    log_prob_keys.append(extra_k)
+        non_tensor_keys = ["multi_modal_inputs"] if "multi_modal_inputs" in data.non_tensor_batch else []
+        data = data.select(batch_keys=log_prob_keys, non_tensor_batch_keys=non_tensor_keys, deepcopy=False)
         data = data.to(get_torch_device().current_device())
         # we should always recompute old_log_probs when it is HybridEngine
         data.meta_info["micro_batch_size"] = self.config.rollout.log_prob_micro_batch_size_per_gpu
         data.meta_info["max_token_len"] = self.config.rollout.log_prob_max_token_len_per_gpu
         data.meta_info["use_dynamic_bsz"] = self.config.rollout.log_prob_use_dynamic_bsz
         data.meta_info["temperature"] = self.config.rollout.temperature
+        if is_tree_mode and not is_lora:
+            data.meta_info["tree_mode"] = True
+            data.meta_info["dedup_shared_prefix"] = dedup_mode
+        calc_ent = bool(self.config.actor.get("entropy_coeff", 0.0) != 0) or (
+            os.environ.get("T75_FORCE_ACTOR_ENTROPY", "0") == "1"
+        )
         # perform recompute log_prob
         with self.ulysses_sharding_manager:
             data = self.ulysses_sharding_manager.preprocess_data(data)
             with adapter_ctx:
-                output, entropys = self.actor.compute_log_prob(data=data, calculate_entropy=True)
+                output, entropys = self.actor.compute_log_prob(data=data, calculate_entropy=calc_ent)
+            if entropys is None:
+                entropys = torch.zeros_like(output)
             output = DataProto.from_dict(
                 tensors={"old_log_probs": output, "entropys": entropys},
                 meta_info={"temperature": self.config.rollout.temperature},
@@ -769,7 +883,9 @@ class ActorRolloutRefWorker(Worker):
         # https://pytorch.org/docs/stable/notes/fsdp.html#fsdp-notes
         # unshard the root FSDP module
         if self.world_size > 1 and fsdp_version(self.actor.actor_module) == 1:
-            self.actor.actor_module._handle.reshard(True)
+            handle = self.actor.actor_module._handle
+            if handle is not None and handle.uses_sharded_strategy:
+                handle.reshard(True)
 
         if self._is_offload_param:
             offload_fsdp_model_to_cpu(self.actor_module_fsdp)
@@ -809,7 +925,9 @@ class ActorRolloutRefWorker(Worker):
         # https://pytorch.org/docs/stable/notes/fsdp.html#fsdp-notes
         # unshard the root FSDP module
         if self.world_size > 1 and fsdp_version(self.ref_policy.actor_module) == 1:
-            self.ref_policy.actor_module._handle.reshard(True)
+            handle = self.ref_policy.actor_module._handle
+            if handle is not None and handle.uses_sharded_strategy:
+                handle.reshard(True)
 
         return output
 
@@ -821,7 +939,21 @@ class ActorRolloutRefWorker(Worker):
         if self._is_offload_param:
             load_fsdp_model_to_gpu(self.actor_module_fsdp)
 
-        self.checkpoint_manager.save_checkpoint(local_path=local_path, hdfs_path=hdfs_path, global_step=global_step, max_ckpt_to_keep=max_ckpt_to_keep, track_for_retention=track_for_retention)
+        adapter_only = list(self.config.actor.checkpoint.contents) == ["lora_adapter"]
+        if adapter_only:
+            if not self._is_lora or not isinstance(self.actor_module, PeftModel):
+                raise ValueError("Adapter-only checkpoints require an active PEFT LoRA actor")
+            os.makedirs(local_path, exist_ok=True)
+            if not os.environ.get("T066_REPLAY_TREE"):
+                from verl.utils.checkpoint.adapter_state import save_adapter_training_state, raise_checkpoint_errors
+                state_error = None
+                try:
+                    save_adapter_training_state(os.path.join(local_path,f"training_state_rank_{self.rank}.pt"),self.actor_optimizer,self.actor_lr_scheduler)
+                except Exception as error:
+                    state_error = f"rank {self.rank} optimizer/RNG save: {error}"
+                raise_checkpoint_errors(state_error)
+        else:
+            self.checkpoint_manager.save_checkpoint(local_path=local_path, hdfs_path=hdfs_path, global_step=global_step, max_ckpt_to_keep=max_ckpt_to_keep, track_for_retention=track_for_retention)
         dist.barrier()
 
         if self._is_lora and isinstance(self.actor_module, PeftModel):
@@ -833,6 +965,7 @@ class ActorRolloutRefWorker(Worker):
                 peft_config['task_type'] = peft_config['task_type'].value
                 peft_config['peft_type'] = peft_config['peft_type'].value
                 peft_config['target_modules'] = list(peft_config['target_modules'])
+            adapter_error = None
             try:
                 if isinstance(self.actor_module_fsdp, FSDP):
                     self.actor_module_fsdp = self.actor_module_fsdp.cuda()
@@ -841,10 +974,20 @@ class ActorRolloutRefWorker(Worker):
                         save_file(lora_params, os.path.join(lora_save_path, "adapter_model.safetensors"))
                         with open(os.path.join(lora_save_path, "adapter_config.json"), "w", encoding='utf-8') as f:
                             json.dump(peft_config, f, ensure_ascii=False, indent=4)
+                elif getattr(self.actor_module_fsdp, "_explicit_replica_sync", False):
+                    from peft import get_peft_model_state_dict
+                    lora_params = {
+                        k: v.detach().cpu().contiguous()
+                        for k, v in get_peft_model_state_dict(self.actor_module_fsdp._fsdp_wrapped_module).items()
+                    }
+                    if dist.get_rank() == 0:
+                        save_file(lora_params, os.path.join(lora_save_path, "adapter_model.safetensors"))
+                        with open(os.path.join(lora_save_path, "adapter_config.json"), "w", encoding='utf-8') as f:
+                            json.dump(peft_config, f, ensure_ascii=False, indent=4)
             except Exception as e:
-                if dist.get_rank() == 0:
-                    print(f"[rank-{self.rank}]: Save LoRA Adapter Error ({e})")
-
+                adapter_error = f"rank {self.rank} adapter export: {e}"
+            from verl.utils.checkpoint.adapter_state import raise_checkpoint_errors
+            raise_checkpoint_errors(adapter_error)
             dist.barrier()
             if dist.get_rank() == 0:
                 print(f"[rank-{self.rank}]: Saved LoRA adapter to: {lora_save_path}")
@@ -872,7 +1015,7 @@ class CriticWorker(Worker):
         import torch.distributed
 
         if not torch.distributed.is_initialized():
-            torch.distributed.init_process_group(backend="nccl" if is_cuda_available else "hccl")
+            torch.distributed.init_process_group(backend=os.getenv("VERL_DIST_BACKEND") or ("nccl" if is_cuda_available else "hccl"))
         self.config = config
 
         # build device mesh for Ulysses Sequence Parallel
@@ -1210,7 +1353,7 @@ class RewardModelWorker(Worker):
         import torch.distributed
 
         if not torch.distributed.is_initialized():
-            torch.distributed.init_process_group(backend="nccl" if is_cuda_available else "hccl")
+            torch.distributed.init_process_group(backend=os.getenv("VERL_DIST_BACKEND") or ("nccl" if is_cuda_available else "hccl"))
         self.config = config
 
         # build device mesh for Ulysses Sequence Parallel

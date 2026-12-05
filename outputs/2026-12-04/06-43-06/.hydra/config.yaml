@@ -1,0 +1,435 @@
+data:
+  tokenizer: null
+  use_shm: false
+  train_files: /home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1-s130-kl001-f020/eval_official_500_3seeds/data/train.parquet
+  val_files: /home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1-s130-kl001-f020/eval_official_500_3seeds/data/test.parquet
+  prompt_key: prompt
+  reward_fn_key: data_source
+  max_prompt_length: 3072
+  max_response_length: 512
+  train_batch_size: 16
+  val_batch_size: 500
+  return_raw_input_ids: false
+  return_raw_chat: true
+  return_full_prompt: false
+  shuffle: true
+  filter_overlong_prompts: true
+  filter_overlong_prompts_workers: 1
+  truncation: left
+  image_key: images
+  video_key: videos
+  trust_remote_code: false
+  apply_chat_template_kwargs: {}
+  custom_cls:
+    path: null
+    name: null
+actor_rollout_ref:
+  hybrid_engine: true
+  model:
+    init_seed: 0
+    lora_adapter_dtype: fp32
+    path: /home/zehao/model/Qwen2.5-1.5B-Instruct
+    use_shm: false
+    external_lib: null
+    override_config: {}
+    enable_gradient_checkpointing: true
+    enable_activation_offload: false
+    use_remove_padding: true
+    lora_rank: 64
+    lora_alpha: 128
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    use_liger: false
+    use_fused_kernels: false
+    trust_remote_code: false
+  actor:
+    strategy: fsdp
+    ppo_mini_batch_size: 128
+    ppo_micro_batch_size: null
+    ppo_micro_batch_size_per_gpu: 4
+    use_dynamic_bsz: false
+    ppo_max_token_len_per_gpu: 16384
+    response_only_logits: false
+    edge_teacher_active_only: true
+    grad_clip: 1.0
+    clip_ratio: 0.2
+    clip_ratio_low: 0.2
+    clip_ratio_high: 0.2
+    clip_ratio_c: 3.0
+    loss_agg_mode: token-mean
+    entropy_coeff: 0.001
+    use_invalid_action_penalty: true
+    invalid_action_penalty_coef: 0.1
+    use_kl_loss: false
+    use_torch_compile: true
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    ppo_epochs: 1
+    shuffle: false
+    ulysses_sequence_parallel_size: 1
+    policy_loss:
+      loss_mode: vanilla
+    success_sft:
+      enable: false
+      coef: 0.05
+      experience_only: false
+    edge_distillation:
+      enable: false
+      coef: 1.0
+      token_selection: sampled
+      normalization: active_kd_tokens
+      path_tier: 2
+      token_kl_clip: null
+      top_k: 20
+      require_positive_gain: true
+      target: w_o_experience_only
+    checkpoint:
+      contents:
+      - lora_adapter
+    optim:
+      lr: 1.0e-06
+      lr_warmup_steps: -1
+      lr_warmup_steps_ratio: 0.0
+      min_lr_ratio: 0.0
+      decay_ratio: 0.3
+      num_cycles: 0.5
+      warmup_style: constant
+      total_training_steps: -1
+      weight_decay: 0.01
+    fsdp_config:
+      model_dtype: bfloat16
+      wrap_policy:
+        min_num_params: 0
+      param_offload: false
+      optimizer_offload: false
+      offload_policy: false
+      reshard_after_forward: true
+      fsdp_size: 1
+  ref:
+    strategy: fsdp
+    fsdp_config:
+      param_offload: false
+      reshard_after_forward: true
+      wrap_policy:
+        min_num_params: 0
+    use_torch_compile: ${actor_rollout_ref.actor.use_torch_compile}
+    log_prob_micro_batch_size: null
+    log_prob_micro_batch_size_per_gpu: 4
+    log_prob_use_dynamic_bsz: ${actor_rollout_ref.actor.use_dynamic_bsz}
+    log_prob_max_token_len_per_gpu: ${actor_rollout_ref.actor.ppo_max_token_len_per_gpu}
+    ulysses_sequence_parallel_size: ${actor_rollout_ref.actor.ulysses_sequence_parallel_size}
+  rollout:
+    name: vllm
+    mode: sync
+    chat_scheduler: null
+    temperature: 1.0
+    top_k: -1
+    top_p: 1
+    use_fire_sampling: false
+    prompt_length: ${data.max_prompt_length}
+    response_length: ${data.max_response_length}
+    dtype: bfloat16
+    gpu_memory_utilization: 0.38
+    ignore_eos: false
+    enforce_eager: false
+    free_cache_engine: true
+    load_format: safetensors
+    layered_summon: false
+    tensor_model_parallel_size: 1
+    max_num_batched_tokens: 8192
+    max_model_len: null
+    max_num_seqs: 1024
+    log_prob_micro_batch_size: null
+    log_prob_micro_batch_size_per_gpu: 4
+    log_prob_use_dynamic_bsz: ${actor_rollout_ref.actor.use_dynamic_bsz}
+    log_prob_max_token_len_per_gpu: ${actor_rollout_ref.actor.ppo_max_token_len_per_gpu}
+    disable_log_stats: true
+    enable_chunked_prefill: false
+    do_sample: true
+    'n': 1
+    engine_kwargs:
+      vllm:
+        swap_space: null
+      sglang:
+        attention_backend: null
+    val_kwargs:
+      top_k: -1
+      top_p: 1.0
+      temperature: 0.4
+      'n': 1
+      do_sample: true
+    multi_turn:
+      enable: false
+      max_turns: null
+      tool_config_path: null
+      format: chatml
+critic:
+  rollout_n: ${actor_rollout_ref.rollout.n}
+  strategy: fsdp
+  optim:
+    lr: 1.0e-05
+    lr_warmup_steps_ratio: 0.0
+    min_lr_ratio: null
+    warmup_style: constant
+    total_training_steps: -1
+    weight_decay: 0.01
+  model:
+    path: ~/models/deepseek-llm-7b-chat
+    use_shm: false
+    tokenizer_path: ${actor_rollout_ref.model.path}
+    override_config: {}
+    external_lib: ${actor_rollout_ref.model.external_lib}
+    enable_gradient_checkpointing: true
+    enable_activation_offload: false
+    use_remove_padding: false
+    trust_remote_code: ${actor_rollout_ref.model.trust_remote_code}
+    fsdp_config:
+      param_offload: false
+      optimizer_offload: false
+      offload_policy: false
+      reshard_after_forward: true
+      wrap_policy:
+        min_num_params: 0
+      fsdp_size: -1
+    lora_rank: 0
+    lora_alpha: 16
+    target_modules: all-linear
+  ppo_mini_batch_size: ${actor_rollout_ref.actor.ppo_mini_batch_size}
+  ppo_micro_batch_size: null
+  ppo_micro_batch_size_per_gpu: null
+  forward_micro_batch_size: ${critic.ppo_micro_batch_size}
+  forward_micro_batch_size_per_gpu: ${critic.ppo_micro_batch_size_per_gpu}
+  use_dynamic_bsz: ${actor_rollout_ref.actor.use_dynamic_bsz}
+  ppo_max_token_len_per_gpu: 32768
+  forward_max_token_len_per_gpu: ${critic.ppo_max_token_len_per_gpu}
+  ulysses_sequence_parallel_size: 1
+  ppo_epochs: ${actor_rollout_ref.actor.ppo_epochs}
+  shuffle: ${actor_rollout_ref.actor.shuffle}
+  grad_clip: 1.0
+  cliprange_value: 0.5
+  loss_agg_mode: ${actor_rollout_ref.actor.loss_agg_mode}
+  checkpoint:
+    contents:
+    - model
+    - optimizer
+    - extra
+reward_model:
+  enable: false
+  strategy: fsdp
+  model:
+    input_tokenizer: ${actor_rollout_ref.model.path}
+    path: ~/models/FsfairX-LLaMA3-RM-v0.1
+    use_shm: false
+    external_lib: ${actor_rollout_ref.model.external_lib}
+    use_remove_padding: false
+    use_fused_kernels: ${actor_rollout_ref.model.use_fused_kernels}
+    trust_remote_code: false
+    fsdp_config:
+      wrap_policy:
+        min_num_params: 0
+      param_offload: false
+      reshard_after_forward: true
+      fsdp_size: -1
+  micro_batch_size: null
+  micro_batch_size_per_gpu: null
+  max_length: null
+  ulysses_sequence_parallel_size: 1
+  use_dynamic_bsz: ${critic.use_dynamic_bsz}
+  forward_max_token_len_per_gpu: ${critic.forward_max_token_len_per_gpu}
+  reward_manager: episode
+  launch_reward_fn_async: false
+  sandbox_fusion:
+    url: null
+    max_concurrent: 64
+custom_reward_function:
+  path: null
+  name: compute_score
+algorithm:
+  gamma: 1.0
+  lam: 1.0
+  adv_estimator: grpo
+  norm_adv_by_std_in_grpo: true
+  use_kl_in_reward: false
+  kl_penalty: kl
+  kl_ctrl:
+    type: fixed
+    kl_coef: 0.001
+    horizon: 10000
+    target_kl: 0.1
+  use_pf_ppo: false
+  pf_ppo:
+    reweight_method: pow
+    weight_pow: 2.0
+  gigpo:
+    step_advantage_w: 1.0
+    mode: mean_norm
+    enable_similarity: false
+    similarity_thresh: 0.95
+  filter_groups:
+    enable: false
+    max_num_gen_batches: 10
+trainer:
+  balance_batch: true
+  total_epochs: 30
+  total_training_steps: null
+  project_name: tree-edge-webshop
+  experiment_name: eval500_s150_seed0
+  logger:
+  - console
+  log_val_generations: 0
+  rollout_data_dir: null
+  validation_data_dir: null
+  nnodes: 1
+  n_gpus_per_node: 4
+  save_freq: -1
+  save_best_checkpoint: false
+  best_checkpoint_metric: val/success_rate
+  resume_mode: resume_path
+  resume_from_path: /home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1-s130-kl001-f020/checkpoints/global_step_150
+  val_before_train: true
+  val_only: true
+  test_freq: -1
+  critic_warmup: 0
+  default_hdfs_dir: null
+  del_local_ckpt_after_load: false
+  default_local_dir: /home/zehao/runs/tree-edge/tree-edge-webshop-1.5b-v1-s130-kl001-f020/checkpoints
+  max_actor_ckpt_to_keep: null
+  max_critic_ckpt_to_keep: null
+  ray_wait_register_center_timeout: 300
+  device: cuda
+ray_init:
+  num_cpus: null
+  dashboard_port: 8266
+env:
+  env_name: Webshop
+  seed: 0
+  max_steps: 15
+  history_length: 2
+  use_experience_memory: true
+  tree_experience:
+    dedup_shared_prefix: false
+    enable: true
+    conditional_natural:
+      enable: false
+      natural_rollouts: 4
+      max_trigger_pass: 1
+    task_top_k: 4
+    step_top_k: 6
+    task_inject_k: 1
+    step_inject_k: 1
+    max_forks_per_question: 0
+    max_fork_depth: 0
+    utility_update_interval: 5
+    utility_ema_beta: 0.15
+    utility_ema_min_full_samples: 5
+    reflector_balance_action_families: true
+    reflector_include_positive_rescues: false
+    protect_recent_steps: 15
+    sft_difficulty_weighting: false
+    allow_noexp_fork: false
+    consolidate_kd_first_mb: false
+    dedup_batching: question_grouped
+    dedup_max_minibatches: 6
+    dedup_expanded_batch_size: 256
+    semantic_candidate_k: 0
+    mode: webshop_phase
+    alfworld_server_urls: []
+    webshop_server_urls:
+    - http://127.0.0.1:29671
+    - http://127.0.0.1:29672
+    - http://127.0.0.1:29673
+    - http://127.0.0.1:29674
+    webshop_reward_mode: binary
+    sft_reward_threshold: 0.0
+    opsd_min_delta: 0.0
+    opsd_min_right_value: 0.0
+    max_leaves_per_question: 8
+    opsd_max_steps_per_phase: 1
+    opsd_skip_phase1: false
+    sft_length_normalize: false
+    branch_return_gamma: 1.0
+    reflector_zero_success_quota: 0
+  experience_memory:
+    experiences_json_path: null
+    retrieval_mode: embedding
+    embedding_model_path: /home/zehao/Qwen3-Embedding-0.6B
+    device: null
+    num_gpus: 1
+    experience_retrieval_service_url: null
+    experience_text_for_retrieval: full
+    load_initial_experiences: false
+    experience_generation_mode: task_step
+    experience_retrieval_timeout: 60
+    experience_retrieval_reload_mode: inline
+    save_to_canonical_path: true
+    similarity_threshold: null
+    step_similarity_threshold: null
+    task_specific_top_k: null
+    top_k: 6
+    top_k_task: null
+    top_k_step: null
+    enable_exp_rollout: false
+    exp_rollout_warmup_steps: null
+    inject_memory_in_val: false
+    enable_experience_evolution: false
+    enable_dynamic_update: false
+    enable_dynamic_management: false
+    management:
+      interval_steps: null
+      utility_ema_beta_task: 0.1
+      utility_ema_beta_step: 0.1
+      retrieval_top_2k: 2000
+      retrieval_alpha: 0.5
+      retrieval_ucb_c: 0.15
+      eviction_enabled: true
+      eviction_max_task_experiences: 200
+      eviction_max_step_experiences: 200
+      eviction_min_exposures: 10
+      replace_min_exposures: 15
+      eviction_utility_threshold: null
+      eviction_negative_windows: 4
+      eviction_logic: or
+      eviction_protect_recent_steps: 15
+      eviction_score_c: 1.0
+      save_to_canonical_path: false
+    update_threshold: 0.5
+    update_frequency: 1
+    max_new_experiences: 3
+    max_new_task_experiences: null
+    max_new_step_experiences: null
+    max_failed_trajectories: 12
+    max_completion_tokens: 2048
+    experience_update_api_key: null
+    experience_update_base_url: null
+    experience_update_model: null
+    token_limit_param: max_tokens
+  resources_per_worker:
+    num_cpus: 0.1
+    num_gpus: 0
+  rollout:
+    'n': 1
+  alfworld:
+    eval_dataset: eval_in_distribution
+  search:
+    log_requests: false
+    api_format: edge_single
+    request_batch_size: 0
+    search_url: http://127.0.0.1:8000/retrieve
+    topk: 3
+    timeout: 60
+  sokoban:
+    dim_room:
+    - 6
+    - 6
+    num_boxes: 1
+    search_depth: 30
+    mode: tiny_rgb_array
+  webshop:
+    use_small: true
+    human_goals: false

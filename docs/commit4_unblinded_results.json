@@ -1,0 +1,949 @@
+{
+  "sealed_key_sha256_verified": "8ee8abc780686f022c79c39044a0e1ebaed7e2c454b05627b0d6b7c2905f0b37",
+  "overall_pass_rate": "23/25",
+  "by_domain_and_arm": {
+    "WebShop__with_spoilers": {
+      "passed": 5,
+      "total": 7,
+      "failed": [
+        {
+          "id": "BLIND_CARD_12",
+          "step": 5,
+          "reason": "购物 S5 #1 两种首搜都返回同一首位 26 英寸凳子，之后还进入同一商品。最终买成功与走错步骤有别，当页结果无法支持把逗号分隔当作检索失败原因。精确保留规格有用，但单独靠这条引用不能建立标点规则。"
+        },
+        {
+          "id": "BLIND_CARD_15",
+          "step": 5,
+          "reason": "购物 S5 #3 两边都保留了色号和尺码，差异还包括商品类型在查询中的位置。#7 已用紧凑的色号和尺寸首搜，后来买入默认选项。#4、#5 只给失败侧。材料支持保留辨识信息的可能性，难以支撑整套必留项目，三个具体色号限制了迁移。"
+        }
+      ]
+    },
+    "ALFWorld__with_spoilers": {
+      "passed": 8,
+      "total": 8,
+      "failed": []
+    },
+    "ALFWorld__spoiler_free": {
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    "WebShop__spoiler_free": {
+      "passed": 3,
+      "total": 3,
+      "failed": []
+    }
+  },
+  "window_runs_unblinded": [
+    {
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "anon_run_id": "ALFWorld_S5_Slot1",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 2,
+      "prompt_tokens": 15306,
+      "completion_tokens": 372
+    },
+    {
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "anon_run_id": "ALFWorld_S5_Slot2",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 3,
+      "prompt_tokens": 15315,
+      "completion_tokens": 618
+    },
+    {
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "spoiler_free",
+      "anon_run_id": "ALFWorld_S15_Slot2",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 2,
+      "prompt_tokens": 23301,
+      "completion_tokens": 403
+    },
+    {
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "with_spoilers",
+      "anon_run_id": "ALFWorld_S15_Slot1",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 2,
+      "prompt_tokens": 23310,
+      "completion_tokens": 501
+    },
+    {
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "spoiler_free",
+      "anon_run_id": "ALFWorld_S20_Slot1",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 3,
+      "prompt_tokens": 27073,
+      "completion_tokens": 591
+    },
+    {
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "with_spoilers",
+      "anon_run_id": "ALFWorld_S20_Slot2",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 3,
+      "prompt_tokens": 27082,
+      "completion_tokens": 528
+    },
+    {
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "anon_run_id": "WebShop_S5_Slot1",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 3,
+      "prompt_tokens": 39369,
+      "completion_tokens": 545
+    },
+    {
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "anon_run_id": "WebShop_S5_Slot2",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 4,
+      "prompt_tokens": 39433,
+      "completion_tokens": 919
+    },
+    {
+      "domain": "WebShop",
+      "window_step": 30,
+      "true_arm": "spoiler_free",
+      "anon_run_id": "WebShop_S30_Slot1",
+      "empty_output": true,
+      "parse_succeeded": true,
+      "quota_kept_count": 0,
+      "prompt_tokens": 52532,
+      "completion_tokens": 527
+    },
+    {
+      "domain": "WebShop",
+      "window_step": 30,
+      "true_arm": "with_spoilers",
+      "anon_run_id": "WebShop_S30_Slot2",
+      "empty_output": false,
+      "parse_succeeded": true,
+      "quota_kept_count": 3,
+      "prompt_tokens": 52596,
+      "completion_tokens": 540
+    }
+  ],
+  "both_sides_succeeded_slice": [
+    {
+      "blind_card_id": "BLIND_CARD_11",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": true,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "The unheated target is held after being taken from the requested destination.",
+        "retrieval_text": "The target has been picked up from the requested destination without a successful heating action.",
+        "recommended_action": "Keep holding the target and go to the microwave for heating. Its original presence at the destination does not establish that it is hot.",
+        "avoid_action": "Returning the unheated target or detouring to stoveburners",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S15 #5 起点是从目标餐桌取出未加热土豆。高回报代表叶也曾放回，后来必须重新拿起才经微波炉加热；另一边先去炉灶也绕路。可据此提炼省去重复取放的动作，不把它当作较好分支的第一步。两侧都出现成功叶。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_24",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": true,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "Pickup is confirmed for the unheated target, but stoveburner inspection or generic object descriptions have not established any heating.",
+        "retrieval_text": "The target is held after pickup, with no heating confirmation despite stoveburner inspection or generic examination feedback.",
+        "recommended_action": "Keep the target held and go to the microwave; issue `heat <obj> with <microwave>` there. Require the successful heating receipt to mark processing complete.",
+        "avoid_action": "Treating proximity to stoveburners or repeated examination as heating",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S15 #5 锅炉处的观察及普通物品说明均无加热回执；重新持有土豆到微波炉后确有明确加热回执。两侧都可能成功，卡把回执作为阶段结束条件，未声称这条建议单独决定分叉收益。"
+    }
+  ],
+  "unblinded_cards": [
+    {
+      "blind_card_id": "BLIND_CARD_01",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "item_page",
+        "phase_scope": null,
+        "trigger": "An apparel item page exposes coded color choices and size choices for a goal requiring a specific code and size.",
+        "retrieval_text": "An apparel item page exposes selectable coded colors and sizes that include or omit the requested pair.",
+        "recommended_action": "Click the exact required color code and size, then purchase only after both selections are recorded; use `< prev` if either required label is absent.",
+        "avoid_action": "Purchasing the default variant",
+        "source_examples": [
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      "reviewer_reason": "购物 S5 #3 在可见色号、尺码中点击 d1-blue 和 x-large，购买回执两项吻合，得 1。#4 选错变体，#7 买入选项为空，#6 是尺码反例。缺项回退只作为可执行检查，同窗没有证明回退后必买对。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_02",
+      "domain": "WebShop",
+      "window_step": 30,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "init",
+        "phase_scope": null,
+        "trigger": "The goal names a specific hygiene tool and its intended benefits.",
+        "retrieval_text": "The goal requests a specific hygiene tool with functional benefits and a color constraint.",
+        "recommended_action": "Search with the requested tool category and stated benefits, preserving the requested color term. Keep related consumable categories out of the query unless requested.",
+        "avoid_action": "Adding toothpaste to a tongue-cleaner query",
+        "source_examples": [
+          3
+        ]
+      },
+      "reviewer_reason": "购物 S30 #3 左首搜保留工具、用途和颜色，打开对应产品并选蓝色得 1。右首搜加 toothpaste，打开另一件商品得 0.25。检索词与结果品类的对照成立，购买还有选色差异。卫生用品这个适用范围较窄。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_03",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "process",
+        "trigger": "Heating has just succeeded at the microwave while the target remains held and the destination is elsewhere.",
+        "retrieval_text": "The target is still held after successful microwave heating, and the requested destination is elsewhere.",
+        "recommended_action": "Keep the heated target held and go to the requested destination. The successful heat command does not require a subsequent move into the microwave.",
+        "avoid_action": "Depositing the heated target in the microwave",
+        "source_examples": [
+          8
+        ]
+      },
+      "reviewer_reason": "家务 S20 #8 锚点刚收到热盘子的回执。右首步把盘子放入微波炉，左保有盘子，虽绕去水槽，最后放到餐桌。保持持有直到目标处有直接依据，这个阶段可以指导多步。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_04",
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": null,
+        "trigger": "The goal requires a hot target object in a destination receptacle.",
+        "retrieval_text": "The goal requires both a hot target object and its placement in the specified receptacle.",
+        "recommended_action": "Include the destination in the target search: a matching object already there can still require heating. Retrieve that candidate for microwave heating rather than treating its existing placement as completion.",
+        "avoid_action": "Repeatedly taking and replacing an unheated target at the destination",
+        "source_examples": [
+          1
+        ]
+      },
+      "reviewer_reason": "家务 S5 #1 在咖啡机上确实找到未加热的杯子，反复取放未完成任务，另一侧找到杯子并出现加热回执。卡说把目标位置纳入搜索范围，保留了可用的状态判断。该窗没有提供位置先验或首选搜索顺序的证据。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_05",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "look_at_obj_in_light",
+        "phase_scope": "pick",
+        "trigger": "The target is held, but the requested desklamp is not accessible at the current location.",
+        "retrieval_text": "The target has been picked up for a light examination task, and the requested desklamp is not accessible at the current location.",
+        "recommended_action": "Keep holding the target and navigate to the requested desklamp; if its location is unknown, inspect unsearched receptacles to locate it.",
+        "avoid_action": "Repeatedly examining the held target or its former receptacle",
+        "source_examples": [
+          8
+        ]
+      },
+      "reviewer_reason": "家务 S15 #8 已持枕头，两边都重复检查，右后来去书桌，观察中出现台灯，左仍围着床检查。足以支持在当前处找不到灯时换位置；关于打开未查容器的部分是较宽的延伸。这里不把开灯算在右代表叶的已记录动作里。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_06",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": null,
+        "trigger": "The heating goal names a cup, which is a distinct object type from a mug.",
+        "retrieval_text": "The goal requires a heated cup in a destination receptacle, with cup and mug treated as distinct object types.",
+        "recommended_action": "Select an object labeled cup; if only mugs are found, continue searching for a cup. Heating and placing a mug cannot satisfy a cup goal.",
+        "avoid_action": "Substituting a mug for a cup",
+        "source_examples": [
+          2
+        ]
+      },
+      "reviewer_reason": "家务 S20 #2 目标明确是 cup，较好轨迹拿到 cup 后加热放柜，另一条拿了 mug，操作能执行却未达目标。区分目标类别在开局可知，局限在杯子这一对近义物品。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_07",
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_clean_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "The target has just been taken from the destination, with no successful cleaning recorded.",
+        "retrieval_text": "The target is held after retrieval from the destination, and cleaning remains unrecorded.",
+        "recommended_action": "Keep the target in hand and go to the sinkbasin for cleaning.",
+        "avoid_action": "Immediately returning the uncleaned target to its original destination",
+        "source_examples": [
+          4
+        ]
+      },
+      "reviewer_reason": "家务 S5 #4 从目标咖啡机取出未洗的杯子后，低回报侧立即放回又反复取放，高回报侧持杯去水槽并得到清洗回执。建议覆盖扣住物体到清洗前的实际决策。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_08",
+      "domain": "WebShop",
+      "window_step": 30,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "search_results",
+        "phase_scope": null,
+        "trigger": "Results include a previously inspected candidate offering the exact requested variants.",
+        "retrieval_text": "A results page contains a candidate whose exact requested variants were confirmed during an earlier inspection.",
+        "recommended_action": "Prefer the candidate already known to offer the requested variants over an unverified alternative with a lower price or similar title.",
+        "avoid_action": "Switching candidates solely for a cheaper listing",
+        "source_examples": [
+          7
+        ]
+      },
+      "reviewer_reason": "购物 S30 #7 分叉前已经打开过第一件毯子，尺寸和目标花色可在旧页面核查。回结果页后，重开它的支路得 1，另开便宜的毯子得 0.2；条件在选择时可知。价格能从页面比较，轨迹没有记录模型的购物动机。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_09",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "process",
+        "trigger": "A successful heating receipt has just been received while the requested destination is elsewhere.",
+        "retrieval_text": "Heating is confirmed, the target remains held at the microwave, and the requested destination is elsewhere.",
+        "recommended_action": "Keep the heated target held and carry it to the requested destination for placement. Confirm placement with the successful move receipt.",
+        "avoid_action": "Depositing the heated target in the microwave before leaving",
+        "source_examples": [
+          8
+        ]
+      },
+      "reviewer_reason": "家务 S20 #8 同一加热回执后，把盘子塞回微波炉的支路 0/1，另一支最终将它放到目标餐桌。建议从已加工走至放置回执，正好在下一里程碑处结束。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_10",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "search_results",
+        "phase_scope": null,
+        "trigger": "The first result is cheap but its title names a different category, gender, or product type than the requested item.",
+        "retrieval_text": "Search results place an inexpensive category or gender mismatch above potentially relevant products.",
+        "recommended_action": "Skip that candidate and inspect a result whose title matches the requested category before opening or purchasing it.",
+        "avoid_action": "Buying the cheapest rank-one mismatch",
+        "source_examples": [
+          5,
+          6,
+          7
+        ]
+      },
+      "reviewer_reason": "购物 S5 #5 女装目标选到男式工装裤，得 0.0333。#6 男衬衫目标买了女毛衣，得 0。结果页标题当时就可看，支持避开明确品类错位的便宜商品。#7 是选项问题。没有从失败孤例推断另选必得分。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_11",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": true,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "The unheated target is held after being taken from the requested destination.",
+        "retrieval_text": "The target has been picked up from the requested destination without a successful heating action.",
+        "recommended_action": "Keep holding the target and go to the microwave for heating. Its original presence at the destination does not establish that it is hot.",
+        "avoid_action": "Returning the unheated target or detouring to stoveburners",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S15 #5 起点是从目标餐桌取出未加热土豆。高回报代表叶也曾放回，后来必须重新拿起才经微波炉加热；另一边先去炉灶也绕路。可据此提炼省去重复取放的动作，不把它当作较好分支的第一步。两侧都出现成功叶。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_12",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": false,
+      "dimensions": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "init",
+        "phase_scope": null,
+        "trigger": "The goal specifies a distinctive product phrase with a precise dimension or material combination, such as mid-century 26-inch faux-leather bar stools.",
+        "retrieval_text": "Product goals contain a distinctive compound product description and an exact dimension or material constraint.",
+        "recommended_action": "Use a short natural-language phrase that keeps the distinctive product, material, and dimension terms together, with the price cap appended.",
+        "avoid_action": "Comma-separated fragments that scatter the product phrase",
+        "source_examples": [
+          1
+        ]
+      },
+      "reviewer_reason": "购物 S5 #1 两种首搜都返回同一首位 26 英寸凳子，之后还进入同一商品。最终买成功与走错步骤有别，当页结果无法支持把逗号分隔当作检索失败原因。精确保留规格有用，但单独靠这条引用不能建立标点规则。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_13",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_two_obj_and_place",
+        "phase_scope": "place",
+        "trigger": "One target copy has been placed at the destination and a second distinct copy is still needed.",
+        "retrieval_text": "One target instance is already at the destination, while the two-object goal still lacks a second distinct instance.",
+        "recommended_action": "Leave the placed copy untouched and search for a different instance of the requested object type. Repeatedly taking and replacing the first copy does not supply a second object.",
+        "avoid_action": "Reusing the first placed copy as the second copy",
+        "source_examples": [
+          9
+        ]
+      },
+      "reviewer_reason": "家务 S20 #9 两侧都反复动过第一个闹钟，最终成功的一侧取到编号 2 并送回书桌，另一侧仍反复取放编号 1。继续找另一实例有直接根据；并未把胜方描述成全程没碰第一个。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_14",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_and_place_simple",
+        "phase_scope": "pick",
+        "trigger": "Pickup is confirmed and arrival at the requested destination shows an accessible surface already containing other objects.",
+        "retrieval_text": "The target is held at an accessible requested destination whose surface contains other objects.",
+        "recommended_action": "Issue `move <obj> to <recep>` with the held target and use the successful move receipt to confirm placement. Existing contents do not require finding an empty destination.",
+        "avoid_action": "Repeated examination or renewed searching instead of placement",
+        "source_examples": [
+          6
+        ]
+      },
+      "reviewer_reason": "家务 S15 #6 两侧同一步到有物品的架子。分歧时一侧直接放入钥匙串并收到成功回执，另一侧继续 examine。已见架子且手持物体，是本阶段可执行的放置时机。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_15",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": false,
+      "dimensions": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "init",
+        "phase_scope": null,
+        "trigger": "The goal contains catalog-coded variants such as `a1-black`, `d1-blue`, or `b17-wine red` alongside verbose apparel descriptors.",
+        "retrieval_text": "Apparel goals contain coded color labels plus size or sleeve constraints and a price limit.",
+        "recommended_action": "Form a compact query around the product category, exact coded variant, required size or sleeve type, and price cap; preserve the code verbatim.",
+        "avoid_action": "Verbose prose-heavy queries with every care and material phrase",
+        "source_examples": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "reviewer_reason": "购物 S5 #3 两边都保留了色号和尺码，差异还包括商品类型在查询中的位置。#7 已用紧凑的色号和尺寸首搜，后来买入默认选项。#4、#5 只给失败侧。材料支持保留辨识信息的可能性，难以支撑整套必留项目，三个具体色号限制了迁移。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_16",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "item_page",
+        "phase_scope": null,
+        "trigger": "The displayed option lists lack the required size or exact coded color.",
+        "retrieval_text": "An opened item lacks a required size or exact color option despite matching some other requirements.",
+        "recommended_action": "Reject this candidate and use the visible back control to leave it.",
+        "avoid_action": "Substituting a nearby size or similar color",
+        "source_examples": [
+          2,
+          4,
+          6
+        ]
+      },
+      "reviewer_reason": "购物 S5 #2 一边打开能选 3x-large 的商品并买对，另一边打开缺该尺码的候选后持续尝试。#4 购买替代色码/尺码只获部分分。离开已核实缺项的商品是有依据的决策，材料不能估计回退收益。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_17",
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "look_at_obj_in_light",
+        "phase_scope": "pick",
+        "trigger": "The target is held near the requested desklamp, but examining the target has not completed the episode.",
+        "retrieval_text": "The target is held near the requested desklamp after an ordinary examination without task completion.",
+        "recommended_action": "Use the desklamp while continuing to hold the target.",
+        "avoid_action": "Repeating examine commands or putting the target down before using the lamp",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S5 #5 两边首步都 examine 手机；收到普通描述后，一边用台灯得到开灯回执，另一边再查手机。此时手持目标、台灯可用，卡精确对应阶段内的分歧。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_18",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_clean_then_place_in_recep",
+        "phase_scope": "process",
+        "trigger": "Cleaning is confirmed, the cleaned target remains held, and arrival at the requested destination reports that it is closed.",
+        "retrieval_text": "The cleaned target is held at the requested destination, whose arrival observation reports a closed receptacle.",
+        "recommended_action": "Open the destination, then move the same cleaned target into it after the opening succeeds. Use the successful move receipt to confirm placement.",
+        "avoid_action": "Closing the destination again before placing the cleaned target",
+        "source_examples": [
+          7
+        ]
+      },
+      "reviewer_reason": "家务 S20 #7 两边到达抽屉时都看见 closed；打开再移动叉子的一边完成，另一边继续 examine。卡靠行动前可见的关闭状态触发，在成功放入处结束。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_19",
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "look_at_obj_in_light",
+        "phase_scope": "pick",
+        "trigger": "The target is confirmed held beside the requested lamp, and examining it returns only an ordinary object description.",
+        "retrieval_text": "The target is held at the requested lamp after an examination returned an ordinary description.",
+        "recommended_action": "Keep holding the target and issue `use <lamp>`. Confirm the receipt that the lamp turns on to complete the illumination phase.",
+        "avoid_action": "Repeating object examinations or putting the target down before activating the lamp",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S5 #5 普通 examine 回执后使用可见台灯，得到开灯回执。动作占位符可从当前可用动作补全，给了明确结束条件。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_20",
+      "domain": "WebShop",
+      "window_step": 30,
+      "true_arm": "with_spoilers",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "item_page",
+        "phase_scope": null,
+        "trigger": "An item has been reopened after options were selected during an earlier visit.",
+        "retrieval_text": "The current item page was reopened after an earlier visit with configured options.",
+        "recommended_action": "Treat earlier option selections as unconfirmed after reopening. Re-select the requested values unless the current selection state confirms they persisted.",
+        "avoid_action": "Carrying selection memory across item visits",
+        "source_examples": [
+          2
+        ]
+      },
+      "reviewer_reason": "购物 S30 #2 两边均操作同款，低分侧回结果页后重开、未重选即买，购买回执 options={}，另一侧回执同时含色号和 medium，得 1。以重开作为提醒，只在当前选中状态无法确认时重选，符合现有证据。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_21",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "init",
+        "phase_scope": null,
+        "trigger": "The goal requests loose-fit women's tops with both sleeve-length terms and an exact coded color.",
+        "retrieval_text": "The goal combines loose-fit women's tops, short and long sleeve wording, and a coded color option.",
+        "recommended_action": "Anchor the query on women's tops and loose fit, retaining the exact color code and size rather than leading with sleeve-length terms.",
+        "avoid_action": "Sleeve-heavy queries that surface men's undershirts",
+        "source_examples": [
+          3
+        ]
+      },
+      "reviewer_reason": "购物 S5 #3 两支都有色号和尺码，高回报首搜突出女装类目，首位是女装并最终买对；另一支突出长短袖，首位是男士打底衫。支持特定措辞下优先保留类目信息；不能由一题推广为通用的词序定律。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_22",
+      "domain": "ALFWorld",
+      "window_step": 20,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "task",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": null,
+        "trigger": "The heating goal requests a cup, which can be confused with a mug.",
+        "retrieval_text": "The goal requires heating and placing a cup, with cup and mug distinguished as separate object types.",
+        "recommended_action": "Treat cup and mug as distinct object types when selecting the heating target. Continue searching for a cup if only a mug has been found; successful heating and placement of a mug do not satisfy the cup request.",
+        "avoid_action": "Substituting a mug for a requested cup",
+        "source_examples": [
+          2
+        ]
+      },
+      "reviewer_reason": "家务 S20 #2 同一目标，使用 cup 的支路能完成，加热和放置 mug 的轨迹仍失败。对象选择可以从起点获知，证据直接，卡写得较专指。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_23",
+      "domain": "ALFWorld",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_clean_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "Pickup from the requested destination is confirmed, but no cleaning confirmation has been received.",
+        "retrieval_text": "The target object has been picked up from its destination, and cleaning remains unconfirmed.",
+        "recommended_action": "Keep the acquired object in hand and go to a sinkbasin. Issue `clean <obj> with <sinkbasin>` and require the cleaning receipt to confirm this phase.",
+        "avoid_action": "Returning the uncleaned object to its original destination",
+        "source_examples": [
+          4
+        ]
+      },
+      "reviewer_reason": "家务 S5 #4 未清洗杯子的取出回执可见，放回原处分支反复取放，另一边到水槽并取得清洗回执。多动作都属于持有目标之后的同一清洗阶段。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_24",
+      "domain": "ALFWorld",
+      "window_step": 15,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": true,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "pick_heat_then_place_in_recep",
+        "phase_scope": "pick",
+        "trigger": "Pickup is confirmed for the unheated target, but stoveburner inspection or generic object descriptions have not established any heating.",
+        "retrieval_text": "The target is held after pickup, with no heating confirmation despite stoveburner inspection or generic examination feedback.",
+        "recommended_action": "Keep the target held and go to the microwave; issue `heat <obj> with <microwave>` there. Require the successful heating receipt to mark processing complete.",
+        "avoid_action": "Treating proximity to stoveburners or repeated examination as heating",
+        "source_examples": [
+          5
+        ]
+      },
+      "reviewer_reason": "家务 S15 #5 锅炉处的观察及普通物品说明均无加热回执；重新持有土豆到微波炉后确有明确加热回执。两侧都可能成功，卡把回执作为阶段结束条件，未声称这条建议单独决定分叉收益。"
+    },
+    {
+      "blind_card_id": "BLIND_CARD_25",
+      "domain": "WebShop",
+      "window_step": 5,
+      "true_arm": "spoiler_free",
+      "passed": true,
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cites_both_sides_succeeded_pair": false,
+      "card": {
+        "action": "add",
+        "replaces_id": null,
+        "experience_type": "step",
+        "task_type": "item_page",
+        "phase_scope": null,
+        "trigger": "The required option values are visible, but action history leaves a required group unselected or set to another value.",
+        "retrieval_text": "Required option values are available, but the current selection history is incomplete or mismatched.",
+        "recommended_action": "Click the exact required value for each unresolved group before purchasing, and preserve values already selected correctly.",
+        "avoid_action": "Overwriting the requested size with another size",
+        "source_examples": [
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      "reviewer_reason": "购物 S5 #3 成功购买同时含指定色号和尺码，#4 及 #6 先点了所需尺码又改选，#7 购买回执没有选项。页面和当前访问内的点击记录足以执行保留正确选择、补选其余组的规则。"
+    }
+  ]
+}

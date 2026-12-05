@@ -17,71 +17,92 @@ from typing import List, Tuple
 import re
 
 
-def _postprocess_action(action: str) -> str:
-    """Trim everything *after* the first closing `</search>` or `</answer>` tag.
+_RE_CLOSE_TAG = re.compile(r"</(?:search|answer)>", re.IGNORECASE)
+_RE_THINK_BLOCK = re.compile(r"<think>.*?</think>", re.IGNORECASE | re.DOTALL)
+_RE_THINK_OPEN = re.compile(r"<think>", re.IGNORECASE)
 
-    This guards against a common LLM hallucination where an action contains
-    several concatenated XML‑like snippets. By hard‑cutting at the first
-    relevant close tag we can safely apply non‑greedy regex below.
-    """
-    if "</search>" in action:
-        return action.split("</search>", 1)[0] + "</search>"
-    if "</answer>" in action:
-        return action.split("</answer>", 1)[0] + "</answer>"
+
+def _strip_think_prefix(action: str) -> Tuple[str, bool]:
+    """Remove all complete `<think>...</think>` blocks so tags mentioned inside
+    reasoning (or in a trailing `<think>` block) are ignored. Returns
+    `(cleaned_segment, has_unclosed_think)`. If an unclosed `<think>` remains,
+    its body is stripped so truncated thoughts are never executed as actions."""
+    cleaned = _RE_THINK_BLOCK.sub("", action)
+    m_open = _RE_THINK_OPEN.search(cleaned)
+    if m_open:
+        return cleaned[:m_open.start()], True
+    return cleaned, False
+
+
+def _postprocess_action(action: str) -> str:
+    """Trim everything *after* the earliest closing `</search>` or `</answer>` tag
+    (case-insensitive)."""
+    m = _RE_CLOSE_TAG.search(action)
+    if m:
+        return action[:m.end()]
     return action
 
 
 def search_projection(actions: List[str]) -> Tuple[List[str], List[int]]:
     """Project a list of LLM *actions* into (`results`, `valids`).
 
-    Extraction logic (order matters):
-        1. Grab the **first** complete ``<search>…</search>`` block (case‑insensitive).
-        2. If absent, grab the **first** complete ``<answer>…</answer>`` block.
-        3. If still absent, store an empty string.
+    Extraction logic:
+        1. Ignore any tags mentioned inside `<think>...</think>` when `</think>` is present.
+        2. Cut at the earliest closing `</search>` or `</answer>` tag (case-insensitive).
+        3. Extract the earliest complete `<search>...</search>` or `<answer>...</answer>` block.
 
-    Validity logic (independent of extraction): ``valids[i]`` flips to **0** when
-    the *original* action text satisfies any of:
-        1. Contains **both** ``<search>`` and ``<answer>`` tags.
-        2. Contains more than one ``<search>`` tag or more than one ``<answer>`` tag.
-
-    The extracted block (if any) is **not** cleared when a validity rule fails –
-    downstream callers can still inspect the fragment while trusting the flag.
+    Validity logic: `valids[i]` flips to 0 when the post-`</think>` action text:
+        1. Has no complete non-empty `<search>` or `<answer>` block.
+        2. Contains both `<search>` and `<answer>` tags.
+        3. Contains more than one `<search>` tag or more than one `<answer>` tag.
     """
 
     results: List[str] = []
     valids: List[int] = [1] * len(actions)
 
-    # --- Pre‑compiled patterns ------------------------------------------------
+    # --- Pre-compiled patterns ------------------------------------------------
     re_search_block = re.compile(r"<search>(.*?)</search>", re.IGNORECASE | re.DOTALL)
     re_answer_block = re.compile(r"<answer>(.*?)</answer>", re.IGNORECASE | re.DOTALL)
     re_search_tag = re.compile(r"<search>", re.IGNORECASE)
     re_answer_tag = re.compile(r"<answer>", re.IGNORECASE)
 
     for i, action in enumerate(actions):
-        original_action = action  # Keep untouched for validity checks
-        trimmed_action = _postprocess_action(action)
+        action_segment, has_unclosed_think = _strip_think_prefix(action)
+        if has_unclosed_think:
+            valids[i] = 0
+        trimmed_action = _postprocess_action(action_segment)
 
-        # --- Extraction -----------------------------------------------------
-        m = re_search_block.search(trimmed_action)
-        if m:
-            results.append(f"<search>{m.group(1).strip()}</search>")
-        else:
-            m = re_answer_block.search(trimmed_action)
-            if m:
-                results.append(f"<answer>{m.group(1).strip()}</answer>")
+        # --- Extraction (earliest match wins) --------------------------------
+        m_search = re_search_block.search(trimmed_action)
+        m_answer = re_answer_block.search(trimmed_action)
+        chosen_kind = None
+        chosen_match = None
+        if m_search and m_answer:
+            if m_search.start() <= m_answer.start():
+                chosen_kind, chosen_match = "search", m_search
             else:
-                results.append("")
+                chosen_kind, chosen_match = "answer", m_answer
+        elif m_search:
+            chosen_kind, chosen_match = "search", m_search
+        elif m_answer:
+            chosen_kind, chosen_match = "answer", m_answer
+
+        if chosen_match is not None:
+            content = chosen_match.group(1).strip()
+            results.append(f"<{chosen_kind}>{content}</{chosen_kind}>")
+            if not content:
                 valids[i] = 0
+        else:
+            results.append("")
+            valids[i] = 0
 
-        # --- Validity checks -------------------------------------------------
-        n_search = len(re_search_tag.findall(original_action))
-        n_answer = len(re_answer_tag.findall(original_action))
+        # --- Validity checks (on post-</think> segment) ----------------------
+        n_search = len(re_search_tag.findall(action_segment))
+        n_answer = len(re_answer_tag.findall(action_segment))
 
-        # Both search and answer present
         if n_search and n_answer:
             valids[i] = 0
             continue
-        # Multiple identical tags
         if n_search > 1 or n_answer > 1:
             valids[i] = 0
 

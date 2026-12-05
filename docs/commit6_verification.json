@@ -1,0 +1,60 @@
+{
+  "commit": "commit-6/commit-7",
+  "verified_on_host": "251 (CPU-only isolated /tmp sandbox, CUDA_VISIBLE_DEVICES='')",
+  "elapsed_seconds": 13.94,
+  "pytest_summary": "38 passed, 1 warning in 9.55s",
+  "fixes_verified": {
+    "P0_1_alfworld_tree_rollout_step_credit_mode_removed": true,
+    "P0_2_search_run_t79_hydra_single_plus_removed_4_keys": true,
+    "hydra_compose_all_3_launchers": {
+      "search_run_search_edge_t062_t79": "PASS",
+      "alfworld_run_alfworld_phase_tree_1_5b": "PASS",
+      "webshop_start_webshop_1_5b_251": "PASS"
+    },
+    "real_tree_multi_turn_loop_entrypoints": {
+      "alfworld_phase_tree_loop": "PASS",
+      "webshop_phase_tree_loop": "PASS",
+      "search_tree_multi_turn_loop": "PASS"
+    },
+    "P1_1_strict_integer_source_examples_3_domains": {
+      "rejected_inputs": [
+        1.9,
+        1.0,
+        "1.9",
+        true,
+        0,
+        -1,
+        [
+          1,
+          1.9
+        ],
+        [
+          1,
+          99
+        ]
+      ],
+      "historical_32_cards_preserved": {
+        "A": 9,
+        "W": 18,
+        "Q": 5
+      }
+    },
+    "P1_2_webshop_malformed_executed_env_action_archived_and_rendered": {
+      "node_fields_recorded": [
+        "raw_response",
+        "parsed_action",
+        "valid",
+        "executed_env_action",
+        "observation"
+      ],
+      "reflector_render_tag": "[INVALID_FORMAT; env_executed=<act>]"
+    },
+    "P2_1_general_phase_scope_contract": {
+      "alfworld_postprocess_forbids_phase_scope_on_general": true,
+      "experience_memory_enforces_phase_scope_even_on_general": true
+    },
+    "P2_2_search_none_receipt_and_zero_success_safety": true,
+    "local_commit2_and_commit3_replay_regression": "100% PASS (112 pairs, 17 same-Step-0, 32 historical cards)",
+    "P2_3_oversized_digit_string_and_valid_str_zero_and_general_query_guard": true
+  }
+}

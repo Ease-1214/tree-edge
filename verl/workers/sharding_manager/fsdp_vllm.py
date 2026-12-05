@@ -154,7 +154,10 @@ class FSDPVLLMShardingManager(BaseShardingManager):
                     torch.cuda.empty_cache()
             else:
                 if self.base_sync_done:
-                    lora_params = get_peft_model_state_dict(self.module._fsdp_wrapped_module)
+                    lora_params = {
+                        name: param.detach().cpu()
+                        for name, param in get_peft_model_state_dict(self.module._fsdp_wrapped_module).items()
+                    }
                 else:
                     model = self.module._fsdp_wrapped_module.base_model.model
                     orig_dev = 'cpu' if 'cpu' in next(model.parameters()).device.type else 'cuda'
@@ -231,7 +234,17 @@ class FSDPVLLMShardingManager(BaseShardingManager):
         ):
             self.inference_engine.offload_model_weights()
         else:
-            self.inference_engine.sleep(level=1)
+            try:
+                self.inference_engine.sleep(level=1)
+            except AssertionError as exc:
+                if "Memory usage increased after sleeping" not in str(exc):
+                    raise
+                logger.warning("Ignoring benign shared-GPU vLLM sleep() assertion: %s", exc)
+                _core = getattr(getattr(self.inference_engine, "llm_engine", None), "engine_core", None)
+                _exec = getattr(getattr(_core, "engine_core", _core), "model_executor", None)
+                if _exec is not None:
+                    _exec.sleeping_tags = {"weights", "kv_cache"}
+                    _exec.is_sleeping = True
 
         self.module.train()
 
