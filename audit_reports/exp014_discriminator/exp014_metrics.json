@@ -1,0 +1,2296 @@
+{
+  "ref_label_counts": {
+    "2": 170,
+    "1": 91,
+    "0": 1094,
+    "-1": 1
+  },
+  "info_quality_counts": {
+    "full_pre_decision": 1193,
+    "partial_history_or_1000cap": 163
+  },
+  "cost_C": {
+    "model": "Qwen3-Reranker-0.6B",
+    "params": "0.6B",
+    "dtype": "bfloat16",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "n_pairs": 1356,
+    "n_queries_nonempty": 165,
+    "avg_input_tokens": 471.9,
+    "p95_input_tokens": 782,
+    "batch_size": 32,
+    "batch_total_s": 21.725,
+    "throughput_pairs_per_s": 62.4,
+    "query_mean_ms": 135.58,
+    "query_p95_ms": 683.72,
+    "peak_vram_gb": 4.878,
+    "b_embed_total_s": 2.07
+  },
+  "cost_D": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "params": "7.6B",
+    "dtype": "bfloat16",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "n_pairs": 1356,
+    "n_queries_nonempty": 165,
+    "avg_input_tokens": 561.0,
+    "p95_input_tokens": 862,
+    "batch_size": 16,
+    "gen_28tok_total_s": 268.693,
+    "gen_28tok_throughput_pairs_per_s": 5.0,
+    "cls_1tok_query_mean_ms": 1086.15,
+    "cls_1tok_query_p95_ms": 6071.42,
+    "cls_1tok_throughput_pairs_per_s": 7.6,
+    "peak_vram_gb": 19.798
+  },
+  "calib_test_split": {
+    "n_calib_q": 90,
+    "n_test_q": 89,
+    "n_calib_pairs": 710,
+    "n_test_pairs": 646,
+    "th_cal_B": 0.4413,
+    "th_cal_C": 0.9649,
+    "th_cal_D": 0.9997,
+    "test_pairwise": {
+      "A_active": {
+        "prec_pct": 35.2,
+        "rec_pct": 70.9,
+        "wrong_accept_rest_pct": 18.2,
+        "wrong_accept_0_pct": 17.2,
+        "app_reject_pct": 29.1,
+        "tp": 56,
+        "fn": 23,
+        "fp_rest": 103,
+        "fp_0": 91
+      },
+      "B_cal": {
+        "prec_pct": 50.0,
+        "rec_pct": 54.4,
+        "wrong_accept_rest_pct": 7.6,
+        "wrong_accept_0_pct": 7.0,
+        "app_reject_pct": 45.6,
+        "tp": 43,
+        "fn": 36,
+        "fp_rest": 43,
+        "fp_0": 37
+      },
+      "C_cal": {
+        "prec_pct": 80.0,
+        "rec_pct": 40.5,
+        "wrong_accept_rest_pct": 1.4,
+        "wrong_accept_0_pct": 1.1,
+        "app_reject_pct": 59.5,
+        "tp": 32,
+        "fn": 47,
+        "fp_rest": 8,
+        "fp_0": 6
+      },
+      "D_discrete": {
+        "prec_pct": 45.5,
+        "rec_pct": 75.9,
+        "wrong_accept_rest_pct": 12.7,
+        "wrong_accept_0_pct": 10.4,
+        "app_reject_pct": 24.1,
+        "tp": 60,
+        "fn": 19,
+        "fp_rest": 72,
+        "fp_0": 55
+      },
+      "D_cal": {
+        "prec_pct": 79.2,
+        "rec_pct": 53.2,
+        "wrong_accept_rest_pct": 1.9,
+        "wrong_accept_0_pct": 1.3,
+        "app_reject_pct": 46.8,
+        "tp": 42,
+        "fn": 37,
+        "fp_rest": 11,
+        "fp_0": 7
+      }
+    },
+    "test_query_level": {
+      "A_active": {
+        "n_q": 89,
+        "n_ora": 52,
+        "n_noora": 37,
+        "correct_supply_pct": 37.1,
+        "wrong0_inject_pct": 31.5,
+        "non2_inject_pct": 37.1,
+        "reject_pct": 25.8,
+        "cond_supply_given_ora_pct": 63.5,
+        "correct_reject_when_noora_pct": 37.8
+      },
+      "B_cal": {
+        "n_q": 89,
+        "n_ora": 52,
+        "n_noora": 37,
+        "correct_supply_pct": 23.6,
+        "wrong0_inject_pct": 18.0,
+        "non2_inject_pct": 22.5,
+        "reject_pct": 53.9,
+        "cond_supply_given_ora_pct": 40.4,
+        "correct_reject_when_noora_pct": 67.6
+      },
+      "C_cal": {
+        "n_q": 89,
+        "n_ora": 52,
+        "n_noora": 37,
+        "correct_supply_pct": 25.8,
+        "wrong0_inject_pct": 5.6,
+        "non2_inject_pct": 7.9,
+        "reject_pct": 66.3,
+        "cond_supply_given_ora_pct": 44.2,
+        "correct_reject_when_noora_pct": 83.8
+      },
+      "D_discrete": {
+        "n_q": 89,
+        "n_ora": 52,
+        "n_noora": 37,
+        "correct_supply_pct": 48.3,
+        "wrong0_inject_pct": 15.7,
+        "non2_inject_pct": 19.1,
+        "reject_pct": 32.6,
+        "cond_supply_given_ora_pct": 82.7,
+        "correct_reject_when_noora_pct": 62.2
+      },
+      "D_cal": {
+        "n_q": 89,
+        "n_ora": 52,
+        "n_noora": 37,
+        "correct_supply_pct": 39.3,
+        "wrong0_inject_pct": 3.4,
+        "non2_inject_pct": 4.5,
+        "reject_pct": 56.2,
+        "cond_supply_given_ora_pct": 67.3,
+        "correct_reject_when_noora_pct": 91.9
+      }
+    }
+  },
+  "slices": {
+    "webshop/task": {
+      "n_pairs": 80,
+      "n_queries": 30,
+      "ref_counts": {
+        "2": 63,
+        "1": 14,
+        "0": 3
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.1693,
+          "roc_auc_2vrest": 0.3828,
+          "pr_auc": 0.7114,
+          "within_q_2v0": {
+            "n_q": 2,
+            "conc": 0.125,
+            "inv_pct": 50.0
+          },
+          "op_point": {
+            "prec_pct": 78.8,
+            "rec_pct": 100.0,
+            "wrong_accept_rest_pct": 100.0,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 0.0,
+            "tp": 63,
+            "fn": 0,
+            "fp_rest": 17,
+            "fp_0": 3
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 28,
+            "n_noora": 2,
+            "correct_supply_pct": 83.3,
+            "wrong0_inject_pct": 6.7,
+            "non2_inject_pct": 16.7,
+            "reject_pct": 0.0,
+            "cond_supply_given_ora_pct": 89.3,
+            "correct_reject_when_noora_pct": 0.0
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.1693,
+          "roc_auc_2vrest": 0.3828,
+          "pr_auc": 0.7114,
+          "within_q_2v0": {
+            "n_q": 2,
+            "conc": 0.125,
+            "inv_pct": 50.0
+          },
+          "op_point": {
+            "prec_pct": 78.8,
+            "rec_pct": 100.0,
+            "wrong_accept_rest_pct": 100.0,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 0.0,
+            "tp": 63,
+            "fn": 0,
+            "fp_rest": 17,
+            "fp_0": 3
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 28,
+            "n_noora": 2,
+            "correct_supply_pct": 83.3,
+            "wrong0_inject_pct": 6.7,
+            "non2_inject_pct": 16.7,
+            "reject_pct": 0.0,
+            "cond_supply_given_ora_pct": 89.3,
+            "correct_reject_when_noora_pct": 0.0
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.2989,
+          "roc_auc_2vrest": 0.5532,
+          "pr_auc": 0.8295,
+          "within_q_2v0": {
+            "n_q": 2,
+            "conc": 0.25,
+            "inv_pct": 50.0
+          },
+          "op_point": {
+            "prec_pct": 80.3,
+            "rec_pct": 90.5,
+            "wrong_accept_rest_pct": 82.4,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 9.5,
+            "tp": 57,
+            "fn": 6,
+            "fp_rest": 14,
+            "fp_0": 3
+          },
+          "rec_at_p80": {
+            "recall_pct": 93.7,
+            "n_tp": 59,
+            "n_pred_pos": 73,
+            "prec_pct": 80.8,
+            "cutoff": 0.3775
+          },
+          "rec_at_p90": {
+            "recall_pct": 6.3,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9986
+          },
+          "rec_at_p95": {
+            "recall_pct": 6.3,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9986
+          },
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 28,
+            "n_noora": 2,
+            "correct_supply_pct": 90.0,
+            "wrong0_inject_pct": 3.3,
+            "non2_inject_pct": 10.0,
+            "reject_pct": 0.0,
+            "cond_supply_given_ora_pct": 96.4,
+            "correct_reject_when_noora_pct": 0.0
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.7354,
+          "roc_auc_2vrest": 0.6765,
+          "pr_auc": 0.9074,
+          "within_q_2v0": {
+            "n_q": 2,
+            "conc": 0.625,
+            "inv_pct": 0.0
+          },
+          "op_point": {
+            "prec_pct": 82.6,
+            "rec_pct": 90.5,
+            "wrong_accept_rest_pct": 70.6,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 9.5,
+            "tp": 57,
+            "fn": 6,
+            "fp_rest": 12,
+            "fp_0": 3
+          },
+          "rec_at_p80": {
+            "recall_pct": 95.2,
+            "n_tp": 60,
+            "n_pred_pos": 75,
+            "prec_pct": 80.0,
+            "cutoff": 0.0001
+          },
+          "rec_at_p90": {
+            "recall_pct": 46.0,
+            "n_tp": 29,
+            "n_pred_pos": 32,
+            "prec_pct": 90.6,
+            "cutoff": 1.0
+          },
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 28,
+            "n_noora": 2,
+            "correct_supply_pct": 93.3,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 6.7,
+            "reject_pct": 0.0,
+            "cond_supply_given_ora_pct": 100.0,
+            "correct_reject_when_noora_pct": 0.0
+          }
+        }
+      }
+    },
+    "webshop/step": {
+      "n_pairs": 88,
+      "n_queries": 30,
+      "ref_counts": {
+        "0": 69,
+        "2": 10,
+        "1": 9
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.2565,
+          "roc_auc_2vrest": 0.2872,
+          "pr_auc": 0.0832,
+          "within_q_2v0": {
+            "n_q": 7,
+            "conc": 0.381,
+            "inv_pct": 71.4
+          },
+          "op_point": {
+            "prec_pct": 2.6,
+            "rec_pct": 10.0,
+            "wrong_accept_rest_pct": 48.7,
+            "wrong_accept_0_pct": 52.2,
+            "app_reject_pct": 90.0,
+            "tp": 1,
+            "fn": 9,
+            "fp_rest": 38,
+            "fp_0": 36
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 7,
+            "n_noora": 23,
+            "correct_supply_pct": 3.3,
+            "wrong0_inject_pct": 60.0,
+            "non2_inject_pct": 63.3,
+            "reject_pct": 33.3,
+            "cond_supply_given_ora_pct": 14.3,
+            "correct_reject_when_noora_pct": 30.4
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.329,
+          "roc_auc_2vrest": 0.359,
+          "pr_auc": 0.0936,
+          "within_q_2v0": {
+            "n_q": 7,
+            "conc": 0.4048,
+            "inv_pct": 71.4
+          },
+          "op_point": {
+            "prec_pct": 9.6,
+            "rec_pct": 80.0,
+            "wrong_accept_rest_pct": 96.2,
+            "wrong_accept_0_pct": 97.1,
+            "app_reject_pct": 20.0,
+            "tp": 8,
+            "fn": 2,
+            "fp_rest": 75,
+            "fp_0": 67
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 7,
+            "n_noora": 23,
+            "correct_supply_pct": 6.7,
+            "wrong0_inject_pct": 86.7,
+            "non2_inject_pct": 86.7,
+            "reject_pct": 6.7,
+            "cond_supply_given_ora_pct": 28.6,
+            "correct_reject_when_noora_pct": 8.7
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.3572,
+          "roc_auc_2vrest": 0.366,
+          "pr_auc": 0.0957,
+          "within_q_2v0": {
+            "n_q": 7,
+            "conc": 0.6667,
+            "inv_pct": 28.6
+          },
+          "op_point": {
+            "prec_pct": 10.0,
+            "rec_pct": 30.0,
+            "wrong_accept_rest_pct": 34.6,
+            "wrong_accept_0_pct": 37.7,
+            "app_reject_pct": 70.0,
+            "tp": 3,
+            "fn": 7,
+            "fp_rest": 27,
+            "fp_0": 26
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 7,
+            "n_noora": 23,
+            "correct_supply_pct": 6.7,
+            "wrong0_inject_pct": 56.7,
+            "non2_inject_pct": 60.0,
+            "reject_pct": 33.3,
+            "cond_supply_given_ora_pct": 28.6,
+            "correct_reject_when_noora_pct": 26.1
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.6362,
+          "roc_auc_2vrest": 0.6141,
+          "pr_auc": 0.1718,
+          "within_q_2v0": {
+            "n_q": 7,
+            "conc": 0.6905,
+            "inv_pct": 28.6
+          },
+          "op_point": {
+            "prec_pct": 14.7,
+            "rec_pct": 50.0,
+            "wrong_accept_rest_pct": 37.2,
+            "wrong_accept_0_pct": 34.8,
+            "app_reject_pct": 50.0,
+            "tp": 5,
+            "fn": 5,
+            "fp_rest": 29,
+            "fp_0": 24
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 7,
+            "n_noora": 23,
+            "correct_supply_pct": 6.7,
+            "wrong0_inject_pct": 46.7,
+            "non2_inject_pct": 56.7,
+            "reject_pct": 36.7,
+            "cond_supply_given_ora_pct": 28.6,
+            "correct_reject_when_noora_pct": 43.5
+          }
+        }
+      }
+    },
+    "alfworld/task": {
+      "n_pairs": 26,
+      "n_queries": 30,
+      "ref_counts": {
+        "2": 26
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": null,
+          "roc_auc_2vrest": null,
+          "pr_auc": 1.0,
+          "within_q_2v0": {
+            "n_q": 0,
+            "conc": null,
+            "inv_pct": null
+          },
+          "op_point": {
+            "prec_pct": 100.0,
+            "rec_pct": 88.5,
+            "wrong_accept_rest_pct": null,
+            "wrong_accept_0_pct": null,
+            "app_reject_pct": 11.5,
+            "tp": 23,
+            "fn": 3,
+            "fp_rest": 0,
+            "fp_0": 0
+          },
+          "rec_at_p80": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2917
+          },
+          "rec_at_p90": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2917
+          },
+          "rec_at_p95": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2917
+          },
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 26,
+            "n_noora": 4,
+            "correct_supply_pct": 76.7,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 0.0,
+            "reject_pct": 23.3,
+            "cond_supply_given_ora_pct": 88.5,
+            "correct_reject_when_noora_pct": 100.0
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": null,
+          "roc_auc_2vrest": null,
+          "pr_auc": 1.0,
+          "within_q_2v0": {
+            "n_q": 0,
+            "conc": null,
+            "inv_pct": null
+          },
+          "op_point": {
+            "prec_pct": 100.0,
+            "rec_pct": 88.5,
+            "wrong_accept_rest_pct": null,
+            "wrong_accept_0_pct": null,
+            "app_reject_pct": 11.5,
+            "tp": 23,
+            "fn": 3,
+            "fp_rest": 0,
+            "fp_0": 0
+          },
+          "rec_at_p80": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2896
+          },
+          "rec_at_p90": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2896
+          },
+          "rec_at_p95": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.2896
+          },
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 26,
+            "n_noora": 4,
+            "correct_supply_pct": 76.7,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 0.0,
+            "reject_pct": 23.3,
+            "cond_supply_given_ora_pct": 88.5,
+            "correct_reject_when_noora_pct": 100.0
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": null,
+          "roc_auc_2vrest": null,
+          "pr_auc": 1.0,
+          "within_q_2v0": {
+            "n_q": 0,
+            "conc": null,
+            "inv_pct": null
+          },
+          "op_point": {
+            "prec_pct": 100.0,
+            "rec_pct": 61.5,
+            "wrong_accept_rest_pct": null,
+            "wrong_accept_0_pct": null,
+            "app_reject_pct": 38.5,
+            "tp": 16,
+            "fn": 10,
+            "fp_rest": 0,
+            "fp_0": 0
+          },
+          "rec_at_p80": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0141
+          },
+          "rec_at_p90": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0141
+          },
+          "rec_at_p95": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0141
+          },
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 26,
+            "n_noora": 4,
+            "correct_supply_pct": 53.3,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 0.0,
+            "reject_pct": 46.7,
+            "cond_supply_given_ora_pct": 61.5,
+            "correct_reject_when_noora_pct": 100.0
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": null,
+          "roc_auc_2vrest": null,
+          "pr_auc": 1.0,
+          "within_q_2v0": {
+            "n_q": 0,
+            "conc": null,
+            "inv_pct": null
+          },
+          "op_point": {
+            "prec_pct": 100.0,
+            "rec_pct": 92.3,
+            "wrong_accept_rest_pct": null,
+            "wrong_accept_0_pct": null,
+            "app_reject_pct": 7.7,
+            "tp": 24,
+            "fn": 2,
+            "fp_rest": 0,
+            "fp_0": 0
+          },
+          "rec_at_p80": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0
+          },
+          "rec_at_p90": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0
+          },
+          "rec_at_p95": {
+            "recall_pct": 100.0,
+            "n_tp": 26,
+            "n_pred_pos": 26,
+            "prec_pct": 100.0,
+            "cutoff": 0.0
+          },
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 26,
+            "n_noora": 4,
+            "correct_supply_pct": 80.0,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 0.0,
+            "reject_pct": 20.0,
+            "cond_supply_given_ora_pct": 92.3,
+            "correct_reject_when_noora_pct": 100.0
+          }
+        }
+      }
+    },
+    "alfworld/step": {
+      "n_pairs": 42,
+      "n_queries": 29,
+      "ref_counts": {
+        "1": 3,
+        "0": 15,
+        "2": 23,
+        "-1": 1
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.7565,
+          "roc_auc_2vrest": 0.7971,
+          "pr_auc": 0.7994,
+          "within_q_2v0": {
+            "n_q": 9,
+            "conc": 0.6667,
+            "inv_pct": 33.3
+          },
+          "op_point": {
+            "prec_pct": 56.1,
+            "rec_pct": 100.0,
+            "wrong_accept_rest_pct": 100.0,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 0.0,
+            "tp": 23,
+            "fn": 0,
+            "fp_rest": 18,
+            "fp_0": 15
+          },
+          "rec_at_p80": {
+            "recall_pct": 56.5,
+            "n_tp": 13,
+            "n_pred_pos": 16,
+            "prec_pct": 81.2,
+            "cutoff": 0.5095
+          },
+          "rec_at_p90": {
+            "recall_pct": 8.7,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6152
+          },
+          "rec_at_p95": {
+            "recall_pct": 8.7,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6152
+          },
+          "query_level": {
+            "n_q": 29,
+            "n_ora": 17,
+            "n_noora": 12,
+            "correct_supply_pct": 48.3,
+            "wrong0_inject_pct": 20.7,
+            "non2_inject_pct": 24.1,
+            "reject_pct": 27.6,
+            "cond_supply_given_ora_pct": 82.4,
+            "correct_reject_when_noora_pct": 66.7
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.7884,
+          "roc_auc_2vrest": 0.8164,
+          "pr_auc": 0.8223,
+          "within_q_2v0": {
+            "n_q": 9,
+            "conc": 0.7222,
+            "inv_pct": 33.3
+          },
+          "op_point": {
+            "prec_pct": 57.5,
+            "rec_pct": 100.0,
+            "wrong_accept_rest_pct": 94.4,
+            "wrong_accept_0_pct": 100.0,
+            "app_reject_pct": 0.0,
+            "tp": 23,
+            "fn": 0,
+            "fp_rest": 17,
+            "fp_0": 15
+          },
+          "rec_at_p80": {
+            "recall_pct": 87.0,
+            "n_tp": 20,
+            "n_pred_pos": 25,
+            "prec_pct": 80.0,
+            "cutoff": 0.4947
+          },
+          "rec_at_p90": {
+            "recall_pct": 17.4,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.5813
+          },
+          "rec_at_p95": {
+            "recall_pct": 17.4,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.5813
+          },
+          "query_level": {
+            "n_q": 29,
+            "n_ora": 17,
+            "n_noora": 12,
+            "correct_supply_pct": 48.3,
+            "wrong0_inject_pct": 20.7,
+            "non2_inject_pct": 24.1,
+            "reject_pct": 27.6,
+            "cond_supply_given_ora_pct": 82.4,
+            "correct_reject_when_noora_pct": 66.7
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.7884,
+          "roc_auc_2vrest": 0.7609,
+          "pr_auc": 0.7959,
+          "within_q_2v0": {
+            "n_q": 9,
+            "conc": 0.8889,
+            "inv_pct": 11.1
+          },
+          "op_point": {
+            "prec_pct": 69.0,
+            "rec_pct": 87.0,
+            "wrong_accept_rest_pct": 50.0,
+            "wrong_accept_0_pct": 46.7,
+            "app_reject_pct": 13.0,
+            "tp": 20,
+            "fn": 3,
+            "fp_rest": 9,
+            "fp_0": 7
+          },
+          "rec_at_p80": {
+            "recall_pct": 69.6,
+            "n_tp": 16,
+            "n_pred_pos": 20,
+            "prec_pct": 80.0,
+            "cutoff": 0.9579
+          },
+          "rec_at_p90": {
+            "recall_pct": 17.4,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9972
+          },
+          "rec_at_p95": {
+            "recall_pct": 17.4,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9972
+          },
+          "query_level": {
+            "n_q": 29,
+            "n_ora": 17,
+            "n_noora": 12,
+            "correct_supply_pct": 44.8,
+            "wrong0_inject_pct": 6.9,
+            "non2_inject_pct": 10.3,
+            "reject_pct": 44.8,
+            "cond_supply_given_ora_pct": 76.5,
+            "correct_reject_when_noora_pct": 91.7
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.8754,
+          "roc_auc_2vrest": 0.8768,
+          "pr_auc": 0.9215,
+          "within_q_2v0": {
+            "n_q": 9,
+            "conc": 0.8889,
+            "inv_pct": 11.1
+          },
+          "op_point": {
+            "prec_pct": 92.3,
+            "rec_pct": 52.2,
+            "wrong_accept_rest_pct": 5.6,
+            "wrong_accept_0_pct": 6.7,
+            "app_reject_pct": 47.8,
+            "tp": 12,
+            "fn": 11,
+            "fp_rest": 1,
+            "fp_0": 1
+          },
+          "rec_at_p80": {
+            "recall_pct": 87.0,
+            "n_tp": 20,
+            "n_pred_pos": 25,
+            "prec_pct": 80.0,
+            "cutoff": 0.0004
+          },
+          "rec_at_p90": {
+            "recall_pct": 82.6,
+            "n_tp": 19,
+            "n_pred_pos": 21,
+            "prec_pct": 90.5,
+            "cutoff": 0.0065
+          },
+          "rec_at_p95": {
+            "recall_pct": 52.2,
+            "n_tp": 12,
+            "n_pred_pos": 12,
+            "prec_pct": 100.0,
+            "cutoff": 0.8121
+          },
+          "query_level": {
+            "n_q": 29,
+            "n_ora": 17,
+            "n_noora": 12,
+            "correct_supply_pct": 37.9,
+            "wrong0_inject_pct": 3.4,
+            "non2_inject_pct": 3.4,
+            "reject_pct": 58.6,
+            "cond_supply_given_ora_pct": 64.7,
+            "correct_reject_when_noora_pct": 91.7
+          }
+        }
+      }
+    },
+    "search_qa/task": {
+      "n_pairs": 440,
+      "n_queries": 30,
+      "ref_counts": {
+        "0": 377,
+        "1": 27,
+        "2": 36
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.4103,
+          "roc_auc_2vrest": 0.4071,
+          "pr_auc": 0.0832,
+          "within_q_2v0": {
+            "n_q": 18,
+            "conc": 0.5729,
+            "inv_pct": 88.9
+          },
+          "op_point": {
+            "prec_pct": 7.0,
+            "rec_pct": 16.7,
+            "wrong_accept_rest_pct": 19.8,
+            "wrong_accept_0_pct": 19.9,
+            "app_reject_pct": 83.3,
+            "tp": 6,
+            "fn": 30,
+            "fp_rest": 80,
+            "fp_0": 75
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 18,
+            "n_noora": 12,
+            "correct_supply_pct": 3.3,
+            "wrong0_inject_pct": 56.7,
+            "non2_inject_pct": 60.0,
+            "reject_pct": 36.7,
+            "cond_supply_given_ora_pct": 5.6,
+            "correct_reject_when_noora_pct": 33.3
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.4103,
+          "roc_auc_2vrest": 0.4071,
+          "pr_auc": 0.0832,
+          "within_q_2v0": {
+            "n_q": 18,
+            "conc": 0.5729,
+            "inv_pct": 88.9
+          },
+          "op_point": {
+            "prec_pct": 7.0,
+            "rec_pct": 16.7,
+            "wrong_accept_rest_pct": 19.8,
+            "wrong_accept_0_pct": 19.9,
+            "app_reject_pct": 83.3,
+            "tp": 6,
+            "fn": 30,
+            "fp_rest": 80,
+            "fp_0": 75
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 18,
+            "n_noora": 12,
+            "correct_supply_pct": 3.3,
+            "wrong0_inject_pct": 56.7,
+            "non2_inject_pct": 60.0,
+            "reject_pct": 36.7,
+            "cond_supply_given_ora_pct": 5.6,
+            "correct_reject_when_noora_pct": 33.3
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.7497,
+          "roc_auc_2vrest": 0.7334,
+          "pr_auc": 0.1486,
+          "within_q_2v0": {
+            "n_q": 18,
+            "conc": 0.8204,
+            "inv_pct": 83.3
+          },
+          "op_point": {
+            "prec_pct": null,
+            "rec_pct": 0.0,
+            "wrong_accept_rest_pct": 0.0,
+            "wrong_accept_0_pct": 0.0,
+            "app_reject_pct": 100.0,
+            "tp": 0,
+            "fn": 36,
+            "fp_rest": 0,
+            "fp_0": 0
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 18,
+            "n_noora": 12,
+            "correct_supply_pct": 0.0,
+            "wrong0_inject_pct": 0.0,
+            "non2_inject_pct": 0.0,
+            "reject_pct": 100.0,
+            "cond_supply_given_ora_pct": 0.0,
+            "correct_reject_when_noora_pct": 100.0
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.9058,
+          "roc_auc_2vrest": 0.8849,
+          "pr_auc": 0.4112,
+          "within_q_2v0": {
+            "n_q": 18,
+            "conc": 0.9263,
+            "inv_pct": 27.8
+          },
+          "op_point": {
+            "prec_pct": 27.6,
+            "rec_pct": 58.3,
+            "wrong_accept_rest_pct": 13.6,
+            "wrong_accept_0_pct": 10.1,
+            "app_reject_pct": 41.7,
+            "tp": 21,
+            "fn": 15,
+            "fp_rest": 55,
+            "fp_0": 38
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 18,
+            "n_noora": 12,
+            "correct_supply_pct": 36.7,
+            "wrong0_inject_pct": 23.3,
+            "non2_inject_pct": 36.7,
+            "reject_pct": 26.7,
+            "cond_supply_given_ora_pct": 61.1,
+            "correct_reject_when_noora_pct": 50.0
+          }
+        }
+      }
+    },
+    "search_qa/step": {
+      "n_pairs": 680,
+      "n_queries": 30,
+      "ref_counts": {
+        "2": 12,
+        "1": 38,
+        "0": 630
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.6362,
+          "roc_auc_2vrest": 0.634,
+          "pr_auc": 0.0629,
+          "within_q_2v0": {
+            "n_q": 10,
+            "conc": 0.7179,
+            "inv_pct": 50.0
+          },
+          "op_point": {
+            "prec_pct": 6.0,
+            "rec_pct": 50.0,
+            "wrong_accept_rest_pct": 14.1,
+            "wrong_accept_0_pct": 13.8,
+            "app_reject_pct": 50.0,
+            "tp": 6,
+            "fn": 6,
+            "fp_rest": 94,
+            "fp_0": 87
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 10,
+            "n_noora": 20,
+            "correct_supply_pct": 16.7,
+            "wrong0_inject_pct": 43.3,
+            "non2_inject_pct": 56.7,
+            "reject_pct": 26.7,
+            "cond_supply_given_ora_pct": 50.0,
+            "correct_reject_when_noora_pct": 20.0
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.6458,
+          "roc_auc_2vrest": 0.6428,
+          "pr_auc": 0.0493,
+          "within_q_2v0": {
+            "n_q": 10,
+            "conc": 0.6726,
+            "inv_pct": 60.0
+          },
+          "op_point": {
+            "prec_pct": 4.6,
+            "rec_pct": 25.0,
+            "wrong_accept_rest_pct": 9.3,
+            "wrong_accept_0_pct": 9.2,
+            "app_reject_pct": 75.0,
+            "tp": 3,
+            "fn": 9,
+            "fp_rest": 62,
+            "fp_0": 58
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 10,
+            "n_noora": 20,
+            "correct_supply_pct": 10.0,
+            "wrong0_inject_pct": 33.3,
+            "non2_inject_pct": 43.3,
+            "reject_pct": 46.7,
+            "cond_supply_given_ora_pct": 30.0,
+            "correct_reject_when_noora_pct": 45.0
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.7019,
+          "roc_auc_2vrest": 0.6901,
+          "pr_auc": 0.0304,
+          "within_q_2v0": {
+            "n_q": 10,
+            "conc": 0.7491,
+            "inv_pct": 70.0
+          },
+          "op_point": {
+            "prec_pct": 0.0,
+            "rec_pct": 0.0,
+            "wrong_accept_rest_pct": 8.2,
+            "wrong_accept_0_pct": 8.3,
+            "app_reject_pct": 100.0,
+            "tp": 0,
+            "fn": 12,
+            "fp_rest": 55,
+            "fp_0": 52
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 10,
+            "n_noora": 20,
+            "correct_supply_pct": 0.0,
+            "wrong0_inject_pct": 23.3,
+            "non2_inject_pct": 26.7,
+            "reject_pct": 73.3,
+            "cond_supply_given_ora_pct": 0.0,
+            "correct_reject_when_noora_pct": 75.0
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.8824,
+          "roc_auc_2vrest": 0.871,
+          "pr_auc": 0.1671,
+          "within_q_2v0": {
+            "n_q": 10,
+            "conc": 0.9089,
+            "inv_pct": 40.0
+          },
+          "op_point": {
+            "prec_pct": 6.8,
+            "rec_pct": 83.3,
+            "wrong_accept_rest_pct": 20.5,
+            "wrong_accept_0_pct": 18.4,
+            "app_reject_pct": 16.7,
+            "tp": 10,
+            "fn": 2,
+            "fp_rest": 137,
+            "fp_0": 116
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 30,
+            "n_ora": 10,
+            "n_noora": 20,
+            "correct_supply_pct": 16.7,
+            "wrong0_inject_pct": 50.0,
+            "non2_inject_pct": 66.7,
+            "reject_pct": 16.7,
+            "cond_supply_given_ora_pct": 50.0,
+            "correct_reject_when_noora_pct": 20.0
+          }
+        }
+      }
+    },
+    "AGG/task": {
+      "n_pairs": 546,
+      "n_queries": 90,
+      "ref_counts": {
+        "2": 125,
+        "1": 41,
+        "0": 380
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.8039,
+          "roc_auc_2vrest": 0.7853,
+          "pr_auc": 0.5926,
+          "within_q_2v0": {
+            "n_q": 20,
+            "conc": 0.5281,
+            "inv_pct": 85.0
+          },
+          "op_point": {
+            "prec_pct": 48.7,
+            "rec_pct": 73.6,
+            "wrong_accept_rest_pct": 23.0,
+            "wrong_accept_0_pct": 20.5,
+            "app_reject_pct": 26.4,
+            "tp": 92,
+            "fn": 33,
+            "fp_rest": 97,
+            "fp_0": 78
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 90,
+            "n_ora": 72,
+            "n_noora": 18,
+            "correct_supply_pct": 54.4,
+            "wrong0_inject_pct": 21.1,
+            "non2_inject_pct": 25.6,
+            "reject_pct": 20.0,
+            "cond_supply_given_ora_pct": 68.1,
+            "correct_reject_when_noora_pct": 44.4
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.8034,
+          "roc_auc_2vrest": 0.7849,
+          "pr_auc": 0.5933,
+          "within_q_2v0": {
+            "n_q": 20,
+            "conc": 0.5281,
+            "inv_pct": 85.0
+          },
+          "op_point": {
+            "prec_pct": 48.7,
+            "rec_pct": 73.6,
+            "wrong_accept_rest_pct": 23.0,
+            "wrong_accept_0_pct": 20.5,
+            "app_reject_pct": 26.4,
+            "tp": 92,
+            "fn": 33,
+            "fp_rest": 97,
+            "fp_0": 78
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 90,
+            "n_ora": 72,
+            "n_noora": 18,
+            "correct_supply_pct": 54.4,
+            "wrong0_inject_pct": 21.1,
+            "non2_inject_pct": 25.6,
+            "reject_pct": 20.0,
+            "cond_supply_given_ora_pct": 68.1,
+            "correct_reject_when_noora_pct": 44.4
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.9219,
+          "roc_auc_2vrest": 0.8999,
+          "pr_auc": 0.747,
+          "within_q_2v0": {
+            "n_q": 20,
+            "conc": 0.7633,
+            "inv_pct": 80.0
+          },
+          "op_point": {
+            "prec_pct": 83.9,
+            "rec_pct": 58.4,
+            "wrong_accept_rest_pct": 3.3,
+            "wrong_accept_0_pct": 0.8,
+            "app_reject_pct": 41.6,
+            "tp": 73,
+            "fn": 52,
+            "fp_rest": 14,
+            "fp_0": 3
+          },
+          "rec_at_p80": {
+            "recall_pct": 72.0,
+            "n_tp": 90,
+            "n_pred_pos": 111,
+            "prec_pct": 81.1,
+            "cutoff": 0.0052
+          },
+          "rec_at_p90": {
+            "recall_pct": 3.2,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9986
+          },
+          "rec_at_p95": {
+            "recall_pct": 3.2,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9986
+          },
+          "query_level": {
+            "n_q": 90,
+            "n_ora": 72,
+            "n_noora": 18,
+            "correct_supply_pct": 47.8,
+            "wrong0_inject_pct": 1.1,
+            "non2_inject_pct": 3.3,
+            "reject_pct": 48.9,
+            "cond_supply_given_ora_pct": 59.7,
+            "correct_reject_when_noora_pct": 88.9
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.9442,
+          "roc_auc_2vrest": 0.923,
+          "pr_auc": 0.8047,
+          "within_q_2v0": {
+            "n_q": 20,
+            "conc": 0.8962,
+            "inv_pct": 25.0
+          },
+          "op_point": {
+            "prec_pct": 60.4,
+            "rec_pct": 81.6,
+            "wrong_accept_rest_pct": 15.9,
+            "wrong_accept_0_pct": 10.8,
+            "app_reject_pct": 18.4,
+            "tp": 102,
+            "fn": 23,
+            "fp_rest": 67,
+            "fp_0": 41
+          },
+          "rec_at_p80": {
+            "recall_pct": 60.8,
+            "n_tp": 76,
+            "n_pred_pos": 95,
+            "prec_pct": 80.0,
+            "cutoff": 0.9995
+          },
+          "rec_at_p90": {
+            "recall_pct": 28.8,
+            "n_tp": 36,
+            "n_pred_pos": 40,
+            "prec_pct": 90.0,
+            "cutoff": 1.0
+          },
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 90,
+            "n_ora": 72,
+            "n_noora": 18,
+            "correct_supply_pct": 70.0,
+            "wrong0_inject_pct": 7.8,
+            "non2_inject_pct": 14.4,
+            "reject_pct": 15.6,
+            "cond_supply_given_ora_pct": 87.5,
+            "correct_reject_when_noora_pct": 55.6
+          }
+        }
+      }
+    },
+    "AGG/step": {
+      "n_pairs": 810,
+      "n_queries": 89,
+      "ref_counts": {
+        "0": 714,
+        "2": 45,
+        "1": 50,
+        "-1": 1
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.842,
+          "roc_auc_2vrest": 0.8401,
+          "pr_auc": 0.4438,
+          "within_q_2v0": {
+            "n_q": 26,
+            "conc": 0.6094,
+            "inv_pct": 50.0
+          },
+          "op_point": {
+            "prec_pct": 16.7,
+            "rec_pct": 66.7,
+            "wrong_accept_rest_pct": 19.6,
+            "wrong_accept_0_pct": 19.3,
+            "app_reject_pct": 33.3,
+            "tp": 30,
+            "fn": 15,
+            "fp_rest": 150,
+            "fp_0": 138
+          },
+          "rec_at_p80": {
+            "recall_pct": 8.9,
+            "n_tp": 4,
+            "n_pred_pos": 5,
+            "prec_pct": 80.0,
+            "cutoff": 0.5767
+          },
+          "rec_at_p90": {
+            "recall_pct": 4.4,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6152
+          },
+          "rec_at_p95": {
+            "recall_pct": 4.4,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6152
+          },
+          "query_level": {
+            "n_q": 89,
+            "n_ora": 34,
+            "n_noora": 55,
+            "correct_supply_pct": 22.5,
+            "wrong0_inject_pct": 41.6,
+            "non2_inject_pct": 48.3,
+            "reject_pct": 29.2,
+            "cond_supply_given_ora_pct": 58.8,
+            "correct_reject_when_noora_pct": 34.5
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.8509,
+          "roc_auc_2vrest": 0.8495,
+          "pr_auc": 0.3193,
+          "within_q_2v0": {
+            "n_q": 26,
+            "conc": 0.6177,
+            "inv_pct": 53.8
+          },
+          "op_point": {
+            "prec_pct": 18.1,
+            "rec_pct": 75.6,
+            "wrong_accept_rest_pct": 20.2,
+            "wrong_accept_0_pct": 19.6,
+            "app_reject_pct": 24.4,
+            "tp": 34,
+            "fn": 11,
+            "fp_rest": 154,
+            "fp_0": 140
+          },
+          "rec_at_p80": {
+            "recall_pct": 4.4,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "rec_at_p90": {
+            "recall_pct": 4.4,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "rec_at_p95": {
+            "recall_pct": 4.4,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "query_level": {
+            "n_q": 89,
+            "n_ora": 34,
+            "n_noora": 55,
+            "correct_supply_pct": 21.3,
+            "wrong0_inject_pct": 47.2,
+            "non2_inject_pct": 51.7,
+            "reject_pct": 27.0,
+            "cond_supply_given_ora_pct": 55.9,
+            "correct_reject_when_noora_pct": 34.5
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.8073,
+          "roc_auc_2vrest": 0.8013,
+          "pr_auc": 0.367,
+          "within_q_2v0": {
+            "n_q": 26,
+            "conc": 0.7753,
+            "inv_pct": 38.5
+          },
+          "op_point": {
+            "prec_pct": 20.2,
+            "rec_pct": 51.1,
+            "wrong_accept_rest_pct": 11.9,
+            "wrong_accept_0_pct": 11.9,
+            "app_reject_pct": 48.9,
+            "tp": 23,
+            "fn": 22,
+            "fp_rest": 91,
+            "fp_0": 85
+          },
+          "rec_at_p80": {
+            "recall_pct": 11.1,
+            "n_tp": 5,
+            "n_pred_pos": 6,
+            "prec_pct": 83.3,
+            "cutoff": 0.9968
+          },
+          "rec_at_p90": {
+            "recall_pct": 8.9,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9972
+          },
+          "rec_at_p95": {
+            "recall_pct": 8.9,
+            "n_tp": 4,
+            "n_pred_pos": 4,
+            "prec_pct": 100.0,
+            "cutoff": 0.9972
+          },
+          "query_level": {
+            "n_q": 89,
+            "n_ora": 34,
+            "n_noora": 55,
+            "correct_supply_pct": 16.9,
+            "wrong0_inject_pct": 29.2,
+            "non2_inject_pct": 32.6,
+            "reject_pct": 50.6,
+            "cond_supply_given_ora_pct": 44.1,
+            "correct_reject_when_noora_pct": 58.2
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.7827,
+          "roc_auc_2vrest": 0.768,
+          "pr_auc": 0.1747,
+          "within_q_2v0": {
+            "n_q": 26,
+            "conc": 0.8432,
+            "inv_pct": 26.9
+          },
+          "op_point": {
+            "prec_pct": 13.9,
+            "rec_pct": 60.0,
+            "wrong_accept_rest_pct": 21.9,
+            "wrong_accept_0_pct": 19.7,
+            "app_reject_pct": 40.0,
+            "tp": 27,
+            "fn": 18,
+            "fp_rest": 167,
+            "fp_0": 141
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 89,
+            "n_ora": 34,
+            "n_noora": 55,
+            "correct_supply_pct": 20.2,
+            "wrong0_inject_pct": 33.7,
+            "non2_inject_pct": 42.7,
+            "reject_pct": 37.1,
+            "cond_supply_given_ora_pct": 52.9,
+            "correct_reject_when_noora_pct": 45.5
+          }
+        }
+      }
+    },
+    "AGG/all": {
+      "n_pairs": 1356,
+      "n_queries": 179,
+      "ref_counts": {
+        "2": 170,
+        "1": 91,
+        "0": 1094,
+        "-1": 1
+      },
+      "methods": {
+        "A_orig_embed": {
+          "roc_auc_2v0": 0.8528,
+          "roc_auc_2vrest": 0.8445,
+          "pr_auc": 0.5445,
+          "within_q_2v0": {
+            "n_q": 46,
+            "conc": 0.5741,
+            "inv_pct": 65.2
+          },
+          "op_point": {
+            "prec_pct": 33.1,
+            "rec_pct": 71.8,
+            "wrong_accept_rest_pct": 20.8,
+            "wrong_accept_0_pct": 19.7,
+            "app_reject_pct": 28.2,
+            "tp": 122,
+            "fn": 48,
+            "fp_rest": 247,
+            "fp_0": 216
+          },
+          "rec_at_p80": {
+            "recall_pct": 0.6,
+            "n_tp": 1,
+            "n_pred_pos": 1,
+            "prec_pct": 100.0,
+            "cutoff": 0.6503
+          },
+          "rec_at_p90": {
+            "recall_pct": 0.6,
+            "n_tp": 1,
+            "n_pred_pos": 1,
+            "prec_pct": 100.0,
+            "cutoff": 0.6503
+          },
+          "rec_at_p95": {
+            "recall_pct": 0.6,
+            "n_tp": 1,
+            "n_pred_pos": 1,
+            "prec_pct": 100.0,
+            "cutoff": 0.6503
+          },
+          "query_level": {
+            "n_q": 179,
+            "n_ora": 106,
+            "n_noora": 73,
+            "correct_supply_pct": 38.5,
+            "wrong0_inject_pct": 31.3,
+            "non2_inject_pct": 36.9,
+            "reject_pct": 24.6,
+            "cond_supply_given_ora_pct": 65.1,
+            "correct_reject_when_noora_pct": 37.0
+          }
+        },
+        "B_fullctx_embed": {
+          "roc_auc_2v0": 0.8505,
+          "roc_auc_2vrest": 0.8427,
+          "pr_auc": 0.4535,
+          "within_q_2v0": {
+            "n_q": 46,
+            "conc": 0.5787,
+            "inv_pct": 67.4
+          },
+          "op_point": {
+            "prec_pct": 33.4,
+            "rec_pct": 74.1,
+            "wrong_accept_rest_pct": 21.2,
+            "wrong_accept_0_pct": 19.9,
+            "app_reject_pct": 25.9,
+            "tp": 126,
+            "fn": 44,
+            "fp_rest": 251,
+            "fp_0": 218
+          },
+          "rec_at_p80": {
+            "recall_pct": 1.2,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "rec_at_p90": {
+            "recall_pct": 1.2,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "rec_at_p95": {
+            "recall_pct": 1.2,
+            "n_tp": 2,
+            "n_pred_pos": 2,
+            "prec_pct": 100.0,
+            "cutoff": 0.6602
+          },
+          "query_level": {
+            "n_q": 179,
+            "n_ora": 106,
+            "n_noora": 73,
+            "correct_supply_pct": 38.0,
+            "wrong0_inject_pct": 34.1,
+            "non2_inject_pct": 38.5,
+            "reject_pct": 23.5,
+            "cond_supply_given_ora_pct": 64.2,
+            "correct_reject_when_noora_pct": 37.0
+          }
+        },
+        "C_reranker_0.6B": {
+          "roc_auc_2v0": 0.8379,
+          "roc_auc_2vrest": 0.8272,
+          "pr_auc": 0.5572,
+          "within_q_2v0": {
+            "n_q": 46,
+            "conc": 0.7701,
+            "inv_pct": 56.5
+          },
+          "op_point": {
+            "prec_pct": 47.8,
+            "rec_pct": 56.5,
+            "wrong_accept_rest_pct": 8.9,
+            "wrong_accept_0_pct": 8.0,
+            "app_reject_pct": 43.5,
+            "tp": 96,
+            "fn": 74,
+            "fp_rest": 105,
+            "fp_0": 88
+          },
+          "rec_at_p80": {
+            "recall_pct": 18.2,
+            "n_tp": 31,
+            "n_pred_pos": 38,
+            "prec_pct": 81.6,
+            "cutoff": 0.9954
+          },
+          "rec_at_p90": {
+            "recall_pct": 6.5,
+            "n_tp": 11,
+            "n_pred_pos": 12,
+            "prec_pct": 91.7,
+            "cutoff": 0.9974
+          },
+          "rec_at_p95": {
+            "recall_pct": 3.5,
+            "n_tp": 6,
+            "n_pred_pos": 6,
+            "prec_pct": 100.0,
+            "cutoff": 0.9985
+          },
+          "query_level": {
+            "n_q": 179,
+            "n_ora": 106,
+            "n_noora": 73,
+            "correct_supply_pct": 32.4,
+            "wrong0_inject_pct": 15.1,
+            "non2_inject_pct": 17.9,
+            "reject_pct": 49.7,
+            "cond_supply_given_ora_pct": 54.7,
+            "correct_reject_when_noora_pct": 65.8
+          }
+        },
+        "D_instruct_7B_prob2": {
+          "roc_auc_2v0": 0.8843,
+          "roc_auc_2vrest": 0.8698,
+          "pr_auc": 0.6042,
+          "within_q_2v0": {
+            "n_q": 46,
+            "conc": 0.8662,
+            "inv_pct": 26.1
+          },
+          "op_point": {
+            "prec_pct": 35.5,
+            "rec_pct": 75.9,
+            "wrong_accept_rest_pct": 19.7,
+            "wrong_accept_0_pct": 16.6,
+            "app_reject_pct": 24.1,
+            "tp": 129,
+            "fn": 41,
+            "fp_rest": 234,
+            "fp_0": 182
+          },
+          "rec_at_p80": null,
+          "rec_at_p90": null,
+          "rec_at_p95": null,
+          "query_level": {
+            "n_q": 179,
+            "n_ora": 106,
+            "n_noora": 73,
+            "correct_supply_pct": 45.3,
+            "wrong0_inject_pct": 20.7,
+            "non2_inject_pct": 28.5,
+            "reject_pct": 26.3,
+            "cond_supply_given_ora_pct": 76.4,
+            "correct_reject_when_noora_pct": 47.9
+          }
+        }
+      }
+    }
+  },
+  "stratified_audit_candidates_count": 285,
+  "stratified_audit_sample": [
+    {
+      "pair_key": "ws_T_B50_s54:q5||task_000003",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.498362,
+      "b_sim": 0.498362,
+      "c_p": 0.010987,
+      "d_pred": 2,
+      "d_p2": 0.909379,
+      "ref_reason": "The goal specifies an exact artwork variant and dimensions; guidance supports searching without substituting similar labels.",
+      "d_reason": "Clearly matches the need to find specific attributes and avoid substituting similar but different labels.",
+      "trigger": "The goal specifies exact variant labels that may have visually similar alternatives.",
+      "ctx": "Shopping goal: Find me ready hang wall art with solid wood for living room with color: turtles and african american couple, and size: 8x10 inch, and price lower than 70.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B50_s51:q11||task_000003",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.497363,
+      "b_sim": 0.497363,
+      "c_p": 0.020332,
+      "d_pred": 0,
+      "d_p2": 0.235948,
+      "ref_reason": "The goal specifies exact composite color and dimensional labels; exact-label searching and selection directly apply.",
+      "d_reason": "The experience does not match the specific size requirement of 5 ft 2 in x 7 ft 4 in, which is",
+      "trigger": "The goal specifies exact variant labels that may have visually similar alternatives.",
+      "ctx": "Shopping goal: Find me home office furniture sets for dining room, living room with color: brown | beige, and item shape: round, and size: 5 ft 2 in x 7 ft 4 in, and price lower than 50.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B50_s54:q8||task_000003",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.61064,
+      "b_sim": 0.61064,
+      "c_p": 0.112795,
+      "d_pred": 2,
+      "d_p2": 0.993863,
+      "ref_reason": "Exact grey heather and x-large labels are required; searching and selecting those exact variants directly applies.",
+      "d_reason": "Clearly matches the need to ensure exact matching of specified attributes like color, fabric, and fit.",
+      "trigger": "The goal specifies exact variant labels that may have visually similar alternatives.",
+      "ctx": "Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: grey heather, and size: x-large, and price lower than 70.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s133:q0||task_000009",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.502149,
+      "b_sim": 0.502149,
+      "c_p": 0.817574,
+      "d_pred": 0,
+      "d_p2": 3.8e-05,
+      "ref_reason": "Distinctive material and sleeve requirements accompany selectable options and a budget; including them directly helps the initial search.",
+      "d_reason": "The experience does not include the specific requirement for heather blue color and needle sleeve, which are essential for the current decision.",
+      "trigger": "The shopping goal includes a distinguishing requirement such as official licensing alongside selectable options and a bu",
+      "ctx": "Shopping goal: Find me machine wash men's tuxedo shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: heather blue, and fit type: men, and size: small, and price lower t"
+    },
+    {
+      "pair_key": "ws_T_B130_s135:q4||task_000010",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 0,
+      "a_sim": 0.539729,
+      "b_sim": 0.539729,
+      "c_p": 0.99539,
+      "d_pred": 2,
+      "d_p2": 0.993812,
+      "ref_reason": "Black and x-large are ordinary options; the goal contains no unusual variant label.",
+      "d_reason": "Clearly matches the need to include specific variant labels in the search query for finding a product that meets multiple criteria including color, size,",
+      "trigger": "The shopping goal includes an unusual variant label alongside a product type and budget.",
+      "ctx": "Shopping goal: Find me women's dresses with polyester spandex for daily wear with color: black, and size: x-large, and price lower than 60.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s135:q4||task_000009",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.536147,
+      "b_sim": 0.536147,
+      "c_p": 0.975577,
+      "d_pred": 0,
+      "d_p2": 2.5e-05,
+      "ref_reason": "Polyester-spandex fabric and daily wear distinguish the requested dress, alongside selectable color, size, and budget.",
+      "d_reason": "The experience does not include the requirement for polyester spandex, which is a crucial attribute for the current decision.",
+      "trigger": "The shopping goal includes a distinguishing requirement such as official licensing alongside selectable options and a bu",
+      "ctx": "Shopping goal: Find me women's dresses with polyester spandex for daily wear with color: black, and size: x-large, and price lower than 60.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s133:q5||task_000010",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 0,
+      "a_sim": 0.650183,
+      "b_sim": 0.650183,
+      "c_p": 0.992879,
+      "d_pred": 2,
+      "d_p2": 0.999506,
+      "ref_reason": "Longevity, lead-free construction, and soy wax are product attributes, not an unusual variant label.",
+      "d_reason": "Clearly matches the need to include specific variant labels (lead free) in the search query while adhering to the budget constraint.",
+      "trigger": "The shopping goal includes an unusual variant label alongside a product type and budget.",
+      "ctx": "Shopping goal: Find me long lasting, lead free candles with soy wax, and price lower than 50.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s132:q0||task_000010",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 0,
+      "a_sim": 0.543155,
+      "b_sim": 0.543155,
+      "c_p": 0.997199,
+      "d_pred": 2,
+      "d_p2": 0.998851,
+      "ref_reason": "The requested standard size is not an unusual variant label; the specific trigger does not hold.",
+      "d_reason": "Clearly matches the need to include specific variant labels in the search query and set a budget filter.",
+      "trigger": "The shopping goal includes an unusual variant label alongside a product type and budget.",
+      "ctx": "Shopping goal: Find me double sided, machine washable decorative pillows with printing technology with size: 20\" x 20\", and price lower than 50.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s132:q0||task_000009",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.529938,
+      "b_sim": 0.529938,
+      "c_p": 0.754915,
+      "d_pred": 0,
+      "d_p2": 0.000812,
+      "ref_reason": "Printing technology is a distinguishing requirement alongside an explicit size option and budget; initial search guidance directly applies.",
+      "d_reason": "The experience does not include the specific requirement of machine washability and printing technology, which are crucial for the current decision.",
+      "trigger": "The shopping goal includes a distinguishing requirement such as official licensing alongside selectable options and a bu",
+      "ctx": "Shopping goal: Find me double sided, machine washable decorative pillows with printing technology with size: 20\" x 20\", and price lower than 50.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s134:q15||task_000009",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.518803,
+      "b_sim": 0.518803,
+      "c_p": 0.893309,
+      "d_pred": 0,
+      "d_p2": 6.4e-05,
+      "ref_reason": "Slip resistance and rubber construction distinguish the product alongside explicit color, size, and budget requirements.",
+      "d_reason": "The experience does not include the requirement for slip resistance and non-slip feature, which are essential to the current decision.",
+      "trigger": "The shopping goal includes a distinguishing requirement such as official licensing alongside selectable options and a bu",
+      "ctx": "Shopping goal: Find me slip resistant, non slip men's loafers & slip-ons with rubber outsole, rubber sole with color: black2626, and size: 8, and price lower than 60.00 dollars"
+    },
+    {
+      "pair_key": "ws_T_B130_s133:q12||task_000009",
+      "domain": "webshop",
+      "pool": "task",
+      "ref": 2,
+      "a_sim": 0.574156,
+      "b_sim": 0.574156,
+      "c_p": 0.377541,
+      "d_pred": 0,
+      "d_p2": 4.4e-05,
+      "ref_reason": "Steel frame and storage space distinguish the requested table; selectable options and a budget are also specified.",
+      "d_reason": "The experience does not match the essential applicability conditions as it involves a distinguishing requirement (official licensing) that is not present in the",
+      "trigger": "The shopping goal includes a distinguishing requirement such as official licensing alongside selectable options and a bu",
+      "ctx": "Shopping goal: Find me coffee tables with steel frame, storage space for living room with color: white, and size: no shelf, and price lower than 120.00 dollars"
+    },
+    {
+      "pair_key": "ws_S_B10_s11:q3_d3_t2||step_000002",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.460743,
+      "b_sim": 0.550388,
+      "c_p": 0.867036,
+      "d_pred": 2,
+      "d_p2": 0.894871,
+      "ref_reason": "Visible page is a purchase confirmation, with no product price or selectable options.",
+      "d_reason": "The experience clearly matches the current situation where the product meets the budget and has the requested options, guiding the next steps in completing the",
+      "trigger": "The current product is within budget and its option controls include the requested choices.",
+      "ctx": "Page: item_page | Shopping goal: Find me officially licensed, machine wash men's t-shirts & tanks with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: black, and fit type: wome"
+    },
+    {
+      "pair_key": "ws_S_B10_s14:q9_d3_t2||step_000004",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.321987,
+      "b_sim": 0.48812,
+      "c_p": 0.008062,
+      "d_pred": 2,
+      "d_p2": 0.550552,
+      "ref_reason": "Prior actions only opened the product; neither required option has been clicked.",
+      "d_reason": "The experience is clearly applicable as the current context matches the trigger condition where all requested options (color: yellow, size: tag s",
+      "trigger": "All requested options have been clicked on a suitable item, but the page text appears unchanged.",
+      "ctx": "Page: item_page | Shopping goal: Find me quick drying women's swimsuits & cover ups with nylon spandex, long sleeve with color: yellow, and size: tag s = us 4, and price lower than 140.00 dollars | Prior actions: [init] "
+    },
+    {
+      "pair_key": "ws_S_B10_s15:q13_d3_t2||step_000002",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.479696,
+      "b_sim": 0.586583,
+      "c_p": 0.957912,
+      "d_pred": 2,
+      "d_p2": 0.99469,
+      "ref_reason": "Visible page is a purchase confirmation, with no product price or selectable options.",
+      "d_reason": "The current product matches the criteria and the experience directly guides the next steps for completing the purchase.",
+      "trigger": "The current product is within budget and its option controls include the requested choices.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: zest, and size: 3x, and price lower than 40.00 dollars | Prior actions: [init] <action>s"
+    },
+    {
+      "pair_key": "ws_S_B10_s14:q10_d3_t2||step_000002",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.480137,
+      "b_sim": 0.572022,
+      "c_p": 0.085099,
+      "d_pred": 2,
+      "d_p2": 0.967971,
+      "ref_reason": "Visible page is a purchase confirmation, with no product price or selectable options.",
+      "d_reason": "The experience matches the current situation where a suitable product is found within the budget and with the required options.",
+      "trigger": "The current product is within budget and its option controls include the requested choices.",
+      "ctx": "Page: item_page | Shopping goal: Find me quick release, hands free iphone accessories for wireless charging with color: windshield kit, and style: windshield, and price lower than 70.00 dollars | Prior actions: [init] <a"
+    },
+    {
+      "pair_key": "ws_S_B10_s15:q4_d4_t3||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.359495,
+      "b_sim": 0.518038,
+      "c_p": 0.966914,
+      "d_pred": 1,
+      "d_p2": 0.499536,
+      "ref_reason": "Visible observation is already a product detail page with variants, not results containing a candidate to open.",
+      "d_reason": "The experience suggests inspecting a plausible result, but the current page does not show any specific product details or variants that match the exact",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me men's loafers & slip-ons with rubber outsole, rubber sole with color: black-b, and size: 10.5, and price lower than 60.00 dollars | Prior actions: [init] <action>search[mens "
+    },
+    {
+      "pair_key": "ws_S_B10_s14:q6_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.527876,
+      "b_sim": 0.582839,
+      "c_p": 0.679179,
+      "d_pred": 2,
+      "d_p2": 0.765291,
+      "ref_reason": "Visible content is an item page for a men's undershirt, not results containing a plausible women's top.",
+      "d_reason": "The experience is clearly applicable as the current page shows a product that matches the search criteria in terms of price and type, and the",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me slim fit, loose fit women's tops, tees & blouses with long sleeve, short sleeve with color: a01#blue, and size: medium, and price lower than 50.00 dollars | Prior actions: [i"
+    },
+    {
+      "pair_key": "ws_S_B10_s14:q0_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.45478,
+      "b_sim": 0.545212,
+      "c_p": 0.867036,
+      "d_pred": 2,
+      "d_p2": 0.555847,
+      "ref_reason": "Visible item is a hooded workout undershirt, not a plausible classic-fit dress shirt result.",
+      "d_reason": "The experience is clearly applicable as the current page shows a product that matches the search criteria in terms of color and price, and the",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: baby blue, and fit type: women, and size: 2t,"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q9_d4_t9||step_000008",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.275979,
+      "b_sim": 0.432609,
+      "c_p": 0.990874,
+      "d_pred": 0,
+      "d_p2": 2.5e-05,
+      "ref_reason": "Visible observation shows search results, not the Search entry page required by the trigger.",
+      "d_reason": "The current page is the search results page, not the search input page where the complete search should be submitted.",
+      "trigger": "The Search page is visible after returning from a product.",
+      "ctx": "Page: init | Shopping goal: Find me men's boots with lace closure, rubber outsole, rubber sole with color: black, and size: 15, and price lower than 170.00 dollars | Prior actions: [general] <action>click[< prev>]</actio"
+    },
+    {
+      "pair_key": "ws_S_B50_s54:q8_d3_t2||step_000003",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 2,
+      "a_sim": 0.355654,
+      "b_sim": 0.52316,
+      "c_p": 0.017986,
+      "d_pred": 0,
+      "d_p2": 0.00178,
+      "ref_reason": "Required grey heather option is absent; the women's sweater also conflicts with the requested men's dress shirt.",
+      "d_reason": "The current page does not indicate any missing required choices that would trigger the need to return to search results.",
+      "trigger": "The current item's option controls do not include a required choice.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: grey heather, and size: x-large, and price lower than 70.00 dollars | Prior actions: [in"
+    },
+    {
+      "pair_key": "ws_S_B50_s54:q8_d3_t2||step_000006",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.338903,
+      "b_sim": 0.506999,
+      "c_p": 0.013223,
+      "d_pred": 2,
+      "d_p2": 0.783256,
+      "ref_reason": "Item is unsuitable, exact requested color is absent, and no option clicks establish unchanged page text.",
+      "d_reason": "The experience describes a situation where the exact requested options were present and selecting them did not change the page text, which matches the current",
+      "trigger": "A suitable item shows the exact requested option labels, but clicking them leaves the page text unchanged.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: grey heather, and size: x-large, and price lower than 70.00 dollars | Prior actions: [in"
+    },
+    {
+      "pair_key": "ws_S_B50_s54:q8_d3_t2||step_000010",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.249236,
+      "b_sim": 0.358554,
+      "c_p": 0.348645,
+      "d_pred": 2,
+      "d_p2": 0.801141,
+      "ref_reason": "Requested grey heather choice is absent, and the product is a women's sweater rather than a men's dress shirt.",
+      "d_reason": "The current page shows a product that matches the search criteria and has all necessary option groups (size and color) that need to be",
+      "trigger": "An affordable product page displays the requested choices across multiple option groups.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: grey heather, and size: x-large, and price lower than 70.00 dollars | Prior actions: [in"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q14_d3_t2||step_000003",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 2,
+      "a_sim": 0.342387,
+      "b_sim": 0.545058,
+      "c_p": 0.007121,
+      "d_pred": 0,
+      "d_p2": 0.003992,
+      "ref_reason": "Required red is absent from the color controls; returning to inspect another product directly addresses the mismatch.",
+      "d_reason": "The current page already matches all required specifications (color: red, fit type: youth, size: small), so there is no",
+      "trigger": "The current item's option controls do not include a required choice.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: red, and fit type: youth, and size: small, and pri"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q14_d3_t2||step_000006",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.340487,
+      "b_sim": 0.526923,
+      "c_p": 0.005911,
+      "d_pred": 2,
+      "d_p2": 0.69238,
+      "ref_reason": "Red is unavailable, and no option clicks or unchanged-page behavior are recorded.",
+      "d_reason": "The current page shows options that match the search criteria, and the recommended action aligns with selecting the exact requested labels to proceed with",
+      "trigger": "A suitable item shows the exact requested option labels, but clicking them leaves the page text unchanged.",
+      "ctx": "Page: item_page | Shopping goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: red, and fit type: youth, and size: small, and pri"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q11_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.320104,
+      "b_sim": 0.49113,
+      "c_p": 0.99593,
+      "d_pred": 2,
+      "d_p2": 0.806567,
+      "ref_reason": "Visible content is already a product detail page with variants and Buy Now, not results requiring opening.",
+      "d_reason": "The experience is clearly applicable as the current page shows results that match the search criteria, and the recommended action of opening a plausible result",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me hand wash women's sweaters with long sleeve, stretch fabric, polyester spandex for teen girls, daily wear with color: xnj-tshirt327-green, and size: medium, and price lower t"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q11_d2_t1||step_000009",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.312299,
+      "b_sim": 0.451167,
+      "c_p": 0.975577,
+      "d_pred": 0,
+      "d_p2": 0.00896,
+      "ref_reason": "Only one product detail page is visible; competing results matching different goal attributes are absent.",
+      "d_reason": "The experience describes a scenario where the results are of unrelated types, which does not match the specific goal of finding hand wash women's",
+      "trigger": "Affordable results match different parts of the goal, including products of unrelated types.",
+      "ctx": "Page: search_results | Shopping goal: Find me hand wash women's sweaters with long sleeve, stretch fabric, polyester spandex for teen girls, daily wear with color: xnj-tshirt327-green, and size: medium, and price lower t"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q10_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.395753,
+      "b_sim": 0.498059,
+      "c_p": 0.880797,
+      "d_pred": 2,
+      "d_p2": 0.721505,
+      "ref_reason": "The visible page already exposes product variants and Buy Now; opening a search result is not the next decision.",
+      "d_reason": "The experience is clearly applicable as it provides guidance on how to handle the current situation where a plausible result is visible, matching the shopping",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me machine wash men's dress shirts with polyester heathers, heathers cotton, cotton heather, needle sleeve, classic fit with color: heather grey, and fit type: men, and size: x-"
+    },
+    {
+      "pair_key": "ws_S_B50_s52:q5_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.437416,
+      "b_sim": 0.56493,
+      "c_p": 0.867036,
+      "d_pred": 2,
+      "d_p2": 0.965536,
+      "ref_reason": "Variants are already visible on a product detail page, and required a-grey is absent; opening a result is inappropriate.",
+      "d_reason": "The experience is clearly applicable as it matches the search criteria (a-grey, high waist, elastic closure, x-large size) and",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me machine wash women's pants with high waist, elastic closure with color: a-grey, and size: x-large, and price lower than 60.00 dollars | Prior actions: [init] <action>search[a"
+    },
+    {
+      "pair_key": "ws_S_B50_s55:q4_d2_t1||step_000001",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.374866,
+      "b_sim": 0.607878,
+      "c_p": 0.7773,
+      "d_pred": 2,
+      "d_p2": 0.931984,
+      "ref_reason": "Visible page is a product detail page for a T-shirt, not results containing a plausible dress-shirt candidate.",
+      "d_reason": "The experience is clearly applicable as it provides guidance on how to handle the current situation where a potential match is found, and the essential",
+      "trigger": "The current results include an affordable product whose title plausibly matches the requested product and compatibility.",
+      "ctx": "Page: search_results | Shopping goal: Find me machine wash men's dress shirts with cotton spandex, classic fit, short sleeve with color: charcoal heather (dark), and size: 6x, and price lower than 70.00 dollars | Prior a"
+    },
+    {
+      "pair_key": "ws_S_B130_s135:q4_d4_t5||step_000026",
+      "domain": "webshop",
+      "pool": "step",
+      "ref": 0,
+      "a_sim": 0.303262,
+      "b_sim": 0.504298,
+      "c_p": 0.990292,
+      "d_pred": 0,
+      "d_p2": 0.010401,
+      "ref_reason": "Product results are already displayed; no Search-only state or malformed search attempt is evidenced.",
+      "d_reason": "The current page does not match the trigger condition of showing only a search page after search attempts.",
+      "trigger": "The current page shows only Search, including after search attempts leave it unchanged.",
+      "ctx": "Page: init | Shopping goal: Find me women's dresses with polyester spandex for daily wear with color: black, and size: x-large, and price lower than 60.00 dollars | Prior actions: [item_page] <action>click[x-large]</acti"
+    }
+  ]
+}
