@@ -1,0 +1,3190 @@
+{
+  "sqa_T_B10_s15:q12:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question concerns chart rankings and singers, not a facility's ownership or operation."
+  },
+  "sqa_T_B10_s15:q11:fork:root||task_000004": {
+    "label": 0,
+    "reason": "Identifying Napoli's manager does not involve facility ownership or operating history."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The question requests a historical transaction date, with no intermediate person or associated attribute."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question asks when a historical purchase occurred, not who contributed to a collaborative work."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000006": {
+    "label": 0,
+    "reason": "Louisiana Purchase clearly denotes the historical transaction here; interpreting it as a creative title would distract."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000008": {
+    "label": 0,
+    "reason": "No invention, inventor, developer, or personal attribute is involved."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000010": {
+    "label": 0,
+    "reason": "The event is already identified, and the question provides no quantitative clue for entity identification."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question concerns a historical date, not a character or an ambiguous production title."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000015": {
+    "label": 0,
+    "reason": "There are no named candidates, distinctions, or comparative recency requirements."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question requests the date of a historical purchase, not authorship of a work."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question asks for a football team's city, not a facility's ownership before a transition."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000006": {
+    "label": 0,
+    "reason": "The question asks for a team's location and contains no plausible creative-work title or release-date request."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "Visible page is a purchase confirmation, with no product price or selectable options."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Purchase confirmation does not establish missing product choices; returning to results is no longer the current decision."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Purchase is already complete, and prior actions show no required option selections."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000002": {
+    "label": 2,
+    "reason": "Price is $100, below $140; yellow and tag s = us 4 are available for selection."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Both requested choices, yellow and tag s = us 4, appear in the option controls."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Prior actions only opened the product; neither required option has been clicked."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "Visible page is a purchase confirmation, with no product price or selectable options."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Purchase confirmation does not establish missing product choices; returning to results is no longer the current decision."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Purchase is already complete, and prior actions show no required option selections."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "Visible page is a purchase confirmation, with no product price or selectable options."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Purchase confirmation does not establish missing product choices; returning to results is no longer the current decision."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Purchase is already complete; no evidence shows all required options were clicked on an unchanged product page."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible page is a product detail page for a T-shirt, not results containing a plausible dress-shirt candidate."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "Product options are visible; no results links, absent proposed target, or failed click is evidenced."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000009": {
+    "label": 0,
+    "reason": "Only one product detail page is visible, not mixed results matching different parts of the goal."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000017": {
+    "label": 0,
+    "reason": "Visible observation contains product results and pagination, contradicting the Search-only trigger."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000026": {
+    "label": 0,
+    "reason": "Product results are already displayed; no Search-only state or malformed search attempt is evidenced."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000027": {
+    "label": 0,
+    "reason": "Current observation shows results rather than the Search page; query shortening is not the current subproblem."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000017": {
+    "label": 0,
+    "reason": "Visible observation contains product results and pagination, contradicting the Search-only trigger."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000026": {
+    "label": 0,
+    "reason": "Product results are already displayed; no Search-only state or malformed search attempt is evidenced."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000027": {
+    "label": 0,
+    "reason": "Current observation shows results rather than the Search page, including a plausible slim-fit long-sleeve Oxford shirt."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Small and multiple compound black color options are available; neither required choice is absent."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000010": {
+    "label": 2,
+    "reason": "Product is under budget and offers small plus black variants across size and color groups."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "Black choices use compound labels such as xnj-tshirt325-black; exact visible labels are necessary for valid option clicks."
+  },
+  "ws_S_B10_s15:q4_d4_t3||step_000001": {
+    "label": 0,
+    "reason": "Visible observation is already a product detail page with variants, not results containing a candidate to open."
+  },
+  "ws_S_B50_s52:q9_d4_t9||step_000008": {
+    "label": 0,
+    "reason": "Visible observation shows search results, not the Search entry page required by the trigger."
+  },
+  "ws_S_B50_s52:q3_d4_t13||step_000008": {
+    "label": 0,
+    "reason": "Visible observation shows search results, not the Search entry page required by the trigger."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000003": {
+    "label": 2,
+    "reason": "Required grey heather option is absent; the women's sweater also conflicts with the requested men's dress shirt."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Item is unsuitable, exact requested color is absent, and no option clicks establish unchanged page text."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Requested grey heather choice is absent, and the product is a women's sweater rather than a men's dress shirt."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Visible page is a purchase confirmation, not an item page with option controls to inspect."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Purchase confirmation displays no selectable options; the trigger concerning unchanged text after option clicks does not hold."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Purchase confirmation is visible, with no product price or required option groups available for selection."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Visible page is a purchase confirmation, not an item page with option controls to inspect."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Purchase confirmation displays no selectable options; the trigger concerning unchanged text after option clicks does not hold."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Purchase confirmation is visible, with no product price or required option groups available for selection."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000003": {
+    "label": 2,
+    "reason": "Required red is absent from the color controls; returning to inspect another product directly addresses the mismatch."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Red is unavailable, and no option clicks or unchanged-page behavior are recorded."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "Price, youth, and small match, but red is missing; checking groups helps, while proceeding to purchase is unsupported."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible content is already a product detail page with variants and Buy Now, not results requiring opening."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "The observation shows product options, not result links; no failed or absent click target is recorded."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000009": {
+    "label": 0,
+    "reason": "Only one product detail page is visible; competing results matching different goal attributes are absent."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "The visible page already exposes product variants and Buy Now; opening a search result is not the next decision."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "No result links or failed click appear; the visible observation is a product detail page."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000009": {
+    "label": 0,
+    "reason": "There is one product detail page, not multiple affordable results requiring prioritization."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Variants are already visible on a product detail page, and required a-grey is absent; opening a result is inappropriate."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "The page displays product options rather than result identifiers, with no attempted or failed click."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000009": {
+    "label": 0,
+    "reason": "The visible state contains one product detail page, not competing results of different product types."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible page is already a product detail page with variants, not results requiring a product to be opened."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "Product details and selectable variants are visible; no absent click target or failed click is evidenced."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000013": {
+    "label": 0,
+    "reason": "Only one product detail page is visible; there are no competing result titles to compare."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000019": {
+    "label": 0,
+    "reason": "The observation shows one product with variants, not ranked results mixing plausible and conflicting products."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "No requested unit amount or competing affordable results exist; the page shows clothing variants."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "The curtain product is already open with size and color options; opening a search result is unnecessary."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "The visible page contains product variants, with no evidence of a missing click target or unsuccessful click."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000013": {
+    "label": 0,
+    "reason": "A single product detail page displays the requested variants; no competing result titles require prioritization."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000019": {
+    "label": 0,
+    "reason": "No ranked mixture of products is visible; this is an affordable curtain detail page with selectable variants."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "The task specifies dimensions, not unit amount; no competing results matching different requested attributes are visible."
+  },
+  "sqa_T_B10_s15:q0:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question asks for a mansion's location, not a contributor's role in a collaborative work."
+  },
+  "sqa_T_B10_s15:q231:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question identifies an automaker by factory names, not a contributor to a collaborative work."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000025": {
+    "label": 1,
+    "reason": "Exact-option guidance is relevant, but no alternative specifically echoes the goal’s descriptive wording more closely."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Both required options, original color and vent style, are available."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000010": {
+    "label": 2,
+    "reason": "The $36.73 page offers original color and vent style in separate option groups."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000014": {
+    "label": 1,
+    "reason": "Exact-label clicking helps, but requested labels original and vent have no compound wording or demonstrated target discrepancy."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000025": {
+    "label": 1,
+    "reason": "Explicit choices are available, but no alternative better matches the goal’s descriptive wording."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "The required 20-inch-square size is present as 20\"x20\"."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "The product is affordable and size selection helps, but only one option group exists."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "The requested size appears as 20\"x20\", requiring preservation of displayed formatting rather than the query’s spacing."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000025": {
+    "label": 1,
+    "reason": "Selecting the requested size helps, but the alternative size does not better echo descriptive requirements."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "All required option choices are present: purple, men, and x-large."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000010": {
+    "label": 2,
+    "reason": "The $16.99 page displays purple, men, and x-large across three required option groups."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "Required options are visible, including the compound size label x-large, whose complete text must be preserved."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000015": {
+    "label": 0,
+    "reason": "No option clicks establish unchanged text; purchasing this football T-shirt would also conflict with the requested dress shirt."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000025": {
+    "label": 2,
+    "reason": "Explicitly requested purple appears alongside dark heather, which echoes the descriptive heather wording; exact-option guidance directly applies."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible content is an item page with variants, not results; required white and 5x-large tall are absent."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "The observation shows item options and Buy Now, with no result identifiers or failed product click."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000013": {
+    "label": 0,
+    "reason": "Only one product item page is visible; there are no competing result titles to compare."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000019": {
+    "label": 0,
+    "reason": "No ranked mixture of results exists in the observation; it shows one product and its selectable options."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "The task requests no unit amount, and the observation contains no competing results."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "The visible page already exposes product variants and Buy Now; opening a search result is not the current subproblem."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "No result links or failed clicks appear; the visible options belong to an item page."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000013": {
+    "label": 0,
+    "reason": "The observation contains one product with variants, not multiple result titles matching conflicting attributes."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000019": {
+    "label": 0,
+    "reason": "Only one item page is visible, with no ranked products or mixed results to compare."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "No unit amount is requested, and the visible page is a single product with size and color options."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000018": {
+    "label": 0,
+    "reason": "The question requests a quotation's attribution, not a geographic association."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000019": {
+    "label": 2,
+    "reason": "Identify Batt's champion opponent, then retrieve who made the quoted assessment of that opponent."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000020": {
+    "label": 0,
+    "reason": "No property ownership relationship is requested."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000021": {
+    "label": 0,
+    "reason": "The question requests a speaker's identity, not an activity's duration and capacity."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000024": {
+    "label": 0,
+    "reason": "No ambiguous named works or shared medium are involved."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The relevant relationship is wrestling opposition, not kinship."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000027": {
+    "label": 0,
+    "reason": "No transport facility, associated city, or geographic feature is requested."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000028": {
+    "label": 0,
+    "reason": "The question concerns quotation attribution, not technological invention or priority."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000029": {
+    "label": 0,
+    "reason": "No production, fictional character relationship, or casting question is present."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The actress is an intermediate person identified through co-starring; nationality is the requested final attribute."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question concerns an actress's nationality, not a facility's ownership or operating history."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000006": {
+    "label": 0,
+    "reason": "The film title is explicit, and the question requests nationality rather than timing."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The actress is identified through a named film and co-star; verify that connection before retrieving nationality."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000010": {
+    "label": 0,
+    "reason": "The question contains no quantitative clue, so the specified identification pattern does not hold."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The question requests one actress's nationality, not a geographic comparison between entities."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000014": {
+    "label": 0,
+    "reason": "The target actress is unnamed; no ambiguity between namesakes is established."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000015": {
+    "label": 0,
+    "reason": "There are no named candidates, distinctions, or recency comparison."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question concerns nationality rather than authorship, and explicitly identifies the work as a film."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000017": {
+    "label": 0,
+    "reason": "The requested attribute is nationality, not an affiliated entity's governing authority."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000018": {
+    "label": 0,
+    "reason": "The question asks for an actress's nationality, not the geographic association of a named subject's specialized attribute."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000019": {
+    "label": 2,
+    "reason": "The actress is identified by co-starring with Huisman in the named film, then her nationality must be retrieved."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000020": {
+    "label": 0,
+    "reason": "The question contains no property ownership relationship."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000021": {
+    "label": 0,
+    "reason": "Neither activity duration nor capacity is requested."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000022": {
+    "label": 0,
+    "reason": "There is no geographic range, ordinal clue, or historical location constraint."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question concerns a racer's nationality, not a character in an ambiguously titled work."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000013": {
+    "label": 0,
+    "reason": "No entities are being compared geographically; the question asks for one racer's nationality."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000014": {
+    "label": 0,
+    "reason": "The racer is unnamed and must be identified from race results; no named-person ambiguity is established."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question does not concern authorship or a work's medium."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000017": {
+    "label": 0,
+    "reason": "The requested attribute is nationality, not the governing authority of an affiliated entity."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000018": {
+    "label": 0,
+    "reason": "The question identifies a racer through an event result, not a named subject's specialized attribute."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000019": {
+    "label": 2,
+    "reason": "Identify the second-place racer through the named Grand Prix, then retrieve that racer's nationality."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000020": {
+    "label": 0,
+    "reason": "No property ownership or competing organizational relationships are involved."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000021": {
+    "label": 0,
+    "reason": "The question requests nationality, not an activity's duration and capacity."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000022": {
+    "label": 0,
+    "reason": "Second place identifies a race finisher, not a location within a subject's geographic range."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000024": {
+    "label": 0,
+    "reason": "The question does not compare named works or seek a shared medium or category."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000027": {
+    "label": 0,
+    "reason": "No transport facility, associated city, or nearby geographic feature is involved."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000008": {
+    "label": 0,
+    "reason": "The question concerns a footballer's final team, not invention attribution or competing inventor and developer roles."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The final-team relationship identifies the target club; verify that connection before retrieving its city."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000010": {
+    "label": 0,
+    "reason": "The question contains no broad quantitative clue requiring verification alongside a distinctive identifier."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000011": {
+    "label": 0,
+    "reason": "No fictional character, creative work, or ambiguous production title is involved."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question asks for a team's city, not authorship of a work with an unspecified medium."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question asks for a historical reunification date, not a contributor's role in a collaborative work."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000006": {
+    "label": 0,
+    "reason": "The question clearly concerns German reunification; no phrase plausibly identifies a creative work."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000008": {
+    "label": 0,
+    "reason": "No inventor, developer, invention, or personal attribute appears in the question."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000010": {
+    "label": 0,
+    "reason": "This is a direct event-date question, without an entity-identification problem combining distinctive and quantitative clues."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question concerns historical countries, not a character in an ambiguously titled production."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000014": {
+    "label": 0,
+    "reason": "No person, namesake ambiguity, or distinguishing biographical clues are involved."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000015": {
+    "label": 0,
+    "reason": "The question requests one reunification date, not comparison of candidates achieving a distinction."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000028": {
+    "label": 0,
+    "reason": "The question asks a racer's nationality, not technological priority or invention credit."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000029": {
+    "label": 0,
+    "reason": "No fictional character, character relationship, or casting identification is involved."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The question describes an intermediate champion and asks who made a statement about him."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question concerns a wrestler and quotation attribution, not facility ownership or operation."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000006": {
+    "label": 0,
+    "reason": "This is quotation attribution, with no timing question or potentially ambiguous creative-work title."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000009": {
+    "label": 2,
+    "reason": "Distinctive wrestling and quotation clues identify a champion before retrieving the person who praised him."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000010": {
+    "label": 1,
+    "reason": "Searching the distinctive quotation helps, but the question supplies no broad quantitative constraint."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question asks about real wrestlers and a quotation, not a character in an ambiguously titled production."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000013": {
+    "label": 0,
+    "reason": "No geographic comparison or places of origin are requested."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000014": {
+    "label": 0,
+    "reason": "Batt anchors a relationship chain; the question does not request an attribute of a potentially ambiguous named person."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The quoted praise is a statement requiring attribution, not a named work with an unspecified medium."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000017": {
+    "label": 0,
+    "reason": "The requested answer is the speaker of a quotation, not an organization's governing authority."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000023": {
+    "label": 0,
+    "reason": "The question asks an actress's nationality, not an award winner for a specific edition and subcategory."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question contains no record-holder or maximum-achievement condition."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000027": {
+    "label": 0,
+    "reason": "No transport facility, associated city, or nearby geographic feature is involved."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000028": {
+    "label": 0,
+    "reason": "The question concerns nationality, not technological origins or competing invention milestones."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000030": {
+    "label": 0,
+    "reason": "The question requests an identified actress's nationality, not selection among named candidates satisfying multiple descriptive conditions."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The target is a cliff directly identified by geographic clues; no intermediate person or associated attribute is involved."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question asks for a cliff, not a facility's owner or operator before a transition."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000006": {
+    "label": 0,
+    "reason": "There is no timing question or potentially ambiguous creative-work title."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The cliff must be identified through distinguishing shape and location clues; searching and verifying those clues directly applies."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000010": {
+    "label": 0,
+    "reason": "The question supplies shape and location clues, but no quantitative clue or event description."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question concerns a geographic feature, not a character in an ambiguously titled production."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000014": {
+    "label": 0,
+    "reason": "No person, namesake ambiguity, or biographical clues appear in the question."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question asks for a reunification date, not authorship of a work."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The question describes an unnamed basketball player and asks for that person's birth date."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The requested attribute is a player's birth date, not a contributor's role in a collaborative work."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000004": {
+    "label": 0,
+    "reason": "No facility, ownership history, or operational transition is involved."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000006": {
+    "label": 0,
+    "reason": "NBA Live 09 explicitly identifies the work; the question requests a person's birth date, not a work's endpoint."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000008": {
+    "label": 0,
+    "reason": "The person is identified through a basketball game, with no invention or competing inventor/developer attributions."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000009": {
+    "label": 2,
+    "reason": "Nationality and association with NBA Live 09 identify the player whose birth date must then be retrieved."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000010": {
+    "label": 1,
+    "reason": "Searching the distinctive game association helps identify the player, but no broad quantitative clue is present."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question asks for a real player's birth date, not a character's name in an ambiguous production."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000012": {
+    "label": 0,
+    "reason": "No named person's relative or family relationship appears in the question."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question requests a player's birth date, not authorship or the medium of a work."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question asks for an athletic conference's founding date, not a contributor to a collaborative work."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question concerns a conference's founding date, not a biography's subject."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000008": {
+    "label": 0,
+    "reason": "No invention, inventor, developer, or personal attribute is involved."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The team, season, and record identify a conference whose founding date must then be retrieved."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000010": {
+    "label": 2,
+    "reason": "The named team and season provide distinctive clues, while the 5–3 record supplies a quantitative constraint."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question asks about a conference, not a character in an ambiguously titled work."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000014": {
+    "label": 0,
+    "reason": "No person, ambiguous personal name, or biographical clues appear."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question concerns conference formation, not authorship or a work's medium."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The racer is an intermediate person identified by race placement; nationality is the requested final attribute."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000004": {
+    "label": 0,
+    "reason": "No facility, attraction, ownership history, or operational transition is involved."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000006": {
+    "label": 0,
+    "reason": "This is a nationality question about a race participant, without an ambiguous creative-work title or timing request."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The named race and finishing position identify the racer before retrieving nationality."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000010": {
+    "label": 2,
+    "reason": "The specific Grand Prix supplies the distinctive event, and second place supplies the quantitative identifying constraint."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct entity and explicitly requests annual accident counts."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000004": {
+    "label": 2,
+    "reason": "The passage provides 5,419,000 US crashes in 2010, supporting an answer qualified by year."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question requests an annual count, not an ordinal position or ranking."
+  },
+  "sqa_S_B10_s15:q1:fork:LL||step_000003": {
+    "label": 0,
+    "reason": "The task concerns birthplace population, with no work identification or component-specific contribution."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The requested answer is an episode count, not a work title; repeated searches are not evidenced."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query already uses the correct series title and explicitly requests the total episode count."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000003": {
+    "label": 0,
+    "reason": "No person's contribution is being assessed; the question asks for the series episode count."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000004": {
+    "label": 1,
+    "reason": "Season counts support a subtotal of 23 episodes, but the passages do not establish a complete series total."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The task asks for an episode count, not a ranked candidate or ordinal position."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000002": {
+    "label": 0,
+    "reason": "No incorrect prior query is evidenced; the missing information is Tim Kurkjian's birth date."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000003": {
+    "label": 0,
+    "reason": "The question compares ages and does not concern a work or component-specific contribution."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000005": {
+    "label": 0,
+    "reason": "This is a two-person age comparison, not a ranking search requiring an exact ordinal."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000015": {
+    "label": 0,
+    "reason": "The question identifies a cliff, without candidates, distinctions, or date comparisons."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000016": {
+    "label": 0,
+    "reason": "The question concerns a geographic feature, not authorship or an ambiguously identified work."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000018": {
+    "label": 0,
+    "reason": "The question seeks a cliff's identity, not a geographic association of a named subject's specialized attribute."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000019": {
+    "label": 0,
+    "reason": "The requested answer is the related cliff itself, not an attribute requiring a second entity lookup."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000020": {
+    "label": 0,
+    "reason": "No ownership relationship, property operators, or governing bodies are involved."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000021": {
+    "label": 0,
+    "reason": "The question asks neither an activity's duration nor a person's capacity."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000023": {
+    "label": 0,
+    "reason": "The question contains no award, event edition, or subcategory."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000024": {
+    "label": 0,
+    "reason": "No named works or shared medium classification are requested."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question requests a cliff's identity, not a record holder or maximum achievement total."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000028": {
+    "label": 0,
+    "reason": "No technology originator, competing contributors, or priority milestones are involved."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000029": {
+    "label": 0,
+    "reason": "The question concerns geography, not characters, relationships within a production, or casting."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000030": {
+    "label": 1,
+    "reason": "Multiple descriptive conditions require verification, but the question supplies no named candidates to compare."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question asks for a shared item type, not an entity selected through an exclusion clue."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000023": {
+    "label": 0,
+    "reason": "No physical-location question or municipality-versus-service-area distinction is present."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000024": {
+    "label": 0,
+    "reason": "The question requests a shared classification, not an origin date or historical milestone."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000025": {
+    "label": 0,
+    "reason": "Neither the question nor evidence concerns an original creator and a successor in the same role."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000026": {
+    "label": 0,
+    "reason": "The evidence concerns telescope characteristics, with no performer, production, or matching role description."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue selects an intermediate entity for a downstream relationship lookup."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000028": {
+    "label": 0,
+    "reason": "The task involves telescope classification, not a person's organizational affiliation or a location-matched candidate."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000002": {
+    "label": 0,
+    "reason": "No verified entity identity or prior incorrect entity query is established; the question asks for essential elements."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000003": {
+    "label": 0,
+    "reason": "The question does not request a work title, and no person's component-specific contribution is involved."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000005": {
+    "label": 0,
+    "reason": "Four specifies a quantity of elements, not an ordinal position in a ranking."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000008": {
+    "label": 0,
+    "reason": "The question requests a set of elements, not a comparison between two candidates."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000011": {
+    "label": 0,
+    "reason": "No work, identified creator, or requested personal attribute appears in this task."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000006": {
+    "label": 0,
+    "reason": "No intermediate person or repeated unsuccessful searches; the question asks for a shared object type."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question requests a shared type, not a winning candidate; evidence covers only Spitzer."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000010": {
+    "label": 0,
+    "reason": "No group-member identification is needed; both objects are explicitly named and their common type is requested."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000011": {
+    "label": 0,
+    "reason": "The task does not concern a work's creator or the creator's personal attribute."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000012": {
+    "label": 0,
+    "reason": "Neither the question nor the passages concern contest participants or a defeat relationship."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000014": {
+    "label": 0,
+    "reason": "The question asks for object classification, not a present-day ranking."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000015": {
+    "label": 2,
+    "reason": "The question seeks a shared type, but only Spitzer is documented; searching INTEGRAL's type directly fills the evidence gap."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000017": {
+    "label": 0,
+    "reason": "Dates appear incidentally, but the question requests a type rather than an event date."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000018": {
+    "label": 1,
+    "reason": "Checking every entity is relevant, but evidence covers only Spitzer and the question requests a type, not affirmation."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is an object type, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000020": {
+    "label": 0,
+    "reason": "No component title or unresolved parent work appears in this classification task."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The question does not request a creator, and the passages do not resolve both objects' shared type."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000011": {
+    "label": 0,
+    "reason": "The question compares ages; no creator identification or missing creator attribute is involved."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000015": {
+    "label": 1,
+    "reason": "Only Kardashian's birth date is retrieved; searching Kurkjian helps, but the question asks age ordering, not attribute matching."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question asks who is older, not when an event occurred; returning a complete date would not answer it."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000020": {
+    "label": 0,
+    "reason": "No component title or unresolved parent work is relevant to this age comparison."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000023": {
+    "label": 0,
+    "reason": "The task concerns people's ages, with no facility or municipality distinction."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000024": {
+    "label": 0,
+    "reason": "The retrieved birth date directly supports age comparison; no origin event is confused with a related milestone."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000026": {
+    "label": 0,
+    "reason": "No role description, production selection, or name discrepancy needs resolution."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000027": {
+    "label": 0,
+    "reason": "Both comparison subjects are explicitly named; no intermediate entity must be resolved through a distinguishing clue."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000028": {
+    "label": 0,
+    "reason": "No candidate organization, location clue, or affiliation relationship is involved."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior search uses the correct entity and a relevant type attribute; no naming or attribute error is evident."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The task asks for a shared object type, not a work title or a person's component-specific contribution."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000005": {
+    "label": 0,
+    "reason": "Neither the question nor the prior search concerns rankings or an ordinal position."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000001": {
+    "label": 1,
+    "reason": "Stopping after sufficient evidence helps, but the question requests a currency, not a work title."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000002": {
+    "label": 0,
+    "reason": "Prior searches identify the correct currency and clearly request its peg; no erroneous entity or ambiguous attribute appears."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000004": {
+    "label": 2,
+    "reason": "The passages explicitly establish that the Brunei dollar is interchangeable at par with the Singapore dollar."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "The question concerns a currency peg, with no ranking or ordinal."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000001": {
+    "label": 1,
+    "reason": "Sufficient evidence supports answering, but no work title is requested and repeated searches have not occurred."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct reservation name and explicitly targets the river mouth."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000004": {
+    "label": 2,
+    "reason": "Multiple passages directly locate the reservation at the mouth of the Quillayute River on the Pacific coast."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000005": {
+    "label": 0,
+    "reason": "No rank or ordinal is requested; the geographical relation is already explicit."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000001": {
+    "label": 1,
+    "reason": "The evidence supports a dated answer, but the question requests timing, not identification, and no repeated queries occurred."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000002": {
+    "label": 1,
+    "reason": "Querying the requested date could help, but no incorrect entity or earlier evidence preceding the search is established."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a date, and the evidence does not establish a person's contribution to an associated component."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000004": {
+    "label": 2,
+    "reason": "The passages explicitly date the song to 1873 or earlier, supporting an answer that preserves this qualification."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question asks for a song's date, not an ordinal position in a ranking."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000001": {
+    "label": 0,
+    "reason": "Passages establish neither magazine's output; no requested work identification or repeated sufficient evidence exists."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000002": {
+    "label": 0,
+    "reason": "No evidence identifies an incorrect entity name or an attribute error in the prior searches."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000003": {
+    "label": 0,
+    "reason": "The task compares magazine output; it does not request a work associated with someone's component contribution."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000004": {
+    "label": 0,
+    "reason": "Retrieved passages do not establish output counts or resolve the magazine comparison."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "A comparison between two magazines does not involve a requested ordinal or ranking category."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The question requests a date, not a work title; only one search is shown."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior search uses the correct entity and a reasonable release attribute; no earlier corrective evidence exists."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000003": {
+    "label": 0,
+    "reason": "No requested work or person's component-specific contribution is involved."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000004": {
+    "label": 1,
+    "reason": "Evidence dates initial HDTV broadcasting, but does not clearly establish the first television's market release."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question concerns technological introduction, not an ordinal within a ranking."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The task requests an annual crash count, not a work title; repeated searches are absent."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000012": {
+    "label": 0,
+    "reason": "The question concerns essential elements; no contest, participants, or winner is identified."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000014": {
+    "label": 0,
+    "reason": "The question requests elements, not a present ranking or ordinal position."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000017": {
+    "label": 0,
+    "reason": "The question does not request an event date, and no relevant complete date appears."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000019": {
+    "label": 0,
+    "reason": "The question requests elements rather than the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000020": {
+    "label": 0,
+    "reason": "No component title, parent work, or requested parent attribute is involved."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000021": {
+    "label": 0,
+    "reason": "The question does not concern a work's creator, and the evidence provides no matching creative attribution."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000023": {
+    "label": 0,
+    "reason": "Neither the question nor the evidence concerns a facility's physical location."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000024": {
+    "label": 0,
+    "reason": "No origin event or competing milestone dates are requested or retrieved."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000025": {
+    "label": 0,
+    "reason": "The evidence does not identify an original creator and successor; the question asks for elements."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000026": {
+    "label": 0,
+    "reason": "No performer, productions, or matching role description appears in this task."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000028": {
+    "label": 0,
+    "reason": "No person, candidate organization, location clue, or unresolved affiliation is involved."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior search appropriately sought the player's identity; no incorrect name or ignored earlier identification is shown."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000011": {
+    "label": 0,
+    "reason": "The question asks who dies in the comedy, not a creator's personal attribute; the answer is already explicit."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000012": {
+    "label": 0,
+    "reason": "No contest or winner–opponent relationship appears in the question or relevant evidence."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000014": {
+    "label": 0,
+    "reason": "The question concerns a play's ending, not a current ranking."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000015": {
+    "label": 0,
+    "reason": "The task does not compare two entities' attributes, and both required links are already supported."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000017": {
+    "label": 0,
+    "reason": "The question asks whose death ends the play, not when an event occurred."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The question requests one deceased character, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The question requests the deceased participant, so guidance to return an event or relationship would misdirect the answer."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000020": {
+    "label": 0,
+    "reason": "No unresolved component-to-parent relationship exists; the sequel link and ending are explicitly established."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000021": {
+    "label": 0,
+    "reason": "Although Shakespeare is credited, the question asks who dies in the play, not its creator."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another entity besides a specified one."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000023": {
+    "label": 0,
+    "reason": "The task concerns a fictional death, with no facility or physical-location question."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000024": {
+    "label": 0,
+    "reason": "The question requests a person, not an origin date; publication milestones are irrelevant."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000027": {
+    "label": 0,
+    "reason": "The question compares two named castles; no distinguishing clue selects an intermediate entity."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000028": {
+    "label": 0,
+    "reason": "The task concerns castle distances, not a person's organizational affiliation."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000002": {
+    "label": 0,
+    "reason": "No prior incorrect entity query or ambiguous attribute search is established."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000003": {
+    "label": 0,
+    "reason": "The question requests an actor, and evidence directly lists stars rather than component-specific contributions."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000008": {
+    "label": 0,
+    "reason": "The question does not compare two candidates, and evidence does not establish their nationalities."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000010": {
+    "label": 0,
+    "reason": "No explicitly named member or paired-member exclusion appears in the question."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000011": {
+    "label": 1,
+    "reason": "Evidence identifies actors rather than creators, but verifying their missing nationality is a relevant analogous step."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000014": {
+    "label": 0,
+    "reason": "The question asks for an actor, not a current ranking."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000015": {
+    "label": 0,
+    "reason": "The question does not ask whether two entities share an attribute."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question requests an actor's identity, not an event date."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000020": {
+    "label": 0,
+    "reason": "The requested film is already identified; no unresolved component-to-parent relationship is needed."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000022": {
+    "label": 0,
+    "reason": "Although several actors are listed, the question contains no exclusion clue or request for the other entity."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000014": {
+    "label": 0,
+    "reason": "The question asks for a movie release date, not a present-tense ranking."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000017": {
+    "label": 1,
+    "reason": "Complete release dates appear, but evidence does not establish which film the ambiguous phrase 'new Star Wars movie' denotes."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000021": {
+    "label": 0,
+    "reason": "The requested attribute is a release date, not a creator; no creator-identification evidence pattern applies."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000024": {
+    "label": 0,
+    "reason": "Evidence explicitly describes theatrical releases; the question does not concern an origin event or first use."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000026": {
+    "label": 0,
+    "reason": "No performer, matching role description, or name discrepancy is involved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue selects an intermediate entity for a downstream relationship lookup."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct play title and retrieves the explicitly requested ending."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a deceased character relationship, not a work title or component-specific contribution."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000005": {
+    "label": 0,
+    "reason": "Neither the question nor the search concerns ranking or an ordinal position."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search is shown, and its results already identify the requested deceased person."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question follows a sequel relationship and asks about an ending; it does not compare candidates."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000010": {
+    "label": 0,
+    "reason": "No paired group members require exclusion; the passages directly identify the Princess's father."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000014": {
+    "label": 0,
+    "reason": "The question compares geographic distances; no current ranking or historical ranking evidence is involved."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000015": {
+    "label": 1,
+    "reason": "Only Hawthornden's distance is established; searching Roslin Castle helps, but the question compares distances rather than shared attributes."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question asks which castle is closer, not when an event occurred."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000018": {
+    "label": 0,
+    "reason": "The question requires a distance comparison, and evidence does not establish a shared condition for both castles."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a castle, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000020": {
+    "label": 0,
+    "reason": "No component title or unresolved parent work appears in this geographic comparison."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000021": {
+    "label": 0,
+    "reason": "The question does not request a creator, and retrieved passages do not resolve the distance comparison."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The question compares two castles without an exclusion clue or request for another related entity."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000023": {
+    "label": 0,
+    "reason": "Evidence does not distinguish a facility's municipality from its service area or operator; the question asks relative distance."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000024": {
+    "label": 0,
+    "reason": "No origin event or disputed milestone date is requested."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000025": {
+    "label": 0,
+    "reason": "The task involves castle distances, not distinguishing an original creator from a later contributor."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000026": {
+    "label": 0,
+    "reason": "No performer, production, or role-description discrepancy appears in the task or evidence."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a birth date, not a work title or clarification of component-specific credit."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000005": {
+    "label": 0,
+    "reason": "No ranking or ordinal is requested; the missing fact is Tony Parker's birth date."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search occurred, and retrieved evidence already identifies Tony Parker as the featured player."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question requests one player's birth date, without comparing candidates."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000010": {
+    "label": 0,
+    "reason": "The question does not identify a paired group member or require excluding an explicitly named person."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000011": {
+    "label": 1,
+    "reason": "Parker is a featured athlete, not the creator, but searching his name and missing birth date transfers directly."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000012": {
+    "label": 0,
+    "reason": "No relevant contest outcome identifies a defeated opponent; the requested fact is a birth date."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000014": {
+    "label": 0,
+    "reason": "The question concerns a birth date, not a current ranking or historical ranking discrepancy."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000015": {
+    "label": 0,
+    "reason": "There is no two-entity comparison or shared attribute assessment."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000017": {
+    "label": 0,
+    "reason": "Visible dates concern game releases; no passage supplies the requested player's birth date."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The question requests a single person's birth date, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a birth date, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000020": {
+    "label": 0,
+    "reason": "No component-to-parent relationship is unresolved; evidence already identifies the featured player."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The question requests a player's birth date, not a work's creator; returning the identified person would be incomplete."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue and does not ask for another entity."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000023": {
+    "label": 0,
+    "reason": "Neither facility evidence nor a physical-location question is present."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000024": {
+    "label": 1,
+    "reason": "Matching dates to events helps avoid confusing game release with birth, but no origin-versus-popularization issue exists."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000025": {
+    "label": 0,
+    "reason": "Evidence does not distinguish an original creator from a later contributor, and the question asks for birth."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000026": {
+    "label": 0,
+    "reason": "No performer biography, competing productions, matching role description, or name discrepancy appears."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000027": {
+    "label": 2,
+    "reason": "Several players appear, but the exact NBA Live 09 cover relationship identifies Tony Parker for a birth-date lookup."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000028": {
+    "label": 0,
+    "reason": "No location-based organization candidate or unresolved affiliation is involved; the player-to-game relationship is explicit."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000005": {
+    "label": 0,
+    "reason": "The question asks for a release date, not an ordinal ranking."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000011": {
+    "label": 0,
+    "reason": "The requested attribute belongs to the movie, not its creator; release dates are already retrieved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000012": {
+    "label": 0,
+    "reason": "No contest outcome or defeated-opponent question is present."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000025": {
+    "label": 0,
+    "reason": "Question concerns a character's death; evidence does not distinguish an original creator from a successor."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000026": {
+    "label": 0,
+    "reason": "No performer, competing productions, or role-related name discrepancy appears in the evidence."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000027": {
+    "label": 1,
+    "reason": "Binding the sequel clue to Love's Labour's Lost helps, but the requested ending is already retrieved."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000028": {
+    "label": 0,
+    "reason": "No organization affiliation or location-based candidate relationship is being investigated."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000002": {
+    "label": 0,
+    "reason": "The prior search correctly names Hawthornden Castle and requests its location; no erroneous prior query is shown."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000003": {
+    "label": 0,
+    "reason": "The task compares castle distances, with no work title or component-specific creative contribution."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question requests a pairwise distance comparison, not an ordinal position in a ranking."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000006": {
+    "label": 0,
+    "reason": "Only one successful castle-location search is shown; there is no unresolved intermediate person or repeated search failure."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000008": {
+    "label": 1,
+    "reason": "Comparison guidance fits, but only Hawthornden's distance from Roslin is established; Roslin Castle's distance remains unverified."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000010": {
+    "label": 0,
+    "reason": "The question compares two named castles rather than requesting an attribute of an unnamed paired group member."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000011": {
+    "label": 0,
+    "reason": "No creator identification or requested personal attribute is involved."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000012": {
+    "label": 0,
+    "reason": "The evidence describes castle locations, not contest participants or a winner defeating an opponent."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000023": {
+    "label": 0,
+    "reason": "The question requests an actor, not a facility's physical municipality."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000024": {
+    "label": 0,
+    "reason": "No origin event or competing milestone dates are requested."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000025": {
+    "label": 0,
+    "reason": "The evidence lists actors, not an original creator and successor."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000027": {
+    "label": 1,
+    "reason": "Several actors require nationality verification, but the distinguishing clue has not yet been bound to a supported candidate."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000028": {
+    "label": 0,
+    "reason": "No candidate organization, location clue, or unresolved affiliation relationship appears."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct series name and relevant casting terms; no established entity error appears."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a performer, not a work title inferred from a component-specific contribution."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question contains no ranking category or ordinal."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search is shown, and retrieved passages already identify clone performers."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question asks who portrays clones, not which candidate wins an attribute comparison."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000010": {
+    "label": 0,
+    "reason": "The question names no group member whose partner must be identified or queried."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000011": {
+    "label": 0,
+    "reason": "The requested relationship is clone portrayal, which passages establish directly; no creator attribute lookup is needed."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000015": {
+    "label": 0,
+    "reason": "The question asks for an identification, not a comparison between two entities."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question does not request a date, and no complete event date is provided."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000018": {
+    "label": 0,
+    "reason": "The question does not ask whether multiple specified entities satisfy a shared condition."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a computing technology or system, not a named relationship or event."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000020": {
+    "label": 0,
+    "reason": "There is no distinctive component title requiring identification of a parent work."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000021": {
+    "label": 0,
+    "reason": "The question does not request a creator, and results establish no work-to-creator relationship."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another entity besides an identified one."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000023": {
+    "label": 0,
+    "reason": "Neither the question nor the evidence concerns a facility's physical location."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000024": {
+    "label": 0,
+    "reason": "The question asks what remains used, not when an origin event occurred."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000025": {
+    "label": 0,
+    "reason": "The evidence names no original creator or successor, and the question does not concern creation."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000026": {
+    "label": 0,
+    "reason": "The evidence concerns computing and payroll, with no performer, production, or matching role description."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue resolves an intermediate entity requiring a downstream attribute lookup."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000054": {
+    "label": 1,
+    "reason": "Entity is resolved and release date remains missing; targeted searching helps, but no performance metric or unit is requested."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000055": {
+    "label": 0,
+    "reason": "The question requests a season release date, not a performer's character."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000056": {
+    "label": 0,
+    "reason": "No ambiguous performer identity or requested career total appears."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000057": {
+    "label": 0,
+    "reason": "Neither voice casting nor language-specific dubbing is relevant to the requested release date."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000058": {
+    "label": 0,
+    "reason": "The missing fact is a premiere date, not release attribution or a parent collection's release credit."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000059": {
+    "label": 0,
+    "reason": "Results concern the correct television series; no competition format or participant mismatch exists."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000002": {
+    "label": 0,
+    "reason": "No prior incorrect query is established, and the passage already identifies the performer."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000003": {
+    "label": 0,
+    "reason": "The question requests a performer, not a work title; the role credit is directly documented."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000005": {
+    "label": 0,
+    "reason": "The question contains no ranking or ordinal requirement."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000006": {
+    "label": 0,
+    "reason": "No repeated unsuccessful searches or unresolved intermediate person exists; the performer is identified."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000008": {
+    "label": 0,
+    "reason": "The question asks for a role's performer, not a comparison between candidates."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000011": {
+    "label": 0,
+    "reason": "The requested relationship is an acting credit already supplied, not an unretrieved creator attribute."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000012": {
+    "label": 0,
+    "reason": "The question asks for an actor; no contest or winner–opponent relationship is involved."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000014": {
+    "label": 0,
+    "reason": "This is a casting question, not a current ranking question."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000015": {
+    "label": 0,
+    "reason": "The question does not compare two entities for a shared attribute."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000017": {
+    "label": 0,
+    "reason": "The requested answer is an actor's identity, not an event date."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The question requests a performer, not whether multiple entities each satisfy a shared condition."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The question requests a participant's identity, whereas the card directs returning a relationship or event."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000020": {
+    "label": 0,
+    "reason": "The series is explicitly identified; no component-to-parent relationship remains unresolved."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000021": {
+    "label": 0,
+    "reason": "Repeated passages identify the series, but the question requests its actor, not its creator."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue and does not ask for the other entity."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000023": {
+    "label": 0,
+    "reason": "No facility location or municipality distinction is relevant to the casting question."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000024": {
+    "label": 0,
+    "reason": "The question asks who performs the clones, not when an origin event occurred."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000025": {
+    "label": 0,
+    "reason": "The evidence does not establish an original creator versus successor, and the question asks for an actor."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000021": {
+    "label": 0,
+    "reason": "The question requests a release date, not a creator; no creator-identification relationship is established."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue and does not ask for another entity."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000023": {
+    "label": 0,
+    "reason": "This is a television release-date question, with no facility-location distinction to resolve."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000024": {
+    "label": 1,
+    "reason": "Distinguishing renewal dates from release dates helps, but the card specifically targets unresolved origin events."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000026": {
+    "label": 0,
+    "reason": "No performer-based production identification or role-name discrepancy is involved."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue identifies an intermediate entity for a downstream relationship lookup."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000031": {
+    "label": 0,
+    "reason": "There are no product models or stated introduction-date clues requiring generation disambiguation."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000032": {
+    "label": 0,
+    "reason": "The question requests a release date, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate entity names require correspondence resolution."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000037": {
+    "label": 0,
+    "reason": "The question does not introduce a performer through another work or request an alternative production."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000038": {
+    "label": 0,
+    "reason": "No component-to-parent relationship or parent-level quantity is requested."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000039": {
+    "label": 0,
+    "reason": "The task asks when a season releases, not which installment counts belong in a total."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000026": {
+    "label": 0,
+    "reason": "Evidence concerns multiple performers in one production, not one performer across productions; no downstream production attribute is requested."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000027": {
+    "label": 0,
+    "reason": "The question requests a performer directly; no intermediate entity or downstream relationship lookup is required."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000028": {
+    "label": 0,
+    "reason": "No location clue or unresolved organizational affiliation appears in the question or evidence."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000002": {
+    "label": 0,
+    "reason": "No earlier verified entity was ignored or misnamed; the initial query searches the requested computing use."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000003": {
+    "label": 0,
+    "reason": "The task concerns computing technology, not a person's contribution to a work or component."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question contains no ranking category or ordinal."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000006": {
+    "label": 0,
+    "reason": "Only one search occurred, and the task involves no intermediate person."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000008": {
+    "label": 0,
+    "reason": "The question does not ask for a comparison between two candidates."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000010": {
+    "label": 0,
+    "reason": "No paired group members or explicitly named member appear in the question."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000011": {
+    "label": 0,
+    "reason": "The evidence identifies no creator, and the question requests no personal attribute."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000012": {
+    "label": 0,
+    "reason": "Neither the question nor the evidence involves a contest, winner, or defeated opponent."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000014": {
+    "label": 0,
+    "reason": "Historical mainframe usage appears, but the question asks about continued use, not a present ranking."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000041": {
+    "label": 0,
+    "reason": "The question requests a release date, with no abbreviated brand or institutional name lookup."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000042": {
+    "label": 0,
+    "reason": "Results discuss television seasons, not scheduled event editions with confirmed and unresolved hosts."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000043": {
+    "label": 0,
+    "reason": "No comparison of subjects' occupations is requested or supported by the retrieved evidence."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000044": {
+    "label": 0,
+    "reason": "The evidence concerns season releases and renewals, not a facility and its containing complex."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000045": {
+    "label": 0,
+    "reason": "Results neither correct a guessed identity nor establish a requested contribution."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000046": {
+    "label": 0,
+    "reason": "The requested attribute is a release date, not a location with a regional qualifier."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000047": {
+    "label": 0,
+    "reason": "There is no championship, queried calendar year, or event-year versus season-year distinction."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000048": {
+    "label": 0,
+    "reason": "All visible results concern the intended television series; no unrelated namesakes appear."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000050": {
+    "label": 1,
+    "reason": "Evidence supports season four and Netflix, making refinement useful, but its release is unconfirmed and no platform is requested."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000051": {
+    "label": 0,
+    "reason": "The lookup returns the intended series, not unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000052": {
+    "label": 0,
+    "reason": "The unresolved attribute is a season release date, not a participant associated with an organization and period."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000053": {
+    "label": 0,
+    "reason": "No geographic identification, population search, or relationship between places is involved."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000028": {
+    "label": 0,
+    "reason": "The question concerns computing for payroll and accounting, with no person, location clue, or organizational affiliation."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000002": {
+    "label": 0,
+    "reason": "Prior searches use the correct series name and explicitly request its season release date."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000003": {
+    "label": 0,
+    "reason": "The question requests a release date, not a work identified through someone's component-specific contribution."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "No ranking is requested; the fourth season denotes a season number, not a ranked position."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000006": {
+    "label": 0,
+    "reason": "The searches concern a series release date and do not seek an intermediate person."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000008": {
+    "label": 0,
+    "reason": "The question asks when a season releases, not which of two candidates satisfies a comparison."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000011": {
+    "label": 0,
+    "reason": "No creator identification or personal attribute is needed to answer the release-date question."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000012": {
+    "label": 0,
+    "reason": "The evidence contains no contest outcome, and the question does not ask for a defeated opponent."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000017": {
+    "label": 0,
+    "reason": "The fourth season's renewal date is provided, but its requested release date is absent."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000018": {
+    "label": 0,
+    "reason": "The question does not ask whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a release date, not the name of an event or relationship."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000020": {
+    "label": 0,
+    "reason": "The parent series is already identified; no distinctive component title requires linking to an unknown parent work."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000017": {
+    "label": 0,
+    "reason": "The question asks for an actress, not an event date."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000018": {
+    "label": 0,
+    "reason": "The question requests one performer, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a participant, so guidance against returning a participant contradicts the task."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000020": {
+    "label": 0,
+    "reason": "The passage already links the actress and character to the specified show; no parent work remains unresolved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000021": {
+    "label": 0,
+    "reason": "The question asks for a performer, not a creator, and repeated matching results are not shown."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another entity."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000023": {
+    "label": 0,
+    "reason": "Neither facility evidence nor a physical-location question is present."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000024": {
+    "label": 0,
+    "reason": "The question requests a performer, with no origin event or competing milestone dates to resolve."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000027": {
+    "label": 0,
+    "reason": "The passage directly identifies the requested performer; no intermediate entity or downstream attribute lookup is needed."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000031": {
+    "label": 0,
+    "reason": "No product models, launch dates, or introduction clue are involved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000032": {
+    "label": 0,
+    "reason": "The question asks for an actress, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000036": {
+    "label": 0,
+    "reason": "No answer choices are provided; character-name variation does not require mapping an entity to choice wording."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000024": {
+    "label": 0,
+    "reason": "The question requests a school's name, not an origin date or milestone."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000026": {
+    "label": 0,
+    "reason": "No performer, productions, role descriptions, or relevant name discrepancy appear."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000027": {
+    "label": 2,
+    "reason": "The geographic clue identifies Loring Air Force Base among related entities; searching its former high school directly advances the task."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000031": {
+    "label": 0,
+    "reason": "No product models, introduction clue, or conflicting launch dates are involved."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000032": {
+    "label": 0,
+    "reason": "The requested answer is a former school, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or demonstrated name correspondence require resolution."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000037": {
+    "label": 0,
+    "reason": "The question involves neither a performer nor an alternative production."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000038": {
+    "label": 0,
+    "reason": "No parent-level quantity is requested; the unresolved relationship concerns a school's proximity to the base."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000039": {
+    "label": 0,
+    "reason": "There are no installment counts or released-versus-announced content distinctions."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000041": {
+    "label": 0,
+    "reason": "MSSM is expanded incidentally, but the task is not an abbreviation lookup and the former school remains unidentified."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000042": {
+    "label": 0,
+    "reason": "No recurring event, scheduled edition, or host selection is involved."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000043": {
+    "label": 0,
+    "reason": "No biographies or shared occupations appear in the question or retrieved evidence."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000050": {
+    "label": 0,
+    "reason": "No installment or platform-specific release is involved."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000051": {
+    "label": 2,
+    "reason": "Results mix three namesake players; querying the requested expansion relationship helps resolve identity without unsupported assumptions."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000052": {
+    "label": 0,
+    "reason": "Only one search occurred; results show namesake players, not adjacent versions or later uses."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000053": {
+    "label": 0,
+    "reason": "No geographic or population search failure, named-place relationship, or requested place identification occurs."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000054": {
+    "label": 0,
+    "reason": "Player identity remains ambiguous, and the question requests a team rather than a performance quantity."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000055": {
+    "label": 0,
+    "reason": "The task concerns basketball teams, not a production and a performer's character."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000056": {
+    "label": 0,
+    "reason": "No passage supplies the expansion relationship; ambiguous performers, production titles, and requested career totals are absent."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000057": {
+    "label": 0,
+    "reason": "No voice-cast or language-specific dubbing evidence appears."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000058": {
+    "label": 0,
+    "reason": "No item, parent collection, or release attribution is involved."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000059": {
+    "label": 0,
+    "reason": "The search concerns player careers, not an informally described event or mismatched competition format."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000002": {
+    "label": 1,
+    "reason": "Using verified Loring and the school relationship helps, but no earlier evidence or erroneous prior query is established."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000003": {
+    "label": 0,
+    "reason": "Evidence identifies an air base, not a requested work or a person's component-specific contribution."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question requests a former school's name, not a ranking or ordinal."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000006": {
+    "label": 0,
+    "reason": "No intermediate person or repeated unsuccessful searches are present; the search identifies an air base."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000008": {
+    "label": 0,
+    "reason": "The question does not compare candidates, and evidence does not establish comparative attributes."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000011": {
+    "label": 0,
+    "reason": "There is no creative work, identified creator, or requested personal attribute."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000012": {
+    "label": 0,
+    "reason": "Neither the question nor retrieved evidence concerns a contest, winner, or defeated opponent."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question requests a school name, not an event date."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000018": {
+    "label": 0,
+    "reason": "The question seeks one school's identity, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a school entity, not the name of a relationship or event."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000020": {
+    "label": 0,
+    "reason": "The evidence identifies an air base; no component title or parent work is involved."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000021": {
+    "label": 0,
+    "reason": "No work or creator is requested, and the retrieved evidence does not identify the former school."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue asking for another entity besides a specified one."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000023": {
+    "label": 0,
+    "reason": "The question requests a school name, not a facility's physical municipality."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000038": {
+    "label": 0,
+    "reason": "The question requests an actress, not a parent organization's quantity; the passage directly identifies the performer."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000039": {
+    "label": 0,
+    "reason": "No installment counts or released-versus-announced distinction appears; this is a casting lookup."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000041": {
+    "label": 0,
+    "reason": "No abbreviated brand or institutional name is being resolved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000042": {
+    "label": 0,
+    "reason": "The question concerns a character's performer, not the next recurring event or its host."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000043": {
+    "label": 0,
+    "reason": "The task asks for a performer, not a shared occupation; both visible biographies explicitly identify actresses."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000044": {
+    "label": 0,
+    "reason": "No facility, containing complex, or requested opening date is involved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000046": {
+    "label": 0,
+    "reason": "The requested answer is a person's name, not a location with a regional qualifier."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000047": {
+    "label": 0,
+    "reason": "No championship or calendar-year versus season-year ambiguity is present."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000048": {
+    "label": 0,
+    "reason": "There is no sequence of earlier relevant evidence displaced by newer namesake results."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000050": {
+    "label": 0,
+    "reason": "The question asks who played a character, not about a new installment or platform-specific release."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000051": {
+    "label": 0,
+    "reason": "The lookup supplies relevant casting evidence for Elizabeth Mitchell, rather than unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000052": {
+    "label": 0,
+    "reason": "No repeated unsuccessful searches are shown; the current passage already identifies the relevant performer."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000053": {
+    "label": 0,
+    "reason": "The question concerns an actress; no geographic, population, or place-relationship search is involved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000054": {
+    "label": 0,
+    "reason": "The question requests a performer, not a quantity or performance metric."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000057": {
+    "label": 0,
+    "reason": "Results identify a live-action role without distinguishing original voice casting from language-specific dubbing."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000058": {
+    "label": 0,
+    "reason": "The passage directly identifies the actress; no parent collection or missing release attribution is involved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000059": {
+    "label": 0,
+    "reason": "No competition, event format, participant category, or recency constraint appears in the question."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the supplied name correctly; no earlier evidence establishes a verified entity or naming error."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000003": {
+    "label": 0,
+    "reason": "The question concerns team membership and expansion history, not a work or component-specific contribution."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question specifies an expansion year, not an ordinal ranking; no ranking searches occurred."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000006": {
+    "label": 1,
+    "reason": "Adding the expansion clue could resolve the ambiguous person, but only one search occurred, yielding several specific biographies."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000008": {
+    "label": 0,
+    "reason": "Passages list teams but lack expansion dates; the question does not ask a comparison between two evidenced attributes."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000011": {
+    "label": 0,
+    "reason": "No work or creator is identified; the missing evidence concerns team expansion history, not a creator's personal attribute."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000012": {
+    "label": 0,
+    "reason": "No passage identifies a winner defeating an opponent, and the question asks about expansion-team history."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000036": {
+    "label": 0,
+    "reason": "No alternate-name correspondence or evidence establishing the expansion-year criterion appears."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000037": {
+    "label": 0,
+    "reason": "The question concerns basketball teams, not a performer and another production."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000038": {
+    "label": 0,
+    "reason": "No component-parent relationship or requested parent-level quantity is involved."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000039": {
+    "label": 0,
+    "reason": "No released or announced installment counts appear in the question or evidence."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000041": {
+    "label": 0,
+    "reason": "The lookup does not resolve an abbreviated brand into an institutional name."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000042": {
+    "label": 0,
+    "reason": "The question does not ask about a recurring event or its next host."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000043": {
+    "label": 0,
+    "reason": "The task seeks a team meeting a historical criterion, not a shared occupation."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000044": {
+    "label": 0,
+    "reason": "No facility, containing complex, or explicit facility date is present."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000045": {
+    "label": 0,
+    "reason": "Results present ambiguous namesakes without correcting a guessed identity or establishing the requested expansion relationship."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000046": {
+    "label": 0,
+    "reason": "The requested answer is a team, not a location with an enclosing region."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000047": {
+    "label": 0,
+    "reason": "The year specifies league expansion, not a distinction between championship event and season years."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000048": {
+    "label": 1,
+    "reason": "Multiple namesakes make identity checking useful, but no earlier evidence establishes the intended player."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question requests a team, not a date; no expansion event date is established."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000018": {
+    "label": 0,
+    "reason": "Evidence does not establish teams' expansion status, and the question seeks one qualifying team rather than universal confirmation."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a team participant, not the name of a relationship or event."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000020": {
+    "label": 0,
+    "reason": "No component title or parent work appears in this basketball evidence."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000021": {
+    "label": 0,
+    "reason": "The question concerns team expansion history, with no work identification or creator evidence."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The expansion clue selects the desired team; it is not an exclusion clue identifying a team to omit."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000023": {
+    "label": 0,
+    "reason": "No facility location or municipality distinction is involved."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000024": {
+    "label": 0,
+    "reason": "The question seeks a team matching a supplied year, not an unresolved origin date confused with related milestones."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000026": {
+    "label": 0,
+    "reason": "No performer, production, matching role description, or role-name discrepancy appears."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000027": {
+    "label": 1,
+    "reason": "Several candidate teams are listed, but evidence has not bound the expansion clue to any particular team."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000031": {
+    "label": 0,
+    "reason": "No product models, conflicting launch dates, or generation-versus-redesign ambiguity is present."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000032": {
+    "label": 0,
+    "reason": "The task requests a basketball team, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000044": {
+    "label": 0,
+    "reason": "The question requests a school name, not a facility date; no passage identifies or dates the requested school."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000045": {
+    "label": 0,
+    "reason": "Results neither correct a guessed identity nor establish a requested contribution."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000046": {
+    "label": 0,
+    "reason": "Geographic evidence identifies the air base, but does not directly supply the requested former school's name."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000047": {
+    "label": 0,
+    "reason": "The question and evidence contain no championship or distinction between event year and season year."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000048": {
+    "label": 0,
+    "reason": "Results concern related geographic entities, not unrelated namesakes displacing earlier relevant evidence."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000050": {
+    "label": 0,
+    "reason": "No installment, platform, or release is involved in identifying the former school."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000051": {
+    "label": 0,
+    "reason": "The lookup successfully identifies the described air base; results are relevant rather than unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000052": {
+    "label": 0,
+    "reason": "Only one search occurred; no adjacent versions, later uses, or unresolved participant appear."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000053": {
+    "label": 1,
+    "reason": "Searching the geographic relationship could help identify the school, but repeated geographic and population search failures are absent."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000054": {
+    "label": 0,
+    "reason": "The requested school remains unidentified, and the question asks for no performance quantity, metric, or unit."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000055": {
+    "label": 0,
+    "reason": "No production, performer, or character relationship is present; the specified role-lookup trigger does not hold."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000056": {
+    "label": 0,
+    "reason": "There are no competing performers, ambiguous production title, or passage establishing a requested career total."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000027": {
+    "label": 1,
+    "reason": "Several figures appear and Joan has distinguishing evidence, but the question requires no downstream attribute lookup."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000031": {
+    "label": 0,
+    "reason": "No product models, launch dates, or introduction clue appear."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000032": {
+    "label": 0,
+    "reason": "The question asks for a person, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate-name correspondence require resolution."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000037": {
+    "label": 0,
+    "reason": "No performer, production, medium, or affiliation constraints are present."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000038": {
+    "label": 0,
+    "reason": "The question requests a person, with no component-parent relationship or parent-level quantity."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000039": {
+    "label": 0,
+    "reason": "No installment counts or released-versus-announced content appear."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000041": {
+    "label": 0,
+    "reason": "No abbreviated brand or full institutional name lookup is involved."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000042": {
+    "label": 0,
+    "reason": "The question does not concern a recurring event's next edition or host."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000043": {
+    "label": 0,
+    "reason": "The task asks who inspired victory, not which occupation two subjects share."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000044": {
+    "label": 0,
+    "reason": "No facility date or containing-complex distinction is relevant."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000045": {
+    "label": 0,
+    "reason": "The query guessed no identity, and results do not correct one."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000046": {
+    "label": 0,
+    "reason": "The question requests a person, not a location with a regional qualifier."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000047": {
+    "label": 0,
+    "reason": "No championship or distinction between calendar year and season year appears."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000048": {
+    "label": 0,
+    "reason": "Results concern the intended war and its participants; no unrelated namesakes appear."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000050": {
+    "label": 0,
+    "reason": "The question concerns historical inspiration, not an installment or platform-specific release."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000051": {
+    "label": 0,
+    "reason": "The lookup returns relevant historical evidence, not unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000052": {
+    "label": 0,
+    "reason": "Only one search is shown, with relevant participants rather than adjacent versions or later uses."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000053": {
+    "label": 0,
+    "reason": "The task does not seek a place, population, or geographic relationship."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000054": {
+    "label": 0,
+    "reason": "The question asks for a person's identity, not a performance quantity or metric."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000055": {
+    "label": 0,
+    "reason": "No production, performer, or credited character is involved."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000056": {
+    "label": 0,
+    "reason": "Results discuss historical figures, not performers sharing a title or a requested career total."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000057": {
+    "label": 0,
+    "reason": "No voice-cast credits or language-specific dubbing distinctions appear."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000058": {
+    "label": 0,
+    "reason": "The question involves neither a parent collection nor release attribution."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question seeks an inspirational figure, not a comparison between two candidates."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000011": {
+    "label": 0,
+    "reason": "No creative work, creator identification, or requested creator attribute is involved."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000012": {
+    "label": 0,
+    "reason": "The question asks who inspired victory, not whom a named winner defeated."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000017": {
+    "label": 0,
+    "reason": "The question requests a person, not an event date."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The question does not ask whether multiple entities all satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a participant, so returning an event or relationship would be incorrect."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000020": {
+    "label": 0,
+    "reason": "There is no component title or unresolved parent work in the question or evidence."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The evidence concerns historical leadership, not an identified work and its credited creator."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000022": {
+    "label": 0,
+    "reason": "Although several figures appear, the question contains no exclusion clue or request for the other entity."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000023": {
+    "label": 0,
+    "reason": "No facility location, municipality, service area, or operator distinction is relevant."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000024": {
+    "label": 0,
+    "reason": "The question requests an inspirational figure, not an origin date or first-use milestone."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000026": {
+    "label": 0,
+    "reason": "No performer, production, matching role description, or name discrepancy appears."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000038": {
+    "label": 0,
+    "reason": "The task requests Belmont's county, not a parent organization's quantity."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000039": {
+    "label": 0,
+    "reason": "No installment counts or released-versus-announced content appear in the evidence."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000041": {
+    "label": 0,
+    "reason": "The question concerns a county; no abbreviated brand lookup or institutional name resolution occurs."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000042": {
+    "label": 0,
+    "reason": "The task does not ask about a recurring event or its next confirmed host."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000043": {
+    "label": 0,
+    "reason": "The question requests a county, not a shared occupation between biographical subjects."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000044": {
+    "label": 0,
+    "reason": "No facility opening date is requested or established."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000045": {
+    "label": 0,
+    "reason": "Results confirm the queried identity without correction, and the requested county remains unresolved."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000046": {
+    "label": 0,
+    "reason": "Evidence supplies Belmont, Massachusetts, but not the requested county; returning the town would answer the wrong geographic level."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000047": {
+    "label": 0,
+    "reason": "No championship, season year, or event-year ambiguity is involved."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000048": {
+    "label": 0,
+    "reason": "Current results concern the intended businessman and his family, not unrelated namesakes."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000050": {
+    "label": 0,
+    "reason": "The question concerns geographic containment, with no installment or platform-specific release evidence."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000051": {
+    "label": 0,
+    "reason": "The lookup successfully identifies the intended subject and hometown; no namesake or literal-match confusion occurs."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000057": {
+    "label": 0,
+    "reason": "The question concerns a former high school, with no voice-cast or dubbing evidence."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000058": {
+    "label": 0,
+    "reason": "No item, parent collection, or release attribution is involved."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000059": {
+    "label": 0,
+    "reason": "The search identifies the relevant air base; no competition format or participant-category mismatch occurs."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior search correctly names Mugar and retrieves his town; no previously verified entity was misnamed or ambiguously queried."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The task asks for a county, with no requested work or component-specific contribution."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question requests a county, not a ranking position; incidental family rankings do not establish the trigger."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search occurred, and it successfully identified Mugar's town; no unresolved intermediate person exists."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question does not compare candidates or ask which candidate satisfies a comparison."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000011": {
+    "label": 0,
+    "reason": "The missing attribute is Belmont's county, not a work creator's personal attribute."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000012": {
+    "label": 0,
+    "reason": "No contest, winner, or defeated opponent is relevant to the county question."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000017": {
+    "label": 0,
+    "reason": "The question asks for a county rather than an event date."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The task requests one town's county, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000052": {
+    "label": 0,
+    "reason": "No repeated unsuccessful searches, adjacent versions, or unresolved participant; Belmont is identified and its county remains unknown."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000053": {
+    "label": 0,
+    "reason": "No failed geographic or population searches; evidence already identifies Belmont as the relevant town."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000054": {
+    "label": 0,
+    "reason": "The missing attribute is a county, not a performance quantity or metric with units."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000055": {
+    "label": 0,
+    "reason": "The question concerns a town's county, with no production, performer, or character-credit relationship."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000056": {
+    "label": 0,
+    "reason": "No ambiguous title, competing performers, or requested career total appears in the task or evidence."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000057": {
+    "label": 0,
+    "reason": "The task and results contain no voice-cast or language-specific dubbing distinction."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000058": {
+    "label": 0,
+    "reason": "Evidence identifies a hometown, not an item within a collection requiring release attribution."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000059": {
+    "label": 0,
+    "reason": "No competition identification, event-format mismatch, or recency constraint is involved."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000002": {
+    "label": 0,
+    "reason": "No prior search used an incorrect entity name or contradicted earlier evidence identifying the entity."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a historical person, not a work title supported by a component-specific contribution."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question specifies no ranking category or ordinal, and the search was not a ranking search."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search occurred; the requested person is the answer, not an unresolved intermediate person."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The question requests a county, not a relationship or event named in the passage."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000020": {
+    "label": 0,
+    "reason": "No component title or parent work is involved; the unresolved link is Belmont's county."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The question concerns geography, and the passages do not establish the requested county or any requested creator."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue and does not ask for another entity besides an identified one."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000023": {
+    "label": 0,
+    "reason": "The subject is a businessman, not a facility; the requested answer is a county rather than a municipality."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000024": {
+    "label": 0,
+    "reason": "No origin event or requested date is involved."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000026": {
+    "label": 0,
+    "reason": "There is no performer, matching role description, or production attribute to resolve."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000027": {
+    "label": 2,
+    "reason": "Several places appear, but Mugar's hometown clue identifies Belmont as the entity whose county needs lookup."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000031": {
+    "label": 0,
+    "reason": "The task involves neither product models nor an introduction-date discrepancy."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000032": {
+    "label": 2,
+    "reason": "Evidence identifies Belmont, Massachusetts, as Mugar's hometown, while the question asks for its enclosing county."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate-name correspondence appear in the question or evidence."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000037": {
+    "label": 0,
+    "reason": "The question has no performer, production, medium constraint, or reference to another work."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000059": {
+    "label": 0,
+    "reason": "Results concern the correct historical war; no competition format mismatch or recency qualifier exists."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000002": {
+    "label": 0,
+    "reason": "Prior searches use the correct promotion name; no incorrect entity or ambiguous attribute phrase is established."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000003": {
+    "label": 0,
+    "reason": "The question requests a fighter, with no work or component-specific contribution involved."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000005": {
+    "label": 0,
+    "reason": "The question contains no requested ranking or ordinal."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000006": {
+    "label": 1,
+    "reason": "Repeated searches return general promotion pages, but the person is the final target and queries already include distinguishing relationships."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000008": {
+    "label": 0,
+    "reason": "The question does not compare two candidates, and evidence does not supply their comparison attributes."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000011": {
+    "label": 0,
+    "reason": "No work, verified creator, or requested creator attribute appears in this task."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000012": {
+    "label": 0,
+    "reason": "No passage establishes a winner defeating an opponent; the question asks about promotion participation."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000017": {
+    "label": 0,
+    "reason": "The question asks for a fighter's identity, not an event date."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000018": {
+    "label": 0,
+    "reason": "This is an identity question, not a shared-condition assessment; UFC participation remains unestablished for the listed fighters."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a participant, so returning a relationship or event would contradict the question."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000020": {
+    "label": 0,
+    "reason": "Results identify a promotion and fighters, not a component title requiring linkage to a parent work."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a declaration date, with no work or component-specific contribution involved."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000005": {
+    "label": 0,
+    "reason": "No ranking or ordinal is requested; the evidence concerns Nepal's republic declaration."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000006": {
+    "label": 0,
+    "reason": "There is no intermediate person or repeated unsuccessful person search."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000008": {
+    "label": 0,
+    "reason": "The question asks for a date, not a comparison between candidates."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000011": {
+    "label": 0,
+    "reason": "No creator identification or requested personal attribute appears in this task."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000012": {
+    "label": 0,
+    "reason": "The evidence does not describe a contest or a winner defeating an opponent."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000017": {
+    "label": 1,
+    "reason": "Full-date precision is relevant, but evidence lacks the requested Nepali date and presents conflicting Gregorian days."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000018": {
+    "label": 0,
+    "reason": "The question does not assess whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is an event date, not the name of an event or relationship."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000020": {
+    "label": 0,
+    "reason": "No component title or unresolved parent work is involved."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The task requests a historical date, not the creator of an identified work."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another related entity."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000021": {
+    "label": 0,
+    "reason": "The question requests a fighter, not a work's creator; no passage establishes the complete identifying relationship."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000022": {
+    "label": 0,
+    "reason": "The question asks for intersecting competition history, not the remaining entity after excluding another."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000023": {
+    "label": 0,
+    "reason": "Venue municipalities appear in evidence, but the requested answer is a fighter, not a physical location."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000024": {
+    "label": 0,
+    "reason": "The question contains no origin event or date requirement."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000026": {
+    "label": 0,
+    "reason": "No performer, production, matching role description, or name discrepancy appears in the evidence."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000027": {
+    "label": 1,
+    "reason": "Several fighter candidates are named, making targeted UFC verification useful, but no distinguishing clue yet identifies one."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000031": {
+    "label": 0,
+    "reason": "There are no product models, introduction dates, or generation discrepancies to resolve."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000032": {
+    "label": 0,
+    "reason": "The question requests a fighter rather than an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate-name correspondence are present."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000037": {
+    "label": 0,
+    "reason": "The task does not ask for another production associated with a performer."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000038": {
+    "label": 0,
+    "reason": "No parent-level quantity is requested, and no component-to-parent lookup is needed."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000039": {
+    "label": 0,
+    "reason": "The task requires identifying a fighter, not totaling released and announced installments."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000012": {
+    "label": 0,
+    "reason": "No contest, winner, or defeated opponent appears in the question or evidence."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000017": {
+    "label": 0,
+    "reason": "The question requests a bishop's name, not an event date."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000018": {
+    "label": 0,
+    "reason": "The question identifies one person rather than asking whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a participant, not the name of a relationship or event."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000020": {
+    "label": 0,
+    "reason": "There is no component title or unresolved parent work relationship."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000021": {
+    "label": 1,
+    "reason": "Repeated passages explicitly identify the college's bishop co-founder; creator attribution is analogous, but no creative work is involved."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000022": {
+    "label": 0,
+    "reason": "The bishop clue identifies the requested founder; it does not exclude him in favor of the other founder."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000023": {
+    "label": 0,
+    "reason": "The question does not request a facility's physical municipality."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000024": {
+    "label": 0,
+    "reason": "No origin date is requested, and there is no confusion between origin and popularization milestones."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000026": {
+    "label": 0,
+    "reason": "No performer, productions, role description, or name discrepancy is present."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000027": {
+    "label": 1,
+    "reason": "The bishop clue distinguishes Smyth from Sutton; targeted tenure verification helps, but no downstream answer attribute is requested."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000031": {
+    "label": 0,
+    "reason": "No product models, launch dates, generations, or redesign clues are involved."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000048": {
+    "label": 0,
+    "reason": "Current results concern the intended college and founder, with no unrelated namesakes."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000050": {
+    "label": 0,
+    "reason": "The question concerns a historical bishop, not an installment or platform-specific release."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000051": {
+    "label": 0,
+    "reason": "The lookup returns relevant college history explicitly identifying William Smyth, not unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000052": {
+    "label": 0,
+    "reason": "Results identify the relevant founder; searches have not returned only adjacent versions or participants from different periods."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000053": {
+    "label": 0,
+    "reason": "No geographic or population search failure occurred; the requested entity is a bishop, not a place."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000054": {
+    "label": 0,
+    "reason": "The question requests a person's name, not a missing performance quantity or metric."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000055": {
+    "label": 0,
+    "reason": "Neither the question nor retrieved evidence concerns a production, performer, or character credit."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000056": {
+    "label": 0,
+    "reason": "Results contain college founders, not performers linked to an ambiguous title and career total."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000057": {
+    "label": 0,
+    "reason": "There are no voice-cast results or original-versus-dub credit distinctions."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000058": {
+    "label": 0,
+    "reason": "The evidence concerns college founding, not an item's parent collection or release attribution."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000059": {
+    "label": 0,
+    "reason": "No competition search or mismatch in event format or participant category is present."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query correctly identifies Nepal and republic declaration; no mistaken entity or alias ambiguity is established."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000032": {
+    "label": 0,
+    "reason": "The question requests a bishop's identity, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate-name correspondence appear in the question or evidence."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000037": {
+    "label": 0,
+    "reason": "The question concerns a bishop and college founder, not a performer or another production."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000038": {
+    "label": 0,
+    "reason": "No component-parent relationship or requested parent-level quantity is involved."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000039": {
+    "label": 0,
+    "reason": "The evidence contains no released-versus-announced installment counts."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000041": {
+    "label": 0,
+    "reason": "No abbreviated brand or expansion to a full institutional name is involved."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000042": {
+    "label": 0,
+    "reason": "The question does not ask for a recurring event's next edition or host."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000043": {
+    "label": 0,
+    "reason": "The task identifies one bishop; it does not compare two subjects for a shared occupation."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000044": {
+    "label": 0,
+    "reason": "The requested answer is a person, not a facility's date within a containing complex."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000045": {
+    "label": 0,
+    "reason": "Results identify the founder, but neither prior query guessed an identity requiring correction."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000046": {
+    "label": 0,
+    "reason": "Geographic details are contextual; the question requests a person's name rather than a qualified location."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000047": {
+    "label": 0,
+    "reason": "No championship, winner, or event-year versus season-year ambiguity appears."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000041": {
+    "label": 0,
+    "reason": "The question seeks a fighter, not the full institutional name behind an abbreviation."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000042": {
+    "label": 0,
+    "reason": "The question does not ask for a recurring event's next edition or host."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000043": {
+    "label": 0,
+    "reason": "No paired biographies or shared occupation comparison appears; the task seeks a fighter with two promotional affiliations."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000044": {
+    "label": 0,
+    "reason": "The task requests a fighter's identity, not a facility date."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000045": {
+    "label": 0,
+    "reason": "No identity was guessed or corrected, and the evidence does not establish a fighter's UFC participation."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000046": {
+    "label": 0,
+    "reason": "Locations provide background; the requested answer is a fighter, not a geographically qualified location."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000047": {
+    "label": 0,
+    "reason": "There is no queried year or distinction between event year and season year."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000048": {
+    "label": 0,
+    "reason": "Results concern the relevant promotion, with no unrelated namesakes or conflicting entity attributes."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000050": {
+    "label": 0,
+    "reason": "The question concerns a fighter's affiliations, not an installment or platform-specific release."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000051": {
+    "label": 0,
+    "reason": "Results identify the relevant promotion and candidate fighters, rather than unrelated namesakes or misleading descriptive matches."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000052": {
+    "label": 0,
+    "reason": "Repeated searches return relevant promotion information, not adjacent versions or later uses; no requested period exists."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000053": {
+    "label": 0,
+    "reason": "The task does not seek a place, and prior searches are neither geographic nor population lookups."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000054": {
+    "label": 0,
+    "reason": "The fighter remains unresolved, and the question requests an identity rather than a performance quantity."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000055": {
+    "label": 0,
+    "reason": "The question concerns a fighter's organizational participation, not a performer's character in a production."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000056": {
+    "label": 0,
+    "reason": "No ambiguous production title, performer career total, or passage establishing the complete requested relationship appears."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000057": {
+    "label": 0,
+    "reason": "The evidence concerns MMA fighters and promotions, with no voice credits or language-specific dubbing."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000058": {
+    "label": 0,
+    "reason": "No item, parent collection, or requested release attribution is involved."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000059": {
+    "label": 0,
+    "reason": "Searches use the correct promotion name, results match that promotion, and the question has no recency qualifier."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000002": {
+    "label": 0,
+    "reason": "No prior query demonstrably uses an incorrect entity name or misstates an attribute already resolved by earlier evidence."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000003": {
+    "label": 0,
+    "reason": "The requested answer is a bishop's name, not a work title supported by a component-specific contribution."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000005": {
+    "label": 0,
+    "reason": "The question asks for a historical person's identity, with no ranking or ordinal."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000006": {
+    "label": 0,
+    "reason": "Current passages explicitly identify William Smyth; the person is neither unidentified nor an intermediate entity."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000008": {
+    "label": 0,
+    "reason": "The question identifies a bishop through historical clues rather than comparing attributes of two candidates."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000011": {
+    "label": 0,
+    "reason": "The requested answer is the co-founder's identity, already supplied, rather than an unretrieved attribute of a work's creator."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000023": {
+    "label": 0,
+    "reason": "The question requests a declaration date, not a facility's physical municipality."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000024": {
+    "label": 1,
+    "reason": "Conflicting republic dates warrant event verification, but evidence does not clearly distinguish a related milestone from the requested declaration."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000026": {
+    "label": 0,
+    "reason": "No performer, production, role description, or name discrepancy appears in the question or evidence."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000027": {
+    "label": 0,
+    "reason": "The task requires a date lookup, without intermediate entities requiring clue-based selection."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000031": {
+    "label": 0,
+    "reason": "No product models, launch dates, or generation clues are involved."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000032": {
+    "label": 0,
+    "reason": "The question requests a Nepali calendar date, not an enclosing administrative area."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000036": {
+    "label": 0,
+    "reason": "There are no answer choices or alternate entity names requiring correspondence."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000037": {
+    "label": 0,
+    "reason": "The question involves neither a performer nor another production matching medium and affiliation constraints."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000038": {
+    "label": 0,
+    "reason": "No component-parent relationship or parent-level quantity is requested or established."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000039": {
+    "label": 0,
+    "reason": "Evidence contains historical dates, not released and announced installment counts."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000041": {
+    "label": 0,
+    "reason": "No abbreviated brand or institutional full-name lookup is involved."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000042": {
+    "label": 0,
+    "reason": "The question asks when Nepal became a republic, not the host of a future recurring event."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000056": {
+    "label": 0,
+    "reason": "The question concerns a republic declaration date; results contain no performers, ambiguous title, or career total."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000057": {
+    "label": 0,
+    "reason": "No voice-cast or dubbing evidence appears; the requested distinction concerns calendar dates."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000058": {
+    "label": 0,
+    "reason": "Results concern Nepal's republic declaration, with no item, parent collection, or release attribution relationship."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000059": {
+    "label": 0,
+    "reason": "Results address the requested historical event, not competitions with mismatched formats or participant categories."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000043": {
+    "label": 0,
+    "reason": "The question requests a historical date; no biographies or shared occupations appear."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000044": {
+    "label": 0,
+    "reason": "Evidence concerns a republic declaration, not a facility and its containing complex."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000045": {
+    "label": 0,
+    "reason": "Results neither correct a guessed identity nor establish a requested contribution."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000046": {
+    "label": 0,
+    "reason": "The requested answer is a Nepali date, not a location with an enclosing region."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000047": {
+    "label": 0,
+    "reason": "No championship, winner, or distinction between event year and season year appears."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000048": {
+    "label": 0,
+    "reason": "All visible results concern Nepal's republic declaration; no unrelated namesakes displace earlier relevant evidence."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000050": {
+    "label": 0,
+    "reason": "The question concerns a historical declaration, with no installment or platform-specific release."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000051": {
+    "label": 0,
+    "reason": "The lookup retrieves the intended subject, not unrelated namesakes or misleading literal matches."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000052": {
+    "label": 0,
+    "reason": "No repeated searches, adjacent versions, or unresolved participant lookup are present."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000053": {
+    "label": 0,
+    "reason": "The task requests a declaration date, not identifying a place through geographic or population relationships."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000054": {
+    "label": 0,
+    "reason": "The missing information is a Nepali calendar date, not a performance quantity with a metric and unit."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000055": {
+    "label": 0,
+    "reason": "No production, performer, or credited character is involved in this historical date question."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000028": {
+    "label": 0,
+    "reason": "The query concerns a film release date; no person, organization, location clue, or affiliation relationship is involved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000002": {
+    "label": 1,
+    "reason": "Using the retrieved film title could focus searching, but no incorrect name or ambiguous requested attribute is established."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000003": {
+    "label": 0,
+    "reason": "The question requests a release date, with no issue concerning a person's component-specific contribution."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000006": {
+    "label": 0,
+    "reason": "Neither the question nor prior searches involve identifying an intermediate person."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000008": {
+    "label": 0,
+    "reason": "The question requests a film release date, not a winning candidate in a comparison."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000010": {
+    "label": 0,
+    "reason": "There is no paired-member identification or exclusion requirement."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000015": {
+    "label": 0,
+    "reason": "The question does not compare whether two entities share an attribute."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000018": {
+    "label": 0,
+    "reason": "The task requests a date, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a release date, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000020": {
+    "label": 0,
+    "reason": "Evidence directly identifies the film and its release date; no component-to-parent link remains unresolved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another related entity."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000023": {
+    "label": 0,
+    "reason": "No facility or physical-location question is involved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000025": {
+    "label": 0,
+    "reason": "The question concerns release timing, and evidence does not present competing original and successor creator credits."
+  }
+}
