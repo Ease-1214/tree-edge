@@ -1,0 +1,140 @@
+=== M01 [webshop_S50 | type=step | act=add(None) | scope=item_page | ex=[1] depths=[1]] ===
+  TRIG : An option group contains multiple near-equivalent labels, including an exact textual match to the requested value.
+  REC  : Select the label that exactly matches the requested value; treat differently formatted labels as distinct choices.
+  AVOID: Selecting a near-equivalent label or clicking an abbreviated value when the exact requested label is available.
+  RETR : A product option group shows both the exact requested label and a similarly worded or differently formatted alternative.
+=== M02 [search_qa_S10 | type=task | act=add(None) | scope=entity_attribute_lookup | ex=[3] depths=[1]] ===
+  TRIG : The question asks who wrote a song's words or lyrics.
+  REC  : Search for the lyricist credit and distinguish it from the music credit.
+  AVOID: Answer with the composer based on familiarity with the song.
+  RETR : Song attribution asks for the author of the lyrics.
+=== M03 [search_qa_S10 | type=task | act=add(None) | scope=answer_normalization | ex=[1] depths=[1]] ===
+  TRIG : The question requests a year rather than a full date.
+  REC  : Extract and return only the year from the supported date.
+  AVOID: Include finer date precision than the question requests.
+  RETR : A date lookup requires an answer at year precision.
+=== M04 [search_qa_S10 | type=step | act=add(None) | scope=temporal | ex=[4] depths=[1]] ===
+  TRIG : Retrieved passages distinguish an owner from an operator whose contract begins at the question's temporal boundary.
+  REC  : Match each entity to its role and effective period before selecting the entity that satisfies the requested relationship.
+  AVOID: Treat an incoming operator as the owner or as the operator for the preceding period.
+  RETR : Ownership and operation evidence describes different entities across a temporal boundary.
+=== M05 [alfworld_S120 | type=step | act=replace(step_000031) | scope=pick_heat_then_place_in_recep | ex=[2, 10] depths=[1, 2]] ===
+  TRIG : The requested target is held, but heating has not been confirmed.
+  REC  : Keep the target held, go to the microwave, and issue `heat <target> with <microwave>`; deliver it only after the environment confirms heating.
+  AVOID: Place the unheated target at the final destination or treat arrival at the microwave as completed heating.
+  RETR : Heating task with the requested target in inventory and heating still unconfirmed.
+=== M06 [alfworld_S10 | type=step | act=add(None) | scope=pick_and_place_simple | ex=[6] depths=[2]] ===
+  TRIG : The requested target is held and the agent has reached the requested destination.
+  REC  : Use `move <target> to <destination>` to complete placement.
+  AVOID: Do not spend the remaining actions repeatedly examining the held target or investigating unrelated locations.
+  RETR : The target is in inventory at the destination for a simple placement task.
+=== M07 [search_qa_S100 | type=step | act=add(None) | scope=direct_retrieval | ex=[7] depths=[2]] ===
+  TRIG : An event search using an informal format description returns competitions from a different category.
+  REC  : Reformulate using the formal name of the requested format while preserving the event and recency constraints.
+  AVOID: Substitute a related competition with a different format to pursue the returned results.
+  RETR : An informal competition-format query retrieves the wrong event category; use the format's formal terminology to restore the intended scope.
+=== M08 [alfworld_S10 | type=task | act=add(None) | scope=pick_and_place_simple | ex=[6] depths=[2]] ===
+  TRIG : The task requires placing an object at a destination without any processing requirement.
+  REC  : Take the target, go to the requested destination, and use `move <target> to <destination>` to complete placement.
+  AVOID: Do not substitute repeated examination of the carried target for placing it at the destination.
+  RETR : Simple object placement requires taking the target and moving it to the requested destination.
+=== M09 [search_qa_S10 | type=step | act=add(None) | scope=entity_attribute_lookup | ex=[12] depths=[3]] ===
+  TRIG : Broad ranking searches return general summaries without resolving the specific ordinal rank stated in the question.
+  REC  : Include the requested ordinal rank explicitly in the next query.
+  AVOID: Repeat broad ranking queries that omit the distinguishing rank.
+  RETR : General ranking results fail to identify the entity at the requested ordinal position.
+=== M10 [alfworld_S10 | type=task | act=add(None) | scope=pick_clean_then_place_in_recep | ex=[2, 5] depths=[1, 2]] ===
+  TRIG : The task requires placing a clean target object at a destination.
+  REC  : Take the target, go to the sinkbasin, and use `clean <target> with <sinkbasin>` before placing it at the requested destination. If the target starts at the destination, pick it up and clean it before returning it.
+  AVOID: Do not substitute placement in the sinkbasin or a bare `clean <target>` command for the cleaning action.
+  RETR : A target must be cleaned with the sinkbasin before final placement.
+=== M11 [search_qa_S10 | type=step | act=add(None) | scope=entity_attribute_lookup | ex=[12] depths=[3]] ===
+  TRIG : A broad ranking search returns general summaries without identifying the entity at the rank specified in the question.
+  REC  : Include the requested ordinal rank explicitly in the next query.
+  AVOID: Repeating broad ranking queries with only generic additions.
+  RETR : General ranking results omit the target entity; the question supplies an unused ordinal constraint.
+=== M12 [webshop_S130 | type=step | act=add(None) | scope=item_page | ex=[3] depths=[1]] ===
+  TRIG : The item page offers requested choices in multiple option groups that still need to be selected.
+  REC  : Submit each option selection as a separate click command so every required group is applied before purchase.
+  AVOID: Do not combine multiple click[...] expressions in one action; later selections may be ignored.
+  RETR : An item page has multiple required option groups awaiting selection; each choice needs its own click action.
+=== M13 [search_qa_S10 | type=step | act=add(None) | scope=general | ex=[5, 6, 8] depths=[2, 3, 3]] ===
+  TRIG : Retrieved evidence already supports the requested attribute or event in the resolved entity chain.
+  REC  : Answer from the available evidence once the requested relationship is resolved.
+  AVOID: Repeat equivalent searches or introduce unsupported qualifiers that divert attention from the supported answer.
+  RETR : The retrieved evidence resolves the requested answer, and further equivalent searches add no necessary information.
+=== M14 [search_qa_S10 | type=step | act=add(None) | scope=answer_normalization | ex=[1, 2] depths=[1, 1]] ===
+  TRIG : Retrieved evidence supplies the requested attribute, and the final answer is ready to be formed.
+  REC  : Return the requested attribute at the requested granularity, such as a year or an award name.
+  AVOID: Returning an intermediate entity or unnecessary date components instead of the requested answer.
+  RETR : Evidence is sufficient; final answer selection must match the question's requested attribute and granularity.
+=== M15 [search_qa_S100 | type=step | act=add(None) | scope=entity_attribute_lookup | ex=[6] depths=[3]] ===
+  TRIG : Searches for a single's releasing label omit the release credit but explicitly identify its parent album.
+  REC  : Search the identified album for an explicit releasing-label credit to resolve the missing attribution.
+  AVOID: Infer the release label solely from the artist's signing history or a different release.
+  RETR : A single's label remains unresolved, while its parent album is known and provides a concrete release-credit search target.
+=== M16 [search_qa_S100 | type=step | act=add(None) | scope=entity_attribute_lookup | ex=[2] depths=[1]] ===
+  TRIG : A query combining a relationship with precise biographical constraints returns candidates whose biographies contradict those constraints.
+  REC  : Search the distinguishing biographical constraints separately to identify a matching candidate, then verify the requested relationship.
+  AVOID: Repeat the full conjunction with minor wording changes or select a highly ranked candidate that contradicts an explicit constraint.
+  RETR : Combined relationship and biography searches return mismatched candidates; isolate the distinguishing biographical constraints to resolve identity.
+=== M17 [webshop_S50 | type=step | act=add(None) | scope=item_page | ex=[1] depths=[1]] ===
+  TRIG : An option group contains visually similar labels, and one exactly matches the requested value.
+  REC  : Select the exact requested label, preserving its spacing and suffixes.
+  AVOID: Choose a reformatted equivalent or click a shortened value that is not a visible option.
+  RETR : Product option controls contain similar labels with different formatting; the task specifies an exact option value.
+=== M18 [search_qa_S100 | type=step | act=add(None) | scope=multi_hop_reasoning | ex=[6] depths=[3]] ===
+  TRIG : Searches for a single's releasing label omit the release credit but explicitly identify its containing album.
+  REC  : Search the identified album for its release credit to obtain evidence tied to the relevant release.
+  AVOID: Infer the label from the artist's general affiliation or a different release.
+  RETR : A single's label remains unresolved, while its containing album is explicitly identified and provides another route to release evidence.
+=== M19 [webshop_S130 | type=step | act=add(None) | scope=item_page | ex=[3] depths=[1]] ===
+  TRIG : The item page has requested choices in multiple option groups that still need to be selected.
+  REC  : Issue each option selection as a separate click[label] action before purchasing.
+  AVOID: Do not concatenate multiple click commands into one action; later selections may not register.
+  RETR : Multiple required option groups need selection on the current item page; each click must be submitted separately.
+=== M20 [alfworld_S120 | type=step | act=add(None) | scope=pick_two_obj_and_place | ex=[1] depths=[1]] ===
+  TRIG : Two matching objects have been placed in different receptacles of the requested destination type.
+  REC  : Take one of the separated objects and move it to the receptacle containing the other, so both occupy the same destination.
+  AVOID: Treat placement across two receptacles of the same type as completion.
+  RETR : Two-object placement with matching objects split between separate destination receptacles.
+=== M21 [search_qa_S10 | type=step | act=add(None) | scope=general | ex=[5, 6, 8] depths=[2, 3, 3]] ===
+  TRIG : Retrieved passages explicitly resolve the requested fact or event sequence, with no unresolved conflict affecting the answer.
+  REC  : Extract the supported answer and stop searching.
+  AVOID: Repeating equivalent queries or switching to a neighboring attribute after the requested fact is already established.
+  RETR : Existing evidence directly resolves the requested fact; further equivalent searches add no missing information.
+=== M22 [search_qa_S100 | type=step | act=add(None) | scope=entity_attribute_lookup | ex=[2] depths=[1]] ===
+  TRIG : A query combining a relationship with a precise biographical clue returns candidates whose biographies contradict that clue.
+  REC  : Search the precise biographical clue independently to identify a matching candidate, then verify the requested relationship.
+  AVOID: Repeat the same combined query or select a prominent result despite explicit contradictions to the identifying clue.
+  RETR : A combined relationship and biographical-clue search returns mismatched candidates; isolate the identifying clue to resolve the person.
+=== M23 [alfworld_S120 | type=step | act=replace(step_000031) | scope=pick_heat_then_place_in_recep | ex=[2, 10] depths=[1, 2]] ===
+  TRIG : The requested target is held, but heating has not yet succeeded.
+  REC  : Keep the target held, go to the microwave, and use `heat <target> with <microwave>` before delivering it to the goal destination.
+  AVOID: Placing the unheated target at the goal destination or leaving the microwave without performing the heat action.
+  RETR : Heating task: requested target held and heating still pending; heat before final placement.
+=== M24 [search_qa_S10 | type=task | act=add(None) | scope=temporal | ex=[4] depths=[1]] ===
+  TRIG : The question asks who owned and operated a facility before a specified transition.
+  REC  : Verify ownership and operation separately, and select the entity whose roles apply to the requested period.
+  AVOID: Returning an incoming operator whose contract begins at the temporal boundary.
+  RETR : Determine facility ownership and operation for a period preceding a management transition.
+=== M25 [webshop_S50 | type=step | act=replace(step_000003) | scope=item_page | ex=[2, 3, 4, 7] depths=[1, 1, 2, 2]] ===
+  TRIG : The product page lacks a requested option value or has no controls for the required options.
+  REC  : Return to the results and inspect another product for the missing choices.
+  AVOID: Click absent option values or purchase with missing or substituted options merely because the product is affordable.
+  RETR : The current product lacks required option values or the controls needed to select them.
+=== M26 [alfworld_S10 | type=task | act=add(None) | scope=pick_clean_then_place_in_recep | ex=[2, 5] depths=[1, 2]] ===
+  TRIG : The task requires cleaning an object and placing it at a destination.
+  REC  : Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.
+  AVOID: Do not place the target before cleaning it or use a bare `clean <target>` command without the sinkbasin.
+  RETR : A target must be cleaned with the sinkbasin before final placement, including when it starts at the requested destination.
+=== M27 [search_qa_S10 | type=task | act=add(None) | scope=entity_attribute_lookup | ex=[3] depths=[1]] ===
+  TRIG : The question asks who wrote the words or lyrics of a musical work.
+  REC  : Search for the lyric-writing credit and distinguish it from the music-composition credit.
+  AVOID: Answering with the composer merely because that person is strongly associated with the work.
+  RETR : Identify a musical work's lyricist by verifying the credit for its words separately from its music.
+=== M28 [alfworld_S10 | type=step | act=add(None) | scope=pick_two_obj_and_place | ex=[4] depths=[2]] ===
+  TRIG : One target has been placed at the destination, and another matching target has been observed at a known source.
+  REC  : Take the other matching target from its observed source, then move it to the destination containing the first target.
+  AVOID: Do not attempt a direct source-to-destination move without taking the second target, or search elsewhere while its source is known.
+  RETR : The first of two required objects is placed, and the second object's source is known.
