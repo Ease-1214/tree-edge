@@ -1,0 +1,192 @@
+=== B01 [search_qa] ===
+  TRIGGER: Retrieved evidence gives a release date with finer precision than the question requests.
+  REC    : Return the supported date at the requested precision.
+  AVOID  : Including a month or day when the question requests only a year.
+=== B02 [search_qa] ===
+  TRIGGER: An actor's search results mention several productions, but only one role description matches the question's distinctive character clues.
+  REC    : Use the production connected to the matching role and character relationships in the next attribute query; verify any character-name discrepancy if needed.
+  AVOID  : Select the actor's best-known production when its role does not match the identifying clues.
+=== B03 [search_qa] ===
+  TRIGGER: A query combining a relationship with an exact biographical clue returns candidates whose biographies contradict that clue.
+  REC    : Search the exact biographical clue independently to resolve the candidate, then check the requested relationship.
+  AVOID  : Repeat the full conjunction with minor wording changes or select a candidate whose stated attributes contradict the question.
+=== B04 [search_qa] ===
+  TRIGGER: A question asks which of explicitly named candidates most recently received a specified award or achieved a specified milestone.
+  REC    : Search each named candidate for the specified achievement and its date, then compare only qualifying achievements.
+  AVOID  : Search for the latest recipient overall and return someone outside the question's candidate set.
+=== B05 [search_qa] ===
+  TRIGGER: A tournament query using an informal format description returns competitions that do not match the requested format.
+  REC    : Reformulate with the tournament's formal format name while preserving the question's recency requirement.
+  AVOID  : Introduce a different competition format or follow winners from mismatched tournaments.
+=== B06 [alfworld] ===
+  TRIGGER: The requested target is held and only placement remains.
+  REC    : Go to the requested destination and use move <target> to <destination>.
+  AVOID  : Do not repeatedly examine the held target instead of placing it.
+=== B07 [alfworld] ===
+  TRIGGER: The goal requires heating an object and placing it at a destination.
+  REC    : Find and take the target, go to the microwave, heat it with the microwave, then carry it to the requested destination and place it.
+  AVOID  : Do not substitute stoveburner inspection for heating or place the target before heating succeeds.
+=== B08 [search_qa] ===
+  TRIGGER: A question asks what multiple named entities are without requesting a comparison dimension.
+  REC    : Retrieve definitions for the named entities and return the shared category supported by those definitions.
+  AVOID  : Return one of the entity names or introduce an unrequested comparison dimension.
+=== B09 [webshop] ===
+  TRIGGER: The shopping goal requires selections from multiple option groups before purchase.
+  REC    : Search for the requested product and constraints, inspect an affordable candidate, and select each required option with a separate click command before purchasing.
+  AVOID  : Combining multiple option selections into one command, which can leave a required group unselected.
+=== B10 [webshop] ===
+  TRIGGER: The visible option controls omit a required choice.
+  REC    : Return to the results to inspect another product when a required option is unavailable.
+  AVOID  : Purchasing a product with a missing required option merely because its price and other choices match.
+=== B11 [search_qa] ===
+  TRIGGER: Retrieved evidence already resolves the requested attribute or explicitly supplies the sequence needed to derive it.
+  REC    : Extract the supported attribute or requested position in the sequence and answer.
+  AVOID  : Repeating resolved searches or introducing unsupported temporal qualifiers that shift the target.
+=== B12 [alfworld] ===
+  TRIGGER: The required lamp is on, but the requested object type has not been found or picked up.
+  REC    : If the lamp's receptacle lacks the exact requested object type, search other receptacles and take an observed exact match.
+  AVOID  : Do not substitute a similarly named object or repeatedly examine it and activate the lamp while the requested target remains uncollected.
+=== B13 [alfworld] ===
+  TRIGGER: The target is in inventory and still needs cleaning.
+  REC    : Keep holding the target, go to the sinkbasin, and use clean <target> with <sinkbasin>.
+  AVOID  : Do not repeatedly put down and retake the target or place it in the sinkbasin instead of using the clean action.
+=== B14 [webshop] ===
+  TRIGGER: The shopping goal requires selectable options and a price limit.
+  REC    : Search for the required attributes, inspect a suitable product within budget, select each requested option, and complete the purchase even if option clicks leave the displayed text unchanged.
+  AVOID  : Repeatedly reselecting the same options until the action budget expires without purchasing.
+=== B15 [search_qa] ===
+  TRIGGER: A candidate organization fits a location clue, but retrieved passages do not establish the person's requested connection to it.
+  REC    : Search for an explicit connection between the person and a candidate organization, using alternative candidates supported by the remaining clues.
+  AVOID  : Answer with an organization solely because its headquarters matches the question.
+=== B16 [search_qa] ===
+  TRIGGER: Searches for a single's releasing label omit the credit but explicitly identify its parent album.
+  REC    : Search the verified parent album for an explicit release-label credit to resolve the lookup.
+  AVOID  : Infer the release label solely from the artist's signing history or a different release.
+=== B17 [webshop] ===
+  TRIGGER: The Search page is visible after an unsuccessful inspection, and the goal includes a distinguishing functional or material requirement.
+  REC    : Submit a concise query retaining the requested product type and the distinguishing functional or material requirement.
+  AVOID  : Shortening the query to a generic product phrase that drops the requirement distinguishing relevant results.
+=== B18 [webshop] ===
+  TRIGGER: The current product's available options do not include a requested choice.
+  REC    : Return to the results and inspect another candidate for the missing choice.
+  AVOID  : Purchase the product with only the available requirements selected or substitute a different option.
+=== B19 [webshop] ===
+  TRIGGER: The requested option describes a set or multiple components, and affordable results include both sets and individual products.
+  REC    : Prioritize opening a result whose title matches the requested set structure to inspect its variants.
+  AVOID  : Choose an individual product solely because its title shares a prominent keyword with the goal.
+=== B20 [search_qa] ===
+  TRIGGER: Broad ranking searches return general summaries without the specific rank supplied in the question.
+  REC    : Include the requested ordinal rank explicitly in the next query to retrieve a candidate matching that clue.
+  AVOID  : Repeating broad ranking queries or adding generic ranking terms while omitting the distinguishing ordinal.
+=== B21 [webshop] ===
+  TRIGGER: The option list contains multiple labels that appear equivalent, and one exactly matches the requested option text.
+  REC    : Select the exact matching label, preserving its spacing and punctuation; visually equivalent labels can be recorded as different options.
+  AVOID  : Choose a reformatted alternative or attempt a shortened label when the exact requested label is available.
+=== B22 [search_qa] ===
+  TRIGGER: An identification question combines a precise biographical clue with a relationship to another entity.
+  REC    : Search the precise biographical clue to identify a candidate, then verify the requested relationship separately; split the constraints if a combined query returns mismatches.
+  AVOID  : Keep rephrasing an overloaded query or select a candidate whose biography contradicts the identifying clue.
+=== B23 [search_qa] ===
+  TRIGGER: A question asks which of named candidates most recently satisfied a condition.
+  REC    : Retrieve each named candidate's qualifying event and date, verify that the events satisfy the exact condition, and compare qualifying dates.
+  AVOID  : Search for the latest qualifying entity globally or compare dates for different conditions.
+=== B24 [alfworld] ===
+  TRIGGER: The requested target is held, but successful heating has not been confirmed.
+  REC    : Keep the target held, go directly to the microwave, and issue `heat <target> with <microwave>`; require a successful heating receipt before leaving this phase.
+  AVOID  : Do not place the unheated target at the final destination or treat arrival at the microwave as completed heating.
+=== B25 [search_qa] ===
+  TRIGGER: Broad ranking searches return general summaries without identifying the entity at the requested rank.
+  REC    : Include the requested ordinal explicitly alongside the ranked category and relevant scope in the next query.
+  AVOID  : Repeating broad ranking queries that omit the distinguishing ordinal.
+=== B26 [alfworld] ===
+  TRIGGER: The target is held and requires no further processing before placement.
+  REC    : Go to the requested destination if necessary and use `move <target> to <destination>`.
+  AVOID  : Avoid repeated examinations of the held target or its former receptacle that delay placement.
+=== B27 [search_qa] ===
+  TRIGGER: A question identifies a facility through an attraction and asks who owned or operated it before a transition.
+  REC    : Identify the facility from the attraction, then search its ownership and operating history and match each requested role to the specified period.
+  AVOID  : Returning an incoming operator merely because its contract begins at the stated temporal boundary.
+=== B28 [search_qa] ===
+  TRIGGER: An informal event query retrieves a different competition category or format.
+  REC    : Reformulate the next query using the formal event name corresponding to the question's format.
+  AVOID  : Follow results into another competition or introduce terminology that conflicts with the specified format.
+=== B29 [search_qa] ===
+  TRIGGER: The question asks who wrote the words or lyrics of a musical work.
+  REC    : Search for the lyric-writing credit and distinguish it from the music composition credit.
+  AVOID  : Answering with the composer merely because that person is strongly associated with the work.
+=== B30 [alfworld] ===
+  TRIGGER: The goal requires cleaning an object and placing it at a destination.
+  REC    : Find and take the target, go to the sinkbasin, use clean <target> with <sinkbasin>, then carry the cleaned target to the requested destination and place it.
+  AVOID  : Do not use a clean command without the sinkbasin or treat placement alone as completion.
+=== B31 [alfworld] ===
+  TRIGGER: The held object's type differs from the exact type requested in the task.
+  REC    : Put down the mismatched object and acquire the exact requested type before continuing processing or delivery.
+  AVOID  : Treating a similar object type as interchangeable with the requested type, even after successful processing and placement.
+=== B32 [webshop] ===
+  TRIGGER: An item page offers required choices in multiple option groups.
+  REC    : Issue each option selection as a separate click[label] action before purchasing.
+  AVOID  : Combine multiple click commands into one action, which can leave a required option unselected.
+=== B33 [search_qa] ===
+  TRIGGER: Results link a work to its containing release but omit the requested publishing or release credit.
+  REC    : Search the verified containing release for its explicit release credit to resolve the missing attribution.
+  AVOID  : Infer the credit solely from the creator's general organizational affiliation or substitute a related organization's name.
+=== B34 [search_qa] ===
+  TRIGGER: Retrieved evidence lists successive renamings, and the question asks for an ordinal renaming.
+  REC    : Order the name changes and select the name introduced by the requested change.
+  AVOID  : Substituting the current or restored name, or searching for a date when the requested answer is a name.
+=== B35 [search_qa] ===
+  TRIGGER: A broad attribute search mentions several works, and the question's distinguishing clue points to a particular work.
+  REC    : Query the clue-supported work's title with the exact requested attribute, confirming the clue-to-title link if it remains uncertain.
+  AVOID  : Choose a neighboring title merely because it appears near the distinguishing clue.
+=== B36 [webshop] ===
+  TRIGGER: Clicking a requested option leaves the displayed item page unchanged.
+  REC    : Continue with the remaining required selections using their exact visible labels, then purchase when the requirements are satisfied; unchanged page text alone does not imply the selection failed.
+  AVOID  : Keep repeating option clicks, click option-group headings, or switch to unrelated choices merely to obtain visible feedback.
+=== B37 [alfworld] ===
+  TRIGGER: The task requires placing two objects of the same type at a destination.
+  REC    : Deliver two distinct matching objects to the same receptacle instance, keeping the first there while obtaining and delivering the second.
+  AVOID  : Do not split the objects between different receptacles of the requested type or repeatedly move the first object instead of obtaining a second.
+=== B38 [search_qa] ===
+  TRIGGER: The question asks who owned and operated a venue before a specified transition.
+  REC    : Check ownership and operation separately, and establish which entity held the requested roles before the transition.
+  AVOID  : Returning an incoming operator whose contract begins at the cutoff or treating operation as proof of ownership.
+=== B39 [webshop] ===
+  TRIGGER: Requested options have been clicked, but the item page text remains unchanged.
+  REC    : Track the options already selected and complete the purchase once all requirements are satisfied; unchanged page text alone does not mean a selection failed.
+  AVOID  : Repeatedly clicking selected options or option-group headings until the action budget is exhausted.
+=== B40 [alfworld] ===
+  TRIGGER: The task requires cleaning an object and placing it at a destination.
+  REC    : Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.
+  AVOID  : Do not substitute placement in the sinkbasin or a bare `clean <target>` command for the cleaning action.
+=== B41 [search_qa] ===
+  TRIGGER: A question asks who contributed a particular component of a collaborative work.
+  REC    : Search for the work with the requested contribution role, verify the explicit credit, and return the person credited for that component.
+  AVOID  : Answering from familiarity with a prominent creator whose contribution differs from the requested role.
+=== B42 [alfworld] ===
+  TRIGGER: The requested target is held and heating has not yet been confirmed.
+  REC    : Keep the target held, go to the microwave, and use `heat <target> with <microwave>` before delivering it; this command also works when the microwave is closed.
+  AVOID  : Do not place the unheated target at the final destination or set it down before heating.
+=== B43 [search_qa] ===
+  TRIGGER: A question asks what multiple named entities are without specifying a comparison dimension.
+  REC    : Retrieve definitions for the named entities and identify their supported shared category.
+  AVOID  : Invent a geographic comparison or return one of the entity names as its category.
+=== B44 [alfworld] ===
+  TRIGGER: Observed or held objects do not match the exact object type requested by the task.
+  REC    : Continue searching for an exact type match and take that object before performing the goal's processing or delivery actions.
+  AVOID  : Do not substitute a related object type or repeatedly process and deliver an unrelated object.
+=== B45 [search_qa] ===
+  TRIGGER: Retrieved passages mention multiple possible intermediate entities, but the requested downstream attribute remains unresolved.
+  REC    : Select the intermediate entity connected to the question's distinguishing clue, then search that entity with the remaining requested relationship.
+  AVOID  : Follow a familiar or nearby entity merely because it appears in the same results.
+=== B46 [alfworld] ===
+  TRIGGER: The goal requests moving a specified object type to a specified destination type.
+  REC    : Find and take an exact match for the requested object type, then carry it to a receptacle matching the goal's destination and place it there.
+  AVOID  : Do not substitute a similar object or deliver the target to its customary storage location instead of the requested destination.
+=== B47 [webshop] ===
+  TRIGGER: The goal specifies exact option labels that may have visually similar alternatives.
+  REC    : Search for the requested attributes and budget, inspect a suitable product, and select each option using the goal's exact label before purchasing.
+  AVOID  : Substitute a reformatted or partial option label when the exact requested label is available.
+=== B48 [search_qa] ===
+  TRIGGER: A fragmentary identification question has retrieved evidence explicitly naming the entity that fulfills the described relationship.
+  REC    : Return the entity named in the matching relationship.
+  AVOID  : Treat the identification request as a yes-or-no question.

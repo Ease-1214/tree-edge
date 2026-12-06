@@ -1,0 +1,2007 @@
+{
+  "experiment": "EXP-007",
+  "run_utc": "2026-12-06T04:57:33.461718+00:00",
+  "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+  "model": "gpt-6.1-sol",
+  "max_tokens": 2048,
+  "temperature": "default_omitted",
+  "total_calls": 22,
+  "results": [
+    {
+      "window_id": "webshop_S10",
+      "domain": "webshop",
+      "step": 10,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 45765,
+        "prompt_sha256": "2935a0905e814de37823a90aff98f15bfb45b8e788628282c5781c368db8eef2"
+      },
+      "http_status": 200,
+      "elapsed_s": 12.52,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 19561,
+        "completion_tokens": 326,
+        "total_tokens": 19887,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"The visible option controls omit a required choice.\",\n      \"recommended_action\": \"Return to the results to inspect another product when a required option is unavailable.\",\n      \"avoid_action\": \"Purchasing a product with a missing required option merely because its price and other choices match.\",\n      \"retrieval_text\": \"The item page lists selectable options, but a required choice is absent.\",\n      \"source_examples\": [5]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"Requested options have been clicked, but the item page text remains unchanged.\",\n      \"recommended_action\": \"Track the options already selected and complete the purchase once all requirements are satisfied; unchanged page text alone does not mean a selection failed.\",\n      \"avoid_action\": \"Repeatedly clicking selected options or option-group headings until the action budget is exhausted.\",\n      \"retrieval_text\": \"The item page remains visually unchanged after the requested option selections.\",\n      \"source_examples\": [8]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "The visible option controls omit a required choice.",
+            "recommended_action": "Return to the results to inspect another product when a required option is unavailable.",
+            "avoid_action": "Purchasing a product with a missing required option merely because its price and other choices match.",
+            "retrieval_text": "The item page lists selectable options, but a required choice is absent.",
+            "source_examples": [
+              5
+            ]
+          },
+          "source_examples": [
+            5
+          ],
+          "source_depths": [
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "Requested options have been clicked, but the item page text remains unchanged.",
+            "recommended_action": "Track the options already selected and complete the purchase once all requirements are satisfied; unchanged page text alone does not mean a selection failed.",
+            "avoid_action": "Repeatedly clicking selected options or option-group headings until the action budget is exhausted.",
+            "retrieval_text": "The item page remains visually unchanged after the requested option selections.",
+            "source_examples": [
+              8
+            ]
+          },
+          "source_examples": [
+            8
+          ],
+          "source_depths": [
+            3
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S10",
+      "domain": "webshop",
+      "step": 10,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 46436,
+        "prompt_sha256": "b927aa5abf1eb66a67117dd98931ba740a6606c5495e585f81c64725492c6c7d"
+      },
+      "http_status": 200,
+      "elapsed_s": 13.37,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 19664,
+        "completion_tokens": 396,
+        "total_tokens": 20060,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 101
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"The current product's available options do not include a requested choice.\",\n      \"recommended_action\": \"Return to the results and inspect another candidate for the missing choice.\",\n      \"avoid_action\": \"Purchase the product with only the available requirements selected or substitute a different option.\",\n      \"retrieval_text\": \"A required option is absent from the current product's option controls.\",\n      \"source_examples\": [5, 7]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"Clicking a requested option leaves the displayed item page unchanged.\",\n      \"recommended_action\": \"Continue with the remaining required selections using their exact visible labels, then purchase when the requirements are satisfied; unchanged page text alone does not imply the selection failed.\",\n      \"avoid_action\": \"Keep repeating option clicks, click option-group headings, or switch to unrelated choices merely to obtain visible feedback.\",\n      \"retrieval_text\": \"The item page text remains unchanged after a requested option is clicked.\",\n      \"source_examples\": [1, 3, 8, 9]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "The current product's available options do not include a requested choice.",
+            "recommended_action": "Return to the results and inspect another candidate for the missing choice.",
+            "avoid_action": "Purchase the product with only the available requirements selected or substitute a different option.",
+            "retrieval_text": "A required option is absent from the current product's option controls.",
+            "source_examples": [
+              5,
+              7
+            ]
+          },
+          "source_examples": [
+            5,
+            7
+          ],
+          "source_depths": [
+            3,
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "Clicking a requested option leaves the displayed item page unchanged.",
+            "recommended_action": "Continue with the remaining required selections using their exact visible labels, then purchase when the requirements are satisfied; unchanged page text alone does not imply the selection failed.",
+            "avoid_action": "Keep repeating option clicks, click option-group headings, or switch to unrelated choices merely to obtain visible feedback.",
+            "retrieval_text": "The item page text remains unchanged after a requested option is clicked.",
+            "source_examples": [
+              1,
+              3,
+              8,
+              9
+            ]
+          },
+          "source_examples": [
+            1,
+            3,
+            8,
+            9
+          ],
+          "source_depths": [
+            1,
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S50",
+      "domain": "webshop",
+      "step": 50,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 41555,
+        "prompt_sha256": "7b5e42ff890adbc1d0f2787e2abe6d22cfdc00490ace11bd84851005bebdc286"
+      },
+      "http_status": 200,
+      "elapsed_s": 8.99,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18007,
+        "completion_tokens": 300,
+        "total_tokens": 18307,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"The goal specifies exact option labels that may have visually similar alternatives.\",\"recommended_action\":\"Search for the requested attributes and budget, inspect a suitable product, and select each option using the goal's exact label before purchasing.\",\"avoid_action\":\"Substitute a reformatted or partial option label when the exact requested label is available.\",\"retrieval_text\":\"Shopping goal with explicit option labels that may differ from similar alternatives by spacing or formatting.\",\"source_examples\":[1]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"search_results\",\"trigger\":\"The requested option describes a set or multiple components, and affordable results include both sets and individual products.\",\"recommended_action\":\"Prioritize opening a result whose title matches the requested set structure to inspect its variants.\",\"avoid_action\":\"Choose an individual product solely because its title shares a prominent keyword with the goal.\",\"retrieval_text\":\"Search results contain sets and individual products, while the requested option describes multiple components.\",\"source_examples\":[4]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "init",
+            "trigger": "The goal specifies exact option labels that may have visually similar alternatives.",
+            "recommended_action": "Search for the requested attributes and budget, inspect a suitable product, and select each option using the goal's exact label before purchasing.",
+            "avoid_action": "Substitute a reformatted or partial option label when the exact requested label is available.",
+            "retrieval_text": "Shopping goal with explicit option labels that may differ from similar alternatives by spacing or formatting.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "search_results",
+            "trigger": "The requested option describes a set or multiple components, and affordable results include both sets and individual products.",
+            "recommended_action": "Prioritize opening a result whose title matches the requested set structure to inspect its variants.",
+            "avoid_action": "Choose an individual product solely because its title shares a prominent keyword with the goal.",
+            "retrieval_text": "Search results contain sets and individual products, while the requested option describes multiple components.",
+            "source_examples": [
+              4
+            ]
+          },
+          "source_examples": [
+            4
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S50",
+      "domain": "webshop",
+      "step": 50,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 42226,
+        "prompt_sha256": "c2b553d0399216b4e67dfc59ed8bdd97eeaad5a43b8fcd5cd389dc0e52939683"
+      },
+      "http_status": 200,
+      "elapsed_s": 6.91,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18110,
+        "completion_tokens": 218,
+        "total_tokens": 18328,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 89
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"The option list contains multiple labels that appear equivalent, and one exactly matches the requested option text.\",\"recommended_action\":\"Select the exact matching label, preserving its spacing and punctuation; visually equivalent labels can be recorded as different options.\",\"avoid_action\":\"Choose a reformatted alternative or attempt a shortened label when the exact requested label is available.\",\"retrieval_text\":\"An item page offers near-duplicate option labels, including an exact textual match to the requested choice.\",\"source_examples\":[1]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "The option list contains multiple labels that appear equivalent, and one exactly matches the requested option text.",
+            "recommended_action": "Select the exact matching label, preserving its spacing and punctuation; visually equivalent labels can be recorded as different options.",
+            "avoid_action": "Choose a reformatted alternative or attempt a shortened label when the exact requested label is available.",
+            "retrieval_text": "An item page offers near-duplicate option labels, including an exact textual match to the requested choice.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S130",
+      "domain": "webshop",
+      "step": 130,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 45089,
+        "prompt_sha256": "0e7915d0b5cdcc37406af14b2c944468f9492b5abe1b1dc718691eb3c4ef0240"
+      },
+      "http_status": 200,
+      "elapsed_s": 12.99,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18397,
+        "completion_tokens": 365,
+        "total_tokens": 18762,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 124
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"The shopping goal requires selections from multiple option groups before purchase.\",\"recommended_action\":\"Search for the requested product and constraints, inspect an affordable candidate, and select each required option with a separate click command before purchasing.\",\"avoid_action\":\"Combining multiple option selections into one command, which can leave a required group unselected.\",\"retrieval_text\":\"A shopping goal requires multiple selectable options and a budget, and each selection must be executed individually.\",\"source_examples\":[3]},{\"action\":\"replace\",\"replaces_id\":\"step_000020\",\"experience_type\":\"step\",\"task_type\":\"init\",\"trigger\":\"The Search page is visible after an unsuccessful inspection, and the goal includes a distinguishing functional or material requirement.\",\"recommended_action\":\"Submit a concise query retaining the requested product type and the distinguishing functional or material requirement.\",\"avoid_action\":\"Shortening the query to a generic product phrase that drops the requirement distinguishing relevant results.\",\"retrieval_text\":\"The Search page is visible after returning from an item, and a distinguishing requirement can narrow the next query.\",\"source_examples\":[6]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "init",
+            "trigger": "The shopping goal requires selections from multiple option groups before purchase.",
+            "recommended_action": "Search for the requested product and constraints, inspect an affordable candidate, and select each required option with a separate click command before purchasing.",
+            "avoid_action": "Combining multiple option selections into one command, which can leave a required group unselected.",
+            "retrieval_text": "A shopping goal requires multiple selectable options and a budget, and each selection must be executed individually.",
+            "source_examples": [
+              3
+            ]
+          },
+          "source_examples": [
+            3
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000020",
+            "experience_type": "step",
+            "task_type": "init",
+            "trigger": "The Search page is visible after an unsuccessful inspection, and the goal includes a distinguishing functional or material requirement.",
+            "recommended_action": "Submit a concise query retaining the requested product type and the distinguishing functional or material requirement.",
+            "avoid_action": "Shortening the query to a generic product phrase that drops the requirement distinguishing relevant results.",
+            "retrieval_text": "The Search page is visible after returning from an item, and a distinguishing requirement can narrow the next query.",
+            "source_examples": [
+              6
+            ]
+          },
+          "source_examples": [
+            6
+          ],
+          "source_depths": [
+            4
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S130",
+      "domain": "webshop",
+      "step": 130,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 45760,
+        "prompt_sha256": "177454a1c2c64905d356b04e9300d90a28d48f9ec590056eb390cfeb88884b61"
+      },
+      "http_status": 200,
+      "elapsed_s": 9.26,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18500,
+        "completion_tokens": 193,
+        "total_tokens": 18693,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"An item page offers required choices in multiple option groups.\",\n      \"recommended_action\": \"Issue each option selection as a separate click[label] action before purchasing.\",\n      \"avoid_action\": \"Combine multiple click commands into one action, which can leave a required option unselected.\",\n      \"retrieval_text\": \"Multiple required option groups are visible on the item page and need separate selection actions.\",\n      \"source_examples\": [3]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "item_page",
+            "trigger": "An item page offers required choices in multiple option groups.",
+            "recommended_action": "Issue each option selection as a separate click[label] action before purchasing.",
+            "avoid_action": "Combine multiple click commands into one action, which can leave a required option unselected.",
+            "retrieval_text": "Multiple required option groups are visible on the item page and need separate selection actions.",
+            "source_examples": [
+              3
+            ]
+          },
+          "source_examples": [
+            3
+          ],
+          "source_depths": [
+            1
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S40",
+      "domain": "webshop",
+      "step": 40,
+      "historical_empty": true,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 39526,
+        "prompt_sha256": "244af887dd701aecf3401fec614bdd2b887355b600185219c4cbf16d79c0a945"
+      },
+      "http_status": 200,
+      "elapsed_s": 12.19,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 17264,
+        "completion_tokens": 248,
+        "total_tokens": 17512,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"init\",\"trigger\":\"The shopping goal requires selectable options and a price limit.\",\"recommended_action\":\"Search for the required attributes, inspect a suitable product within budget, select each requested option, and complete the purchase even if option clicks leave the displayed text unchanged.\",\"avoid_action\":\"Repeatedly reselecting the same options until the action budget expires without purchasing.\",\"retrieval_text\":\"A shopping goal requires a product within budget with explicit option selections and a completed purchase.\",\"source_examples\":[1,2]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "init",
+            "trigger": "The shopping goal requires selectable options and a price limit.",
+            "recommended_action": "Search for the required attributes, inspect a suitable product within budget, select each requested option, and complete the purchase even if option clicks leave the displayed text unchanged.",
+            "avoid_action": "Repeatedly reselecting the same options until the action budget expires without purchasing.",
+            "retrieval_text": "A shopping goal requires a product within budget with explicit option selections and a completed purchase.",
+            "source_examples": [
+              1,
+              2
+            ]
+          },
+          "source_examples": [
+            1,
+            2
+          ],
+          "source_depths": [
+            1,
+            1
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "webshop_S40",
+      "domain": "webshop",
+      "step": 40,
+      "historical_empty": true,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 40197,
+        "prompt_sha256": "ed0475c949baa3330baccea39cb37544732f27d3c1a9ae9e938fd2165ea32267"
+      },
+      "http_status": 200,
+      "elapsed_s": 6.15,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 17367,
+        "completion_tokens": 83,
+        "total_tokens": 17450,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 71
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\": []}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 0,
+      "parsed_cards": [],
+      "v0_postprocess_diff": {
+        "kept_count": 0,
+        "rejected": []
+      }
+    },
+    {
+      "window_id": "alfworld_S10",
+      "domain": "alfworld",
+      "step": 10,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 30836,
+        "prompt_sha256": "be4df6b5cf984cc2047fdb14f8fcd61d5847565b4b77188aa42df9c3f0205c35"
+      },
+      "http_status": 200,
+      "elapsed_s": 11.56,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 13923,
+        "completion_tokens": 581,
+        "total_tokens": 14504,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"pick_heat_then_place_in_recep\",\n      \"trigger\": \"The goal requires heating an object and placing it at a destination.\",\n      \"recommended_action\": \"Find and take the target, go to the microwave, heat it with the microwave, then carry it to the requested destination and place it.\",\n      \"avoid_action\": \"Do not substitute stoveburner inspection for heating or place the target before heating succeeds.\",\n      \"retrieval_text\": \"The goal requires a heated target object at a specified destination.\",\n      \"source_examples\": [1]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"pick_clean_then_place_in_recep\",\n      \"trigger\": \"The goal requires cleaning an object and placing it at a destination.\",\n      \"recommended_action\": \"Find and take the target, go to the sinkbasin, use clean <target> with <sinkbasin>, then carry the cleaned target to the requested destination and place it.\",\n      \"avoid_action\": \"Do not use a clean command without the sinkbasin or treat placement alone as completion.\",\n      \"retrieval_text\": \"The goal requires a clean target object at a specified destination.\",\n      \"source_examples\": [2]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"pick_clean_then_place_in_recep\",\n      \"trigger\": \"The target is in inventory and still needs cleaning.\",\n      \"recommended_action\": \"Keep holding the target, go to the sinkbasin, and use clean <target> with <sinkbasin>.\",\n      \"avoid_action\": \"Do not repeatedly put down and retake the target or place it in the sinkbasin instead of using the clean action.\",\n      \"retrieval_text\": \"The target has been picked up and cleaning is the next required milestone.\",\n      \"source_examples\": [5]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"pick_and_place_simple\",\n      \"trigger\": \"The requested target is held and only placement remains.\",\n      \"recommended_action\": \"Go to the requested destination and use move <target> to <destination>.\",\n      \"avoid_action\": \"Do not repeatedly examine the held target instead of placing it.\",\n      \"retrieval_text\": \"A simple placement target is in inventory and ready for delivery to the requested destination.\",\n      \"source_examples\": [6]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 4,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "pick_heat_then_place_in_recep",
+            "trigger": "The goal requires heating an object and placing it at a destination.",
+            "recommended_action": "Find and take the target, go to the microwave, heat it with the microwave, then carry it to the requested destination and place it.",
+            "avoid_action": "Do not substitute stoveburner inspection for heating or place the target before heating succeeds.",
+            "retrieval_text": "The goal requires a heated target object at a specified destination.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "pick_clean_then_place_in_recep",
+            "trigger": "The goal requires cleaning an object and placing it at a destination.",
+            "recommended_action": "Find and take the target, go to the sinkbasin, use clean <target> with <sinkbasin>, then carry the cleaned target to the requested destination and place it.",
+            "avoid_action": "Do not use a clean command without the sinkbasin or treat placement alone as completion.",
+            "retrieval_text": "The goal requires a clean target object at a specified destination.",
+            "source_examples": [
+              2
+            ]
+          },
+          "source_examples": [
+            2
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "pick_clean_then_place_in_recep",
+            "trigger": "The target is in inventory and still needs cleaning.",
+            "recommended_action": "Keep holding the target, go to the sinkbasin, and use clean <target> with <sinkbasin>.",
+            "avoid_action": "Do not repeatedly put down and retake the target or place it in the sinkbasin instead of using the clean action.",
+            "retrieval_text": "The target has been picked up and cleaning is the next required milestone.",
+            "source_examples": [
+              5
+            ]
+          },
+          "source_examples": [
+            5
+          ],
+          "source_depths": [
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 4,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "pick_and_place_simple",
+            "trigger": "The requested target is held and only placement remains.",
+            "recommended_action": "Go to the requested destination and use move <target> to <destination>.",
+            "avoid_action": "Do not repeatedly examine the held target instead of placing it.",
+            "retrieval_text": "A simple placement target is in inventory and ready for delivery to the requested destination.",
+            "source_examples": [
+              6
+            ]
+          },
+          "source_examples": [
+            6
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S10",
+      "domain": "alfworld",
+      "step": 10,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 31471,
+        "prompt_sha256": "15811d1fffffdb9ffd6490cef5aab9faba9816b30ee552b4c6a2936330b179e4"
+      },
+      "http_status": 200,
+      "elapsed_s": 11.01,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 14026,
+        "completion_tokens": 402,
+        "total_tokens": 14428,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 87
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"pick_clean_then_place_in_recep\",\n      \"trigger\": \"The task requires cleaning an object and placing it at a destination.\",\n      \"recommended_action\": \"Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.\",\n      \"avoid_action\": \"Do not substitute placement in the sinkbasin or a bare `clean <target>` command for the cleaning action.\",\n      \"retrieval_text\": \"Clean a target with the sinkbasin before placing it at the requested destination.\",\n      \"source_examples\": [2, 5]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"general\",\n      \"trigger\": \"The target is held and requires no further processing before placement.\",\n      \"recommended_action\": \"Go to the requested destination if necessary and use `move <target> to <destination>`.\",\n      \"avoid_action\": \"Avoid repeated examinations of the held target or its former receptacle that delay placement.\",\n      \"retrieval_text\": \"A held target is ready for placement at the requested destination.\",\n      \"source_examples\": [1, 2, 4, 6]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "pick_clean_then_place_in_recep",
+            "trigger": "The task requires cleaning an object and placing it at a destination.",
+            "recommended_action": "Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.",
+            "avoid_action": "Do not substitute placement in the sinkbasin or a bare `clean <target>` command for the cleaning action.",
+            "retrieval_text": "Clean a target with the sinkbasin before placing it at the requested destination.",
+            "source_examples": [
+              2,
+              5
+            ]
+          },
+          "source_examples": [
+            2,
+            5
+          ],
+          "source_depths": [
+            1,
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "general",
+            "trigger": "The target is held and requires no further processing before placement.",
+            "recommended_action": "Go to the requested destination if necessary and use `move <target> to <destination>`.",
+            "avoid_action": "Avoid repeated examinations of the held target or its former receptacle that delay placement.",
+            "retrieval_text": "A held target is ready for placement at the requested destination.",
+            "source_examples": [
+              1,
+              2,
+              4,
+              6
+            ]
+          },
+          "source_examples": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "source_depths": [
+            1,
+            1,
+            2,
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S50",
+      "domain": "alfworld",
+      "step": 50,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 57281,
+        "prompt_sha256": "f7a471e8cf8b8fef1c446c056ad9ff7f8b833a3a7f19d85b66de5784f14d1efe"
+      },
+      "http_status": 200,
+      "elapsed_s": 12.58,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 22416,
+        "completion_tokens": 375,
+        "total_tokens": 22791,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 114
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"task_000005\",\"experience_type\":\"task\",\"task_type\":\"pick_and_place_simple\",\"trigger\":\"The goal requests moving a specified object type to a specified destination type.\",\"recommended_action\":\"Find and take an exact match for the requested object type, then carry it to a receptacle matching the goal's destination and place it there.\",\"avoid_action\":\"Do not substitute a similar object or deliver the target to its customary storage location instead of the requested destination.\",\"retrieval_text\":\"Simple placement goal with an explicitly requested object type and destination type.\",\"source_examples\":[1]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"look_at_obj_in_light\",\"trigger\":\"The required lamp is on, but the requested object type has not been found or picked up.\",\"recommended_action\":\"If the lamp's receptacle lacks the exact requested object type, search other receptacles and take an observed exact match.\",\"avoid_action\":\"Do not substitute a similarly named object or repeatedly examine it and activate the lamp while the requested target remains uncollected.\",\"retrieval_text\":\"Active required lamp with the exact target still uncollected and absent from the lamp's receptacle.\",\"source_examples\":[7]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "task_000005",
+            "experience_type": "task",
+            "task_type": "pick_and_place_simple",
+            "trigger": "The goal requests moving a specified object type to a specified destination type.",
+            "recommended_action": "Find and take an exact match for the requested object type, then carry it to a receptacle matching the goal's destination and place it there.",
+            "avoid_action": "Do not substitute a similar object or deliver the target to its customary storage location instead of the requested destination.",
+            "retrieval_text": "Simple placement goal with an explicitly requested object type and destination type.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "look_at_obj_in_light",
+            "trigger": "The required lamp is on, but the requested object type has not been found or picked up.",
+            "recommended_action": "If the lamp's receptacle lacks the exact requested object type, search other receptacles and take an observed exact match.",
+            "avoid_action": "Do not substitute a similarly named object or repeatedly examine it and activate the lamp while the requested target remains uncollected.",
+            "retrieval_text": "Active required lamp with the exact target still uncollected and absent from the lamp's receptacle.",
+            "source_examples": [
+              7
+            ]
+          },
+          "source_examples": [
+            7
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S50",
+      "domain": "alfworld",
+      "step": 50,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 57852,
+        "prompt_sha256": "b6a7b144feafda8431000a58bd1a2f3c96845b07f89d3a24712d25f0c2cbf467"
+      },
+      "http_status": 200,
+      "elapsed_s": 10.09,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 22507,
+        "completion_tokens": 364,
+        "total_tokens": 22871,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 113
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"task_000006\",\"experience_type\":\"task\",\"task_type\":\"pick_two_obj_and_place\",\"trigger\":\"The task requires placing two objects of the same type at a destination.\",\"recommended_action\":\"Deliver two distinct matching objects to the same receptacle instance, keeping the first there while obtaining and delivering the second.\",\"avoid_action\":\"Do not split the objects between different receptacles of the requested type or repeatedly move the first object instead of obtaining a second.\",\"retrieval_text\":\"Two distinct matching objects must be collected together in one destination receptacle.\",\"source_examples\":[5,6,9,10]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"general\",\"trigger\":\"Observed or held objects do not match the exact object type requested by the task.\",\"recommended_action\":\"Continue searching for an exact type match and take that object before performing the goal's processing or delivery actions.\",\"avoid_action\":\"Do not substitute a related object type or repeatedly process and deliver an unrelated object.\",\"retrieval_text\":\"Available or held objects differ from the requested target type; target acquisition remains unfinished.\",\"source_examples\":[1,2,3,7]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "task_000006",
+            "experience_type": "task",
+            "task_type": "pick_two_obj_and_place",
+            "trigger": "The task requires placing two objects of the same type at a destination.",
+            "recommended_action": "Deliver two distinct matching objects to the same receptacle instance, keeping the first there while obtaining and delivering the second.",
+            "avoid_action": "Do not split the objects between different receptacles of the requested type or repeatedly move the first object instead of obtaining a second.",
+            "retrieval_text": "Two distinct matching objects must be collected together in one destination receptacle.",
+            "source_examples": [
+              5,
+              6,
+              9,
+              10
+            ]
+          },
+          "source_examples": [
+            5,
+            6,
+            9,
+            10
+          ],
+          "source_depths": [
+            3,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "general",
+            "trigger": "Observed or held objects do not match the exact object type requested by the task.",
+            "recommended_action": "Continue searching for an exact type match and take that object before performing the goal's processing or delivery actions.",
+            "avoid_action": "Do not substitute a related object type or repeatedly process and deliver an unrelated object.",
+            "retrieval_text": "Available or held objects differ from the requested target type; target acquisition remains unfinished.",
+            "source_examples": [
+              1,
+              2,
+              3,
+              7
+            ]
+          },
+          "source_examples": [
+            1,
+            2,
+            3,
+            7
+          ],
+          "source_depths": [
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S120",
+      "domain": "alfworld",
+      "step": 120,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 65574,
+        "prompt_sha256": "e6cd0f0a32aa0c60cc52573fc2d4e64a7f08735a27d480c548c8b5945485b1b6"
+      },
+      "http_status": 200,
+      "elapsed_s": 10.41,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 25516,
+        "completion_tokens": 194,
+        "total_tokens": 25710,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"step_000031\",\"experience_type\":\"step\",\"task_type\":\"pick_heat_then_place_in_recep\",\"trigger\":\"The requested target is held, but successful heating has not been confirmed.\",\"recommended_action\":\"Keep the target held, go directly to the microwave, and issue `heat <target> with <microwave>`; require a successful heating receipt before leaving this phase.\",\"avoid_action\":\"Do not place the unheated target at the final destination or treat arrival at the microwave as completed heating.\",\"retrieval_text\":\"A heating task is at the post-pickup phase with the requested target held and heating still unconfirmed.\",\"source_examples\":[10]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000031",
+            "experience_type": "step",
+            "task_type": "pick_heat_then_place_in_recep",
+            "trigger": "The requested target is held, but successful heating has not been confirmed.",
+            "recommended_action": "Keep the target held, go directly to the microwave, and issue `heat <target> with <microwave>`; require a successful heating receipt before leaving this phase.",
+            "avoid_action": "Do not place the unheated target at the final destination or treat arrival at the microwave as completed heating.",
+            "retrieval_text": "A heating task is at the post-pickup phase with the requested target held and heating still unconfirmed.",
+            "source_examples": [
+              10
+            ]
+          },
+          "source_examples": [
+            10
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S120",
+      "domain": "alfworld",
+      "step": 120,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 66145,
+        "prompt_sha256": "0eef26748b4553f5557620ab32f5be466d1e1c870cee8733c1fa158233cea94e"
+      },
+      "http_status": 200,
+      "elapsed_s": 10.99,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 25607,
+        "completion_tokens": 225,
+        "total_tokens": 25832,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 79
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"replace\",\"replaces_id\":\"step_000031\",\"experience_type\":\"step\",\"task_type\":\"pick_heat_then_place_in_recep\",\"trigger\":\"The requested target is held and heating has not yet been confirmed.\",\"recommended_action\":\"Keep the target held, go to the microwave, and use `heat <target> with <microwave>` before delivering it; this command also works when the microwave is closed.\",\"avoid_action\":\"Do not place the unheated target at the final destination or set it down before heating.\",\"retrieval_text\":\"A heating task has reached target pickup, but the held target still requires heating before final placement.\",\"source_examples\":[2,10]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000031",
+            "experience_type": "step",
+            "task_type": "pick_heat_then_place_in_recep",
+            "trigger": "The requested target is held and heating has not yet been confirmed.",
+            "recommended_action": "Keep the target held, go to the microwave, and use `heat <target> with <microwave>` before delivering it; this command also works when the microwave is closed.",
+            "avoid_action": "Do not place the unheated target at the final destination or set it down before heating.",
+            "retrieval_text": "A heating task has reached target pickup, but the held target still requires heating before final placement.",
+            "source_examples": [
+              2,
+              10
+            ]
+          },
+          "source_examples": [
+            2,
+            10
+          ],
+          "source_depths": [
+            1,
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "alfworld_S65",
+      "domain": "alfworld",
+      "step": 65,
+      "historical_empty": true,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 64417,
+        "prompt_sha256": "e62090176191e87211388a9330b8a8d319210de642990699121e700c35998bb8"
+      },
+      "http_status": 200,
+      "elapsed_s": 8.44,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 24789,
+        "completion_tokens": 62,
+        "total_tokens": 24851,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\": []}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 0,
+      "parsed_cards": [],
+      "v0_postprocess_diff": {
+        "kept_count": 0,
+        "rejected": []
+      }
+    },
+    {
+      "window_id": "alfworld_S65",
+      "domain": "alfworld",
+      "step": 65,
+      "historical_empty": true,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 64988,
+        "prompt_sha256": "9aeff65992e83f0542582eb3c74bf68f68738a4b0bd22b4e503517570666af70"
+      },
+      "http_status": 200,
+      "elapsed_s": 11.76,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 24880,
+        "completion_tokens": 265,
+        "total_tokens": 25145,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 144
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"general\",\"trigger\":\"The held object's type differs from the exact type requested in the task.\",\"recommended_action\":\"Put down the mismatched object and acquire the exact requested type before continuing processing or delivery.\",\"avoid_action\":\"Treating a similar object type as interchangeable with the requested type, even after successful processing and placement.\",\"retrieval_text\":\"Recovery from holding an object whose type does not match the task's requested target.\",\"source_examples\":[1,2,3]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "general",
+            "trigger": "The held object's type differs from the exact type requested in the task.",
+            "recommended_action": "Put down the mismatched object and acquire the exact requested type before continuing processing or delivery.",
+            "avoid_action": "Treating a similar object type as interchangeable with the requested type, even after successful processing and placement.",
+            "retrieval_text": "Recovery from holding an object whose type does not match the task's requested target.",
+            "source_examples": [
+              1,
+              2,
+              3
+            ]
+          },
+          "source_examples": [
+            1,
+            2,
+            3
+          ],
+          "source_depths": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S10",
+      "domain": "search_qa",
+      "step": 10,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 78997,
+        "prompt_sha256": "becc729ae88a638e3b45237c8a3422f69ee1724a8e19c45650bc7e3b690ffe73"
+      },
+      "http_status": 200,
+      "elapsed_s": 12.74,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 22829,
+        "completion_tokens": 670,
+        "total_tokens": 23499,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 114
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"A question asks who contributed a particular component of a collaborative work.\",\n      \"recommended_action\": \"Search for the work with the requested contribution role, verify the explicit credit, and return the person credited for that component.\",\n      \"avoid_action\": \"Answering from familiarity with a prominent creator whose contribution differs from the requested role.\",\n      \"retrieval_text\": \"Identify the contributor responsible for a specified component of a collaborative work.\",\n      \"source_examples\": [3]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"temporal\",\n      \"trigger\": \"A question identifies a facility through an attraction and asks who owned or operated it before a transition.\",\n      \"recommended_action\": \"Identify the facility from the attraction, then search its ownership and operating history and match each requested role to the specified period.\",\n      \"avoid_action\": \"Returning an incoming operator merely because its contract begins at the stated temporal boundary.\",\n      \"retrieval_text\": \"Resolve a facility through an attraction and identify its owner or operator during a specified historical period.\",\n      \"source_examples\": [4]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"direct_retrieval\",\n      \"trigger\": \"Retrieved evidence already resolves the requested attribute or explicitly supplies the sequence needed to derive it.\",\n      \"recommended_action\": \"Extract the supported attribute or requested position in the sequence and answer.\",\n      \"avoid_action\": \"Repeating resolved searches or introducing unsupported temporal qualifiers that shift the target.\",\n      \"retrieval_text\": \"The current passages contain sufficient evidence to resolve the requested fact without another search.\",\n      \"source_examples\": [5, 6, 8]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"Broad ranking searches return general summaries without identifying the entity at the requested rank.\",\n      \"recommended_action\": \"Include the requested ordinal explicitly alongside the ranked category and relevant scope in the next query.\",\n      \"avoid_action\": \"Repeating broad ranking queries that omit the distinguishing ordinal.\",\n      \"retrieval_text\": \"A ranking lookup has stalled because the query omits the requested position.\",\n      \"source_examples\": [12]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 4,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A question asks who contributed a particular component of a collaborative work.",
+            "recommended_action": "Search for the work with the requested contribution role, verify the explicit credit, and return the person credited for that component.",
+            "avoid_action": "Answering from familiarity with a prominent creator whose contribution differs from the requested role.",
+            "retrieval_text": "Identify the contributor responsible for a specified component of a collaborative work.",
+            "source_examples": [
+              3
+            ]
+          },
+          "source_examples": [
+            3
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "temporal",
+            "trigger": "A question identifies a facility through an attraction and asks who owned or operated it before a transition.",
+            "recommended_action": "Identify the facility from the attraction, then search its ownership and operating history and match each requested role to the specified period.",
+            "avoid_action": "Returning an incoming operator merely because its contract begins at the stated temporal boundary.",
+            "retrieval_text": "Resolve a facility through an attraction and identify its owner or operator during a specified historical period.",
+            "source_examples": [
+              4
+            ]
+          },
+          "source_examples": [
+            4
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "direct_retrieval",
+            "trigger": "Retrieved evidence already resolves the requested attribute or explicitly supplies the sequence needed to derive it.",
+            "recommended_action": "Extract the supported attribute or requested position in the sequence and answer.",
+            "avoid_action": "Repeating resolved searches or introducing unsupported temporal qualifiers that shift the target.",
+            "retrieval_text": "The current passages contain sufficient evidence to resolve the requested fact without another search.",
+            "source_examples": [
+              5,
+              6,
+              8
+            ]
+          },
+          "source_examples": [
+            5,
+            6,
+            8
+          ],
+          "source_depths": [
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 4,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "Broad ranking searches return general summaries without identifying the entity at the requested rank.",
+            "recommended_action": "Include the requested ordinal explicitly alongside the ranked category and relevant scope in the next query.",
+            "avoid_action": "Repeating broad ranking queries that omit the distinguishing ordinal.",
+            "retrieval_text": "A ranking lookup has stalled because the query omits the requested position.",
+            "source_examples": [
+              12
+            ]
+          },
+          "source_examples": [
+            12
+          ],
+          "source_depths": [
+            3
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S10",
+      "domain": "search_qa",
+      "step": 10,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 79732,
+        "prompt_sha256": "0872c626409d5af4d919dae2b2922c926fe37eaa4ea4a0b74519b81354310341"
+      },
+      "http_status": 200,
+      "elapsed_s": 14.3,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 22950,
+        "completion_tokens": 686,
+        "total_tokens": 23636,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 170
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"The question asks who wrote the words or lyrics of a musical work.\",\"recommended_action\":\"Search for the lyric-writing credit and distinguish it from the music composition credit.\",\"avoid_action\":\"Answering with the composer merely because that person is strongly associated with the work.\",\"retrieval_text\":\"Identify the writer of a musical work's words using explicit lyric credits.\",\"source_examples\":[3]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"temporal\",\"trigger\":\"The question asks who owned and operated a venue before a specified transition.\",\"recommended_action\":\"Check ownership and operation separately, and establish which entity held the requested roles before the transition.\",\"avoid_action\":\"Returning an incoming operator whose contract begins at the cutoff or treating operation as proof of ownership.\",\"retrieval_text\":\"Determine a venue's owner and operator for the period preceding a stated transition.\",\"source_examples\":[4]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"answer_normalization\",\"trigger\":\"Retrieved evidence gives a release date with finer precision than the question requests.\",\"recommended_action\":\"Return the supported date at the requested precision.\",\"avoid_action\":\"Including a month or day when the question requests only a year.\",\"retrieval_text\":\"A supported release date must be normalized to the question's requested precision.\",\"source_examples\":[1]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"temporal\",\"trigger\":\"Retrieved evidence lists successive renamings, and the question asks for an ordinal renaming.\",\"recommended_action\":\"Order the name changes and select the name introduced by the requested change.\",\"avoid_action\":\"Substituting the current or restored name, or searching for a date when the requested answer is a name.\",\"retrieval_text\":\"Resolve an ordinal renaming from an explicit sequence of name changes.\",\"source_examples\":[5]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"Broad ranking searches return general summaries without the specific rank supplied in the question.\",\"recommended_action\":\"Include the requested ordinal rank explicitly in the next query to retrieve a candidate matching that clue.\",\"avoid_action\":\"Repeating broad ranking queries or adding generic ranking terms while omitting the distinguishing ordinal.\",\"retrieval_text\":\"A broad ranking search has missed the requested position; query the explicit ordinal rank.\",\"source_examples\":[12]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 5,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "The question asks who wrote the words or lyrics of a musical work.",
+            "recommended_action": "Search for the lyric-writing credit and distinguish it from the music composition credit.",
+            "avoid_action": "Answering with the composer merely because that person is strongly associated with the work.",
+            "retrieval_text": "Identify the writer of a musical work's words using explicit lyric credits.",
+            "source_examples": [
+              3
+            ]
+          },
+          "source_examples": [
+            3
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "temporal",
+            "trigger": "The question asks who owned and operated a venue before a specified transition.",
+            "recommended_action": "Check ownership and operation separately, and establish which entity held the requested roles before the transition.",
+            "avoid_action": "Returning an incoming operator whose contract begins at the cutoff or treating operation as proof of ownership.",
+            "retrieval_text": "Determine a venue's owner and operator for the period preceding a stated transition.",
+            "source_examples": [
+              4
+            ]
+          },
+          "source_examples": [
+            4
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "answer_normalization",
+            "trigger": "Retrieved evidence gives a release date with finer precision than the question requests.",
+            "recommended_action": "Return the supported date at the requested precision.",
+            "avoid_action": "Including a month or day when the question requests only a year.",
+            "retrieval_text": "A supported release date must be normalized to the question's requested precision.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 4,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "temporal",
+            "trigger": "Retrieved evidence lists successive renamings, and the question asks for an ordinal renaming.",
+            "recommended_action": "Order the name changes and select the name introduced by the requested change.",
+            "avoid_action": "Substituting the current or restored name, or searching for a date when the requested answer is a name.",
+            "retrieval_text": "Resolve an ordinal renaming from an explicit sequence of name changes.",
+            "source_examples": [
+              5
+            ]
+          },
+          "source_examples": [
+            5
+          ],
+          "source_depths": [
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 5,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "Broad ranking searches return general summaries without the specific rank supplied in the question.",
+            "recommended_action": "Include the requested ordinal rank explicitly in the next query to retrieve a candidate matching that clue.",
+            "avoid_action": "Repeating broad ranking queries or adding generic ranking terms while omitting the distinguishing ordinal.",
+            "retrieval_text": "A broad ranking search has missed the requested position; query the explicit ordinal rank.",
+            "source_examples": [
+              12
+            ]
+          },
+          "source_examples": [
+            12
+          ],
+          "source_depths": [
+            3
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S50",
+      "domain": "search_qa",
+      "step": 50,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 85843,
+        "prompt_sha256": "beb562d575bcdc26df759de03e370fb9ed0585e79dbb67dc276e3e41ff6a35bd"
+      },
+      "http_status": 200,
+      "elapsed_s": 18.65,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23975,
+        "completion_tokens": 803,
+        "total_tokens": 24778,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"comparison\",\"trigger\":\"A question asks which of named candidates most recently satisfied a condition.\",\"recommended_action\":\"Retrieve each named candidate's qualifying event and date, verify that the events satisfy the exact condition, and compare qualifying dates.\",\"avoid_action\":\"Search for the latest qualifying entity globally or compare dates for different conditions.\",\"retrieval_text\":\"A recency comparison is restricted to named candidates and a specified qualifying event.\",\"source_examples\":[1]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"A question asks what multiple named entities are without specifying a comparison dimension.\",\"recommended_action\":\"Retrieve definitions for the named entities and identify their supported shared category.\",\"avoid_action\":\"Invent a geographic comparison or return one of the entity names as its category.\",\"retrieval_text\":\"Multiple named entities are supplied for identification of their shared category.\",\"source_examples\":[4]},{\"action\":\"replace\",\"replaces_id\":\"step_000016\",\"experience_type\":\"step\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"An actor's search results mention several productions, but only one role description matches the question's distinctive character clues.\",\"recommended_action\":\"Use the production connected to the matching role and character relationships in the next attribute query; verify any character-name discrepancy if needed.\",\"avoid_action\":\"Select the actor's best-known production when its role does not match the identifying clues.\",\"retrieval_text\":\"An actor appears in multiple productions, and character relationships distinguish the production relevant to the requested attribute.\",\"source_examples\":[5]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"A candidate organization fits a location clue, but retrieved passages do not establish the person's requested connection to it.\",\"recommended_action\":\"Search for an explicit connection between the person and a candidate organization, using alternative candidates supported by the remaining clues.\",\"avoid_action\":\"Answer with an organization solely because its headquarters matches the question.\",\"retrieval_text\":\"A candidate satisfies a geographic constraint while the required person-to-organization relationship remains unsupported.\",\"source_examples\":[6]},{\"action\":\"replace\",\"replaces_id\":\"step_000002\",\"experience_type\":\"step\",\"task_type\":\"entity_attribute_lookup\",\"trigger\":\"A broad attribute search mentions several works, and the question's distinguishing clue points to a particular work.\",\"recommended_action\":\"Query the clue-supported work's title with the exact requested attribute, confirming the clue-to-title link if it remains uncertain.\",\"avoid_action\":\"Choose a neighboring title merely because it appears near the distinguishing clue.\",\"retrieval_text\":\"Search results contain multiple work titles, requiring the identifying clue to be attached to the correct title before an attribute lookup.\",\"source_examples\":[10]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"direct_retrieval\",\"trigger\":\"A fragmentary identification question has retrieved evidence explicitly naming the entity that fulfills the described relationship.\",\"recommended_action\":\"Return the entity named in the matching relationship.\",\"avoid_action\":\"Treat the identification request as a yes-or-no question.\",\"retrieval_text\":\"Retrieved evidence names the requested entity despite fragmentary wording in the identification question.\",\"source_examples\":[9]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 6,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "comparison",
+            "trigger": "A question asks which of named candidates most recently satisfied a condition.",
+            "recommended_action": "Retrieve each named candidate's qualifying event and date, verify that the events satisfy the exact condition, and compare qualifying dates.",
+            "avoid_action": "Search for the latest qualifying entity globally or compare dates for different conditions.",
+            "retrieval_text": "A recency comparison is restricted to named candidates and a specified qualifying event.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A question asks what multiple named entities are without specifying a comparison dimension.",
+            "recommended_action": "Retrieve definitions for the named entities and identify their supported shared category.",
+            "avoid_action": "Invent a geographic comparison or return one of the entity names as its category.",
+            "retrieval_text": "Multiple named entities are supplied for identification of their shared category.",
+            "source_examples": [
+              4
+            ]
+          },
+          "source_examples": [
+            4
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000016",
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "An actor's search results mention several productions, but only one role description matches the question's distinctive character clues.",
+            "recommended_action": "Use the production connected to the matching role and character relationships in the next attribute query; verify any character-name discrepancy if needed.",
+            "avoid_action": "Select the actor's best-known production when its role does not match the identifying clues.",
+            "retrieval_text": "An actor appears in multiple productions, and character relationships distinguish the production relevant to the requested attribute.",
+            "source_examples": [
+              5
+            ]
+          },
+          "source_examples": [
+            5
+          ],
+          "source_depths": [
+            2
+          ]
+        },
+        {
+          "card_index_in_call": 4,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A candidate organization fits a location clue, but retrieved passages do not establish the person's requested connection to it.",
+            "recommended_action": "Search for an explicit connection between the person and a candidate organization, using alternative candidates supported by the remaining clues.",
+            "avoid_action": "Answer with an organization solely because its headquarters matches the question.",
+            "retrieval_text": "A candidate satisfies a geographic constraint while the required person-to-organization relationship remains unsupported.",
+            "source_examples": [
+              6
+            ]
+          },
+          "source_examples": [
+            6
+          ],
+          "source_depths": [
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 5,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000002",
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A broad attribute search mentions several works, and the question's distinguishing clue points to a particular work.",
+            "recommended_action": "Query the clue-supported work's title with the exact requested attribute, confirming the clue-to-title link if it remains uncertain.",
+            "avoid_action": "Choose a neighboring title merely because it appears near the distinguishing clue.",
+            "retrieval_text": "Search results contain multiple work titles, requiring the identifying clue to be attached to the correct title before an attribute lookup.",
+            "source_examples": [
+              10
+            ]
+          },
+          "source_examples": [
+            10
+          ],
+          "source_depths": [
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 6,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "direct_retrieval",
+            "trigger": "A fragmentary identification question has retrieved evidence explicitly naming the entity that fulfills the described relationship.",
+            "recommended_action": "Return the entity named in the matching relationship.",
+            "avoid_action": "Treat the identification request as a yes-or-no question.",
+            "retrieval_text": "Retrieved evidence names the requested entity despite fragmentary wording in the identification question.",
+            "source_examples": [
+              9
+            ]
+          },
+          "source_examples": [
+            9
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S50",
+      "domain": "search_qa",
+      "step": 50,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 86578,
+        "prompt_sha256": "1150f3867b53a9a85b9374e04502119208371a6229a980b5d1669c5bfa10d1c9"
+      },
+      "http_status": 200,
+      "elapsed_s": 13.24,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 24096,
+        "completion_tokens": 556,
+        "total_tokens": 24652,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 124
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"comparison\",\n      \"trigger\": \"A question asks which of explicitly named candidates most recently received a specified award or achieved a specified milestone.\",\n      \"recommended_action\": \"Search each named candidate for the specified achievement and its date, then compare only qualifying achievements.\",\n      \"avoid_action\": \"Search for the latest recipient overall and return someone outside the question's candidate set.\",\n      \"retrieval_text\": \"A recency comparison restricted to named candidates requires candidate-specific achievement evidence and dates.\",\n      \"source_examples\": [1]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"A question asks what multiple named entities are without requesting a comparison dimension.\",\n      \"recommended_action\": \"Retrieve definitions for the named entities and return the shared category supported by those definitions.\",\n      \"avoid_action\": \"Return one of the entity names or introduce an unrequested comparison dimension.\",\n      \"retrieval_text\": \"A question asking what several named entities are calls for their supported shared category.\",\n      \"source_examples\": [4]\n    },\n    {\n      \"action\": \"replace\",\n      \"replaces_id\": \"step_000009\",\n      \"experience_type\": \"step\",\n      \"task_type\": \"multi_hop_reasoning\",\n      \"trigger\": \"Retrieved passages mention multiple possible intermediate entities, but the requested downstream attribute remains unresolved.\",\n      \"recommended_action\": \"Select the intermediate entity connected to the question's distinguishing clue, then search that entity with the remaining requested relationship.\",\n      \"avoid_action\": \"Follow a familiar or nearby entity merely because it appears in the same results.\",\n      \"retrieval_text\": \"When results contain competing intermediate entities, ground the next query in the entity linked to the identifying clue.\",\n      \"source_examples\": [5, 10]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 3,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "comparison",
+            "trigger": "A question asks which of explicitly named candidates most recently received a specified award or achieved a specified milestone.",
+            "recommended_action": "Search each named candidate for the specified achievement and its date, then compare only qualifying achievements.",
+            "avoid_action": "Search for the latest recipient overall and return someone outside the question's candidate set.",
+            "retrieval_text": "A recency comparison restricted to named candidates requires candidate-specific achievement evidence and dates.",
+            "source_examples": [
+              1
+            ]
+          },
+          "source_examples": [
+            1
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A question asks what multiple named entities are without requesting a comparison dimension.",
+            "recommended_action": "Retrieve definitions for the named entities and return the shared category supported by those definitions.",
+            "avoid_action": "Return one of the entity names or introduce an unrequested comparison dimension.",
+            "retrieval_text": "A question asking what several named entities are calls for their supported shared category.",
+            "source_examples": [
+              4
+            ]
+          },
+          "source_examples": [
+            4
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "replace",
+            "replaces_id": "step_000009",
+            "experience_type": "step",
+            "task_type": "multi_hop_reasoning",
+            "trigger": "Retrieved passages mention multiple possible intermediate entities, but the requested downstream attribute remains unresolved.",
+            "recommended_action": "Select the intermediate entity connected to the question's distinguishing clue, then search that entity with the remaining requested relationship.",
+            "avoid_action": "Follow a familiar or nearby entity merely because it appears in the same results.",
+            "retrieval_text": "When results contain competing intermediate entities, ground the next query in the entity linked to the identifying clue.",
+            "source_examples": [
+              5,
+              10
+            ]
+          },
+          "source_examples": [
+            5,
+            10
+          ],
+          "source_depths": [
+            2,
+            3
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S100",
+      "domain": "search_qa",
+      "step": 100,
+      "historical_empty": false,
+      "version": "A",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 101440,
+        "prompt_sha256": "966eb0869f409c03cc78df117ba69d01fb27cda0da781448fa3ee3434e9804be"
+      },
+      "http_status": 200,
+      "elapsed_s": 17.11,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 27809,
+        "completion_tokens": 532,
+        "total_tokens": 28341,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"multi_hop_reasoning\",\n      \"trigger\": \"An identification question combines a precise biographical clue with a relationship to another entity.\",\n      \"recommended_action\": \"Search the precise biographical clue to identify a candidate, then verify the requested relationship separately; split the constraints if a combined query returns mismatches.\",\n      \"avoid_action\": \"Keep rephrasing an overloaded query or select a candidate whose biography contradicts the identifying clue.\",\n      \"retrieval_text\": \"Identify a person from a precise biographical constraint and a separate relationship constraint.\",\n      \"source_examples\": [2]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"Results link a work to its containing release but omit the requested publishing or release credit.\",\n      \"recommended_action\": \"Search the verified containing release for its explicit release credit to resolve the missing attribution.\",\n      \"avoid_action\": \"Infer the credit solely from the creator's general organizational affiliation or substitute a related organization's name.\",\n      \"retrieval_text\": \"A work's containing release is established, but its release attribution remains unresolved.\",\n      \"source_examples\": [6]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"An informal event query retrieves a different competition category or format.\",\n      \"recommended_action\": \"Reformulate the next query using the formal event name corresponding to the question's format.\",\n      \"avoid_action\": \"Follow results into another competition or introduce terminology that conflicts with the specified format.\",\n      \"retrieval_text\": \"Search results concern the wrong competition despite an explicit format clue in the question.\",\n      \"source_examples\": [7]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 3,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "task",
+            "task_type": "multi_hop_reasoning",
+            "trigger": "An identification question combines a precise biographical clue with a relationship to another entity.",
+            "recommended_action": "Search the precise biographical clue to identify a candidate, then verify the requested relationship separately; split the constraints if a combined query returns mismatches.",
+            "avoid_action": "Keep rephrasing an overloaded query or select a candidate whose biography contradicts the identifying clue.",
+            "retrieval_text": "Identify a person from a precise biographical constraint and a separate relationship constraint.",
+            "source_examples": [
+              2
+            ]
+          },
+          "source_examples": [
+            2
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "Results link a work to its containing release but omit the requested publishing or release credit.",
+            "recommended_action": "Search the verified containing release for its explicit release credit to resolve the missing attribution.",
+            "avoid_action": "Infer the credit solely from the creator's general organizational affiliation or substitute a related organization's name.",
+            "retrieval_text": "A work's containing release is established, but its release attribution remains unresolved.",
+            "source_examples": [
+              6
+            ]
+          },
+          "source_examples": [
+            6
+          ],
+          "source_depths": [
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "An informal event query retrieves a different competition category or format.",
+            "recommended_action": "Reformulate the next query using the formal event name corresponding to the question's format.",
+            "avoid_action": "Follow results into another competition or introduce terminology that conflicts with the specified format.",
+            "retrieval_text": "Search results concern the wrong competition despite an explicit format clue in the question.",
+            "source_examples": [
+              7
+            ]
+          },
+          "source_examples": [
+            7
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    },
+    {
+      "window_id": "search_qa_S100",
+      "domain": "search_qa",
+      "step": 100,
+      "historical_empty": false,
+      "version": "B",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 102175,
+        "prompt_sha256": "21930f7d00910a6d7458a3aa8000fa5d50df041ebd94d621f203db0a8d24655e"
+      },
+      "http_status": 200,
+      "elapsed_s": 16.37,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 27930,
+        "completion_tokens": 498,
+        "total_tokens": 28428,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"entity_attribute_lookup\",\n      \"trigger\": \"A query combining a relationship with an exact biographical clue returns candidates whose biographies contradict that clue.\",\n      \"recommended_action\": \"Search the exact biographical clue independently to resolve the candidate, then check the requested relationship.\",\n      \"avoid_action\": \"Repeat the full conjunction with minor wording changes or select a candidate whose stated attributes contradict the question.\",\n      \"retrieval_text\": \"Combined relationship and biographical-clue searches return mismatching candidates; isolate the precise identifying clue.\",\n      \"source_examples\": [2]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"multi_hop_reasoning\",\n      \"trigger\": \"Searches for a single's releasing label omit the credit but explicitly identify its parent album.\",\n      \"recommended_action\": \"Search the verified parent album for an explicit release-label credit to resolve the lookup.\",\n      \"avoid_action\": \"Infer the release label solely from the artist's signing history or a different release.\",\n      \"retrieval_text\": \"A single's label remains unresolved, but its parent album is identified and offers a more direct release-credit lookup.\",\n      \"source_examples\": [6]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"direct_retrieval\",\n      \"trigger\": \"A tournament query using an informal format description returns competitions that do not match the requested format.\",\n      \"recommended_action\": \"Reformulate with the tournament's formal format name while preserving the question's recency requirement.\",\n      \"avoid_action\": \"Introduce a different competition format or follow winners from mismatched tournaments.\",\n      \"retrieval_text\": \"Informal tournament wording retrieves the wrong competition; use the formal format name to recover relevant results.\",\n      \"source_examples\": [7]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 3,
+      "parsed_cards": [
+        {
+          "card_index_in_call": 1,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "entity_attribute_lookup",
+            "trigger": "A query combining a relationship with an exact biographical clue returns candidates whose biographies contradict that clue.",
+            "recommended_action": "Search the exact biographical clue independently to resolve the candidate, then check the requested relationship.",
+            "avoid_action": "Repeat the full conjunction with minor wording changes or select a candidate whose stated attributes contradict the question.",
+            "retrieval_text": "Combined relationship and biographical-clue searches return mismatching candidates; isolate the precise identifying clue.",
+            "source_examples": [
+              2
+            ]
+          },
+          "source_examples": [
+            2
+          ],
+          "source_depths": [
+            1
+          ]
+        },
+        {
+          "card_index_in_call": 2,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "multi_hop_reasoning",
+            "trigger": "Searches for a single's releasing label omit the credit but explicitly identify its parent album.",
+            "recommended_action": "Search the verified parent album for an explicit release-label credit to resolve the lookup.",
+            "avoid_action": "Infer the release label solely from the artist's signing history or a different release.",
+            "retrieval_text": "A single's label remains unresolved, but its parent album is identified and offers a more direct release-credit lookup.",
+            "source_examples": [
+              6
+            ]
+          },
+          "source_examples": [
+            6
+          ],
+          "source_depths": [
+            3
+          ]
+        },
+        {
+          "card_index_in_call": 3,
+          "experience": {
+            "action": "add",
+            "replaces_id": null,
+            "experience_type": "step",
+            "task_type": "direct_retrieval",
+            "trigger": "A tournament query using an informal format description returns competitions that do not match the requested format.",
+            "recommended_action": "Reformulate with the tournament's formal format name while preserving the question's recency requirement.",
+            "avoid_action": "Introduce a different competition format or follow winners from mismatched tournaments.",
+            "retrieval_text": "Informal tournament wording retrieves the wrong competition; use the formal format name to recover relevant results.",
+            "source_examples": [
+              7
+            ]
+          },
+          "source_examples": [
+            7
+          ],
+          "source_depths": [
+            2
+          ]
+        }
+      ],
+      "v0_postprocess_diff": {
+        "error": "v0_postprocess_exception: No module named 'agent_system'"
+      }
+    }
+  ]
+}
