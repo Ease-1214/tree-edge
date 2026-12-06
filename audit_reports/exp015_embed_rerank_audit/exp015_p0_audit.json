@@ -1,0 +1,203 @@
+﻿{
+  "model_files": {
+    "modules.json": [
+      {
+        "idx": 0,
+        "name": "0",
+        "path": "",
+        "type": "sentence_transformers.models.Transformer"
+      },
+      {
+        "idx": 1,
+        "name": "1",
+        "path": "1_Pooling",
+        "type": "sentence_transformers.models.Pooling"
+      },
+      {
+        "idx": 2,
+        "name": "2",
+        "path": "2_Normalize",
+        "type": "sentence_transformers.models.Normalize"
+      }
+    ],
+    "1_Pooling/config.json": {
+      "word_embedding_dimension": 1024,
+      "pooling_mode_cls_token": false,
+      "pooling_mode_mean_tokens": false,
+      "pooling_mode_max_tokens": false,
+      "pooling_mode_mean_sqrt_len_tokens": false,
+      "pooling_mode_weightedmean_tokens": false,
+      "pooling_mode_lasttoken": true,
+      "include_prompt": true
+    },
+    "config_sentence_transformers.json": {
+      "prompts": {
+        "query": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "document": ""
+      },
+      "default_prompt_name": null,
+      "similarity_fn_name": "cosine"
+    }
+  },
+  "sentence_transformer_info": {
+    "max_seq_length": 32768,
+    "tokenizer_padding_side": "right",
+    "tokenizer_add_eos": null,
+    "prompts": {
+      "query": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "document": ""
+    },
+    "modules": [
+      "Transformer",
+      "Pooling",
+      "Normalize"
+    ]
+  },
+  "tok_ends_with_eos_without_explicit": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "http_norms_min_max": [
+    0.998279,
+    1.003456
+  ],
+  "http_single_vs_batch_max_abs_diff": 0.003906,
+  "vec_cos_http_vs_ref_no_eos_min_max": [
+    0.998156,
+    1.003317
+  ],
+  "vec_cos_http_vs_ref_eos_min_max": [
+    0.974572,
+    1.002147
+  ],
+  "pair_compare": [
+    {
+      "pair_key": "alf_S_B120_s122:q6_d3_t28||step_000040",
+      "slice": "alfworld/step",
+      "q_tokens": 48,
+      "d_tokens": 18,
+      "sim_http": 0.501291,
+      "sim_ref_no_eos": 0.502848,
+      "sim_ref_eos": 0.498162,
+      "diff_http_vs_no_eos": -0.001557,
+      "diff_http_vs_eos": 0.003129
+    },
+    {
+      "pair_key": "alf_S_B50_s53:q11_d3_t7||step_000015",
+      "slice": "alfworld/step",
+      "q_tokens": 40,
+      "d_tokens": 17,
+      "sim_http": 0.510158,
+      "sim_ref_no_eos": 0.507471,
+      "sim_ref_eos": 0.520952,
+      "diff_http_vs_no_eos": 0.002687,
+      "diff_http_vs_eos": -0.010794
+    },
+    {
+      "pair_key": "alf_T_B120_s124:q4||task_000013",
+      "slice": "alfworld/task",
+      "q_tokens": 17,
+      "d_tokens": 18,
+      "sim_http": 0.442512,
+      "sim_ref_no_eos": 0.444617,
+      "sim_ref_eos": 0.423903,
+      "diff_http_vs_no_eos": -0.002105,
+      "diff_http_vs_eos": 0.018609
+    },
+    {
+      "pair_key": "alf_T_B120_s125:q2||task_000012",
+      "slice": "alfworld/task",
+      "q_tokens": 15,
+      "d_tokens": 15,
+      "sim_http": 0.570115,
+      "sim_ref_no_eos": 0.569517,
+      "sim_ref_eos": 0.555717,
+      "diff_http_vs_no_eos": 0.000598,
+      "diff_http_vs_eos": 0.014398
+    },
+    {
+      "pair_key": "sqa_S_B50_s55:q60:fork:L||step_000022",
+      "slice": "search_qa/step",
+      "q_tokens": 401,
+      "d_tokens": 16,
+      "sim_http": 0.286688,
+      "sim_ref_no_eos": 0.285095,
+      "sim_ref_eos": 0.234932,
+      "diff_http_vs_no_eos": 0.001593,
+      "diff_http_vs_eos": 0.051756
+    },
+    {
+      "pair_key": "sqa_S_B100_s105:q249:fork:L||step_000053",
+      "slice": "search_qa/step",
+      "q_tokens": 493,
+      "d_tokens": 19,
+      "sim_http": 0.159422,
+      "sim_ref_no_eos": 0.160685,
+      "sim_ref_eos": 0.14802,
+      "diff_http_vs_no_eos": -0.001263,
+      "diff_http_vs_eos": 0.011402
+    },
+    {
+      "pair_key": "sqa_T_B100_s105:q52:fork:root||task_000025",
+      "slice": "search_qa/task",
+      "q_tokens": 51,
+      "d_tokens": 16,
+      "sim_http": 0.33598,
+      "sim_ref_no_eos": 0.338263,
+      "sim_ref_eos": 0.327871,
+      "diff_http_vs_no_eos": -0.002283,
+      "diff_http_vs_eos": 0.008109
+    },
+    {
+      "pair_key": "sqa_T_B50_s55:q203:fork:root||task_000005",
+      "slice": "search_qa/task",
+      "q_tokens": 14,
+      "d_tokens": 16,
+      "sim_http": 0.336895,
+      "sim_ref_no_eos": 0.335172,
+      "sim_ref_eos": 0.309065,
+      "diff_http_vs_no_eos": 0.001723,
+      "diff_http_vs_eos": 0.02783
+    },
+    {
+      "pair_key": "ws_S_B10_s11:q3_d3_t2||step_000003",
+      "slice": "webshop/step",
+      "q_tokens": 192,
+      "d_tokens": 14,
+      "sim_http": 0.486767,
+      "sim_ref_no_eos": 0.488745,
+      "sim_ref_eos": 0.481042,
+      "diff_http_vs_no_eos": -0.001978,
+      "diff_http_vs_eos": 0.005725
+    },
+    {
+      "pair_key": "ws_S_B130_s133:q3_d4_t6||step_000026",
+      "slice": "webshop/step",
+      "q_tokens": 181,
+      "d_tokens": 21,
+      "sim_http": 0.312934,
+      "sim_ref_no_eos": 0.31261,
+      "sim_ref_eos": 0.325269,
+      "diff_http_vs_no_eos": 0.000324,
+      "diff_http_vs_eos": -0.012335
+    }
+  ]
+}
