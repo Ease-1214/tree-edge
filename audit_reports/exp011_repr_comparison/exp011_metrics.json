@@ -1,0 +1,3409 @@
+{
+  "repr_length_stats": {
+    "webshop": {
+      "task": {
+        "n_cards": 8,
+        "A_mean_chars": 95.0,
+        "B_mean_chars": 83.5,
+        "C_mean_chars": 86.8,
+        "D_mean_chars": 112.4
+      },
+      "step": {
+        "n_cards": 18,
+        "A_mean_chars": 103.5,
+        "B_mean_chars": 100.2,
+        "C_mean_chars": 115.9,
+        "D_mean_chars": 148.7
+      }
+    },
+    "alfworld": {
+      "task": {
+        "n_cards": 13,
+        "A_mean_chars": 90.8,
+        "B_mean_chars": 71.1,
+        "C_mean_chars": 80.5,
+        "D_mean_chars": 81.2
+      },
+      "step": {
+        "n_cards": 27,
+        "A_mean_chars": 90.1,
+        "B_mean_chars": 74.6,
+        "C_mean_chars": 105.1,
+        "D_mean_chars": 149.0
+      }
+    },
+    "search_qa": {
+      "task": {
+        "n_cards": 31,
+        "A_mean_chars": 97.1,
+        "B_mean_chars": 93.5,
+        "C_mean_chars": 99.8,
+        "D_mean_chars": 115.0
+      },
+      "step": {
+        "n_cards": 48,
+        "A_mean_chars": 102.0,
+        "B_mean_chars": 116.4,
+        "C_mean_chars": 131.5,
+        "D_mean_chars": 164.7
+      }
+    }
+  },
+  "label_distribution": {
+    "2": 139,
+    "1": 52,
+    "0": 357,
+    "-1": 16
+  },
+  "slices": {
+    "webshop/task": {
+      "ungated": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 83.3,
+          "top1_2_ret": 83.3,
+          "top1_ge1_all": 93.3,
+          "top1_0_ret": 6.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 25,
+            "t1_1": 3,
+            "t1_0": 2,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 86.7,
+          "top1_ge1_all": 93.3,
+          "top1_0_ret": 6.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 2,
+            "t1_0": 2,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 90.0,
+          "top1_2_ret": 90.0,
+          "top1_ge1_all": 96.7,
+          "top1_0_ret": 3.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 90.0,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 27,
+            "t1_1": 2,
+            "t1_0": 1,
+            "t1_ins": 0,
+            "t3_cov2": 27
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 90.0,
+          "top1_2_ret": 90.0,
+          "top1_ge1_all": 96.7,
+          "top1_0_ret": 3.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 27,
+            "t1_1": 2,
+            "t1_0": 1,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 83.3,
+          "top1_2_ret": 83.3,
+          "top1_ge1_all": 93.3,
+          "top1_0_ret": 6.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 25,
+            "t1_1": 3,
+            "t1_0": 2,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 86.7,
+          "top1_ge1_all": 93.3,
+          "top1_0_ret": 6.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.6,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 2,
+            "t1_0": 2,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 90.0,
+          "top1_2_ret": 90.0,
+          "top1_ge1_all": 96.7,
+          "top1_0_ret": 3.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 90.0,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 27,
+            "t1_1": 2,
+            "t1_0": 1,
+            "t1_ins": 0,
+            "t3_cov2": 27
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 90.0,
+          "top1_2_ret": 90.0,
+          "top1_ge1_all": 96.7,
+          "top1_0_ret": 3.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 93.3,
+          "top3_0_slot_pct": 5.0,
+          "counts": {
+            "t1_2": 27,
+            "t1_1": 2,
+            "t1_0": 1,
+            "t1_ins": 0,
+            "t3_cov2": 28
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5642,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 11.1,
+            "t1_2": 8,
+            "t1_0": 1
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5639,
+            "top1_2_ret": 66.7,
+            "top1_0_ret": 22.2,
+            "t1_2": 6,
+            "t1_0": 2
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5568,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 0.0,
+            "t1_2": 8,
+            "t1_0": 0
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.6475,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 0.0,
+            "t1_2": 8,
+            "t1_0": 0
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5428,
+            "top1_2_ret": 86.7,
+            "top1_0_ret": 6.7,
+            "t1_2": 13,
+            "t1_0": 1
+          },
+          "B": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5394,
+            "top1_2_ret": 80.0,
+            "top1_0_ret": 13.3,
+            "t1_2": 12,
+            "t1_0": 2
+          },
+          "C": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5394,
+            "top1_2_ret": 86.7,
+            "top1_0_ret": 6.7,
+            "t1_2": 13,
+            "t1_0": 1
+          },
+          "D": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.6229,
+            "top1_2_ret": 86.7,
+            "top1_0_ret": 6.7,
+            "t1_2": 13,
+            "t1_0": 1
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.519,
+            "top1_2_ret": 85.7,
+            "top1_0_ret": 9.5,
+            "t1_2": 18,
+            "t1_0": 2
+          },
+          "B": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.496,
+            "top1_2_ret": 85.7,
+            "top1_0_ret": 9.5,
+            "t1_2": 18,
+            "t1_0": 2
+          },
+          "C": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.496,
+            "top1_2_ret": 90.5,
+            "top1_0_ret": 4.8,
+            "t1_2": 19,
+            "t1_0": 1
+          },
+          "D": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.5779,
+            "top1_2_ret": 90.5,
+            "top1_0_ret": 4.8,
+            "t1_2": 19,
+            "t1_0": 1
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      }
+    },
+    "webshop/step": {
+      "ungated": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 28,
+          "ret_pct": 93.3,
+          "top1_2_all": 10.0,
+          "top1_2_ret": 10.7,
+          "top1_ge1_all": 20.0,
+          "top1_0_ret": 53.6,
+          "top1_ins_ret": 25.0,
+          "top3_cov2_all": 23.3,
+          "top3_0_slot_pct": 62.5,
+          "counts": {
+            "t1_2": 3,
+            "t1_1": 3,
+            "t1_0": 15,
+            "t1_ins": 7,
+            "t3_cov2": 7
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 28,
+          "ret_pct": 93.3,
+          "top1_2_all": 6.7,
+          "top1_2_ret": 7.1,
+          "top1_ge1_all": 26.7,
+          "top1_0_ret": 50.0,
+          "top1_ins_ret": 21.4,
+          "top3_cov2_all": 20.0,
+          "top3_0_slot_pct": 59.7,
+          "counts": {
+            "t1_2": 2,
+            "t1_1": 6,
+            "t1_0": 14,
+            "t1_ins": 6,
+            "t3_cov2": 6
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 28,
+          "ret_pct": 93.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 3.6,
+          "top1_ge1_all": 23.3,
+          "top1_0_ret": 50.0,
+          "top1_ins_ret": 25.0,
+          "top3_cov2_all": 13.3,
+          "top3_0_slot_pct": 61.1,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 6,
+            "t1_0": 14,
+            "t1_ins": 7,
+            "t3_cov2": 4
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 28,
+          "ret_pct": 93.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 3.6,
+          "top1_ge1_all": 20.0,
+          "top1_0_ret": 57.1,
+          "top1_ins_ret": 21.4,
+          "top3_cov2_all": 23.3,
+          "top3_0_slot_pct": 56.9,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 5,
+            "t1_0": 16,
+            "t1_ins": 6,
+            "t3_cov2": 7
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 20,
+          "ret_pct": 66.7,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 5.0,
+          "top1_ge1_all": 13.3,
+          "top1_0_ret": 50.0,
+          "top1_ins_ret": 30.0,
+          "top3_cov2_all": 3.3,
+          "top3_0_slot_pct": 61.5,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 3,
+            "t1_0": 10,
+            "t1_ins": 6,
+            "t3_cov2": 1
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 17,
+          "ret_pct": 56.7,
+          "top1_2_all": 0.0,
+          "top1_2_ret": 0.0,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 52.9,
+          "top1_ins_ret": 17.6,
+          "top3_cov2_all": 0.0,
+          "top3_0_slot_pct": 60.0,
+          "counts": {
+            "t1_2": 0,
+            "t1_1": 5,
+            "t1_0": 9,
+            "t1_ins": 3,
+            "t3_cov2": 0
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 21,
+          "ret_pct": 70.0,
+          "top1_2_all": 0.0,
+          "top1_2_ret": 0.0,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 52.4,
+          "top1_ins_ret": 23.8,
+          "top3_cov2_all": 3.3,
+          "top3_0_slot_pct": 57.5,
+          "counts": {
+            "t1_2": 0,
+            "t1_1": 5,
+            "t1_0": 11,
+            "t1_ins": 5,
+            "t3_cov2": 1
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 28,
+          "n_ret": 24,
+          "ret_pct": 80.0,
+          "top1_2_all": 0.0,
+          "top1_2_ret": 0.0,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 54.2,
+          "top1_ins_ret": 25.0,
+          "top3_cov2_all": 20.0,
+          "top3_0_slot_pct": 51.7,
+          "counts": {
+            "t1_2": 0,
+            "t1_1": 5,
+            "t1_0": 13,
+            "t1_ins": 6,
+            "t3_cov2": 6
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4281,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4222,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4478,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 77.8,
+            "t1_2": 0,
+            "t1_0": 7
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4817,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.3757,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 53.3,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "B": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.3659,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 53.3,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "C": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.3883,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 60.0,
+            "t1_2": 0,
+            "t1_0": 9
+          },
+          "D": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4385,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 73.3,
+            "t1_2": 0,
+            "t1_0": 11
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3415,
+            "top1_2_ret": 9.5,
+            "top1_0_ret": 47.6,
+            "t1_2": 2,
+            "t1_0": 10
+          },
+          "B": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3342,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 52.4,
+            "t1_2": 1,
+            "t1_0": 11
+          },
+          "C": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3591,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 52.4,
+            "t1_2": 0,
+            "t1_0": 11
+          },
+          "D": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.4138,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 57.1,
+            "t1_2": 0,
+            "t1_0": 12
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 30,
+        "n_clusters": 26,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 30,
+        "n_clusters": 26,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      }
+    },
+    "alfworld/task": {
+      "ungated": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 23,
+          "ret_pct": 76.7,
+          "top1_2_all": 76.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 76.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 76.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 23,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 23
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 23,
+          "ret_pct": 76.7,
+          "top1_2_all": 76.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 76.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 76.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 23,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 23
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 26,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 86.7,
+          "top1_2_ret": 100.0,
+          "top1_ge1_all": 86.7,
+          "top1_0_ret": 0.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 86.7,
+          "top3_0_slot_pct": 0.0,
+          "counts": {
+            "t1_2": 26,
+            "t1_1": 0,
+            "t1_0": 0,
+            "t1_ins": 0,
+            "t3_cov2": 26
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.497,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 9,
+            "t1_0": 0
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5218,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 9,
+            "t1_0": 0
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5653,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 9,
+            "t1_0": 0
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5645,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 9,
+            "t1_0": 0
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4073,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 15,
+            "t1_0": 0
+          },
+          "B": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.479,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 15,
+            "t1_0": 0
+          },
+          "C": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5201,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 15,
+            "t1_0": 0
+          },
+          "D": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5117,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 15,
+            "t1_0": 0
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3672,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 21,
+            "t1_0": 0
+          },
+          "B": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3822,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 21,
+            "t1_0": 0
+          },
+          "C": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.4673,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 21,
+            "t1_0": 0
+          },
+          "D": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.4669,
+            "top1_2_ret": 100.0,
+            "top1_0_ret": 0.0,
+            "t1_2": 21,
+            "t1_0": 0
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 30,
+        "n_clusters": 29,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 30,
+        "n_clusters": 29,
+        "D_wins": 0,
+        "C_wins": 0,
+        "ties": 30,
+        "diff_D_minus_C_pp": 0.0,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 0.0
+      }
+    },
+    "alfworld/step": {
+      "ungated": {
+        "A": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 48.3,
+          "top1_2_ret": 66.7,
+          "top1_ge1_all": 51.7,
+          "top1_0_ret": 28.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 14,
+            "t1_1": 1,
+            "t1_0": 6,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "B": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 41.4,
+          "top1_2_ret": 57.1,
+          "top1_ge1_all": 44.8,
+          "top1_0_ret": 38.1,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 12,
+            "t1_1": 1,
+            "t1_0": 8,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "C": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 34.5,
+          "top1_2_ret": 47.6,
+          "top1_ge1_all": 37.9,
+          "top1_0_ret": 47.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 10,
+            "t1_1": 1,
+            "t1_0": 10,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "D": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 48.3,
+          "top1_2_ret": 66.7,
+          "top1_ge1_all": 51.7,
+          "top1_0_ret": 28.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 14,
+            "t1_1": 1,
+            "t1_0": 6,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 48.3,
+          "top1_2_ret": 66.7,
+          "top1_ge1_all": 51.7,
+          "top1_0_ret": 28.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 14,
+            "t1_1": 1,
+            "t1_0": 6,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "B": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 41.4,
+          "top1_2_ret": 57.1,
+          "top1_ge1_all": 44.8,
+          "top1_0_ret": 38.1,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 12,
+            "t1_1": 1,
+            "t1_0": 8,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "C": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 34.5,
+          "top1_2_ret": 47.6,
+          "top1_ge1_all": 37.9,
+          "top1_0_ret": 47.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 10,
+            "t1_1": 1,
+            "t1_0": 10,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        },
+        "D": {
+          "n_q": 29,
+          "n_elig": 21,
+          "n_ret": 21,
+          "ret_pct": 72.4,
+          "top1_2_all": 48.3,
+          "top1_2_ret": 66.7,
+          "top1_ge1_all": 51.7,
+          "top1_0_ret": 28.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 58.6,
+          "top3_0_slot_pct": 35.7,
+          "counts": {
+            "t1_2": 14,
+            "t1_1": 1,
+            "t1_0": 6,
+            "t1_ins": 0,
+            "t3_cov2": 17
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 31.0,
+            "cutoff_sim": 0.5134,
+            "top1_2_ret": 77.8,
+            "top1_0_ret": 22.2,
+            "t1_2": 7,
+            "t1_0": 2
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 31.0,
+            "cutoff_sim": 0.5449,
+            "top1_2_ret": 66.7,
+            "top1_0_ret": 33.3,
+            "t1_2": 6,
+            "t1_0": 3
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 31.0,
+            "cutoff_sim": 0.5407,
+            "top1_2_ret": 55.6,
+            "top1_0_ret": 44.4,
+            "t1_2": 5,
+            "t1_0": 4
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 31.0,
+            "cutoff_sim": 0.6403,
+            "top1_2_ret": 77.8,
+            "top1_0_ret": 22.2,
+            "t1_2": 7,
+            "t1_0": 2
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 14,
+            "n_ret": 14,
+            "actual_cov_pct": 48.3,
+            "cutoff_sim": 0.4947,
+            "top1_2_ret": 78.6,
+            "top1_0_ret": 21.4,
+            "t1_2": 11,
+            "t1_0": 3
+          },
+          "B": {
+            "k_target": 14,
+            "n_ret": 14,
+            "actual_cov_pct": 48.3,
+            "cutoff_sim": 0.5239,
+            "top1_2_ret": 50.0,
+            "top1_0_ret": 50.0,
+            "t1_2": 7,
+            "t1_0": 7
+          },
+          "C": {
+            "k_target": 14,
+            "n_ret": 14,
+            "actual_cov_pct": 48.3,
+            "cutoff_sim": 0.5321,
+            "top1_2_ret": 42.9,
+            "top1_0_ret": 57.1,
+            "t1_2": 6,
+            "t1_0": 8
+          },
+          "D": {
+            "k_target": 14,
+            "n_ret": 14,
+            "actual_cov_pct": 48.3,
+            "cutoff_sim": 0.6041,
+            "top1_2_ret": 71.4,
+            "top1_0_ret": 28.6,
+            "t1_2": 10,
+            "t1_0": 4
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 20,
+            "n_ret": 20,
+            "actual_cov_pct": 69.0,
+            "cutoff_sim": 0.4625,
+            "top1_2_ret": 70.0,
+            "top1_0_ret": 25.0,
+            "t1_2": 14,
+            "t1_0": 5
+          },
+          "B": {
+            "k_target": 20,
+            "n_ret": 20,
+            "actual_cov_pct": 69.0,
+            "cutoff_sim": 0.4723,
+            "top1_2_ret": 60.0,
+            "top1_0_ret": 35.0,
+            "t1_2": 12,
+            "t1_0": 7
+          },
+          "C": {
+            "k_target": 20,
+            "n_ret": 20,
+            "actual_cov_pct": 69.0,
+            "cutoff_sim": 0.4679,
+            "top1_2_ret": 50.0,
+            "top1_0_ret": 45.0,
+            "t1_2": 10,
+            "t1_0": 9
+          },
+          "D": {
+            "k_target": 20,
+            "n_ret": 20,
+            "actual_cov_pct": 69.0,
+            "cutoff_sim": 0.5544,
+            "top1_2_ret": 70.0,
+            "top1_0_ret": 30.0,
+            "t1_2": 14,
+            "t1_0": 6
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 29,
+        "n_clusters": 28,
+        "D_wins": 4,
+        "C_wins": 0,
+        "ties": 25,
+        "diff_D_minus_C_pp": 13.79,
+        "ci95_lo_pp": 3.33,
+        "ci95_hi_pp": 27.59
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 29,
+        "n_clusters": 28,
+        "D_wins": 4,
+        "C_wins": 0,
+        "ties": 25,
+        "diff_D_minus_C_pp": 13.79,
+        "ci95_lo_pp": 3.33,
+        "ci95_hi_pp": 27.59
+      }
+    },
+    "search_qa/task": {
+      "ungated": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 6.7,
+          "top1_2_ret": 6.7,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 83.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 13.3,
+          "top3_0_slot_pct": 81.1,
+          "counts": {
+            "t1_2": 2,
+            "t1_1": 3,
+            "t1_0": 25,
+            "t1_ins": 0,
+            "t3_cov2": 4
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 6.7,
+          "top1_2_ret": 6.7,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 83.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 30.0,
+          "top3_0_slot_pct": 83.3,
+          "counts": {
+            "t1_2": 2,
+            "t1_1": 3,
+            "t1_0": 25,
+            "t1_ins": 0,
+            "t3_cov2": 9
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 10.0,
+          "top1_2_ret": 10.0,
+          "top1_ge1_all": 23.3,
+          "top1_0_ret": 76.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 33.3,
+          "top3_0_slot_pct": 82.2,
+          "counts": {
+            "t1_2": 3,
+            "t1_1": 4,
+            "t1_0": 23,
+            "t1_ins": 0,
+            "t3_cov2": 10
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 6.7,
+          "top1_2_ret": 6.7,
+          "top1_ge1_all": 16.7,
+          "top1_0_ret": 83.3,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 20.0,
+          "top3_0_slot_pct": 83.3,
+          "counts": {
+            "t1_2": 2,
+            "t1_1": 3,
+            "t1_0": 25,
+            "t1_ins": 0,
+            "t3_cov2": 6
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 19,
+          "ret_pct": 63.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 5.3,
+          "top1_ge1_all": 6.7,
+          "top1_0_ret": 89.5,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 10.0,
+          "top3_0_slot_pct": 81.6,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 1,
+            "t1_0": 17,
+            "t1_ins": 0,
+            "t3_cov2": 3
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 3.8,
+          "top1_ge1_all": 13.3,
+          "top1_0_ret": 84.6,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 26.7,
+          "top3_0_slot_pct": 81.4,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 3,
+            "t1_0": 22,
+            "t1_ins": 0,
+            "t3_cov2": 8
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 26,
+          "ret_pct": 86.7,
+          "top1_2_all": 10.0,
+          "top1_2_ret": 11.5,
+          "top1_ge1_all": 23.3,
+          "top1_0_ret": 73.1,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 30.0,
+          "top3_0_slot_pct": 79.5,
+          "counts": {
+            "t1_2": 3,
+            "t1_1": 4,
+            "t1_0": 19,
+            "t1_ins": 0,
+            "t3_cov2": 9
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 22,
+          "ret_pct": 73.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 4.5,
+          "top1_ge1_all": 6.7,
+          "top1_0_ret": 90.9,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 10.0,
+          "top3_0_slot_pct": 87.8,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 1,
+            "t1_0": 20,
+            "t1_ins": 0,
+            "t3_cov2": 3
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4,
+            "top1_2_ret": 11.1,
+            "top1_0_ret": 88.9,
+            "t1_2": 1,
+            "t1_0": 8
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4496,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.448,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.4161,
+            "top1_2_ret": 11.1,
+            "top1_0_ret": 77.8,
+            "t1_2": 1,
+            "t1_0": 7
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.3809,
+            "top1_2_ret": 6.7,
+            "top1_0_ret": 86.7,
+            "t1_2": 1,
+            "t1_0": 13
+          },
+          "B": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4126,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 93.3,
+            "t1_2": 0,
+            "t1_0": 14
+          },
+          "C": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4214,
+            "top1_2_ret": 13.3,
+            "top1_0_ret": 80.0,
+            "t1_2": 2,
+            "t1_0": 12
+          },
+          "D": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.3912,
+            "top1_2_ret": 6.7,
+            "top1_0_ret": 86.7,
+            "t1_2": 1,
+            "t1_0": 13
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.341,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 85.7,
+            "t1_2": 1,
+            "t1_0": 18
+          },
+          "B": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3911,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 90.5,
+            "t1_2": 1,
+            "t1_0": 19
+          },
+          "C": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3982,
+            "top1_2_ret": 14.3,
+            "top1_0_ret": 81.0,
+            "t1_2": 3,
+            "t1_0": 17
+          },
+          "D": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3667,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 90.5,
+            "t1_2": 1,
+            "t1_0": 19
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 2,
+        "C_wins": 3,
+        "ties": 25,
+        "diff_D_minus_C_pp": -3.33,
+        "ci95_lo_pp": -16.67,
+        "ci95_hi_pp": 10.0
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 1,
+        "C_wins": 3,
+        "ties": 26,
+        "diff_D_minus_C_pp": -6.67,
+        "ci95_lo_pp": -20.0,
+        "ci95_hi_pp": 6.67
+      }
+    },
+    "search_qa/step": {
+      "ungated": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 16.7,
+          "top1_2_ret": 16.7,
+          "top1_ge1_all": 33.3,
+          "top1_0_ret": 66.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 16.7,
+          "top3_0_slot_pct": 84.4,
+          "counts": {
+            "t1_2": 5,
+            "t1_1": 5,
+            "t1_0": 20,
+            "t1_ins": 0,
+            "t3_cov2": 5
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 3.3,
+          "top1_ge1_all": 10.0,
+          "top1_0_ret": 90.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 13.3,
+          "top3_0_slot_pct": 87.8,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 2,
+            "t1_0": 27,
+            "t1_ins": 0,
+            "t3_cov2": 4
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 3.3,
+          "top1_ge1_all": 13.3,
+          "top1_0_ret": 86.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 16.7,
+          "top3_0_slot_pct": 86.7,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 3,
+            "t1_0": 26,
+            "t1_ins": 0,
+            "t3_cov2": 5
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 30,
+          "ret_pct": 100.0,
+          "top1_2_all": 10.0,
+          "top1_2_ret": 10.0,
+          "top1_ge1_all": 23.3,
+          "top1_0_ret": 76.7,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 16.7,
+          "top3_0_slot_pct": 83.3,
+          "counts": {
+            "t1_2": 3,
+            "t1_1": 4,
+            "t1_0": 23,
+            "t1_ins": 0,
+            "t3_cov2": 5
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 22,
+          "ret_pct": 73.3,
+          "top1_2_all": 16.7,
+          "top1_2_ret": 22.7,
+          "top1_ge1_all": 30.0,
+          "top1_0_ret": 59.1,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 16.7,
+          "top3_0_slot_pct": 75.6,
+          "counts": {
+            "t1_2": 5,
+            "t1_1": 4,
+            "t1_0": 13,
+            "t1_ins": 0,
+            "t3_cov2": 5
+          }
+        },
+        "B": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 25,
+          "ret_pct": 83.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 4.0,
+          "top1_ge1_all": 10.0,
+          "top1_0_ret": 88.0,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 3.3,
+          "top3_0_slot_pct": 89.8,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 2,
+            "t1_0": 22,
+            "t1_ins": 0,
+            "t3_cov2": 1
+          }
+        },
+        "C": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 22,
+          "ret_pct": 73.3,
+          "top1_2_all": 3.3,
+          "top1_2_ret": 4.5,
+          "top1_ge1_all": 10.0,
+          "top1_0_ret": 86.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 6.7,
+          "top3_0_slot_pct": 86.3,
+          "counts": {
+            "t1_2": 1,
+            "t1_1": 2,
+            "t1_0": 19,
+            "t1_ins": 0,
+            "t3_cov2": 2
+          }
+        },
+        "D": {
+          "n_q": 30,
+          "n_elig": 30,
+          "n_ret": 27,
+          "ret_pct": 90.0,
+          "top1_2_all": 6.7,
+          "top1_2_ret": 7.4,
+          "top1_ge1_all": 20.0,
+          "top1_0_ret": 77.8,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 13.3,
+          "top3_0_slot_pct": 81.2,
+          "counts": {
+            "t1_2": 2,
+            "t1_1": 4,
+            "t1_0": 21,
+            "t1_ins": 0,
+            "t3_cov2": 4
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.307,
+            "top1_2_ret": 22.2,
+            "top1_0_ret": 66.7,
+            "t1_2": 2,
+            "t1_0": 6
+          },
+          "B": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.3216,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 88.9,
+            "t1_2": 0,
+            "t1_0": 8
+          },
+          "C": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.3262,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 77.8,
+            "t1_2": 0,
+            "t1_0": 7
+          },
+          "D": {
+            "k_target": 9,
+            "n_ret": 9,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.3247,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 77.8,
+            "t1_2": 0,
+            "t1_0": 7
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.2778,
+            "top1_2_ret": 20.0,
+            "top1_0_ret": 60.0,
+            "t1_2": 3,
+            "t1_0": 9
+          },
+          "B": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.277,
+            "top1_2_ret": 6.7,
+            "top1_0_ret": 86.7,
+            "t1_2": 1,
+            "t1_0": 13
+          },
+          "C": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.2849,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 86.7,
+            "t1_2": 0,
+            "t1_0": 13
+          },
+          "D": {
+            "k_target": 15,
+            "n_ret": 15,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.285,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 86.7,
+            "t1_2": 0,
+            "t1_0": 13
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.2538,
+            "top1_2_ret": 19.0,
+            "top1_0_ret": 61.9,
+            "t1_2": 4,
+            "t1_0": 13
+          },
+          "B": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.2632,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 85.7,
+            "t1_2": 1,
+            "t1_0": 18
+          },
+          "C": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.2557,
+            "top1_2_ret": 4.8,
+            "top1_0_ret": 85.7,
+            "t1_2": 1,
+            "t1_0": 18
+          },
+          "D": {
+            "k_target": 21,
+            "n_ret": 21,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.263,
+            "top1_2_ret": 0.0,
+            "top1_0_ret": 85.7,
+            "t1_2": 0,
+            "t1_0": 18
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 3,
+        "C_wins": 1,
+        "ties": 26,
+        "diff_D_minus_C_pp": 6.67,
+        "ci95_lo_pp": -6.67,
+        "ci95_hi_pp": 20.0
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 30,
+        "n_clusters": 30,
+        "D_wins": 2,
+        "C_wins": 1,
+        "ties": 27,
+        "diff_D_minus_C_pp": 3.33,
+        "ci95_lo_pp": -6.67,
+        "ci95_hi_pp": 16.67
+      }
+    },
+    "AGG/task_90": {
+      "ungated": {
+        "A": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 86,
+          "ret_pct": 95.6,
+          "top1_2_all": 58.9,
+          "top1_2_ret": 61.6,
+          "top1_ge1_all": 65.6,
+          "top1_0_ret": 31.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 64.4,
+          "top3_0_slot_pct": 43.2,
+          "counts": {
+            "t1_2": 53,
+            "t1_1": 6,
+            "t1_0": 27,
+            "t1_ins": 0,
+            "t3_cov2": 58
+          }
+        },
+        "B": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 86,
+          "ret_pct": 95.6,
+          "top1_2_all": 60.0,
+          "top1_2_ret": 62.8,
+          "top1_ge1_all": 65.6,
+          "top1_0_ret": 31.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 70.0,
+          "top3_0_slot_pct": 44.3,
+          "counts": {
+            "t1_2": 54,
+            "t1_1": 5,
+            "t1_0": 27,
+            "t1_ins": 0,
+            "t3_cov2": 63
+          }
+        },
+        "C": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 86,
+          "ret_pct": 95.6,
+          "top1_2_all": 62.2,
+          "top1_2_ret": 65.1,
+          "top1_ge1_all": 68.9,
+          "top1_0_ret": 27.9,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 70.0,
+          "top3_0_slot_pct": 43.8,
+          "counts": {
+            "t1_2": 56,
+            "t1_1": 6,
+            "t1_0": 24,
+            "t1_ins": 0,
+            "t3_cov2": 63
+          }
+        },
+        "D": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 86,
+          "ret_pct": 95.6,
+          "top1_2_all": 61.1,
+          "top1_2_ret": 64.0,
+          "top1_ge1_all": 66.7,
+          "top1_0_ret": 30.2,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 66.7,
+          "top3_0_slot_pct": 44.3,
+          "counts": {
+            "t1_2": 55,
+            "t1_1": 5,
+            "t1_0": 26,
+            "t1_ins": 0,
+            "t3_cov2": 60
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 72,
+          "ret_pct": 80.0,
+          "top1_2_all": 54.4,
+          "top1_2_ret": 68.1,
+          "top1_ge1_all": 58.9,
+          "top1_0_ret": 26.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 60.0,
+          "top3_0_slot_pct": 28.1,
+          "counts": {
+            "t1_2": 49,
+            "t1_1": 4,
+            "t1_0": 19,
+            "t1_ins": 0,
+            "t3_cov2": 54
+          }
+        },
+        "B": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 79,
+          "ret_pct": 87.8,
+          "top1_2_all": 55.6,
+          "top1_2_ret": 63.3,
+          "top1_ge1_all": 61.1,
+          "top1_0_ret": 30.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 65.6,
+          "top3_0_slot_pct": 40.8,
+          "counts": {
+            "t1_2": 50,
+            "t1_1": 5,
+            "t1_0": 24,
+            "t1_ins": 0,
+            "t3_cov2": 59
+          }
+        },
+        "C": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 82,
+          "ret_pct": 91.1,
+          "top1_2_all": 62.2,
+          "top1_2_ret": 68.3,
+          "top1_ge1_all": 68.9,
+          "top1_0_ret": 24.4,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 68.9,
+          "top3_0_slot_pct": 38.4,
+          "counts": {
+            "t1_2": 56,
+            "t1_1": 6,
+            "t1_0": 20,
+            "t1_ins": 0,
+            "t3_cov2": 62
+          }
+        },
+        "D": {
+          "n_q": 90,
+          "n_elig": 86,
+          "n_ret": 78,
+          "ret_pct": 86.7,
+          "top1_2_all": 60.0,
+          "top1_2_ret": 69.2,
+          "top1_ge1_all": 63.3,
+          "top1_0_ret": 26.9,
+          "top1_ins_ret": 0.0,
+          "top3_cov2_all": 63.3,
+          "top3_0_slot_pct": 34.1,
+          "counts": {
+            "t1_2": 54,
+            "t1_1": 3,
+            "t1_0": 21,
+            "t1_ins": 0,
+            "t3_cov2": 57
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5189,
+            "top1_2_ret": 85.2,
+            "top1_0_ret": 11.1,
+            "t1_2": 23,
+            "t1_0": 3
+          },
+          "B": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5204,
+            "top1_2_ret": 85.2,
+            "top1_0_ret": 11.1,
+            "t1_2": 23,
+            "t1_0": 3
+          },
+          "C": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.5443,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 7.4,
+            "t1_2": 24,
+            "t1_0": 2
+          },
+          "D": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.0,
+            "cutoff_sim": 0.6066,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 7.4,
+            "t1_2": 24,
+            "t1_0": 2
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 45,
+            "n_ret": 45,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4366,
+            "top1_2_ret": 82.2,
+            "top1_0_ret": 11.1,
+            "t1_2": 37,
+            "t1_0": 5
+          },
+          "B": {
+            "k_target": 45,
+            "n_ret": 45,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.4781,
+            "top1_2_ret": 82.2,
+            "top1_0_ret": 13.3,
+            "t1_2": 37,
+            "t1_0": 6
+          },
+          "C": {
+            "k_target": 45,
+            "n_ret": 45,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.484,
+            "top1_2_ret": 88.9,
+            "top1_0_ret": 6.7,
+            "t1_2": 40,
+            "t1_0": 3
+          },
+          "D": {
+            "k_target": 45,
+            "n_ret": 45,
+            "actual_cov_pct": 50.0,
+            "cutoff_sim": 0.5117,
+            "top1_2_ret": 91.1,
+            "top1_0_ret": 4.4,
+            "t1_2": 41,
+            "t1_0": 2
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 63,
+            "n_ret": 63,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.3809,
+            "top1_2_ret": 69.8,
+            "top1_0_ret": 23.8,
+            "t1_2": 44,
+            "t1_0": 15
+          },
+          "B": {
+            "k_target": 63,
+            "n_ret": 63,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.4126,
+            "top1_2_ret": 69.8,
+            "top1_0_ret": 25.4,
+            "t1_2": 44,
+            "t1_0": 16
+          },
+          "C": {
+            "k_target": 63,
+            "n_ret": 63,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.4463,
+            "top1_2_ret": 79.4,
+            "top1_0_ret": 15.9,
+            "t1_2": 50,
+            "t1_0": 10
+          },
+          "D": {
+            "k_target": 63,
+            "n_ret": 63,
+            "actual_cov_pct": 70.0,
+            "cutoff_sim": 0.422,
+            "top1_2_ret": 85.7,
+            "top1_0_ret": 9.5,
+            "t1_2": 54,
+            "t1_0": 6
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 90,
+        "n_clusters": 89,
+        "D_wins": 2,
+        "C_wins": 3,
+        "ties": 85,
+        "diff_D_minus_C_pp": -1.11,
+        "ci95_lo_pp": -5.62,
+        "ci95_hi_pp": 3.37
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 90,
+        "n_clusters": 89,
+        "D_wins": 1,
+        "C_wins": 3,
+        "ties": 86,
+        "diff_D_minus_C_pp": -2.22,
+        "ci95_lo_pp": -6.67,
+        "ci95_hi_pp": 2.2
+      }
+    },
+    "AGG/step_89": {
+      "ungated": {
+        "A": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 79,
+          "ret_pct": 88.8,
+          "top1_2_all": 24.7,
+          "top1_2_ret": 27.8,
+          "top1_ge1_all": 34.8,
+          "top1_0_ret": 51.9,
+          "top1_ins_ret": 8.9,
+          "top3_cov2_all": 32.6,
+          "top3_0_slot_pct": 66.7,
+          "counts": {
+            "t1_2": 22,
+            "t1_1": 9,
+            "t1_0": 41,
+            "t1_ins": 7,
+            "t3_cov2": 29
+          }
+        },
+        "B": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 79,
+          "ret_pct": 88.8,
+          "top1_2_all": 16.9,
+          "top1_2_ret": 19.0,
+          "top1_ge1_all": 27.0,
+          "top1_0_ret": 62.0,
+          "top1_ins_ret": 7.6,
+          "top3_cov2_all": 30.3,
+          "top3_0_slot_pct": 67.2,
+          "counts": {
+            "t1_2": 15,
+            "t1_1": 9,
+            "t1_0": 49,
+            "t1_ins": 6,
+            "t3_cov2": 27
+          }
+        },
+        "C": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 79,
+          "ret_pct": 88.8,
+          "top1_2_all": 13.5,
+          "top1_2_ret": 15.2,
+          "top1_ge1_all": 24.7,
+          "top1_0_ret": 63.3,
+          "top1_ins_ret": 8.9,
+          "top3_cov2_all": 29.2,
+          "top3_0_slot_pct": 67.2,
+          "counts": {
+            "t1_2": 12,
+            "t1_1": 10,
+            "t1_0": 50,
+            "t1_ins": 7,
+            "t3_cov2": 26
+          }
+        },
+        "D": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 79,
+          "ret_pct": 88.8,
+          "top1_2_all": 20.2,
+          "top1_2_ret": 22.8,
+          "top1_ge1_all": 31.5,
+          "top1_0_ret": 57.0,
+          "top1_ins_ret": 7.6,
+          "top3_cov2_all": 32.6,
+          "top3_0_slot_pct": 64.2,
+          "counts": {
+            "t1_2": 18,
+            "t1_1": 10,
+            "t1_0": 45,
+            "t1_ins": 6,
+            "t3_cov2": 29
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 63,
+          "ret_pct": 70.8,
+          "top1_2_all": 22.5,
+          "top1_2_ret": 31.7,
+          "top1_ge1_all": 31.5,
+          "top1_0_ret": 46.0,
+          "top1_ins_ret": 9.5,
+          "top3_cov2_all": 25.8,
+          "top3_0_slot_pct": 57.4,
+          "counts": {
+            "t1_2": 20,
+            "t1_1": 8,
+            "t1_0": 29,
+            "t1_ins": 6,
+            "t3_cov2": 23
+          }
+        },
+        "B": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 63,
+          "ret_pct": 70.8,
+          "top1_2_all": 14.6,
+          "top1_2_ret": 20.6,
+          "top1_ge1_all": 23.6,
+          "top1_0_ret": 61.9,
+          "top1_ins_ret": 4.8,
+          "top3_cov2_all": 20.2,
+          "top3_0_slot_pct": 65.9,
+          "counts": {
+            "t1_2": 13,
+            "t1_1": 8,
+            "t1_0": 39,
+            "t1_ins": 3,
+            "t3_cov2": 18
+          }
+        },
+        "C": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 64,
+          "ret_pct": 71.9,
+          "top1_2_all": 12.4,
+          "top1_2_ret": 17.2,
+          "top1_ge1_all": 21.3,
+          "top1_0_ret": 62.5,
+          "top1_ins_ret": 7.8,
+          "top3_cov2_all": 22.5,
+          "top3_0_slot_pct": 61.7,
+          "counts": {
+            "t1_2": 11,
+            "t1_1": 8,
+            "t1_0": 40,
+            "t1_ins": 5,
+            "t3_cov2": 20
+          }
+        },
+        "D": {
+          "n_q": 89,
+          "n_elig": 79,
+          "n_ret": 72,
+          "ret_pct": 80.9,
+          "top1_2_all": 18.0,
+          "top1_2_ret": 22.2,
+          "top1_ge1_all": 29.2,
+          "top1_0_ret": 55.6,
+          "top1_ins_ret": 8.3,
+          "top3_cov2_all": 30.3,
+          "top3_0_slot_pct": 59.1,
+          "counts": {
+            "t1_2": 16,
+            "t1_1": 10,
+            "t1_0": 40,
+            "t1_ins": 6,
+            "t3_cov2": 27
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.3,
+            "cutoff_sim": 0.4559,
+            "top1_2_ret": 51.9,
+            "top1_0_ret": 44.4,
+            "t1_2": 14,
+            "t1_0": 12
+          },
+          "B": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.3,
+            "cutoff_sim": 0.4561,
+            "top1_2_ret": 44.4,
+            "top1_0_ret": 51.9,
+            "t1_2": 12,
+            "t1_0": 14
+          },
+          "C": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.3,
+            "cutoff_sim": 0.4679,
+            "top1_2_ret": 37.0,
+            "top1_0_ret": 55.6,
+            "t1_2": 10,
+            "t1_0": 15
+          },
+          "D": {
+            "k_target": 27,
+            "n_ret": 27,
+            "actual_cov_pct": 30.3,
+            "cutoff_sim": 0.5403,
+            "top1_2_ret": 51.9,
+            "top1_0_ret": 44.4,
+            "t1_2": 14,
+            "t1_0": 12
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 44,
+            "n_ret": 44,
+            "actual_cov_pct": 49.4,
+            "cutoff_sim": 0.3459,
+            "top1_2_ret": 34.1,
+            "top1_0_ret": 40.9,
+            "t1_2": 15,
+            "t1_0": 18
+          },
+          "B": {
+            "k_target": 44,
+            "n_ret": 44,
+            "actual_cov_pct": 49.4,
+            "cutoff_sim": 0.3492,
+            "top1_2_ret": 27.3,
+            "top1_0_ret": 50.0,
+            "t1_2": 12,
+            "t1_0": 22
+          },
+          "C": {
+            "k_target": 44,
+            "n_ret": 44,
+            "actual_cov_pct": 49.4,
+            "cutoff_sim": 0.3788,
+            "top1_2_ret": 22.7,
+            "top1_0_ret": 52.3,
+            "t1_2": 10,
+            "t1_0": 23
+          },
+          "D": {
+            "k_target": 44,
+            "n_ret": 44,
+            "actual_cov_pct": 49.4,
+            "cutoff_sim": 0.4014,
+            "top1_2_ret": 31.8,
+            "top1_0_ret": 43.2,
+            "t1_2": 14,
+            "t1_0": 19
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 62,
+            "n_ret": 62,
+            "actual_cov_pct": 69.7,
+            "cutoff_sim": 0.2785,
+            "top1_2_ret": 32.3,
+            "top1_0_ret": 46.8,
+            "t1_2": 20,
+            "t1_0": 29
+          },
+          "B": {
+            "k_target": 62,
+            "n_ret": 62,
+            "actual_cov_pct": 69.7,
+            "cutoff_sim": 0.277,
+            "top1_2_ret": 22.6,
+            "top1_0_ret": 54.8,
+            "t1_2": 14,
+            "t1_0": 34
+          },
+          "C": {
+            "k_target": 62,
+            "n_ret": 62,
+            "actual_cov_pct": 69.7,
+            "cutoff_sim": 0.2849,
+            "top1_2_ret": 16.1,
+            "top1_0_ret": 58.1,
+            "t1_2": 10,
+            "t1_0": 36
+          },
+          "D": {
+            "k_target": 62,
+            "n_ret": 62,
+            "actual_cov_pct": 69.7,
+            "cutoff_sim": 0.2894,
+            "top1_2_ret": 22.6,
+            "top1_0_ret": 54.8,
+            "t1_2": 14,
+            "t1_0": 34
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 89,
+        "n_clusters": 84,
+        "D_wins": 7,
+        "C_wins": 1,
+        "ties": 81,
+        "diff_D_minus_C_pp": 6.74,
+        "ci95_lo_pp": 1.11,
+        "ci95_hi_pp": 13.33
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 89,
+        "n_clusters": 84,
+        "D_wins": 6,
+        "C_wins": 1,
+        "ties": 82,
+        "diff_D_minus_C_pp": 5.62,
+        "ci95_lo_pp": 0.0,
+        "ci95_hi_pp": 11.76
+      }
+    },
+    "AGG/all_179": {
+      "ungated": {
+        "A": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 165,
+          "ret_pct": 92.2,
+          "top1_2_all": 41.9,
+          "top1_2_ret": 45.5,
+          "top1_ge1_all": 50.3,
+          "top1_0_ret": 41.2,
+          "top1_ins_ret": 4.2,
+          "top3_cov2_all": 48.6,
+          "top3_0_slot_pct": 55.8,
+          "counts": {
+            "t1_2": 75,
+            "t1_1": 15,
+            "t1_0": 68,
+            "t1_ins": 7,
+            "t3_cov2": 87
+          }
+        },
+        "B": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 165,
+          "ret_pct": 92.2,
+          "top1_2_all": 38.5,
+          "top1_2_ret": 41.8,
+          "top1_ge1_all": 46.4,
+          "top1_0_ret": 46.1,
+          "top1_ins_ret": 3.6,
+          "top3_cov2_all": 50.3,
+          "top3_0_slot_pct": 56.6,
+          "counts": {
+            "t1_2": 69,
+            "t1_1": 14,
+            "t1_0": 76,
+            "t1_ins": 6,
+            "t3_cov2": 90
+          }
+        },
+        "C": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 165,
+          "ret_pct": 92.2,
+          "top1_2_all": 38.0,
+          "top1_2_ret": 41.2,
+          "top1_ge1_all": 46.9,
+          "top1_0_ret": 44.8,
+          "top1_ins_ret": 4.2,
+          "top3_cov2_all": 49.7,
+          "top3_0_slot_pct": 56.3,
+          "counts": {
+            "t1_2": 68,
+            "t1_1": 16,
+            "t1_0": 74,
+            "t1_ins": 7,
+            "t3_cov2": 89
+          }
+        },
+        "D": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 165,
+          "ret_pct": 92.2,
+          "top1_2_all": 40.8,
+          "top1_2_ret": 44.2,
+          "top1_ge1_all": 49.2,
+          "top1_0_ret": 43.0,
+          "top1_ins_ret": 3.6,
+          "top3_cov2_all": 49.7,
+          "top3_0_slot_pct": 55.0,
+          "counts": {
+            "t1_2": 73,
+            "t1_1": 15,
+            "t1_0": 71,
+            "t1_ins": 6,
+            "t3_cov2": 89
+          }
+        }
+      },
+      "real_thresh": {
+        "A": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 135,
+          "ret_pct": 75.4,
+          "top1_2_all": 38.5,
+          "top1_2_ret": 51.1,
+          "top1_ge1_all": 45.3,
+          "top1_0_ret": 35.6,
+          "top1_ins_ret": 4.4,
+          "top3_cov2_all": 43.0,
+          "top3_0_slot_pct": 42.8,
+          "counts": {
+            "t1_2": 69,
+            "t1_1": 12,
+            "t1_0": 48,
+            "t1_ins": 6,
+            "t3_cov2": 77
+          }
+        },
+        "B": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 142,
+          "ret_pct": 79.3,
+          "top1_2_all": 35.2,
+          "top1_2_ret": 44.4,
+          "top1_ge1_all": 42.5,
+          "top1_0_ret": 44.4,
+          "top1_ins_ret": 2.1,
+          "top3_cov2_all": 43.0,
+          "top3_0_slot_pct": 52.4,
+          "counts": {
+            "t1_2": 63,
+            "t1_1": 13,
+            "t1_0": 63,
+            "t1_ins": 3,
+            "t3_cov2": 77
+          }
+        },
+        "C": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 146,
+          "ret_pct": 81.6,
+          "top1_2_all": 37.4,
+          "top1_2_ret": 45.9,
+          "top1_ge1_all": 45.3,
+          "top1_0_ret": 41.1,
+          "top1_ins_ret": 3.4,
+          "top3_cov2_all": 45.8,
+          "top3_0_slot_pct": 49.0,
+          "counts": {
+            "t1_2": 67,
+            "t1_1": 14,
+            "t1_0": 60,
+            "t1_ins": 5,
+            "t3_cov2": 82
+          }
+        },
+        "D": {
+          "n_q": 179,
+          "n_elig": 165,
+          "n_ret": 150,
+          "ret_pct": 83.8,
+          "top1_2_all": 39.1,
+          "top1_2_ret": 46.7,
+          "top1_ge1_all": 46.4,
+          "top1_0_ret": 40.7,
+          "top1_ins_ret": 4.0,
+          "top3_cov2_all": 46.9,
+          "top3_0_slot_pct": 47.8,
+          "counts": {
+            "t1_2": 70,
+            "t1_1": 13,
+            "t1_0": 61,
+            "t1_ins": 6,
+            "t3_cov2": 84
+          }
+        }
+      },
+      "equal_cov": {
+        "30pct": {
+          "A": {
+            "k_target": 54,
+            "n_ret": 54,
+            "actual_cov_pct": 30.2,
+            "cutoff_sim": 0.4951,
+            "top1_2_ret": 79.6,
+            "top1_0_ret": 16.7,
+            "t1_2": 43,
+            "t1_0": 9
+          },
+          "B": {
+            "k_target": 54,
+            "n_ret": 54,
+            "actual_cov_pct": 30.2,
+            "cutoff_sim": 0.5008,
+            "top1_2_ret": 72.2,
+            "top1_0_ret": 25.9,
+            "t1_2": 39,
+            "t1_0": 14
+          },
+          "C": {
+            "k_target": 54,
+            "n_ret": 54,
+            "actual_cov_pct": 30.2,
+            "cutoff_sim": 0.5144,
+            "top1_2_ret": 72.2,
+            "top1_0_ret": 25.9,
+            "t1_2": 39,
+            "t1_0": 14
+          },
+          "D": {
+            "k_target": 54,
+            "n_ret": 54,
+            "actual_cov_pct": 30.2,
+            "cutoff_sim": 0.5737,
+            "top1_2_ret": 75.9,
+            "top1_0_ret": 22.2,
+            "t1_2": 41,
+            "t1_0": 12
+          }
+        },
+        "50pct": {
+          "A": {
+            "k_target": 90,
+            "n_ret": 90,
+            "actual_cov_pct": 50.3,
+            "cutoff_sim": 0.3909,
+            "top1_2_ret": 63.3,
+            "top1_0_ret": 28.9,
+            "t1_2": 57,
+            "t1_0": 26
+          },
+          "B": {
+            "k_target": 90,
+            "n_ret": 90,
+            "actual_cov_pct": 50.3,
+            "cutoff_sim": 0.4244,
+            "top1_2_ret": 62.2,
+            "top1_0_ret": 32.2,
+            "t1_2": 56,
+            "t1_0": 29
+          },
+          "C": {
+            "k_target": 90,
+            "n_ret": 90,
+            "actual_cov_pct": 50.3,
+            "cutoff_sim": 0.4478,
+            "top1_2_ret": 66.7,
+            "top1_0_ret": 27.8,
+            "t1_2": 60,
+            "t1_0": 25
+          },
+          "D": {
+            "k_target": 90,
+            "n_ret": 90,
+            "actual_cov_pct": 50.3,
+            "cutoff_sim": 0.4437,
+            "top1_2_ret": 72.2,
+            "top1_0_ret": 21.1,
+            "t1_2": 65,
+            "t1_0": 19
+          }
+        },
+        "70pct": {
+          "A": {
+            "k_target": 125,
+            "n_ret": 125,
+            "actual_cov_pct": 69.8,
+            "cutoff_sim": 0.3369,
+            "top1_2_ret": 53.6,
+            "top1_0_ret": 33.6,
+            "t1_2": 67,
+            "t1_0": 42
+          },
+          "B": {
+            "k_target": 125,
+            "n_ret": 125,
+            "actual_cov_pct": 69.8,
+            "cutoff_sim": 0.3458,
+            "top1_2_ret": 50.4,
+            "top1_0_ret": 37.6,
+            "t1_2": 63,
+            "t1_0": 47
+          },
+          "C": {
+            "k_target": 125,
+            "n_ret": 125,
+            "actual_cov_pct": 69.8,
+            "cutoff_sim": 0.3695,
+            "top1_2_ret": 52.8,
+            "top1_0_ret": 34.4,
+            "t1_2": 66,
+            "t1_0": 43
+          },
+          "D": {
+            "k_target": 125,
+            "n_ret": 125,
+            "actual_cov_pct": 69.8,
+            "cutoff_sim": 0.3668,
+            "top1_2_ret": 54.4,
+            "top1_0_ret": 32.8,
+            "t1_2": 68,
+            "t1_0": 41
+          }
+        }
+      },
+      "paired_CD_ungated": {
+        "n_q": 179,
+        "n_clusters": 160,
+        "D_wins": 9,
+        "C_wins": 4,
+        "ties": 166,
+        "diff_D_minus_C_pp": 2.79,
+        "ci95_lo_pp": -1.1,
+        "ci95_hi_pp": 6.82
+      },
+      "paired_CD_real_thresh": {
+        "n_q": 179,
+        "n_clusters": 160,
+        "D_wins": 7,
+        "C_wins": 4,
+        "ties": 168,
+        "diff_D_minus_C_pp": 1.68,
+        "ci95_lo_pp": -1.72,
+        "ci95_hi_pp": 5.32
+      }
+    }
+  },
+  "drift_summary": {
+    "_ALL": {
+      "n_cards": 145,
+      "C_counts": {
+        "faithful": 134,
+        "addition": 11
+      },
+      "C_drift_pct": 7.6,
+      "D_counts": {
+        "faithful": 132,
+        "addition": 12,
+        "omission": 1
+      },
+      "D_drift_pct": 9.0
+    },
+    "alfworld/step": {
+      "n_cards": 27,
+      "C_counts": {
+        "faithful": 16,
+        "addition": 11
+      },
+      "C_drift_pct": 40.7,
+      "D_counts": {
+        "faithful": 15,
+        "addition": 12
+      },
+      "D_drift_pct": 44.4
+    },
+    "alfworld/task": {
+      "n_cards": 13,
+      "C_counts": {
+        "faithful": 13
+      },
+      "C_drift_pct": 0.0,
+      "D_counts": {
+        "faithful": 13
+      },
+      "D_drift_pct": 0.0
+    },
+    "search_qa/step": {
+      "n_cards": 48,
+      "C_counts": {
+        "faithful": 48
+      },
+      "C_drift_pct": 0.0,
+      "D_counts": {
+        "faithful": 47,
+        "omission": 1
+      },
+      "D_drift_pct": 2.1
+    },
+    "search_qa/task": {
+      "n_cards": 31,
+      "C_counts": {
+        "faithful": 31
+      },
+      "C_drift_pct": 0.0,
+      "D_counts": {
+        "faithful": 31
+      },
+      "D_drift_pct": 0.0
+    },
+    "webshop/step": {
+      "n_cards": 18,
+      "C_counts": {
+        "faithful": 18
+      },
+      "C_drift_pct": 0.0,
+      "D_counts": {
+        "faithful": 18
+      },
+      "D_drift_pct": 0.0
+    },
+    "webshop/task": {
+      "n_cards": 8,
+      "C_counts": {
+        "faithful": 8
+      },
+      "C_drift_pct": 0.0,
+      "D_counts": {
+        "faithful": 8
+      },
+      "D_drift_pct": 0.0
+    }
+  },
+  "cd_cases": {
+    "C_gt_D": [
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B50_s55:q203:fork:root",
+        "scope": "",
+        "query_text": "What fighter nicknamed the Mandingo Warrior was coached by Ann Wolfe?",
+        "C_exp": "task_000009",
+        "C_sim": 0.398182,
+        "C_lbl": 2,
+        "C_text": "A question identifies an entity through a named work or distinguishing descriptive clues.",
+        "C_orig_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues.",
+        "D_exp": "task_000015",
+        "D_sim": 0.367731,
+        "D_lbl": 0,
+        "D_text": "Which of the named candidates achieved the specified distinction most recently?",
+        "D_orig_trigger": "A question asks which of named candidates most recently achieved a specified distinction."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B50_s55:q203:fork:root",
+        "scope": "",
+        "query_text": "What fighter nicknamed the Mandingo Warrior was coached by Ann Wolfe?",
+        "C_exp": "task_000009",
+        "C_sim": 0.398182,
+        "C_lbl": 2,
+        "C_text": "A question identifies an entity through a named work or distinguishing descriptive clues.",
+        "C_orig_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues.",
+        "D_exp": "task_000015",
+        "D_sim": 0.367731,
+        "D_lbl": 0,
+        "D_text": "Which of the named candidates achieved the specified distinction most recently?",
+        "D_orig_trigger": "A question asks which of named candidates most recently achieved a specified distinction."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q19:fork:root",
+        "scope": "",
+        "query_text": "What country group, forned in Dallas, Texas, 1990, has a nationionally recognized fiddle player as a founding member?",
+        "C_exp": "task_000002",
+        "C_sim": 0.424468,
+        "C_lbl": 2,
+        "C_text": "A question describes an intermediate person and asks for an organization or another attribute associated with that person.",
+        "C_orig_trigger": "A question describes an intermediate person but asks for an organization or other attribute associated with that person.",
+        "D_exp": "task_000027",
+        "D_sim": 0.333651,
+        "D_lbl": 0,
+        "D_text": "Which geographic feature is near the city linked to the transport facility mentioned in the question?",
+        "D_orig_trigger": "A question asks for a geographic feature near the city associated with a transport facility."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q19:fork:root",
+        "scope": "",
+        "query_text": "What country group, forned in Dallas, Texas, 1990, has a nationionally recognized fiddle player as a founding member?",
+        "C_exp": "task_000002",
+        "C_sim": 0.424468,
+        "C_lbl": 2,
+        "C_text": "A question describes an intermediate person and asks for an organization or another attribute associated with that person.",
+        "C_orig_trigger": "A question describes an intermediate person but asks for an organization or other attribute associated with that person.",
+        "D_exp": null,
+        "D_sim": null,
+        "D_lbl": -2,
+        "D_text": null,
+        "D_orig_trigger": null
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q96:fork:root",
+        "scope": "",
+        "query_text": "Piquet Sports was created by a brazilian born on which day ?",
+        "C_exp": "task_000002",
+        "C_sim": 0.427499,
+        "C_lbl": 2,
+        "C_text": "A question describes an intermediate person and asks for an organization or another attribute associated with that person.",
+        "C_orig_trigger": "A question describes an intermediate person but asks for an organization or other attribute associated with that person.",
+        "D_exp": "task_000030",
+        "D_sim": 0.416194,
+        "D_lbl": 0,
+        "D_text": "The factual question names candidates and asks which one matches all of several descriptive clues.",
+        "D_orig_trigger": "A question asks which named candidate satisfies several descriptive conditions."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q96:fork:root",
+        "scope": "",
+        "query_text": "Piquet Sports was created by a brazilian born on which day ?",
+        "C_exp": "task_000002",
+        "C_sim": 0.427499,
+        "C_lbl": 2,
+        "C_text": "A question describes an intermediate person and asks for an organization or another attribute associated with that person.",
+        "C_orig_trigger": "A question describes an intermediate person but asks for an organization or other attribute associated with that person.",
+        "D_exp": "task_000030",
+        "D_sim": 0.416194,
+        "D_lbl": 0,
+        "D_text": "The factual question names candidates and asks which one matches all of several descriptive clues.",
+        "D_orig_trigger": "A question asks which named candidate satisfies several descriptive conditions."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B100_s105:q226:fork:L",
+        "scope": "",
+        "query_text": "What award was the creator of Gandalf nominated for?\n\nCurrent observation: {\"result\": \"Doc 1: \\\"Gandalf Award\\\"\\nGandalf Award The Gandalf Awards, honoring achievement in fantasy literature, were conferred by the World Science Fiction Society annually from 1974 to 1981. They were named for Gandalf the wizard, from the ",
+        "C_exp": "step_000011",
+        "C_sim": 0.265971,
+        "C_lbl": 2,
+        "C_text": "Retrieved passages identify a work's creator but do not establish the attribute requested about that creator.",
+        "C_orig_trigger": "Retrieved passages identify the creator of a work but do not establish the creator's requested attribute.",
+        "D_exp": "step_000021",
+        "D_sim": 0.302392,
+        "D_lbl": 0,
+        "D_text": "The question asks who created a work. Repeated retrieved results explicitly match its title and distinguishing description and name the requested creator.",
+        "D_orig_trigger": "Repeated results explicitly match the work's title and distinguishing description and identify the requested creator."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B100_s105:q226:fork:L",
+        "scope": "",
+        "query_text": "What award was the creator of Gandalf nominated for?\n\nCurrent observation: {\"result\": \"Doc 1: \\\"Gandalf Award\\\"\\nGandalf Award The Gandalf Awards, honoring achievement in fantasy literature, were conferred by the World Science Fiction Society annually from 1974 to 1981. They were named for Gandalf the wizard, from the ",
+        "C_exp": "step_000011",
+        "C_sim": 0.265971,
+        "C_lbl": 2,
+        "C_text": "Retrieved passages identify a work's creator but do not establish the attribute requested about that creator.",
+        "C_orig_trigger": "Retrieved passages identify the creator of a work but do not establish the creator's requested attribute.",
+        "D_exp": "step_000021",
+        "D_sim": 0.302392,
+        "D_lbl": 0,
+        "D_text": "The question asks who created a work. Repeated retrieved results explicitly match its title and distinguishing description and name the requested creator.",
+        "D_orig_trigger": "Repeated results explicitly match the work's title and distinguishing description and identify the requested creator."
+      }
+    ],
+    "D_gt_C": [
+      {
+        "mode": "ungated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s122:q6_d3_t28",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two spraybottle in garbagecan.. Event: You pick up the spraybottle 1 from the garbagecan 1.. Observation: You pick up the spraybottle 1 from the garbagecan 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.536268,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.640274,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "gated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s122:q6_d3_t28",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two spraybottle in garbagecan.. Event: You pick up the spraybottle 1 from the garbagecan 1.. Observation: You pick up the spraybottle 1 from the garbagecan 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.536268,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.640274,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "ungated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s125:q8_d3_t43",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two spraybottle in toilet.. Event: You pick up the spraybottle 1 from the toilet 1.. Observation: You pick up the spraybottle 1 from the toilet 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.540665,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.622432,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "gated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s125:q8_d3_t43",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two spraybottle in toilet.. Event: You pick up the spraybottle 1 from the toilet 1.. Observation: You pick up the spraybottle 1 from the toilet 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.540665,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.622432,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "ungated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s123:q0_d3_t21",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: find two soapbottle and put them in toilet.. Event: You pick up the soapbottle 2 from the toilet 1.. Observation: You pick up the soapbottle 2 from the toilet 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.532112,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.6056,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "gated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s123:q0_d3_t21",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: find two soapbottle and put them in toilet.. Event: You pick up the soapbottle 2 from the toilet 1.. Observation: You pick up the soapbottle 2 from the toilet 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.532112,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.6056,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "ungated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s121:q12_d3_t5",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two pencil in shelf.. Event: You pick up the pencil 1 from the shelf 1.. Observation: You pick up the pencil 1 from the shelf 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.581284,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.688692,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "gated",
+        "domain": "alfworld",
+        "pool": "step",
+        "query_id": "alf_S_B120_s121:q12_d3_t5",
+        "scope": "pick_two_obj_and_place@pick",
+        "query_text": "Task: put two pencil in shelf.. Event: You pick up the pencil 1 from the shelf 1.. Observation: You pick up the pencil 1 from the shelf 1..",
+        "C_exp": "step_000041",
+        "C_sim": 0.581284,
+        "C_lbl": 0,
+        "C_text": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "C_orig_trigger": "A matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "D_exp": "step_000040",
+        "D_sim": 0.688692,
+        "D_lbl": 2,
+        "D_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.",
+        "D_orig_trigger": "A matching object is held during a two-object placement task and awaits delivery."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B50_s55:q144:fork:root",
+        "scope": "",
+        "query_text": "Aside from the series that ranges from atomic numbers 89 to 103, what series is an exception to the rule that the number of valence electrons ranges from 0-8 electrons?",
+        "C_exp": "task_000013",
+        "C_sim": 0.32701,
+        "C_lbl": 0,
+        "C_text": "A question asks for a geographic comparison of entities based on their places of origin.",
+        "C_orig_trigger": "A question compares entities geographically through their places of origin.",
+        "D_exp": "task_000009",
+        "D_sim": 0.30939,
+        "D_lbl": 2,
+        "D_text": "The question uses the title of a work or distinctive descriptive clues to identify the entity it is asking about.",
+        "D_orig_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q3:fork:root",
+        "scope": "",
+        "query_text": "what we do in the shadows it guy?",
+        "C_exp": "task_000029",
+        "C_sim": 0.493889,
+        "C_lbl": 0,
+        "C_text": "A casting question asks for the performer of a character identified by that character's relationship to another character.",
+        "C_orig_trigger": "A casting question identifies a character through a relationship to another character.",
+        "D_exp": "task_000009",
+        "D_sim": 0.448771,
+        "D_lbl": 2,
+        "D_text": "The question uses the title of a work or distinctive descriptive clues to identify the entity it is asking about.",
+        "D_orig_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "task",
+        "query_id": "sqa_T_B100_s105:q3:fork:root",
+        "scope": "",
+        "query_text": "what we do in the shadows it guy?",
+        "C_exp": "task_000029",
+        "C_sim": 0.493889,
+        "C_lbl": 0,
+        "C_text": "A casting question asks for the performer of a character identified by that character's relationship to another character.",
+        "C_orig_trigger": "A casting question identifies a character through a relationship to another character.",
+        "D_exp": "task_000009",
+        "D_sim": 0.448771,
+        "D_lbl": 2,
+        "D_text": "The question uses the title of a work or distinctive descriptive clues to identify the entity it is asking about.",
+        "D_orig_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B10_s15:q70:fork:R",
+        "scope": "",
+        "query_text": "The Quileute Indian Reservation is located in the mouth of what river, bordering the Pacific Ocean?\n\nCurrent observation: Doc 1: \"Quileute Indian Reservation\" Quileute Indian Reservation The Quileute Indian Reservation is an Indian reservation for the Quileute people located in the southwestern of the Olympic Peninsula",
+        "C_exp": "step_000001",
+        "C_sim": 0.231722,
+        "C_lbl": 0,
+        "C_text": "Retrieved passages explicitly identify the requested work and support its relevant connection, and repeated searches return the same evidence.",
+        "C_orig_trigger": "Retrieved passages explicitly identify the requested work and support its relevant connection, while repeated queries yield the same evidence.",
+        "D_exp": "step_000004",
+        "D_sim": 0.256217,
+        "D_lbl": 2,
+        "D_text": "The question asks for an attribute or event, and the current retrieved snippets already establish that attribute or event in the context relevant to the question.",
+        "D_orig_trigger": "Retrieved passages already establish the requested attribute or event in its relevant context."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B10_s15:q70:fork:R",
+        "scope": "",
+        "query_text": "The Quileute Indian Reservation is located in the mouth of what river, bordering the Pacific Ocean?\n\nCurrent observation: Doc 1: \"Quileute Indian Reservation\" Quileute Indian Reservation The Quileute Indian Reservation is an Indian reservation for the Quileute people located in the southwestern of the Olympic Peninsula",
+        "C_exp": null,
+        "C_sim": null,
+        "C_lbl": -2,
+        "C_text": null,
+        "C_orig_trigger": null,
+        "D_exp": "step_000004",
+        "D_sim": 0.256217,
+        "D_lbl": 2,
+        "D_text": "The question asks for an attribute or event, and the current retrieved snippets already establish that attribute or event in the context relevant to the question.",
+        "D_orig_trigger": "Retrieved passages already establish the requested attribute or event in its relevant context."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B10_s15:q159:fork:R",
+        "scope": "",
+        "query_text": "how many car accidents in the us per year?\n\nCurrent observation: Doc 1: \"Motor vehicle fatality rate in U.S. by year\" Motor vehicle fatality rate in U.S. by year The table below shows the motor vehicle fatality rate in the United States by year from 1899 through 2017. For 2016 specifically, National Highway Traffic Saf",
+        "C_exp": "step_000005",
+        "C_sim": 0.243325,
+        "C_lbl": 0,
+        "C_text": "Broad searches for a ranking return general summaries without identifying the rank requested by the question.",
+        "C_orig_trigger": "Broad ranking searches return general summaries without identifying the requested rank.",
+        "D_exp": "step_000004",
+        "D_sim": 0.227355,
+        "D_lbl": 2,
+        "D_text": "The question asks for an attribute or event, and the current retrieved snippets already establish that attribute or event in the context relevant to the question.",
+        "D_orig_trigger": "Retrieved passages already establish the requested attribute or event in its relevant context."
+      },
+      {
+        "mode": "ungated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B50_s55:q234:fork:LR",
+        "scope": "",
+        "query_text": "when does the new star wars movie come put?\n\nCurrent observation: Doc 1: \"Star Wars: The Last Jedi\" digipak CD, digital formats, and streaming services. In January 2015, Disney CEO Bob Iger stated that \"\"Episode VIII\"\" would be released in 2017, and in March, Lucasfilm announced a release date of May 26, 2017. In Janua",
+        "C_exp": "step_000005",
+        "C_sim": 0.293249,
+        "C_lbl": 0,
+        "C_text": "Broad searches for a ranking return general summaries without identifying the rank requested by the question.",
+        "C_orig_trigger": "Broad ranking searches return general summaries without identifying the requested rank.",
+        "D_exp": "step_000017",
+        "D_sim": 0.262072,
+        "D_lbl": 2,
+        "D_text": "The question asks when the event happened. Current retrieved text explicitly states the event's full date, including day, month, and year.",
+        "D_orig_trigger": "The evidence explicitly gives a complete date for the requested event, and the question asks when it occurred."
+      },
+      {
+        "mode": "gated",
+        "domain": "search_qa",
+        "pool": "step",
+        "query_id": "sqa_S_B50_s55:q234:fork:LR",
+        "scope": "",
+        "query_text": "when does the new star wars movie come put?\n\nCurrent observation: Doc 1: \"Star Wars: The Last Jedi\" digipak CD, digital formats, and streaming services. In January 2015, Disney CEO Bob Iger stated that \"\"Episode VIII\"\" would be released in 2017, and in March, Lucasfilm announced a release date of May 26, 2017. In Janua",
+        "C_exp": "step_000005",
+        "C_sim": 0.293249,
+        "C_lbl": 0,
+        "C_text": "Broad searches for a ranking return general summaries without identifying the rank requested by the question.",
+        "C_orig_trigger": "Broad ranking searches return general summaries without identifying the requested rank.",
+        "D_exp": "step_000017",
+        "D_sim": 0.262072,
+        "D_lbl": 2,
+        "D_text": "The question asks when the event happened. Current retrieved text explicitly states the event's full date, including day, month, and year.",
+        "D_orig_trigger": "The evidence explicitly gives a complete date for the requested event, and the question asks when it occurred."
+      }
+    ]
+  }
+}

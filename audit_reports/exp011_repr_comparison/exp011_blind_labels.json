@@ -1,0 +1,2258 @@
+{
+  "ws_T_B50_s54:q10||task_000003": {
+    "label": 2,
+    "reason": "The goal specifies exact brown and 4x-large labels; guidance directly supports searching and preserving those requirements."
+  },
+  "ws_T_B50_s54:q10||task_000002": {
+    "label": 2,
+    "reason": "The goal explicitly requires color and size options within a $50 budget."
+  },
+  "ws_T_B50_s54:q8||task_000003": {
+    "label": 2,
+    "reason": "Exact grey heather and x-large labels are required; searching and selecting those exact variants directly applies."
+  },
+  "ws_T_B50_s54:q8||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies two selectable options, color and size, plus a $70 price limit."
+  },
+  "ws_T_B50_s51:q9||task_000003": {
+    "label": 1,
+    "reason": "Exact size verification helps, but no potentially confusable variant labels are established."
+  },
+  "ws_T_B50_s51:q9||task_000002": {
+    "label": 1,
+    "reason": "A budget and one selectable size are specified; multiple selectable option groups are not established."
+  },
+  "ws_T_B130_s134:q3||task_000012": {
+    "label": 2,
+    "reason": "The goal requires exact color and size options under $60; the search and verification guidance directly applies."
+  },
+  "ws_T_B130_s134:q3||task_000009": {
+    "label": 1,
+    "reason": "Options and budget match, but no distinguishing requirement beyond ordinary footwear attributes is clearly established."
+  },
+  "ws_T_B130_s134:q3||task_000010": {
+    "label": 2,
+    "reason": "Black-hole228 is an unusual variant label explicitly paired with a product type and budget."
+  },
+  "ws_T_B130_s134:q3||task_000013": {
+    "label": 2,
+    "reason": "Color, size, and a price limit are explicit; the guidance starts with the currently needed product search."
+  },
+  "ws_T_B130_s134:q3||task_000014": {
+    "label": 2,
+    "reason": "The goal requires multiple options within budget, and the guidance directly covers initial search and subsequent selections."
+  },
+  "ws_T_B130_s132:q9||task_000009": {
+    "label": 1,
+    "reason": "Options and budget are explicit, but room-use attributes only partially match the distinguishing-requirement trigger."
+  },
+  "ws_T_B130_s132:q5||task_000013": {
+    "label": 2,
+    "reason": "The initial goal specifies color, size, and a price limit; the guidance directly supports searching and selecting."
+  },
+  "ws_T_B130_s132:q5||task_000014": {
+    "label": 2,
+    "reason": "The goal requires multiple selectable options and a budget, matching the trigger and initial search guidance."
+  },
+  "ws_T_B130_s133:q0||task_000012": {
+    "label": 2,
+    "reason": "Required color, fit type, size, and budget are explicit; exact-option search and verification guidance applies."
+  },
+  "ws_T_B130_s133:q0||task_000010": {
+    "label": 2,
+    "reason": "The goal combines the distinctive heather blue variant with tuxedo shirts and a budget."
+  },
+  "ws_T_B130_s133:q0||task_000009": {
+    "label": 2,
+    "reason": "Distinctive material and sleeve requirements accompany selectable options and a budget; including them directly helps the initial search."
+  },
+  "ws_T_B130_s133:q0||task_000013": {
+    "label": 2,
+    "reason": "The initial goal explicitly requires multiple selectable options and a price limit."
+  },
+  "ws_T_B130_s133:q0||task_000014": {
+    "label": 2,
+    "reason": "Color, fit type, size, and budget match the trigger; searching for these requirements is the next step."
+  },
+  "ws_T_B130_s135:q4||task_000012": {
+    "label": 2,
+    "reason": "The goal specifies exact color and size options plus a budget, directly matching the trigger."
+  },
+  "ws_T_B130_s135:q4||task_000014": {
+    "label": 2,
+    "reason": "Black and x-large are multiple required options, and the goal includes a price limit."
+  },
+  "ws_T_B130_s135:q4||task_000010": {
+    "label": 0,
+    "reason": "Black and x-large are ordinary options; the goal contains no unusual variant label."
+  },
+  "ws_T_B130_s135:q4||task_000013": {
+    "label": 2,
+    "reason": "The goal explicitly specifies color, size, and a price limit, matching the initial search guidance."
+  },
+  "ws_T_B130_s133:q5||task_000010": {
+    "label": 0,
+    "reason": "Longevity, lead-free construction, and soy wax are product attributes, not an unusual variant label."
+  },
+  "ws_T_B10_s15:q13||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s12:q2||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s12:q7||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, shape, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s15:q14||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s11:q8||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s14:q14||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s11:q15||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s11:q13||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s13:q14||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B10_s12:q1||task_000001": {
+    "label": 2,
+    "reason": "The initial goal specifies required attributes, color, size, and budget; constraint-based searching directly applies."
+  },
+  "ws_T_B50_s53:q7||task_000003": {
+    "label": 1,
+    "reason": "Exact variant labels are specified, but visually similar alternatives are not observable at this initial state."
+  },
+  "ws_T_B50_s53:q7||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies color, size, and a price limit; searching by required attributes directly supports the next decision."
+  },
+  "ws_T_B130_s132:q9||task_000014": {
+    "label": 2,
+    "reason": "The initial goal specifies color, shape, size, and a budget; attribute search and separate option selections directly apply."
+  },
+  "ws_T_B130_s132:q9||task_000012": {
+    "label": 2,
+    "reason": "Required exact options and a budget are explicit; searching and verifying every requested option directly support the task."
+  },
+  "ws_T_B130_s132:q9||task_000010": {
+    "label": 2,
+    "reason": "The unusually specific size label accompanies a product type and budget, supporting verbatim inclusion in the initial search."
+  },
+  "ws_T_B130_s132:q9||task_000013": {
+    "label": 2,
+    "reason": "Multiple required options and a price limit are explicit; the guidance begins with the appropriate initial search."
+  },
+  "ws_T_B130_s135:q14||task_000012": {
+    "label": 2,
+    "reason": "The goal explicitly requires exact color and size within a budget; searching and checking those options directly apply."
+  },
+  "ws_T_B130_s135:q14||task_000010": {
+    "label": 2,
+    "reason": "Deep anchor heather is an unusual color label, explicitly paired with a product type and budget at initial search."
+  },
+  "ws_T_B130_s135:q14||task_000009": {
+    "label": 1,
+    "reason": "Material and care requirements support attribute searching, but no clearly distinctive requirement comparable to licensing is established."
+  },
+  "ws_T_B130_s135:q14||task_000013": {
+    "label": 2,
+    "reason": "The initial goal specifies multiple options and a price limit, matching the trigger and search guidance."
+  },
+  "ws_T_B130_s135:q14||task_000014": {
+    "label": 2,
+    "reason": "Color, size, and budget are explicit; searching first and selecting options separately directly support the shopping goal."
+  },
+  "ws_T_B130_s132:q5||task_000012": {
+    "label": 2,
+    "reason": "Exact color and size requirements plus a budget clearly match the trigger; initial search guidance directly applies."
+  },
+  "ws_T_B130_s132:q5||task_000009": {
+    "label": 1,
+    "reason": "Material and care requirements support attribute searching, but no clearly distinctive requirement comparable to licensing is established."
+  },
+  "ws_T_B130_s132:q5||task_000010": {
+    "label": 1,
+    "reason": "Product type, color, and budget are present, but bright aqua is not clearly unusual; exact-label searching remains useful."
+  },
+  "ws_T_B130_s133:q5||task_000012": {
+    "label": 1,
+    "reason": "Budget and required attributes are specified, but no selectable options are requested; search and verification guidance remains useful."
+  },
+  "ws_T_B130_s133:q5||task_000009": {
+    "label": 1,
+    "reason": "Lead-free soy wax provides distinguishing requirements and a budget, but selectable options are not specified."
+  },
+  "ws_T_B130_s133:q5||task_000013": {
+    "label": 1,
+    "reason": "Product attributes and budget match broadly, but multiple selectable options and existing selections are absent."
+  },
+  "ws_T_B130_s133:q5||task_000014": {
+    "label": 1,
+    "reason": "Search guidance is relevant, but the goal requests no selectable option groups requiring separate clicks."
+  },
+  "ws_T_B130_s132:q0||task_000010": {
+    "label": 0,
+    "reason": "The requested standard size is not an unusual variant label; the specific trigger does not hold."
+  },
+  "ws_T_B130_s132:q0||task_000009": {
+    "label": 2,
+    "reason": "Printing technology is a distinguishing requirement alongside an explicit size option and budget; initial search guidance directly applies."
+  },
+  "ws_T_B130_s132:q0||task_000013": {
+    "label": 1,
+    "reason": "Only one selectable option, size, is specified; multiple option groups and selection preservation are not established."
+  },
+  "ws_T_B130_s132:q0||task_000012": {
+    "label": 2,
+    "reason": "The goal explicitly requires an exact size and budget; searching and checking that option directly apply."
+  },
+  "ws_T_B130_s132:q0||task_000014": {
+    "label": 1,
+    "reason": "The goal specifies one size option and budget, not multiple option groups requiring separate clicks."
+  },
+  "ws_T_B130_s134:q15||task_000012": {
+    "label": 2,
+    "reason": "Exact color black2626, size 8, and a budget are specified; exact-option search and verification directly apply."
+  },
+  "ws_T_B130_s134:q15||task_000009": {
+    "label": 2,
+    "reason": "Slip resistance and rubber construction distinguish the product alongside explicit color, size, and budget requirements."
+  },
+  "ws_T_B130_s134:q15||task_000010": {
+    "label": 2,
+    "reason": "Black2626 is an unusual variant label explicitly requested alongside loafers and a budget; verbatim initial searching applies."
+  },
+  "ws_T_B50_s52:q6||task_000003": {
+    "label": 2,
+    "reason": "Exact color code and size are specified; guidance directly supports searching and preserving those precise variants."
+  },
+  "ws_T_B50_s52:q6||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies color, size, and a $70 limit; attribute-based searching and explicit option tracking apply."
+  },
+  "ws_T_B50_s54:q5||task_000003": {
+    "label": 2,
+    "reason": "The goal specifies an exact artwork variant and dimensions; guidance supports searching without substituting similar labels."
+  },
+  "ws_T_B50_s54:q5||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies color, size, and a $70 limit; searching and tracking both option groups directly apply."
+  },
+  "ws_T_B50_s51:q10||task_000003": {
+    "label": 2,
+    "reason": "The exact numbered color label and size are specified; guidance directly supports preserving these variants during search and selection."
+  },
+  "ws_T_B50_s51:q10||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies color, size, and a $40 limit, directly matching the multiple-option shopping trigger."
+  },
+  "ws_T_B50_s51:q11||task_000002": {
+    "label": 2,
+    "reason": "Color, shape, size, and a $50 limit are explicit; guidance directly supports searching and tracking all required options."
+  },
+  "ws_T_B50_s51:q11||task_000003": {
+    "label": 2,
+    "reason": "The goal specifies exact composite color and dimensional labels; exact-label searching and selection directly apply."
+  },
+  "ws_T_B50_s52:q14||task_000003": {
+    "label": 2,
+    "reason": "Exact color, fit type, and size labels are required; guidance supports retaining each requested variant during shopping."
+  },
+  "ws_T_B50_s52:q14||task_000002": {
+    "label": 2,
+    "reason": "Color, fit type, size, and a $40 limit explicitly satisfy the trigger."
+  },
+  "ws_T_B50_s54:q12||task_000003": {
+    "label": 2,
+    "reason": "The goal specifies exact color and size labels; guidance directly supports searching and selecting those precise variants."
+  },
+  "ws_T_B50_s54:q12||task_000002": {
+    "label": 2,
+    "reason": "The goal specifies color, size, and a $70 limit; searching and tracking both required option groups directly apply."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000025": {
+    "label": 1,
+    "reason": "Exact requested options are visible, but no alternative clearly echoes the goal's descriptive wording more closely."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "Requested vent and original options are visible; clicking their exact labels directly supports the next decision."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "Both requested option groups are visible, but the snippet does not establish affordability."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000025": {
+    "label": 1,
+    "reason": "Requested size is available, but the alternative size does not better echo the goal's descriptive wording."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "The required 20-inch size is visibly available; no required option is shown missing."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "The requested size appears as 20\"x20\"; using that exact displayed label directly applies."
+  },
+  "ws_S_B130_s132:q0_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "The product is affordable and offers the requested size, but only one option group is present."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "All required option labels—men, purple, and x-large—are visible."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000025": {
+    "label": 2,
+    "reason": "Purple is explicitly required, while dark heather echoes descriptive heather wording and could distract from that requirement."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000015": {
+    "label": 0,
+    "reason": "No option clicks have occurred, so unchanged text after selecting options is not the current situation."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "Requested choices appear across three groups, but the visible snippet does not confirm the price is within budget."
+  },
+  "ws_S_B130_s134:q7_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "Men, purple, and x-large are visible option labels that can be selected exactly."
+  },
+  "ws_T_B130_s134:q15||task_000013": {
+    "label": 2,
+    "reason": "The goal explicitly requires color black2626, size 8, and a price below $60."
+  },
+  "ws_T_B130_s134:q15||task_000014": {
+    "label": 2,
+    "reason": "Multiple required options and a budget are explicit; guidance directly supports searching and subsequent option selection."
+  },
+  "ws_T_B130_s133:q12||task_000009": {
+    "label": 2,
+    "reason": "Steel frame and storage space distinguish the requested table; selectable options and a budget are also specified."
+  },
+  "ws_T_B130_s133:q12||task_000012": {
+    "label": 2,
+    "reason": "The goal specifies exact color and size options plus a budget; the guidance directly applies."
+  },
+  "ws_T_B130_s133:q12||task_000010": {
+    "label": 2,
+    "reason": "The unusual size label 'no shelf' accompanies an explicit product type and budget."
+  },
+  "ws_T_B130_s133:q12||task_000013": {
+    "label": 2,
+    "reason": "White and no shelf are required selectable options, and the goal sets a $120 price limit."
+  },
+  "ws_T_B130_s133:q12||task_000014": {
+    "label": 2,
+    "reason": "The goal explicitly requires multiple selectable options and a budget, matching the trigger."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "The visible page is a purchase confirmation, not product controls showing an absent required choice."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "The visible purchase confirmation provides neither selectable controls nor a price; selecting options before purchase no longer applies."
+  },
+  "ws_S_B10_s11:q3_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "No option clicks occurred in the supplied history, and the visible page already confirms purchase."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Both required choices, yellow and tag s = us 4, are visibly available."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000002": {
+    "label": 1,
+    "reason": "Both requested options are visible, but the snippet does not establish that the product is within budget."
+  },
+  "ws_S_B10_s14:q9_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Required options are visible, but no option selections or unchanged text after selections are established."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Current observation is a purchase confirmation, not an item with missing required option controls."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "Purchase confirmation is displayed; selecting options and completing a purchase no longer applies."
+  },
+  "ws_S_B10_s15:q13_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Purchase confirmation is displayed, with no evidence of required option selections or unchanged item text."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Purchase confirmation does not establish missing option controls; returning to inspect alternatives is no longer the current subproblem."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000002": {
+    "label": 0,
+    "reason": "Already on purchase confirmation; neither budget compliance nor available requested options is shown."
+  },
+  "ws_S_B10_s14:q10_d3_t2||step_000004": {
+    "label": 0,
+    "reason": "Purchase confirmation contradicts the trigger of unchanged item text after selecting all required options."
+  },
+  "ws_S_B10_s15:q4_d4_t3||step_000001": {
+    "label": 0,
+    "reason": "Visible content contains item variant controls, not results with a candidate to open; affordability is also unconfirmed."
+  },
+  "ws_S_B10_s14:q6_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible content is an item page for a men's undershirt, not results containing a plausible women's top."
+  },
+  "ws_S_B10_s14:q0_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible item is a hooded workout undershirt, not a plausible classic-fit dress shirt result."
+  },
+  "ws_S_B10_s11:q10_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "Visible product is a tattoo machine, not clothing, and its price exceeds the budget."
+  },
+  "ws_S_B50_s52:q9_d4_t9||step_000008": {
+    "label": 0,
+    "reason": "Despite the init label, visible content is a results listing, not the returned search-entry page."
+  },
+  "ws_S_B50_s52:q3_d4_t13||step_000008": {
+    "label": 2,
+    "reason": "Search results are visible immediately after returning from a product; a complete revised search directly applies."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000003": {
+    "label": 2,
+    "reason": "The color controls omit the required exact label grey heather."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Required color is absent, and no option clicks or unchanged-page behavior are observed."
+  },
+  "ws_S_B50_s54:q8_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "The required color is missing, contradicting the trigger that requested choices are displayed."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "The visible page is a purchase confirmation, not an item page with option controls."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Purchase confirmation shows neither selectable options nor unchanged text following option clicks."
+  },
+  "ws_S_B50_s53:q4_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Purchase is already complete; no product option groups are displayed."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "The visible page is a purchase confirmation, not an item page with option controls."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Purchase confirmation shows neither selectable options nor unchanged text following option clicks."
+  },
+  "ws_S_B50_s55:q2_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Purchase is already complete; no product option groups are displayed."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000003": {
+    "label": 2,
+    "reason": "The color controls omit red despite offering the requested youth fit and small size."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000006": {
+    "label": 0,
+    "reason": "Required red is absent, and no option clicks or unchanged-page behavior are observed."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "No absent click target or failed click is shown; visible content contains option controls rather than product links."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000026": {
+    "label": 0,
+    "reason": "The observation shows product results, not a page displaying only Search."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000027": {
+    "label": 0,
+    "reason": "Product results are visible, not the Search page required by the trigger."
+  },
+  "ws_S_B130_s135:q4_d4_t5||step_000017": {
+    "label": 0,
+    "reason": "Returning from a product displayed results, not a page showing only Search."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000026": {
+    "label": 0,
+    "reason": "The visible page contains product results rather than only Search."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000027": {
+    "label": 0,
+    "reason": "The current observation shows results, not the Search page required for this query-shortening trigger."
+  },
+  "ws_S_B130_s133:q3_d4_t6||step_000017": {
+    "label": 0,
+    "reason": "Product results are already displayed after returning; the page does not show only Search."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000003": {
+    "label": -1,
+    "reason": "The option list is truncated before size controls; absence of a required choice cannot be established."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000025": {
+    "label": -1,
+    "reason": "Truncated options do not establish whether an exact requested label and a competing descriptive alternative coexist."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000014": {
+    "label": 2,
+    "reason": "Black variants appear under compound option labels; selecting one requires preserving its complete visible text."
+  },
+  "ws_S_B130_s132:q1_d3_t2||step_000010": {
+    "label": 1,
+    "reason": "Option verification is relevant, but the snippet confirms neither affordability nor requested choices across multiple groups."
+  },
+  "ws_S_B130_s131:q2_d3_t2||step_000003": {
+    "label": 0,
+    "reason": "Both requested options, original and vent, are visibly available."
+  },
+  "ws_S_B50_s52:q14_d3_t2||step_000010": {
+    "label": 0,
+    "reason": "Requested red is absent from the displayed color choices, so the page does not offer all requested options."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "Truncated observation shows variant choices but no product title or price needed to assess the trigger."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000009": {
+    "label": -1,
+    "reason": "Truncated observation provides no result assortment or prices to establish affordable products matching different goal attributes."
+  },
+  "ws_S_B50_s52:q11_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "No proposed product identifier or failed click is present; the only prior action was a search."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "Truncated title and absent price prevent determining whether an affordable, plausible product appears in the results."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000009": {
+    "label": -1,
+    "reason": "The truncated observation does not show multiple product types or prices needed to establish the results pattern."
+  },
+  "ws_S_B50_s52:q10_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "No proposed product identifier or unsuccessful click is shown."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000001": {
+    "label": 1,
+    "reason": "Visible title partially matches high-waist women's pants, but affordability is unconfirmed and requested color is absent."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000009": {
+    "label": -1,
+    "reason": "Only one product title is visible; prices and the broader assortment needed to establish competing matches are missing."
+  },
+  "ws_S_B50_s52:q5_d2_t1||step_000005": {
+    "label": 0,
+    "reason": "Only a search has occurred; no absent click target or unchanged page after clicking is evidenced."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "The observation truncates within variant choices, omitting the product title and price essential to assess this trigger."
+  },
+  "ws_S_B50_s55:q4_d2_t1||step_000009": {
+    "label": -1,
+    "reason": "Truncated variant choices reveal neither product assortment nor affordability, leaving the specific results pattern undetermined."
+  },
+  "alf_T_B10_s13:q12||task_000001": {
+    "label": 2,
+    "reason": "The goal explicitly requires examining a CD with a desklamp; guidance directly supports locating and illuminating it."
+  },
+  "alf_T_B10_s13:q14||task_000004": {
+    "label": 2,
+    "reason": "The goal requires cleaning a spoon and placing it on the diningtable, matching the prescribed sequence."
+  },
+  "alf_T_B10_s12:q13||task_000002": {
+    "label": 2,
+    "reason": "The goal explicitly requires cooling a bowl before placing it in a cabinet."
+  },
+  "alf_T_B10_s13:q4||task_000003": {
+    "label": 2,
+    "reason": "The goal requires heating a tomato before placing it in the fridge; microwave heating guidance directly applies."
+  },
+  "alf_T_B10_s13:q0||task_000001": {
+    "label": 2,
+    "reason": "The task explicitly requests viewing a cellphone under a desklamp, exactly matching the trigger."
+  },
+  "alf_T_B10_s14:q10||task_000004": {
+    "label": 2,
+    "reason": "The task requires cleaning a knife and placing it in a drawer, directly matching the trigger and guidance."
+  },
+  "alf_T_B10_s15:q13||task_000002": {
+    "label": 2,
+    "reason": "The task requires cooling a mug before placing it in the microwave; fridge cooling guidance matches."
+  },
+  "alf_T_B50_s52:q0||task_000001": {
+    "label": 2,
+    "reason": "Examining an alarmclock with a desklamp explicitly satisfies the card’s lamp examination trigger."
+  },
+  "alf_T_B50_s52:q13||task_000009": {
+    "label": 2,
+    "reason": "The goal specifies placing toiletpaper on a toiletpaperhanger; exact object and destination guidance directly applies."
+  },
+  "alf_T_B50_s54:q0||task_000007": {
+    "label": 2,
+    "reason": "The goal explicitly requires cleaning a soapbar and placing it in a cart, matching the complete guidance."
+  },
+  "alf_T_B50_s54:q13||task_000002": {
+    "label": 2,
+    "reason": "Cooling an apple and placing it in the microwave directly matches the cooling and placement trigger."
+  },
+  "alf_T_B50_s53:q12||task_000008": {
+    "label": 2,
+    "reason": "The goal requires heating a cup and placing it in a cabinet, matching the specified heating sequence."
+  },
+  "alf_T_B50_s52:q6||task_000001": {
+    "label": 2,
+    "reason": "Goal explicitly requires examining a watch with a desklamp; locating both and holding the watch under active light directly applies."
+  },
+  "alf_T_B50_s55:q7||task_000009": {
+    "label": 2,
+    "reason": "Goal specifies a spraybottle and garbagecan; exact-type acquisition and delivery directly match."
+  },
+  "alf_T_B50_s52:q8||task_000007": {
+    "label": 2,
+    "reason": "Goal requires cleaning a plate and placing it on a shelf, matching the prescribed sequence."
+  },
+  "alf_T_B50_s55:q15||task_000002": {
+    "label": 2,
+    "reason": "Goal requires cooled lettuce on a countertop; finding, taking, cooling, and delivering the target directly applies."
+  },
+  "alf_T_B120_s122:q2||task_000017": {
+    "label": 2,
+    "reason": "Goal specifies cloth on a countertop; searching for that exact type and delivering it directly applies."
+  },
+  "alf_T_B120_s123:q2||task_000018": {
+    "label": 2,
+    "reason": "Goal requires a clean kettle on a diningtable; target search, sinkbasin cleaning, and delivery directly apply."
+  },
+  "alf_T_B120_s122:q14||task_000015": {
+    "label": 2,
+    "reason": "Goal requires cooling an apple and delivering it to a diningtable; the card directly guides the initial search."
+  },
+  "alf_T_B120_s121:q6||task_000012": {
+    "label": 2,
+    "reason": "Goal requires a heated egg in the fridge; acquisition, microwave heating, and subsequent delivery match."
+  },
+  "alf_T_B120_s125:q3||task_000013": {
+    "label": 2,
+    "reason": "Goal explicitly requires two remotecontrols in one ottoman; delivering distinct matching instances directly applies."
+  },
+  "alf_T_B120_s121:q8||task_000017": {
+    "label": 2,
+    "reason": "Goal specifies a winebottle on a diningtable; exact-type search and delivery directly match."
+  },
+  "alf_T_B120_s125:q10||task_000018": {
+    "label": 2,
+    "reason": "Goal requires cleaning a pot and placing it on a stoveburner; the card's search, cleaning, and delivery sequence matches."
+  },
+  "alf_T_B120_s123:q8||task_000015": {
+    "label": 2,
+    "reason": "Goal requires cooling a pan and delivering it to a diningtable; searching for the target directly applies now."
+  },
+  "alf_T_B120_s125:q2||task_000012": {
+    "label": 2,
+    "reason": "The goal explicitly requires heating a cup and delivering it to a cabinet."
+  },
+  "alf_T_B120_s124:q4||task_000013": {
+    "label": 2,
+    "reason": "The goal requires two distinct soapbottles placed in the same cabinet."
+  },
+  "alf_S_B10_s13:q12_d2_t36||step_000002": {
+    "label": 1,
+    "reason": "The lamp is on, but the CD's location on a nearby receptacle is unconfirmed."
+  },
+  "alf_S_B10_s11:q8_d2_t33||step_000002": {
+    "label": 0,
+    "reason": "The observed desk contains no pillow, so taking the target from that receptacle is unsupported."
+  },
+  "alf_S_B50_s52:q6_d2_t38||step_000021": {
+    "label": 0,
+    "reason": "Watch 3 is visibly present beside the active lamp, contradicting the absent-target trigger."
+  },
+  "alf_S_B50_s52:q6_d2_t38||step_000002": {
+    "label": 2,
+    "reason": "The lamp is on and watch 3 remains on the nearby sidetable."
+  },
+  "alf_S_B50_s53:q0_d2_t29||step_000007": {
+    "label": 0,
+    "reason": "The cup was cleaned, not heated; the required successful-heating milestone has not occurred."
+  },
+  "alf_S_B50_s53:q0_d2_t29||step_000012": {
+    "label": 0,
+    "reason": "Cleaning succeeded, but heating has not; immediate delivery would omit the required heating step."
+  },
+  "alf_S_B50_s53:q11_d3_t7||step_000020": {
+    "label": 2,
+    "reason": "Cooling succeeded and the requested destination is the microwave; placement must preserve the cooled state."
+  },
+  "alf_S_B50_s53:q11_d3_t7||step_000018": {
+    "label": 2,
+    "reason": "The held tomato has just been cooled and must now be delivered to the microwave."
+  },
+  "alf_S_B50_s53:q11_d3_t7||step_000015": {
+    "label": 2,
+    "reason": "Cooling succeeded, and the same held tomato is ready for delivery to the requested destination."
+  },
+  "alf_S_B50_s53:q13_d3_t18||step_000013": {
+    "label": 2,
+    "reason": "The peppershaker was picked back up, leaving it held and requiring replacement on the destination shelf."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000019": {
+    "label": 1,
+    "reason": "Visible polo title conflicts with dress-shirt requirements, but no mix of plausible alternatives or ranking is confirmed."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000001": {
+    "label": 0,
+    "reason": "The visible affordable product is a sports polo, not a plausible match for the requested dress shirt."
+  },
+  "ws_S_B130_s132:q12_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "No requested unit amount or competing quantity-versus-variant matches; clothing size does not establish this trigger."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "Snippet ends within variant options; product title and price needed to assess plausibility and affordability are missing."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000019": {
+    "label": -1,
+    "reason": "Truncated snippet shows options only, preventing assessment of product titles, prices, ranking, or mixed candidate relevance."
+  },
+  "ws_S_B130_s134:q10_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "Task specifies clothing size and color, not a unit amount requiring quantity-versus-variant prioritization."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000019": {
+    "label": -1,
+    "reason": "Only variant options are visible; titles, prices, and ranking needed to establish mixed search results are missing."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "Matching options are visible, but the truncated snippet omits the product title and price required by the trigger."
+  },
+  "ws_S_B130_s134:q11_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "No unit amount is requested; fit, color, and clothing size do not establish quantity-versus-variant tradeoffs."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000019": {
+    "label": -1,
+    "reason": "Truncation leaves only size and color options, with no titles, prices, or ranking to evaluate the trigger."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000001": {
+    "label": -1,
+    "reason": "Requested dimensions appear among options, but product title and price are missing, preventing assessment of the full trigger."
+  },
+  "ws_S_B130_s131:q3_d2_t1||step_000022": {
+    "label": 0,
+    "reason": "Requested dimensions are size variants, not unit amounts; the quantity-versus-variant evidence pattern does not apply."
+  },
+  "alf_S_B50_s53:q13_d3_t18||step_000019": {
+    "label": 0,
+    "reason": "The held peppershaker was just removed from the shelf; no other matching object is shown there."
+  },
+  "alf_S_B50_s55:q5_d2_t5||step_000016": {
+    "label": 0,
+    "reason": "The mug was returned to the desk, not delivered to the cabinet; placing another alongside it would misdirect."
+  },
+  "alf_S_B50_s55:q4_d3_t21||step_000007": {
+    "label": 2,
+    "reason": "Heating succeeded, and the goal explicitly requires placing the hot tomato in the fridge."
+  },
+  "alf_S_B50_s55:q4_d3_t21||step_000012": {
+    "label": 2,
+    "reason": "The held tomato was successfully heated and now needs delivery to the requested fridge."
+  },
+  "alf_S_B50_s54:q13_d3_t9||step_000020": {
+    "label": 2,
+    "reason": "Cooling succeeded, and the microwave is explicitly the requested destination."
+  },
+  "alf_S_B50_s54:q13_d3_t9||step_000018": {
+    "label": 2,
+    "reason": "The apple has been cooled successfully and must be delivered to the microwave without reheating."
+  },
+  "alf_S_B50_s54:q13_d3_t9||step_000015": {
+    "label": 2,
+    "reason": "Cooling succeeded; the same held apple should now be moved into the requested microwave."
+  },
+  "alf_S_B50_s53:q7_d4_t44||step_000016": {
+    "label": 2,
+    "reason": "Cup 1 is already in the microwave; distinct cup 2 remains on the countertop and needs delivery."
+  },
+  "alf_S_B50_s54:q2_d3_t12||step_000007": {
+    "label": 2,
+    "reason": "Heating succeeded, and the requested destination is the fridge; cooling would contradict the goal."
+  },
+  "alf_S_B50_s54:q2_d3_t12||step_000012": {
+    "label": 2,
+    "reason": "The held potato was successfully heated and should now be delivered directly to the fridge."
+  },
+  "alf_S_B50_s51:q1_d3_t28||step_000020": {
+    "label": 0,
+    "reason": "The requested destination is a cabinet, not a microwave; the recommended placement would violate the goal."
+  },
+  "alf_S_B50_s51:q1_d3_t28||step_000018": {
+    "label": 0,
+    "reason": "The cooled winebottle must go to a cabinet, so guidance directing it to a microwave is inapplicable."
+  },
+  "alf_S_B50_s51:q1_d3_t28||step_000015": {
+    "label": 2,
+    "reason": "Cooling succeeded, and the held winebottle should now be delivered to the cabinet."
+  },
+  "alf_S_B120_s122:q4_d3_t44||step_000023": {
+    "label": 0,
+    "reason": "The requested destination is a cabinet, not a microwave."
+  },
+  "alf_S_B120_s122:q4_d3_t44||step_000020": {
+    "label": 0,
+    "reason": "The requested destination is a cabinet, not a microwave."
+  },
+  "alf_S_B120_s122:q4_d3_t44||step_000015": {
+    "label": 2,
+    "reason": "Cooling succeeded, and the held pot should now be delivered to the cabinet."
+  },
+  "alf_S_B120_s121:q2_d3_t16||step_000040": {
+    "label": 2,
+    "reason": "The current pickup establishes a held matching alarmclock that should be placed back on the goal desk."
+  },
+  "alf_S_B120_s121:q2_d3_t16||step_000041": {
+    "label": 1,
+    "reason": "A matching alarmclock is held, but the visible evidence does not establish a distinct alarmclock on the desk."
+  },
+  "alf_S_B120_s124:q9_d3_t9||step_000040": {
+    "label": 2,
+    "reason": "The current pickup establishes a held matching newspaper that should be placed back on the goal coffeetable."
+  },
+  "alf_S_B120_s124:q9_d3_t9||step_000041": {
+    "label": 1,
+    "reason": "A matching newspaper is held, but the visible evidence does not establish a distinct newspaper on the coffeetable."
+  },
+  "alf_S_B120_s122:q6_d3_t28||step_000040": {
+    "label": 2,
+    "reason": "The current pickup establishes a held matching spraybottle that should be placed back in the goal garbagecan."
+  },
+  "alf_S_B120_s122:q6_d3_t28||step_000041": {
+    "label": 0,
+    "reason": "The garbagecan contained only toiletpaper before spraybottle 1 was placed; no distinct matching spraybottle remains there."
+  },
+  "alf_S_B120_s125:q8_d3_t43||step_000040": {
+    "label": 2,
+    "reason": "The current pickup establishes a held matching spraybottle that should be placed back on the goal toilet."
+  },
+  "alf_S_B120_s125:q8_d3_t43||step_000041": {
+    "label": 0,
+    "reason": "The toilet contained only a candle and toiletpaper before spraybottle 1 was placed; no distinct matching spraybottle remains."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question asks a purchase date, not facility ownership or operation before a transition."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000009": {
+    "label": 0,
+    "reason": "The event is explicitly named; no entity must be identified from descriptive clues."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000012": {
+    "label": 0,
+    "reason": "No person or family relationship appears in the question."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question identifies a fighter through nickname and coach, not as a biography's subject."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000003": {
+    "label": 0,
+    "reason": "No collaborative work or component contribution is requested."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question concerns a real fighter, not a character in an ambiguously titled work."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The nickname and named coach provide distinguishing clues; searching and verifying both directly identifies the fighter."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000015": {
+    "label": 0,
+    "reason": "There are no named candidates or dates of achieving a distinction to compare."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000012": {
+    "label": 0,
+    "reason": "The stated relationship is coach and fighter, not a family relationship."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The requested answer is the fighter's identity, not an attribute associated with an intermediate person."
+  },
+  "sqa_T_B50_s55:q203:fork:root||task_000008": {
+    "label": 0,
+    "reason": "No invention, inventor, developer, or competing attribution appears."
+  },
+  "sqa_T_B50_s55:q65:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question asks for a political party associated with Modi, not the subject of a biography."
+  },
+  "sqa_T_B50_s55:q65:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question asks for a political party, not a contributor to a collaborative work."
+  },
+  "sqa_T_B50_s55:q65:fork:root||task_000007": {
+    "label": 0,
+    "reason": "The question asks for party affiliation, not when an indirectly identified officeholder first held office."
+  },
+  "sqa_T_B50_s55:q65:fork:root||task_000015": {
+    "label": 0,
+    "reason": "No named candidates are being compared by dates of achieving a distinction."
+  },
+  "sqa_T_B50_s55:q65:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The question names Modi and requests his associated political organization, constrained by participation in the 2012 election."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question requests a team's city, not the subject of a biography."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000003": {
+    "label": 0,
+    "reason": "No collaborative work or component contributor is involved."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000014": {
+    "label": 1,
+    "reason": "The occupational clue supports identity verification, but name ambiguity is unconfirmed and the requested city belongs to his team."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000015": {
+    "label": 0,
+    "reason": "Identifying one footballer's final team does not compare named candidates achieving a distinction."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000002": {
+    "label": 1,
+    "reason": "Relationship-focused searching helps, but the intermediate entity whose attribute is requested is a team, not a person."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000007": {
+    "label": 0,
+    "reason": "The question concerns a footballer's last team and its city, not an officeholder's earliest tenure."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The question requests one team's city without comparing entities geographically through their origins."
+  },
+  "sqa_T_B50_s55:q20:fork:root||task_000012": {
+    "label": 0,
+    "reason": "The relevant relationship is between a footballer and his team, not between relatives."
+  },
+  "sqa_T_B10_s15:q48:fork:root||task_000003": {
+    "label": 0,
+    "reason": "The question concerns cognitive development, not attribution of a contribution to collaborative work."
+  },
+  "sqa_T_B10_s15:q10:fork:root||task_000001": {
+    "label": 0,
+    "reason": "The question links a promoter to boxers by birthdate, without a work, creator, or production connection."
+  },
+  "sqa_T_B10_s15:q10:fork:root||task_000003": {
+    "label": 0,
+    "reason": "Identifying a boxer helped by Trampler does not involve attributing a component of collaborative work."
+  },
+  "sqa_T_B10_s15:q10:fork:root||task_000004": {
+    "label": 0,
+    "reason": "No facility, attraction, ownership history, or operating transition is involved."
+  },
+  "sqa_T_B10_s15:q10:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The requested answer is a boxer's identity, not an organization or attribute of an intermediate person."
+  },
+  "sqa_T_B10_s15:q57:fork:root||task_000001": {
+    "label": 1,
+    "reason": "Production links and distinguishing clues help, but the question seeks one person across shows, not another connected person."
+  },
+  "sqa_T_B10_s15:q57:fork:root||task_000003": {
+    "label": 1,
+    "reason": "Verifying the explicit co-host role helps, though the question does not ask attribution of a particular work component."
+  },
+  "sqa_T_B10_s15:q57:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question concerns a broadcaster's identity, not facility ownership or operation before a transition."
+  },
+  "sqa_T_B10_s15:q57:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The broadcaster is the requested answer, not an intermediate person whose organization or attribute must be extracted."
+  },
+  "sqa_T_B10_s15:q209:fork:root||task_000001": {
+    "label": 0,
+    "reason": "This directly asks who named a geographic feature; no person-through-work or production connection is present."
+  },
+  "sqa_T_B10_s15:q209:fork:root||task_000003": {
+    "label": 0,
+    "reason": "Naming a geographic feature is not contributing a component to collaborative work."
+  },
+  "sqa_T_B10_s15:q209:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question asks about geographic naming, not a facility's ownership or operating history."
+  },
+  "sqa_T_B10_s15:q209:fork:root||task_000002": {
+    "label": 0,
+    "reason": "Question asks directly for the person who named the cape, not an attribute of an intermediate person."
+  },
+  "sqa_T_B10_s15:q179:fork:root||task_000001": {
+    "label": 0,
+    "reason": "Question asks for a show's start date, without a person-to-person production relationship."
+  },
+  "sqa_T_B10_s15:q179:fork:root||task_000004": {
+    "label": 0,
+    "reason": "Question concerns a show's start date, not facility ownership or operation before a transition."
+  },
+  "sqa_T_B10_s15:q179:fork:root||task_000002": {
+    "label": 0,
+    "reason": "Question asks directly for a show's start date and describes no intermediate person."
+  },
+  "sqa_T_B10_s15:q179:fork:root||task_000003": {
+    "label": 0,
+    "reason": "Question asks when the show started, not who contributed a component."
+  },
+  "sqa_T_B10_s15:q11:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The manager is the requested answer, not an intermediate person whose associated attribute must be retrieved."
+  },
+  "sqa_T_B10_s15:q11:fork:root||task_000001": {
+    "label": 0,
+    "reason": "Question identifies a football manager through club promotion clues, without a creator or production connection."
+  },
+  "sqa_T_B10_s15:q11:fork:root||task_000003": {
+    "label": 0,
+    "reason": "Question concerns a football managerial appointment, not a component contribution to a collaborative work."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000005": {
+    "label": 0,
+    "reason": "Question asks the date of a historical purchase, not the subject of a biography."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000014": {
+    "label": 0,
+    "reason": "Question names a historical purchase, with no ambiguous person or distinguishing biographical clues."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000013": {
+    "label": 0,
+    "reason": "Question asks when a purchase occurred, without comparing entities geographically or establishing their origins."
+  },
+  "sqa_T_B50_s55:q99:fork:root||task_000007": {
+    "label": 0,
+    "reason": "Question asks a purchase date, not the first tenure of an indirectly identified officeholder."
+  },
+  "sqa_T_B10_s15:q231:fork:root||task_000004": {
+    "label": 0,
+    "reason": "Question asks which automaker uses a factory name, not facility ownership before a transition."
+  },
+  "sqa_T_B10_s15:q231:fork:root||task_000002": {
+    "label": 0,
+    "reason": "No intermediate person is described; the requested organization is identified through its factories."
+  },
+  "sqa_T_B10_s15:q62:fork:root||task_000001": {
+    "label": 0,
+    "reason": "Taxonomic classification question involves neither people nor connections through works or events."
+  },
+  "sqa_T_B10_s15:q62:fork:root||task_000004": {
+    "label": 0,
+    "reason": "Question concerns biological genera, not facilities, attractions, or historical ownership."
+  },
+  "sqa_T_B10_s15:q62:fork:root||task_000003": {
+    "label": 0,
+    "reason": "Question asks for a shared biological classification, not a contributor to a collaborative work."
+  },
+  "sqa_T_B10_s15:q62:fork:root||task_000002": {
+    "label": 0,
+    "reason": "No intermediate person or person-associated attribute appears in this taxonomic question."
+  },
+  "sqa_T_B10_s15:q12:fork:root||task_000001": {
+    "label": 1,
+    "reason": "Following a chart relationship to another song's singer helps, but identifying an initial creator is unnecessary."
+  },
+  "sqa_T_B10_s15:q12:fork:root||task_000003": {
+    "label": 1,
+    "reason": "Verifying the singer's role helps, but no collaborative work or component-specific contribution is established."
+  },
+  "sqa_T_B10_s15:q12:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The intermediate entity is a song, and the requested answer is a person, reversing the card's relationship."
+  },
+  "sqa_T_B10_s15:q48:fork:root||task_000001": {
+    "label": 0,
+    "reason": "Question concerns cognitive development, not identifying people through works or events."
+  },
+  "sqa_T_B10_s15:q48:fork:root||task_000004": {
+    "label": 0,
+    "reason": "An adulthood transition is not a facility ownership or operating transition."
+  },
+  "sqa_T_B10_s15:q48:fork:root||task_000002": {
+    "label": 0,
+    "reason": "Question asks about an age-related cognitive trend, with no intermediate person or associated organization."
+  },
+  "alf_S_B120_s123:q5_d3_t29||step_000040": {
+    "label": 2,
+    "reason": "A matching pen is held and must be placed back in the goal sidetable before searching for another."
+  },
+  "alf_S_B120_s123:q5_d3_t29||step_000041": {
+    "label": 0,
+    "reason": "The visible sidetable contents contain no distinct pen; the previously placed pen is now held."
+  },
+  "alf_S_B120_s123:q0_d3_t21||step_000040": {
+    "label": 2,
+    "reason": "A matching soapbottle is held during a two-object task and needs placement in the goal toilet."
+  },
+  "alf_S_B120_s123:q0_d3_t21||step_000041": {
+    "label": 0,
+    "reason": "No distinct soapbottle is visible on the toilet; the previously placed soapbottle is now held."
+  },
+  "alf_S_B120_s121:q12_d3_t5||step_000040": {
+    "label": 2,
+    "reason": "The matching pencil is held and should be restored to the goal shelf before searching for another."
+  },
+  "alf_S_B120_s121:q12_d3_t5||step_000041": {
+    "label": 0,
+    "reason": "The shelf was empty before placement, and its only confirmed pencil is now held."
+  },
+  "alf_S_B120_s121:q7_d3_t25||step_000040": {
+    "label": 2,
+    "reason": "A matching pencil is held during a two-object task; placing it in the current goal desk directly helps."
+  },
+  "alf_S_B120_s121:q7_d3_t25||step_000041": {
+    "label": -1,
+    "reason": "The desk contents are truncated before a possible matching object; a distinct pencil cannot be determined."
+  },
+  "sqa_T_B10_s15:q0:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question asks for a mansion's location, not facility ownership or operation before a transition."
+  },
+  "sqa_T_B10_s15:q0:fork:root||task_000001": {
+    "label": 0,
+    "reason": "The question asks for a mansion's location, not a person connected through an event or production."
+  },
+  "sqa_T_B10_s15:q0:fork:root||task_000002": {
+    "label": 0,
+    "reason": "No intermediate person is described; the requested attribute is the mansion's location."
+  },
+  "sqa_T_B10_s15:q231:fork:root||task_000001": {
+    "label": 0,
+    "reason": "The question identifies an automaker through factory names, without any person, work, or production relationship."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The question asks for a reunification date, not a geographic comparison of origins."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000009": {
+    "label": 0,
+    "reason": "Both countries are explicitly named; no entity must be identified through a work or descriptive clues."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question concerns reunification timing, with no biography or occupationally described subject."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000007": {
+    "label": 0,
+    "reason": "No officeholder or tenure is involved; the requested date concerns German reunification."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question involves neither a facility nor ownership or operation before a transition."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000012": {
+    "label": 0,
+    "reason": "No person or family relationship appears in the question."
+  },
+  "sqa_T_B50_s55:q137:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The question directly asks an event date without an intermediate person or associated attribute."
+  },
+  "sqa_T_B50_s55:q43:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question asks a writer's birth date, not the subject of a biography."
+  },
+  "sqa_T_B50_s55:q43:fork:root||task_000016": {
+    "label": 2,
+    "reason": "Identifying a writer is the necessary first step, and the named work's medium is unspecified."
+  },
+  "sqa_T_B50_s55:q43:fork:root||task_000003": {
+    "label": 1,
+    "reason": "Verifying the writing credit helps identify the person, but the question requests birth timing rather than a component's contributor."
+  },
+  "sqa_T_B50_s55:q43:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The requested person is a writer, not a character identified within an ambiguous production."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question identifies an athlete through a video game appearance, not through a biography."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000029": {
+    "label": 0,
+    "reason": "The question identifies a game, not a performer through a character relationship."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000011": {
+    "label": 0,
+    "reason": "No character identification or ambiguity between productions is involved."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The comparison concerns game mechanics, not geographic origins."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The question involves no named person or family relationship."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000009": {
+    "label": 2,
+    "reason": "Theatrix and the playing-card randomiser provide explicit identifying clues; searching and verifying their connection directly helps."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000031": {
+    "label": 0,
+    "reason": "The question contains neither a precise biographical attribute nor a relationship between people."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000028": {
+    "label": 1,
+    "reason": "Earliest-credit verification helps with 'first,' but this concerns a song and no competing source milestones are available."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question asks for the first singer, not a record holder with the most achievements."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000015": {
+    "label": 0,
+    "reason": "No candidates are named, and the question asks for the earliest performer rather than the most recent distinction."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question identifies a singer, not a character in an ambiguously titled production."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000026": {
+    "label": 0,
+    "reason": "No named person's relative or family relationship appears in the question."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The named song and original-performance clue identify a singer; searching those clues and verifying the connection directly applies."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000014": {
+    "label": 1,
+    "reason": "Biographical clue verification helps, but the question supplies no person name or established namesake ambiguity."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000015": {
+    "label": 0,
+    "reason": "The question asks for a birth date, not a comparison of candidates' distinctions."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000007": {
+    "label": 0,
+    "reason": "The target is a basketball player’s birth date, not an officeholder’s first tenure."
+  },
+  "sqa_T_B50_s55:q98:fork:root||task_000013": {
+    "label": 0,
+    "reason": "No geographic comparison or places of origin are requested."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000004": {
+    "label": 0,
+    "reason": "The question concerns a conference’s formation date, not facility ownership or operation."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000015": {
+    "label": 0,
+    "reason": "There are no named candidates or competing dates of achieving a distinction."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000012": {
+    "label": 0,
+    "reason": "The question involves a team and conference, not a person's relative."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000002": {
+    "label": 0,
+    "reason": "No intermediate person is described; the required chain connects a team to its conference and formation date."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000007": {
+    "label": 0,
+    "reason": "A conference’s formation date does not involve an officeholder or qualifying tenure."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The question requests a formation date, without comparing geographic origins."
+  },
+  "sqa_T_B50_s55:q93:fork:root||task_000006": {
+    "label": 0,
+    "reason": "The question explicitly concerns an athletic conference; no phrase plausibly requires creative-work title resolution."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000009": {
+    "label": 2,
+    "reason": "Atomic-number and valence-electron clues identify the excluded series and the requested exception; clue-based verification directly applies."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The question asks directly for the original singer, not an attribute of an intermediate person."
+  },
+  "sqa_T_B100_s105:q1:fork:root||task_000030": {
+    "label": 0,
+    "reason": "No named candidates or conjunction of descriptive conditions appears in the question."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000031": {
+    "label": 0,
+    "reason": "The question asks for a song's subject, without biographical constraints or a relationship between people."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000029": {
+    "label": 0,
+    "reason": "This is a song-subject question, not a casting question involving related characters."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The requested identity is the song's subject, not a character in an ambiguously titled production."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000026": {
+    "label": 0,
+    "reason": "No named person, family relationship, or relative's attribute is requested."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000019": {
+    "label": 0,
+    "reason": "The question requests the related person's identity directly, without a downstream attribute."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The question identifies a person through a named song; searching that title and verifying the connection directly applies."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The song's subject is the requested answer, not an intermediate person leading to another attribute."
+  },
+  "sqa_T_B100_s105:q0:fork:root||task_000030": {
+    "label": 0,
+    "reason": "The question supplies neither named candidates nor several descriptive conditions."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000031": {
+    "label": 0,
+    "reason": "The racer is identified by an event result, without any relationship to another person."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question asks a runner-up's nationality, not a record holder for the most achievements."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000007": {
+    "label": 0,
+    "reason": "The question concerns chemical series, not an officeholder or earliest tenure."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000010": {
+    "label": 1,
+    "reason": "Clue-first searching helps, but the atomic-number range identifies an excluded series rather than constraining the requested entity."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000013": {
+    "label": 0,
+    "reason": "No geographic comparison or places of origin are involved."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question asks for a chemical series, not a character in an ambiguously titled work."
+  },
+  "sqa_T_B50_s55:q144:fork:root||task_000012": {
+    "label": 0,
+    "reason": "The question contains no person or family relationship."
+  },
+  "sqa_T_B50_s55:q1:fork:root||task_000005": {
+    "label": 0,
+    "reason": "The question asks for a film actor, not the subject of a biography."
+  },
+  "sqa_T_B50_s55:q1:fork:root||task_000003": {
+    "label": 2,
+    "reason": "The question requests a specific acting contribution to a collaborative film; verifying the credited role directly helps."
+  },
+  "sqa_T_B50_s55:q1:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The character is already named; the requested answer is the actor, and no production ambiguity is established."
+  },
+  "sqa_T_B50_s55:q1:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The actor is identified through a named film and character; verifying that connection directly answers the question."
+  },
+  "sqa_T_B50_s55:q1:fork:root||task_000012": {
+    "label": 0,
+    "reason": "The question concerns an acting role, with no family relationship."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000024": {
+    "label": 0,
+    "reason": "The question seeks another game with a specific randomiser, not a shared category of multiple ambiguous titles."
+  },
+  "sqa_T_B100_s105:q40:fork:root||task_000014": {
+    "label": 0,
+    "reason": "The question identifies a game, not an attribute of a person with an ambiguous name."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000023": {
+    "label": 0,
+    "reason": "The question concerns a race runner-up's nationality, not an award edition and subcategory."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000015": {
+    "label": 0,
+    "reason": "No named candidates or comparison of dates for achieving a distinction."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The requested nationality belongs to a racer, not a named person's relative."
+  },
+  "sqa_T_B100_s105:q13:fork:root||task_000030": {
+    "label": 0,
+    "reason": "The question identifies a runner-up without presenting named candidates or multiple descriptive conditions."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question requests a quotation's speaker, not a record holder for the most achievements."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000023": {
+    "label": 0,
+    "reason": "No award edition or subcategory is specified; the task concerns quotation attribution."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000031": {
+    "label": 1,
+    "reason": "Champion status and opponent relationships help identify the intermediary, but the requested answer is the quotation's speaker."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000015": {
+    "label": 0,
+    "reason": "The question does not compare named candidates by when they achieved a distinction."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000022": {
+    "label": 0,
+    "reason": "No geographic range or location satisfying an ordinal clue is involved."
+  },
+  "sqa_T_B100_s105:q52:fork:root||task_000030": {
+    "label": 0,
+    "reason": "The task asks who made a quotation, without presenting named candidates to test against descriptive conditions."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000031": {
+    "label": 1,
+    "reason": "Identifying a co-star involves a person relationship, but nationality is requested rather than supplied as an identifying constraint."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000029": {
+    "label": 0,
+    "reason": "The clue relates performers as co-stars, not characters through an in-story relationship."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000024": {
+    "label": 0,
+    "reason": "The question requests an actress's nationality, not a shared medium or category of ambiguous works."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000011": {
+    "label": 0,
+    "reason": "The question requests a performer's nationality, not a character's name in an ambiguous production."
+  },
+  "sqa_T_B100_s105:q78:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The identifying relationship is co-starring, not kinship; family-specific guidance does not apply."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000011": {
+    "label": 2,
+    "reason": "The question identifies a character by occupation in a title shared by film and television productions."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000009": {
+    "label": 2,
+    "reason": "The named work and IT occupation provide identifying clues; searching them directly helps establish the intended identity."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000031": {
+    "label": 0,
+    "reason": "No precise biographical attribute combined with a relationship to another person appears in the question."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000021": {
+    "label": 0,
+    "reason": "The question asks for identity, not an activity's duration and capacity."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000029": {
+    "label": 0,
+    "reason": "The character is described by occupation, without a relationship to another character."
+  },
+  "sqa_T_B100_s105:q3:fork:root||task_000002": {
+    "label": 0,
+    "reason": "The question seeks the IT guy's identity, with no requested downstream organization or attribute."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000017": {
+    "label": 0,
+    "reason": "The requested answer is a country group, not a governing authority."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000027": {
+    "label": 0,
+    "reason": "No transport facility or nearby geographic feature is involved."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000031": {
+    "label": 1,
+    "reason": "Separately verifying formation details and founding membership helps, but the trigger specifies biography and a person-to-person relationship."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000022": {
+    "label": 0,
+    "reason": "The question identifies a band, not a location within a geographic range."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The fiddle player is an intermediate person whose founding membership identifies the requested band."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000013": {
+    "label": 0,
+    "reason": "Dallas is an identifying clue; the question does not compare entities geographically."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000028": {
+    "label": 0,
+    "reason": "No technology invention, priority dispute, or competing contributor milestones are involved."
+  },
+  "sqa_T_B100_s105:q19:fork:root||task_000026": {
+    "label": 0,
+    "reason": "Founding membership is an organizational relationship, not a family relationship."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000031": {
+    "label": 0,
+    "reason": "The birth date is requested, not supplied as an identification constraint; no relationship to another person is specified."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000025": {
+    "label": 0,
+    "reason": "The question requests a founder's birth date, not a record holder or maximum achievement total."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000028": {
+    "label": 0,
+    "reason": "Creating a sports organization does not match technology invention with competing priority milestones."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000022": {
+    "label": 0,
+    "reason": "No geographic range, ordinal clue, or requested location is present."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000009": {
+    "label": 2,
+    "reason": "Founding Piquet Sports identifies the person; verifying that connection enables retrieval of the requested birth date."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000015": {
+    "label": 0,
+    "reason": "There are no named candidates, qualifying distinctions, or recency comparisons."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000002": {
+    "label": 2,
+    "reason": "The founder is an intermediate person; the question requests that person's birth date."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The question asks for a founder's birth date, not an attribute of a named person's relative."
+  },
+  "sqa_T_B100_s105:q96:fork:root||task_000030": {
+    "label": 0,
+    "reason": "The question requests a founder's birth date, not selection among named candidates satisfying descriptive conditions."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000027": {
+    "label": 0,
+    "reason": "Tyssedal is directly specified; no transport facility or city-served relationship requires resolution."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000031": {
+    "label": 0,
+    "reason": "The question identifies a cliff through geography and shape, without biographical attributes or interpersonal relationships."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000017": {
+    "label": 0,
+    "reason": "No person's affiliation or governing authority is requested."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000013": {
+    "label": 0,
+    "reason": "The question identifies one geographic feature, rather than comparing entities through their places of origin."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000022": {
+    "label": 0,
+    "reason": "No subject's geographic range, ordinal clue, or historical clue appears in the question."
+  },
+  "sqa_T_B100_s105:q93:fork:root||task_000026": {
+    "label": 0,
+    "reason": "The question concerns a cliff, with no named person or family relationship."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000004": {
+    "label": 2,
+    "reason": "The passage explicitly states that the Brunei dollar is interchangeable with the Singapore dollar at par."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000001": {
+    "label": 1,
+    "reason": "Stopping after sufficient evidence is helpful, but the requested answer is a currency, not a work title."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "The question involves currency parity, not rankings or an unresolved ordinal."
+  },
+  "sqa_S_B10_s15:q167:fork:LL||step_000002": {
+    "label": 0,
+    "reason": "Prior searches contain no demonstrated entity error or ambiguous attribute; the passage already answers the question."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000003": {
+    "label": 0,
+    "reason": "The question compares magazine output; no requested work or component-specific contribution is established."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000004": {
+    "label": 1,
+    "reason": "Passages date initial HDTV broadcasting, but do not clearly establish when the first television became commercially available."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000005": {
+    "label": 0,
+    "reason": "This asks for an introduction date, not a position in a ranking."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000001": {
+    "label": 0,
+    "reason": "No work title is requested, and repeated searches yielding identical evidence are not shown."
+  },
+  "sqa_S_B10_s15:q177:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct entity and a specific market-introduction attribute; no earlier corrective evidence is shown."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000004": {
+    "label": 2,
+    "reason": "The passage explicitly provides an annual US crash total: 5,419,000 in 2010."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The task requests a crash count, not a work title; repeated equivalent searches are not shown."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question requests an annual count, with no ranking or ordinal involved."
+  },
+  "sqa_S_B10_s15:q159:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query accurately specifies US annual car accidents; no incorrect entity or ambiguous attribute is demonstrated."
+  },
+  "sqa_S_B10_s15:q1:fork:LL||step_000004": {
+    "label": 1,
+    "reason": "Bowral's population is provided, but its census year and connection to Hindmarsh's birthplace are not explicitly established."
+  },
+  "sqa_S_B10_s15:q1:fork:LL||step_000001": {
+    "label": 0,
+    "reason": "The question requests population, not a work title, and no repeated queries are shown."
+  },
+  "sqa_S_B10_s15:q1:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "The task concerns birthplace population, with no ranking search or requested ordinal."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000004": {
+    "label": 2,
+    "reason": "Passages explicitly locate the reservation at the mouth of the Quillayute River, fully resolving the question."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The question asks for a river, with no ranking or ordinal involved."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The requested answer is a river, not a work title; repeated equivalent searches are not shown."
+  },
+  "sqa_S_B10_s15:q70:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query correctly names the reservation and requested geographic relation; no incorrect entity or ambiguous attribute appears."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000004": {
+    "label": 2,
+    "reason": "The passage dates the song to 1873 or earlier, supporting a qualified answer without further searching."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The question requests a date, not identification of a work through a person's component-specific contribution."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000005": {
+    "label": 0,
+    "reason": "Neither the question nor the search concerns a ranking or ordinal."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The song title is already given; the requested answer is a date, and repeated searches are not shown."
+  },
+  "sqa_S_B10_s15:q218:fork:R||step_000002": {
+    "label": 1,
+    "reason": "Searching the requested date instead of composer is related guidance, but incorrect naming and earlier identifying evidence are unconfirmed."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000001": {
+    "label": 0,
+    "reason": "Visible passages do not establish either magazine's output or resolve the comparison; answering now would be unsupported."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000004": {
+    "label": 0,
+    "reason": "The retrieved passages provide no relevant production counts or evidence resolving which magazine produced more."
+  },
+  "sqa_S_B10_s15:q200:fork:LL||step_000005": {
+    "label": 0,
+    "reason": "This is a comparison of two magazines' output, not a request for an ordinal ranking position."
+  },
+  "sqa_S_B10_s15:q1:fork:LL||step_000002": {
+    "label": 0,
+    "reason": "No incorrect prior query or previously verified birthplace is shown; the correction trigger is unestablished."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000004": {
+    "label": 1,
+    "reason": "Season counts are supported, but the passages do not clearly establish the complete series total."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000001": {
+    "label": 0,
+    "reason": "The question requests an episode count, not work identification; repeated equivalent searches are not shown."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000005": {
+    "label": 0,
+    "reason": "The task concerns episode counts, with no ranking or requested ordinal."
+  },
+  "sqa_S_B10_s15:q124:fork:R||step_000003": {
+    "label": 0,
+    "reason": "No person's component-specific contribution is at issue; returning a work title would not answer the question."
+  },
+  "sqa_S_B10_s15:q73:fork:RR||step_000005": {
+    "label": 0,
+    "reason": "The question asks operating range, not a ranked position."
+  },
+  "sqa_S_B10_s15:q73:fork:RR||step_000004": {
+    "label": 0,
+    "reason": "The retrieved beacon passages do not establish a key fob's operating range."
+  },
+  "sqa_S_B10_s15:q73:fork:RR||step_000001": {
+    "label": 0,
+    "reason": "No work identification is requested or resolved, and repeated searches are not shown."
+  },
+  "sqa_S_B10_s15:q73:fork:RR||step_000003": {
+    "label": 0,
+    "reason": "The task involves device range, not a person's contribution to a work or component."
+  },
+  "sqa_S_B10_s15:q73:fork:RR||step_000002": {
+    "label": 0,
+    "reason": "Off-target results alone do not establish an incorrect prior query despite earlier entity verification."
+  },
+  "sqa_S_B10_s15:q149:fork:L||step_000004": {
+    "label": 0,
+    "reason": "The school is identified, but its founding year is absent; stopping would leave the requested attribute unresolved."
+  },
+  "sqa_S_B10_s15:q149:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question requests a school's founding year, with no ranking or ordinal involved."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000026": {
+    "label": 0,
+    "reason": "No performer, competing productions, or role-name discrepancy appears; the question asks whose death ends the comedy."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000025": {
+    "label": 0,
+    "reason": "The question concerns a character's death, and evidence does not distinguish an original creator from a successor."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000006": {
+    "label": 0,
+    "reason": "Only one castle-location search is shown; there are no repeated unsuccessful searches for an intermediate person."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000024": {
+    "label": 0,
+    "reason": "The task compares castle distances, not dates of origin or related milestones."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The question requests a distance comparison, not the remaining entity after excluding one identified by a clue."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000027": {
+    "label": 0,
+    "reason": "Both castles are explicit comparison targets; no distinguishing clue selects an intermediate entity for a downstream lookup."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a castle, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000017": {
+    "label": 0,
+    "reason": "The question asks which castle is closer, not when an event occurred."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000012": {
+    "label": 0,
+    "reason": "No contest, winner, or defeated opponent appears in the question or evidence."
+  },
+  "sqa_S_B50_s55:q196:fork:L||step_000028": {
+    "label": 0,
+    "reason": "The task concerns castle distances, with no unresolved person-to-organization affiliation."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000006": {
+    "label": 0,
+    "reason": "No repeated searches are shown, and the retrieved passage already names several cast members."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000018": {
+    "label": 0,
+    "reason": "The question seeks one American actor; it does not ask whether every entity satisfies a shared condition."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000026": {
+    "label": 0,
+    "reason": "No performer identification, matching role description, or name discrepancy is involved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000021": {
+    "label": 0,
+    "reason": "The question requests a release date, not a work's creator."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000011": {
+    "label": 0,
+    "reason": "No creator's personal attribute is requested; passages concern film release dates."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000014": {
+    "label": 0,
+    "reason": "The question concerns a movie release date, not a present-tense ranking."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000005": {
+    "label": 0,
+    "reason": "There is no requested rank or ordinal to include in a ranking query."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000017": {
+    "label": 2,
+    "reason": "Passages explicitly give December 15, 2017 as The Last Jedi's release date, supporting a complete-date answer."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000024": {
+    "label": 0,
+    "reason": "The question asks about release, and passages explicitly establish release dates; no unresolved origin event is involved."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing relational clue selects an intermediate entity requiring a downstream attribute lookup."
+  },
+  "sqa_S_B50_s55:q234:fork:LR||step_000012": {
+    "label": 0,
+    "reason": "Neither the question nor the relevant evidence concerns contest participants or who defeated whom."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The requested answer is the deceased character's identity, not the explicitly credited playwright."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000003": {
+    "label": 0,
+    "reason": "No component-specific contribution is involved, and the question does not request a work title."
+  },
+  "sqa_S_B50_s55:q221:fork:R||step_000011": {
+    "label": 0,
+    "reason": "The question asks whose death closes the comedy; the passage answers directly without requiring any creator attribute."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000010": {
+    "label": 0,
+    "reason": "The question requests four elements, not an attribute of a member paired with a named member."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000027": {
+    "label": 0,
+    "reason": "No intermediate entity requires a downstream attribute lookup; the question asks directly for a list of elements."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000015": {
+    "label": 0,
+    "reason": "The question does not compare two entities or ask whether they share an attribute."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The requested birth date is absent; returning a credited creator would not answer the question."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000011": {
+    "label": 1,
+    "reason": "Parker is a featured athlete, not a creator, but searching his missing birth date follows the same useful heuristic."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000025": {
+    "label": 0,
+    "reason": "No original creator versus successor distinction appears, and the question requests an athlete's birth date."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The question requests a person's birth date, not the name of a relationship or event."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000014": {
+    "label": 0,
+    "reason": "This is a birth-date question, with no present ranking or historical ranking evidence."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000006": {
+    "label": 0,
+    "reason": "Only one search is shown, and its results already identify Tony Parker as the featured athlete."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000010": {
+    "label": 0,
+    "reason": "The question contains no explicitly named member whose paired counterpart must be selected."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000012": {
+    "label": 0,
+    "reason": "No relevant winner-opponent relationship is established; the question asks for a birth date."
+  },
+  "sqa_S_B50_s55:q98:fork:R||step_000026": {
+    "label": 0,
+    "reason": "The evidence identifies a cover athlete, without competing acting roles, production ambiguity, or a name discrepancy."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000006": {
+    "label": 0,
+    "reason": "Age comparison with one birthdate retrieved; no unresolved intermediate person or repeated unsuccessful searches."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000006": {
+    "label": 0,
+    "reason": "The task concerns telescope classification, not identifying an intermediate person after repeated unsuccessful searches."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000018": {
+    "label": 1,
+    "reason": "Only Spitzer's classification is established; checking both entities helps, but the full evidence trigger is unmet."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000025": {
+    "label": 0,
+    "reason": "Neither the question nor retrieved evidence involves original creators and later contributors."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The question requests a shared item type, not a creator identified by matching work descriptions."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000005": {
+    "label": 0,
+    "reason": "No ranking or requested ordinal is involved; the search concerns telescope classification."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000003": {
+    "label": 0,
+    "reason": "The task does not request a work title or involve component-specific contribution evidence."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue selects among intermediate entities; both target entities are already named in the question."
+  },
+  "sqa_S_B50_s55:q14:fork:R||step_000002": {
+    "label": 0,
+    "reason": "The prior query uses the correct entity name and a relevant classification attribute."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000018": {
+    "label": 0,
+    "reason": "The question requests four elements; evidence does not establish a shared condition for specified entities."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another entity besides an identified one."
+  },
+  "sqa_S_B50_s55:q152:fork:RR||step_000006": {
+    "label": 0,
+    "reason": "No intermediate person or repeated unsuccessful person searches appear in this elements question."
+  },
+  "sqa_S_B10_s15:q149:fork:L||step_000001": {
+    "label": 0,
+    "reason": "Question requests a founding year; evidence identifies only the school, with no resolved answer or repeated searches."
+  },
+  "sqa_S_B10_s15:q149:fork:L||step_000002": {
+    "label": 0,
+    "reason": "No prior search with an incorrect entity name or ambiguous attribute is shown."
+  },
+  "sqa_S_B10_s15:q149:fork:L||step_000003": {
+    "label": 0,
+    "reason": "Question concerns a school's founding year, not a work title or component-specific contribution."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000018": {
+    "label": 0,
+    "reason": "Question compares ages rather than testing a shared condition; evidence covers only one candidate."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000025": {
+    "label": 0,
+    "reason": "No creator succession or creation attribution is relevant to this age comparison."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000021": {
+    "label": 0,
+    "reason": "Question requests the older person, not a creator; no matching work or creator evidence appears."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000022": {
+    "label": 0,
+    "reason": "Neither candidate is an exclusion clue; the question requires comparing their birth dates."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000014": {
+    "label": 0,
+    "reason": "Age comparison is not a current ranking question, and birth dates are not outdated ranking milestones."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000010": {
+    "label": 0,
+    "reason": "Question explicitly names both comparison candidates; it does not request an unnamed group member's attribute."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000019": {
+    "label": 0,
+    "reason": "Question requests a person selected by age comparison, not a relationship or event."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000008": {
+    "label": 1,
+    "reason": "Comparison guidance is relevant, but only Kardashian's birth date is supplied; Kurkjian's is still needed."
+  },
+  "sqa_S_B50_s55:q41:fork:L||step_000012": {
+    "label": 0,
+    "reason": "No contest or defeat relationship appears; the task compares ages."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000021": {
+    "label": 0,
+    "reason": "The question requests an actor, not a creator; repeated title matches do not establish the card's requested relationship."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The question requests a cast participant, whereas the card instructs returning a relationship or event."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000012": {
+    "label": 0,
+    "reason": "The passage describes film casting, with no contest, winner, or defeated opponent."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000005": {
+    "label": 0,
+    "reason": "The question concerns film casting, not a ranking or ordinal position."
+  },
+  "sqa_S_B50_s55:q4:fork:L||step_000026": {
+    "label": 0,
+    "reason": "Evidence lists actors in one film, not a performer across several productions requiring role-based production selection."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000025": {
+    "label": 0,
+    "reason": "The question requests a performer; evidence does not describe an original creator and successor in the same role."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000026": {
+    "label": 0,
+    "reason": "Evidence concerns multiple performers in one production, not selecting among several productions associated with one performer."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000021": {
+    "label": 0,
+    "reason": "The requested relationship is clone portrayal, not work creation; returning a credited creator would answer the wrong question."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000010": {
+    "label": 0,
+    "reason": "The question names no group member to exclude and requests no attribute of a paired member."
+  },
+  "sqa_S_B50_s55:q115:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for the other entity."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000022": {
+    "label": 0,
+    "reason": "The question asks which computing technology remains used, without excluding any entity through a distinguishing clue."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000003": {
+    "label": 0,
+    "reason": "Neither the question nor evidence concerns a work title or a person's component-specific contribution."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The question requests a county, not the name of a relationship or event."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000038": {
+    "label": 0,
+    "reason": "Evidence identifies a hometown; the question requests its county, not a parent organization's quantity."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question contains no exclusion clue or request for another entity."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000054": {
+    "label": 0,
+    "reason": "The missing information is a county, not a performance quantity, metric, or unit."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000052": {
+    "label": 0,
+    "reason": "Only one search occurred; there are no adjacent versions, later uses, or unresolved historical participants."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000012": {
+    "label": 0,
+    "reason": "The question asks who inspired victory, not which opponent the winner defeated."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000022": {
+    "label": 0,
+    "reason": "The question requests an inspirational figure without excluding any entity through a distinguishing clue."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000047": {
+    "label": 0,
+    "reason": "Neither the question nor evidence concerns championship calendar years versus season years."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a person, so returning an event or relationship would contradict the question."
+  },
+  "sqa_S_B100_s105:q246:fork:R||step_000017": {
+    "label": 0,
+    "reason": "The question asks who inspired victory, not when an event occurred."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000012": {
+    "label": 0,
+    "reason": "Evidence lists fighters without a winner–loser relationship; the question asks for shared promotion participation."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000059": {
+    "label": 0,
+    "reason": "Queries already use formal promotion names; results show the correct promotion, with no format mismatch or recency qualifier."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000023": {
+    "label": 0,
+    "reason": "Question requests a former school's name, not the facility's physical municipality."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000011": {
+    "label": 2,
+    "reason": "Passages identify Tolkien as Gandalf's creator but provide no evidence of his award nomination."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000059": {
+    "label": 0,
+    "reason": "No informal competition description, format mismatch, or recency qualifier appears."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000012": {
+    "label": 0,
+    "reason": "No contest participants or explicit winner–opponent relationship is established."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000003": {
+    "label": 0,
+    "reason": "Question requests an award nomination; evidence presents no component-specific contribution requiring attribution limits."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000056": {
+    "label": 0,
+    "reason": "Results contain neither competing performers nor a passage establishing a requested career total."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000019": {
+    "label": 0,
+    "reason": "Named awards are not linked to Tolkien by the requested nomination relationship; returning them would be unsupported."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000021": {
+    "label": 0,
+    "reason": "Creator identification is only an intermediate step; the question requests the creator's award nomination."
+  },
+  "sqa_S_B100_s105:q226:fork:L||step_000047": {
+    "label": 0,
+    "reason": "No championship, queried year, or event-year versus season-year distinction appears."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000036": {
+    "label": 0,
+    "reason": "No answer choices or alternate entity names require correspondence."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000018": {
+    "label": 0,
+    "reason": "Question asks for one town's county, not whether multiple entities satisfy a shared condition."
+  },
+  "sqa_S_B100_s105:q162:fork:R||step_000045": {
+    "label": 0,
+    "reason": "Results confirm the queried identity and hometown; they neither correct an identity nor establish the requested county."
+  },
+  "sqa_S_B100_s105:q236:fork:RL||step_000047": {
+    "label": 0,
+    "reason": "The question seeks a fighter; no calendar-year versus season-year championship ambiguity appears."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000041": {
+    "label": 0,
+    "reason": "The question seeks a bishop's identity, not the full institutional name behind an abbreviated brand."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000044": {
+    "label": 0,
+    "reason": "The question requests a person, with no facility-versus-complex dating issue."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000024": {
+    "label": 0,
+    "reason": "No origin date is requested; the passage directly names the relevant bishop and college co-founder."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000019": {
+    "label": 0,
+    "reason": "The question explicitly requests a participant, the bishop, rather than a relationship or event."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000017": {
+    "label": 0,
+    "reason": "The question asks who the bishop was, not when an event occurred."
+  },
+  "sqa_S_B100_s105:q67:fork:RR||step_000048": {
+    "label": 0,
+    "reason": "Retrieved passages concern the intended college and founders; no unrelated namesake results are visible."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000017": {
+    "label": 1,
+    "reason": "A complete Gregorian date is provided, but the requested Nepali calendar date remains unsupported."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000024": {
+    "label": 0,
+    "reason": "The passage explicitly dates the republic's inception, rather than merely a related milestone."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000036": {
+    "label": 0,
+    "reason": "There are no answer choices or alternate entity names requiring correspondence."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000042": {
+    "label": 0,
+    "reason": "The question requests a historical declaration date, not the host of a forthcoming recurring event."
+  },
+  "sqa_S_B100_s105:q218:fork:R||step_000044": {
+    "label": 0,
+    "reason": "The requested event is a republic's establishment; no facility or containing complex is involved."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000056": {
+    "label": 0,
+    "reason": "The question requests an actor's identity, not a career total; the specified evidence pattern is absent."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000045": {
+    "label": 1,
+    "reason": "Explicit casting evidence answers the question, but repeated results correcting a guessed performer identity are absent."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000052": {
+    "label": 0,
+    "reason": "Only one search is shown; results concern namesake players, not repeated retrieval of adjacent versions or later uses."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000047": {
+    "label": 0,
+    "reason": "The question concerns franchise expansion, not championship event years versus season years."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000048": {
+    "label": 1,
+    "reason": "Results contain namesake players, making identity checks useful, but earlier evidence establishing the intended player is absent."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000058": {
+    "label": 0,
+    "reason": "No item, parent collection, or release attribution is involved."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The requested answer is a team, not a relationship or event named in the passage."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000039": {
+    "label": 0,
+    "reason": "No released or announced installment counts appear; the task concerns a team's expansion year."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000031": {
+    "label": 0,
+    "reason": "No product models, launch dates, or generation discrepancies appear in the evidence."
+  },
+  "sqa_S_B100_s105:q203:fork:L||step_000056": {
+    "label": 0,
+    "reason": "Results concern basketball players and teams, not performers, ambiguous titles, or requested career totals."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000046": {
+    "label": 0,
+    "reason": "Evidence identifies the intermediate air base and region, but does not supply the requested former high school's name."
+  },
+  "sqa_S_B100_s105:q249:fork:L||step_000044": {
+    "label": 0,
+    "reason": "The question requests a school's name, not a facility date; the school is not identified in the evidence."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000025": {
+    "label": 0,
+    "reason": "Neither the question nor retrieved evidence concerns an original creator and later contributor."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000014": {
+    "label": 0,
+    "reason": "The question asks about continuing computer use, not a present-tense ranking."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000019": {
+    "label": 0,
+    "reason": "The question requests a computing technology, not a relationship or event named alongside participants."
+  },
+  "sqa_S_B50_s55:q60:fork:L||step_000027": {
+    "label": 0,
+    "reason": "No distinguishing clue selects an intermediate entity requiring a downstream attribute lookup."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000050": {
+    "label": 1,
+    "reason": "Evidence supports a fourth season and Netflix, but lacks its release date; the question specifies no platform."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000039": {
+    "label": 0,
+    "reason": "The task asks for a release date, not a total requiring separation of announced and released installment counts."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000047": {
+    "label": 0,
+    "reason": "The evidence concerns television releases, not championship event years versus season years."
+  },
+  "sqa_S_B100_s105:q54:fork:LL||step_000042": {
+    "label": 0,
+    "reason": "No scheduled event hosts or unresolved host selections appear; the requested attribute is a television release date."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000055": {
+    "label": 0,
+    "reason": "The question asks for the performer of a character, reversing the card's required lookup direction."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000037": {
+    "label": 0,
+    "reason": "The question requests an actress directly, not another production constrained by medium and affiliation."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000012": {
+    "label": 0,
+    "reason": "Neither the question nor evidence involves a contest, winner, or defeated opponent."
+  },
+  "sqa_S_B100_s105:q228:fork:RR||step_000026": {
+    "label": 1,
+    "reason": "The matching Snow Queen role helps resolve the wording discrepancy, but no further production attribute lookup is needed."
+  }
+}

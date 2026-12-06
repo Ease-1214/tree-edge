@@ -1,0 +1,1143 @@
+[
+  {
+    "batch_idx": 0,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5310,
+      "completion_tokens": 368,
+      "total_tokens": 5678
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||task||task_000001\",\n    \"optimized_trigger\": \"The shopping goal specifies required product attributes, selectable options, and a price limit.\",\n    \"specialized_retrieval_text\": \"Shopping goal: find a product with the required attributes and requested selectable options, within a specified price limit.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000002\",\n    \"optimized_trigger\": \"The shopping goal specifies multiple selectable options and a price limit.\",\n    \"specialized_retrieval_text\": \"Shopping goal: find a product with multiple requested selectable options, within a specified price limit.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000003\",\n    \"optimized_trigger\": \"The shopping goal specifies exact variant labels that may have visually similar alternatives.\",\n    \"specialized_retrieval_text\": \"Shopping goal: find the exact requested variant labels; alternative option labels may look visually similar.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000009\",\n    \"optimized_trigger\": \"The shopping goal specifies a distinguishing requirement, such as official licensing, along with selectable options and a budget.\",\n    \"specialized_retrieval_text\": \"Shopping goal: find a product meeting a distinguishing requirement, such as being officially licensed, with the requested selectable options and within budget.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000010\",\n    \"optimized_trigger\": \"The shopping goal specifies an unusual variant label, a product type, and a budget.\",\n    \"specialized_retrieval_text\": \"Shopping goal: find the requested product type with an unusual variant label, within a specified budget.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||task||task_000001",
+        "optimized_trigger": "The shopping goal specifies required product attributes, selectable options, and a price limit.",
+        "specialized_retrieval_text": "Shopping goal: find a product with the required attributes and requested selectable options, within a specified price limit."
+      },
+      {
+        "card_key": "webshop||task||task_000002",
+        "optimized_trigger": "The shopping goal specifies multiple selectable options and a price limit.",
+        "specialized_retrieval_text": "Shopping goal: find a product with multiple requested selectable options, within a specified price limit."
+      },
+      {
+        "card_key": "webshop||task||task_000003",
+        "optimized_trigger": "The shopping goal specifies exact variant labels that may have visually similar alternatives.",
+        "specialized_retrieval_text": "Shopping goal: find the exact requested variant labels; alternative option labels may look visually similar."
+      },
+      {
+        "card_key": "webshop||task||task_000009",
+        "optimized_trigger": "The shopping goal specifies a distinguishing requirement, such as official licensing, along with selectable options and a budget.",
+        "specialized_retrieval_text": "Shopping goal: find a product meeting a distinguishing requirement, such as being officially licensed, with the requested selectable options and within budget."
+      },
+      {
+        "card_key": "webshop||task||task_000010",
+        "optimized_trigger": "The shopping goal specifies an unusual variant label, a product type, and a budget.",
+        "specialized_retrieval_text": "Shopping goal: find the requested product type with an unusual variant label, within a specified budget."
+      }
+    ]
+  },
+  {
+    "batch_idx": 1,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5340,
+      "completion_tokens": 380,
+      "total_tokens": 5720
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||task||task_000012\",\n    \"optimized_trigger\": \"The shopping goal specifies required selectable options and a budget.\",\n    \"specialized_retrieval_text\": \"Shopping goal: Find a product with the required option selections and within the stated budget.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000013\",\n    \"optimized_trigger\": \"The shopping goal specifies multiple selectable options and a price limit.\",\n    \"specialized_retrieval_text\": \"Shopping goal: Find a product with multiple specified option selections and a price within the stated limit.\"\n  },\n  {\n    \"card_key\": \"webshop||task||task_000014\",\n    \"optimized_trigger\": \"The shopping goal requires multiple selectable options and includes a budget.\",\n    \"specialized_retrieval_text\": \"Shopping goal: Find a product within the stated budget with multiple required option selections.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000001\",\n    \"optimized_trigger\": \"The current search results include a product within budget whose title plausibly matches the requested product and compatibility.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Shopping goal: Requested product, compatibility, and budget. Current page: A visible result is within budget, and its title appears to match the requested product and compatibility.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000002\",\n    \"optimized_trigger\": \"The current product is within budget, and its option controls offer the requested choices.\",\n    \"specialized_retrieval_text\": \"Page: item_page. Shopping goal: Requested option choices and budget. Current page: The product price is within budget, and the option controls include the requested choices.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||task||task_000012",
+        "optimized_trigger": "The shopping goal specifies required selectable options and a budget.",
+        "specialized_retrieval_text": "Shopping goal: Find a product with the required option selections and within the stated budget."
+      },
+      {
+        "card_key": "webshop||task||task_000013",
+        "optimized_trigger": "The shopping goal specifies multiple selectable options and a price limit.",
+        "specialized_retrieval_text": "Shopping goal: Find a product with multiple specified option selections and a price within the stated limit."
+      },
+      {
+        "card_key": "webshop||task||task_000014",
+        "optimized_trigger": "The shopping goal requires multiple selectable options and includes a budget.",
+        "specialized_retrieval_text": "Shopping goal: Find a product within the stated budget with multiple required option selections."
+      },
+      {
+        "card_key": "webshop||step||step_000001",
+        "optimized_trigger": "The current search results include a product within budget whose title plausibly matches the requested product and compatibility.",
+        "specialized_retrieval_text": "Page: search_results. Shopping goal: Requested product, compatibility, and budget. Current page: A visible result is within budget, and its title appears to match the requested product and compatibility."
+      },
+      {
+        "card_key": "webshop||step||step_000002",
+        "optimized_trigger": "The current product is within budget, and its option controls offer the requested choices.",
+        "specialized_retrieval_text": "Page: item_page. Shopping goal: Requested option choices and budget. Current page: The product price is within budget, and the option controls include the requested choices."
+      }
+    ]
+  },
+  {
+    "batch_idx": 2,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5351,
+      "completion_tokens": 418,
+      "total_tokens": 5769
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||step||step_000003\",\n    \"optimized_trigger\": \"On the current item's page, the option controls lack a choice required by the shopping goal.\",\n    \"specialized_retrieval_text\": \"Page: item_page. Shopping goal requires an option choice that is missing from the current product's option controls.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000004\",\n    \"optimized_trigger\": \"On a suitable item's page, all requested options have been clicked, but the page text appears unchanged.\",\n    \"specialized_retrieval_text\": \"Page: item_page. The product is suitable for the shopping goal, and every requested option has already been clicked, but the visible page text still looks the same.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000005\",\n    \"optimized_trigger\": \"On a results page displaying product links, a proposed click target is absent or clicking it leaves the page unchanged.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Product links are visible, but the intended click target is not displayed, or clicking that target produces no change to the page.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000006\",\n    \"optimized_trigger\": \"On a suitable item's page, the exact requested option labels are visible, but clicking them leaves the page text unchanged.\",\n    \"specialized_retrieval_text\": \"Page: item_page. The product is suitable for the shopping goal and shows the exact option labels requested, but the visible text stays the same when those labels are clicked.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000008\",\n    \"optimized_trigger\": \"The Search page is visible after returning from a product page.\",\n    \"specialized_retrieval_text\": \"Page: init. Returned from a product page, and the Search page is now visible.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||step||step_000003",
+        "optimized_trigger": "On the current item's page, the option controls lack a choice required by the shopping goal.",
+        "specialized_retrieval_text": "Page: item_page. Shopping goal requires an option choice that is missing from the current product's option controls."
+      },
+      {
+        "card_key": "webshop||step||step_000004",
+        "optimized_trigger": "On a suitable item's page, all requested options have been clicked, but the page text appears unchanged.",
+        "specialized_retrieval_text": "Page: item_page. The product is suitable for the shopping goal, and every requested option has already been clicked, but the visible page text still looks the same."
+      },
+      {
+        "card_key": "webshop||step||step_000005",
+        "optimized_trigger": "On a results page displaying product links, a proposed click target is absent or clicking it leaves the page unchanged.",
+        "specialized_retrieval_text": "Page: search_results. Product links are visible, but the intended click target is not displayed, or clicking that target produces no change to the page."
+      },
+      {
+        "card_key": "webshop||step||step_000006",
+        "optimized_trigger": "On a suitable item's page, the exact requested option labels are visible, but clicking them leaves the page text unchanged.",
+        "specialized_retrieval_text": "Page: item_page. The product is suitable for the shopping goal and shows the exact option labels requested, but the visible text stays the same when those labels are clicked."
+      },
+      {
+        "card_key": "webshop||step||step_000008",
+        "optimized_trigger": "The Search page is visible after returning from a product page.",
+        "specialized_retrieval_text": "Page: init. Returned from a product page, and the Search page is now visible."
+      }
+    ]
+  },
+  {
+    "batch_idx": 3,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5366,
+      "completion_tokens": 453,
+      "total_tokens": 5819
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||step||step_000009\",\n    \"optimized_trigger\": \"On a search results page, products within budget match different parts of the shopping goal, and the results include unrelated product types.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Products priced within the shopping budget match different pieces of the goal, with unrelated product types appearing among the results.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000010\",\n    \"optimized_trigger\": \"On an item page, the product is within budget and the requested choices are displayed across multiple option groups.\",\n    \"specialized_retrieval_text\": \"Page: item_page. The product price fits the shopping budget, and choices requested in the goal are visible in more than one option group.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000013\",\n    \"optimized_trigger\": \"On a search results page, visible product titles match different parts of the shopping goal, and some titles explicitly contradict a required attribute.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Visible titles match different requirements in the shopping goal, while some titles explicitly describe an attribute that conflicts with a requirement.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000014\",\n    \"optimized_trigger\": \"On an item page, the requested choices are visible as option controls, including compound labels or labels worded differently from a guessed click target.\",\n    \"specialized_retrieval_text\": \"Page: item_page. Option controls show the choices requested in the shopping goal, including labels with multiple parts or displayed wording that differs from the guessed target text.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000015\",\n    \"optimized_trigger\": \"On an item page, all requested option labels are visible, but clicking them leaves the page text unchanged.\",\n    \"specialized_retrieval_text\": \"Page: item_page. Every option label requested by the shopping goal is visible, but the item page still shows the same text after the labels are clicked.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||step||step_000009",
+        "optimized_trigger": "On a search results page, products within budget match different parts of the shopping goal, and the results include unrelated product types.",
+        "specialized_retrieval_text": "Page: search_results. Products priced within the shopping budget match different pieces of the goal, with unrelated product types appearing among the results."
+      },
+      {
+        "card_key": "webshop||step||step_000010",
+        "optimized_trigger": "On an item page, the product is within budget and the requested choices are displayed across multiple option groups.",
+        "specialized_retrieval_text": "Page: item_page. The product price fits the shopping budget, and choices requested in the goal are visible in more than one option group."
+      },
+      {
+        "card_key": "webshop||step||step_000013",
+        "optimized_trigger": "On a search results page, visible product titles match different parts of the shopping goal, and some titles explicitly contradict a required attribute.",
+        "specialized_retrieval_text": "Page: search_results. Visible titles match different requirements in the shopping goal, while some titles explicitly describe an attribute that conflicts with a requirement."
+      },
+      {
+        "card_key": "webshop||step||step_000014",
+        "optimized_trigger": "On an item page, the requested choices are visible as option controls, including compound labels or labels worded differently from a guessed click target.",
+        "specialized_retrieval_text": "Page: item_page. Option controls show the choices requested in the shopping goal, including labels with multiple parts or displayed wording that differs from the guessed target text."
+      },
+      {
+        "card_key": "webshop||step||step_000015",
+        "optimized_trigger": "On an item page, all requested option labels are visible, but clicking them leaves the page text unchanged.",
+        "specialized_retrieval_text": "Page: item_page. Every option label requested by the shopping goal is visible, but the item page still shows the same text after the labels are clicked."
+      }
+    ]
+  },
+  {
+    "batch_idx": 4,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5392,
+      "completion_tokens": 410,
+      "total_tokens": 5802
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||step||step_000017\",\n    \"optimized_trigger\": \"After returning from a product, the current page shows only Search.\",\n    \"specialized_retrieval_text\": \"Returned from a product page; the current page contains only Search.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000019\",\n    \"optimized_trigger\": \"Search results include plausible matches alongside higher-ranked products whose titles conflict with the shopping goal or whose prices exceed the budget.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Some results plausibly match the shopping goal, but higher-ranked listings have titles that contradict the request or prices above the budget.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000022\",\n    \"optimized_trigger\": \"Affordable search results match different requested attributes, and one result matches the requested unit amount but shows a different variant.\",\n    \"specialized_retrieval_text\": \"Page: search_results. Listings within budget match different parts of the shopping goal; one has the requested unit amount but displays a variant different from the requested one.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000025\",\n    \"optimized_trigger\": \"The item page offers the explicitly requested option alongside an alternative whose wording more closely matches the goal's general description.\",\n    \"specialized_retrieval_text\": \"Page: item_page. Available options include the exact option specified in the shopping goal and another option whose label echoes more of the goal's descriptive wording.\"\n  },\n  {\n    \"card_key\": \"webshop||step||step_000026\",\n    \"optimized_trigger\": \"The current page shows only Search, including when search attempts have left it unchanged.\",\n    \"specialized_retrieval_text\": \"Current page: only Search is visible. This also applies when attempted searches leave the page unchanged with only Search showing.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||step||step_000017",
+        "optimized_trigger": "After returning from a product, the current page shows only Search.",
+        "specialized_retrieval_text": "Returned from a product page; the current page contains only Search."
+      },
+      {
+        "card_key": "webshop||step||step_000019",
+        "optimized_trigger": "Search results include plausible matches alongside higher-ranked products whose titles conflict with the shopping goal or whose prices exceed the budget.",
+        "specialized_retrieval_text": "Page: search_results. Some results plausibly match the shopping goal, but higher-ranked listings have titles that contradict the request or prices above the budget."
+      },
+      {
+        "card_key": "webshop||step||step_000022",
+        "optimized_trigger": "Affordable search results match different requested attributes, and one result matches the requested unit amount but shows a different variant.",
+        "specialized_retrieval_text": "Page: search_results. Listings within budget match different parts of the shopping goal; one has the requested unit amount but displays a variant different from the requested one."
+      },
+      {
+        "card_key": "webshop||step||step_000025",
+        "optimized_trigger": "The item page offers the explicitly requested option alongside an alternative whose wording more closely matches the goal's general description.",
+        "specialized_retrieval_text": "Page: item_page. Available options include the exact option specified in the shopping goal and another option whose label echoes more of the goal's descriptive wording."
+      },
+      {
+        "card_key": "webshop||step||step_000026",
+        "optimized_trigger": "The current page shows only Search, including when search attempts have left it unchanged.",
+        "specialized_retrieval_text": "Current page: only Search is visible. This also applies when attempted searches leave the page unchanged with only Search showing."
+      }
+    ]
+  },
+  {
+    "batch_idx": 5,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5352,
+      "completion_tokens": 340,
+      "total_tokens": 5692
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"webshop||step||step_000027\",\n    \"optimized_trigger\": \"The Search page is visible after an unsuccessful inspection, and the search query can be shortened.\",\n    \"specialized_retrieval_text\": \"Current page: Search page, reached after an unsuccessful inspection. The search query can be made shorter.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000001\",\n    \"optimized_trigger\": \"The task requires examining a target object under a lamp.\",\n    \"specialized_retrieval_text\": \"Your task is to: look at a target object under a lamp.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000002\",\n    \"optimized_trigger\": \"The task requires cooling an object and placing it at a destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: cool an object and put it at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000003\",\n    \"optimized_trigger\": \"The task requires heating a target object and placing it at a destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: heat a target object and put it at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000004\",\n    \"optimized_trigger\": \"The task requires cleaning a target object and placing it at a destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: clean a target object and put it at the requested destination.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "webshop||step||step_000027",
+        "optimized_trigger": "The Search page is visible after an unsuccessful inspection, and the search query can be shortened.",
+        "specialized_retrieval_text": "Current page: Search page, reached after an unsuccessful inspection. The search query can be made shorter."
+      },
+      {
+        "card_key": "alfworld||task||task_000001",
+        "optimized_trigger": "The task requires examining a target object under a lamp.",
+        "specialized_retrieval_text": "Your task is to: look at a target object under a lamp."
+      },
+      {
+        "card_key": "alfworld||task||task_000002",
+        "optimized_trigger": "The task requires cooling an object and placing it at a destination.",
+        "specialized_retrieval_text": "Your task is to: cool an object and put it at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000003",
+        "optimized_trigger": "The task requires heating a target object and placing it at a destination.",
+        "specialized_retrieval_text": "Your task is to: heat a target object and put it at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000004",
+        "optimized_trigger": "The task requires cleaning a target object and placing it at a destination.",
+        "specialized_retrieval_text": "Your task is to: clean a target object and put it at the requested destination."
+      }
+    ]
+  },
+  {
+    "batch_idx": 6,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5329,
+      "completion_tokens": 356,
+      "total_tokens": 5685
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||task||task_000007\",\n    \"optimized_trigger\": \"The task requires cleaning an object of a specified type and placing it at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: clean an object of the requested type and put it at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000008\",\n    \"optimized_trigger\": \"The task requires heating an object of a specified type and placing it at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: heat an object of the requested type and put it at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000009\",\n    \"optimized_trigger\": \"The task requests placing an object of a specified type at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: put an object of the requested type at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000012\",\n    \"optimized_trigger\": \"The task requires an object to be heated and located at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: put a heated object at the requested destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000013\",\n    \"optimized_trigger\": \"The task requires two distinct objects of a specified type at the same destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: put two separate objects of the requested type at one shared destination.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||task||task_000007",
+        "optimized_trigger": "The task requires cleaning an object of a specified type and placing it at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: clean an object of the requested type and put it at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000008",
+        "optimized_trigger": "The task requires heating an object of a specified type and placing it at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: heat an object of the requested type and put it at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000009",
+        "optimized_trigger": "The task requests placing an object of a specified type at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: put an object of the requested type at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000012",
+        "optimized_trigger": "The task requires an object to be heated and located at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: put a heated object at the requested destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000013",
+        "optimized_trigger": "The task requires two distinct objects of a specified type at the same destination.",
+        "specialized_retrieval_text": "Your task is to: put two separate objects of the requested type at one shared destination."
+      }
+    ]
+  },
+  {
+    "batch_idx": 7,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5348,
+      "completion_tokens": 351,
+      "total_tokens": 5699
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||task||task_000015\",\n    \"optimized_trigger\": \"The task requires cooling a target object and placing it at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: cool the requested object and put it in or on the specified destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000016\",\n    \"optimized_trigger\": \"The task requires examining a specified object under a lamp.\",\n    \"specialized_retrieval_text\": \"Your task is to: look at the specified object under a lamp.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000017\",\n    \"optimized_trigger\": \"The task requires placing an object of a specified type at a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: put an object of the requested type in or on the specified destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||task||task_000018\",\n    \"optimized_trigger\": \"The task requires cleaning an object of a requested type and delivering it to a specified destination.\",\n    \"specialized_retrieval_text\": \"Your task is to: clean an object of the requested type and put that object in or on the specified destination.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000001\",\n    \"optimized_trigger\": \"The target object has been picked up and still needs to be heated.\",\n    \"specialized_retrieval_text\": \"Event: You picked up the target object. Observation: The target still requires heating.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||task||task_000015",
+        "optimized_trigger": "The task requires cooling a target object and placing it at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: cool the requested object and put it in or on the specified destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000016",
+        "optimized_trigger": "The task requires examining a specified object under a lamp.",
+        "specialized_retrieval_text": "Your task is to: look at the specified object under a lamp."
+      },
+      {
+        "card_key": "alfworld||task||task_000017",
+        "optimized_trigger": "The task requires placing an object of a specified type at a specified destination.",
+        "specialized_retrieval_text": "Your task is to: put an object of the requested type in or on the specified destination."
+      },
+      {
+        "card_key": "alfworld||task||task_000018",
+        "optimized_trigger": "The task requires cleaning an object of a requested type and delivering it to a specified destination.",
+        "specialized_retrieval_text": "Your task is to: clean an object of the requested type and put that object in or on the specified destination."
+      },
+      {
+        "card_key": "alfworld||step||step_000001",
+        "optimized_trigger": "The target object has been picked up and still needs to be heated.",
+        "specialized_retrieval_text": "Event: You picked up the target object. Observation: The target still requires heating."
+      }
+    ]
+  },
+  {
+    "batch_idx": 8,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5375,
+      "completion_tokens": 485,
+      "total_tokens": 5860
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000002\",\n    \"optimized_trigger\": \"For a task to look at an object under a required lamp, the lamp is on, but the target object is still on a nearby receptacle.\",\n    \"specialized_retrieval_text\": \"Task: Look at the target object under the required lamp. Observation: The required lamp is on; the target is still on a nearby receptacle.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000003\",\n    \"optimized_trigger\": \"For a task to cool an object and then place it in a receptacle, the target has been picked up and still needs cooling.\",\n    \"specialized_retrieval_text\": \"Task: Cool the target object and place it in the requested receptacle. Event: You picked up the target. Observation: The target still needs to be cooled.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000004\",\n    \"optimized_trigger\": \"For a task to clean an object and then place it in a receptacle, the target has been picked up and still needs cleaning.\",\n    \"specialized_retrieval_text\": \"Task: Clean the target object and place it in the requested receptacle. Event: You picked up the target. Observation: The target still needs to be cleaned.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000005\",\n    \"optimized_trigger\": \"For a simple pick-and-place task, the requested target is held and only delivery to the requested destination remains.\",\n    \"specialized_retrieval_text\": \"Task: Pick up the requested target and place it at the requested destination. Observation: You are holding the target; delivering it to the destination is the only remaining step.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000006\",\n    \"optimized_trigger\": \"For a task to look at an object under a required lamp, the requested target has been picked up and still must be brought under that lamp.\",\n    \"specialized_retrieval_text\": \"Task: Look at the requested target under the required lamp. Event: You picked up the target. Observation: The target still needs to be brought under the required lamp.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000002",
+        "optimized_trigger": "For a task to look at an object under a required lamp, the lamp is on, but the target object is still on a nearby receptacle.",
+        "specialized_retrieval_text": "Task: Look at the target object under the required lamp. Observation: The required lamp is on; the target is still on a nearby receptacle."
+      },
+      {
+        "card_key": "alfworld||step||step_000003",
+        "optimized_trigger": "For a task to cool an object and then place it in a receptacle, the target has been picked up and still needs cooling.",
+        "specialized_retrieval_text": "Task: Cool the target object and place it in the requested receptacle. Event: You picked up the target. Observation: The target still needs to be cooled."
+      },
+      {
+        "card_key": "alfworld||step||step_000004",
+        "optimized_trigger": "For a task to clean an object and then place it in a receptacle, the target has been picked up and still needs cleaning.",
+        "specialized_retrieval_text": "Task: Clean the target object and place it in the requested receptacle. Event: You picked up the target. Observation: The target still needs to be cleaned."
+      },
+      {
+        "card_key": "alfworld||step||step_000005",
+        "optimized_trigger": "For a simple pick-and-place task, the requested target is held and only delivery to the requested destination remains.",
+        "specialized_retrieval_text": "Task: Pick up the requested target and place it at the requested destination. Observation: You are holding the target; delivering it to the destination is the only remaining step."
+      },
+      {
+        "card_key": "alfworld||step||step_000006",
+        "optimized_trigger": "For a task to look at an object under a required lamp, the requested target has been picked up and still must be brought under that lamp.",
+        "specialized_retrieval_text": "Task: Look at the requested target under the required lamp. Event: You picked up the target. Observation: The target still needs to be brought under the required lamp."
+      }
+    ]
+  },
+  {
+    "batch_idx": 9,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5421,
+      "completion_tokens": 392,
+      "total_tokens": 5813,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000007\",\n    \"optimized_trigger\": \"Heating the target has succeeded, and the goal specifies a fridge as the destination.\",\n    \"specialized_retrieval_text\": \"Task: Heat the target and place it in a fridge. Event: The target was successfully heated.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000008\",\n    \"optimized_trigger\": \"Cleaning the target has succeeded, and the same cleaned target is still held.\",\n    \"specialized_retrieval_text\": \"Event: The target was successfully cleaned. Observation: You are still holding that cleaned target.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000012\",\n    \"optimized_trigger\": \"Heating the target has succeeded, and the same heated target is still held.\",\n    \"specialized_retrieval_text\": \"Event: The target was successfully heated. Observation: You are still holding that heated target.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000013\",\n    \"optimized_trigger\": \"During a task to place two objects, a requested object is held and its delivery to the requested destination is unfinished.\",\n    \"specialized_retrieval_text\": \"Task: Place two requested objects at the specified destination. Observation: You are holding one requested object, and delivery of that held object is still unfinished.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000014\",\n    \"optimized_trigger\": \"The requested target is held, and the goal of looking at it under the required lighting is still unfinished.\",\n    \"specialized_retrieval_text\": \"Task: Look at the requested target under the required lighting. Observation: You are holding the target, but the lighting goal has not yet been completed.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000007",
+        "optimized_trigger": "Heating the target has succeeded, and the goal specifies a fridge as the destination.",
+        "specialized_retrieval_text": "Task: Heat the target and place it in a fridge. Event: The target was successfully heated."
+      },
+      {
+        "card_key": "alfworld||step||step_000008",
+        "optimized_trigger": "Cleaning the target has succeeded, and the same cleaned target is still held.",
+        "specialized_retrieval_text": "Event: The target was successfully cleaned. Observation: You are still holding that cleaned target."
+      },
+      {
+        "card_key": "alfworld||step||step_000012",
+        "optimized_trigger": "Heating the target has succeeded, and the same heated target is still held.",
+        "specialized_retrieval_text": "Event: The target was successfully heated. Observation: You are still holding that heated target."
+      },
+      {
+        "card_key": "alfworld||step||step_000013",
+        "optimized_trigger": "During a task to place two objects, a requested object is held and its delivery to the requested destination is unfinished.",
+        "specialized_retrieval_text": "Task: Place two requested objects at the specified destination. Observation: You are holding one requested object, and delivery of that held object is still unfinished."
+      },
+      {
+        "card_key": "alfworld||step||step_000014",
+        "optimized_trigger": "The requested target is held, and the goal of looking at it under the required lighting is still unfinished.",
+        "specialized_retrieval_text": "Task: Look at the requested target under the required lighting. Observation: You are holding the target, but the lighting goal has not yet been completed."
+      }
+    ]
+  },
+  {
+    "batch_idx": 10,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5405,
+      "completion_tokens": 417,
+      "total_tokens": 5822,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000015\",\n    \"optimized_trigger\": \"Cooling the target has succeeded, and the same cooled target is still held.\",\n    \"specialized_retrieval_text\": \"Event: You successfully cooled the target. Observation: You are still holding that same cooled object.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000016\",\n    \"optimized_trigger\": \"One matching target has been placed, and a second distinct instance is still required.\",\n    \"specialized_retrieval_text\": \"Task: Place two distinct objects of the requested type. Event: One matching object has been placed. Observation: A second distinct matching object is still needed.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000017\",\n    \"optimized_trigger\": \"The target is held for a simple placement task, and the requested destination is an appliance.\",\n    \"specialized_retrieval_text\": \"Task: Simply place the target in the requested appliance. Observation: You are holding the target, and the goal requires placement only.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000018\",\n    \"optimized_trigger\": \"Cooling the target has succeeded, the target is held, and its required destination is a microwave.\",\n    \"specialized_retrieval_text\": \"Task: Cool the target and place it in a microwave. Event: Cooling succeeded. Observation: You are holding the cooled target, which still needs to be delivered to the microwave.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000019\",\n    \"optimized_trigger\": \"During a two-object placement task, one target is held and another matching object is already in the requested destination.\",\n    \"specialized_retrieval_text\": \"Task: Place two matching objects in the requested destination. Observation: You are holding one target, and another matching object is already in that destination.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000015",
+        "optimized_trigger": "Cooling the target has succeeded, and the same cooled target is still held.",
+        "specialized_retrieval_text": "Event: You successfully cooled the target. Observation: You are still holding that same cooled object."
+      },
+      {
+        "card_key": "alfworld||step||step_000016",
+        "optimized_trigger": "One matching target has been placed, and a second distinct instance is still required.",
+        "specialized_retrieval_text": "Task: Place two distinct objects of the requested type. Event: One matching object has been placed. Observation: A second distinct matching object is still needed."
+      },
+      {
+        "card_key": "alfworld||step||step_000017",
+        "optimized_trigger": "The target is held for a simple placement task, and the requested destination is an appliance.",
+        "specialized_retrieval_text": "Task: Simply place the target in the requested appliance. Observation: You are holding the target, and the goal requires placement only."
+      },
+      {
+        "card_key": "alfworld||step||step_000018",
+        "optimized_trigger": "Cooling the target has succeeded, the target is held, and its required destination is a microwave.",
+        "specialized_retrieval_text": "Task: Cool the target and place it in a microwave. Event: Cooling succeeded. Observation: You are holding the cooled target, which still needs to be delivered to the microwave."
+      },
+      {
+        "card_key": "alfworld||step||step_000019",
+        "optimized_trigger": "During a two-object placement task, one target is held and another matching object is already in the requested destination.",
+        "specialized_retrieval_text": "Task: Place two matching objects in the requested destination. Observation: You are holding one target, and another matching object is already in that destination."
+      }
+    ]
+  },
+  {
+    "batch_idx": 11,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5413,
+      "completion_tokens": 406,
+      "total_tokens": 5819,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000020\",\n    \"optimized_trigger\": \"Cooling the target has succeeded, and its requested destination is a microwave.\",\n    \"specialized_retrieval_text\": \"Task: Cool the target and place it in a microwave. Event: The target has been successfully cooled.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000021\",\n    \"optimized_trigger\": \"The required lamp is on, but the requested object type is absent from the observed nearby objects.\",\n    \"specialized_retrieval_text\": \"Task: Look at the requested object using the required lamp. Observation: The required lamp is on, but none of the observed nearby objects matches the requested object type.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000023\",\n    \"optimized_trigger\": \"Cooling the target has succeeded, the target is held, and it must be placed in a microwave.\",\n    \"specialized_retrieval_text\": \"Task: Cool the target and place it in a microwave. Event: The target has been successfully cooled. Observation: You are holding that target.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000034\",\n    \"optimized_trigger\": \"Cleaning the target has succeeded, and the same cleaned target remains held.\",\n    \"specialized_retrieval_text\": \"Event: The target has been successfully cleaned. Observation: You are still holding that cleaned target.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000036\",\n    \"optimized_trigger\": \"Heating the target is confirmed, the same target remains held, and its requested destination is a fridge.\",\n    \"specialized_retrieval_text\": \"Task: Heat the target and place it in a fridge. Event: Heating the target has been confirmed. Observation: You are still holding that heated target.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000020",
+        "optimized_trigger": "Cooling the target has succeeded, and its requested destination is a microwave.",
+        "specialized_retrieval_text": "Task: Cool the target and place it in a microwave. Event: The target has been successfully cooled."
+      },
+      {
+        "card_key": "alfworld||step||step_000021",
+        "optimized_trigger": "The required lamp is on, but the requested object type is absent from the observed nearby objects.",
+        "specialized_retrieval_text": "Task: Look at the requested object using the required lamp. Observation: The required lamp is on, but none of the observed nearby objects matches the requested object type."
+      },
+      {
+        "card_key": "alfworld||step||step_000023",
+        "optimized_trigger": "Cooling the target has succeeded, the target is held, and it must be placed in a microwave.",
+        "specialized_retrieval_text": "Task: Cool the target and place it in a microwave. Event: The target has been successfully cooled. Observation: You are holding that target."
+      },
+      {
+        "card_key": "alfworld||step||step_000034",
+        "optimized_trigger": "Cleaning the target has succeeded, and the same cleaned target remains held.",
+        "specialized_retrieval_text": "Event: The target has been successfully cleaned. Observation: You are still holding that cleaned target."
+      },
+      {
+        "card_key": "alfworld||step||step_000036",
+        "optimized_trigger": "Heating the target is confirmed, the same target remains held, and its requested destination is a fridge.",
+        "specialized_retrieval_text": "Task: Heat the target and place it in a fridge. Event: Heating the target has been confirmed. Observation: You are still holding that heated target."
+      }
+    ]
+  },
+  {
+    "batch_idx": 12,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5454,
+      "completion_tokens": 496,
+      "total_tokens": 5950
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000037\",\n    \"optimized_trigger\": \"In a task to examine an object under a required lamp, the requested target is held and the lamp still needs to be reached.\",\n    \"specialized_retrieval_text\": \"Task: Look at the requested object using the required lamp. Event: The target has been picked up. Observation: You are still holding the target and still need to reach the required lamp.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000038\",\n    \"optimized_trigger\": \"In a two-object placement task, one matching object is already at the chosen destination and a distinct second matching object is still needed.\",\n    \"specialized_retrieval_text\": \"Task: Place two matching objects at the chosen destination. Event: One matching object has already been placed there. Observation: A different matching object is still needed to complete the pair.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000039\",\n    \"optimized_trigger\": \"In a task to heat an object and then place it in a receptacle, heating has succeeded and the heated target is still held.\",\n    \"specialized_retrieval_text\": \"Task: Heat the target object and place it in the goal receptacle. Event: Heating succeeded. Observation: You are still holding the heated target.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000040\",\n    \"optimized_trigger\": \"In a two-object placement task, a matching object is held and still awaits delivery to the chosen goal receptacle.\",\n    \"specialized_retrieval_text\": \"Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle.\"\n  },\n  {\n    \"card_key\": \"alfworld||step||step_000041\",\n    \"optimized_trigger\": \"In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.\",\n    \"specialized_retrieval_text\": \"Task: Place two matching objects in the chosen goal receptacle. Observation: You are holding one matching object, and a different matching object is visible inside that goal receptacle.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000037",
+        "optimized_trigger": "In a task to examine an object under a required lamp, the requested target is held and the lamp still needs to be reached.",
+        "specialized_retrieval_text": "Task: Look at the requested object using the required lamp. Event: The target has been picked up. Observation: You are still holding the target and still need to reach the required lamp."
+      },
+      {
+        "card_key": "alfworld||step||step_000038",
+        "optimized_trigger": "In a two-object placement task, one matching object is already at the chosen destination and a distinct second matching object is still needed.",
+        "specialized_retrieval_text": "Task: Place two matching objects at the chosen destination. Event: One matching object has already been placed there. Observation: A different matching object is still needed to complete the pair."
+      },
+      {
+        "card_key": "alfworld||step||step_000039",
+        "optimized_trigger": "In a task to heat an object and then place it in a receptacle, heating has succeeded and the heated target is still held.",
+        "specialized_retrieval_text": "Task: Heat the target object and place it in the goal receptacle. Event: Heating succeeded. Observation: You are still holding the heated target."
+      },
+      {
+        "card_key": "alfworld||step||step_000040",
+        "optimized_trigger": "In a two-object placement task, a matching object is held and still awaits delivery to the chosen goal receptacle.",
+        "specialized_retrieval_text": "Task: Place two matching objects in the chosen goal receptacle. Event: A matching object has been picked up. Observation: You are holding that object, and it has not yet been delivered to the goal receptacle."
+      },
+      {
+        "card_key": "alfworld||step||step_000041",
+        "optimized_trigger": "In a two-object placement task, a matching object is held and the chosen goal receptacle visibly contains a distinct matching object.",
+        "specialized_retrieval_text": "Task: Place two matching objects in the chosen goal receptacle. Observation: You are holding one matching object, and a different matching object is visible inside that goal receptacle."
+      }
+    ]
+  },
+  {
+    "batch_idx": 13,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5310,
+      "completion_tokens": 415,
+      "total_tokens": 5725
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"alfworld||step||step_000042\",\n    \"optimized_trigger\": \"In a task to pick up, heat, and place a target in a receptacle, the requested target is held, but heating has not been confirmed.\",\n    \"specialized_retrieval_text\": \"Task: Pick up the requested target, heat it, and place it in the destination receptacle. Event: The target has been picked up. Observation: The target is currently held, with no confirmation that it has been heated.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000001\",\n    \"optimized_trigger\": \"A question identifies a person through a work and asks for another person connected to that person through an event or production.\",\n    \"specialized_retrieval_text\": \"Who is the other person linked through an event or production to the person identified by a particular work?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000002\",\n    \"optimized_trigger\": \"A question describes an intermediate person and asks for an organization or another attribute associated with that person.\",\n    \"specialized_retrieval_text\": \"Which organization or other associated attribute is asked for about the person described in the question?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000003\",\n    \"optimized_trigger\": \"A question asks who contributed a specific component of a collaborative work.\",\n    \"specialized_retrieval_text\": \"Who contributed the specified part of a work created by multiple collaborators?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000004\",\n    \"optimized_trigger\": \"A question identifies a facility through an attraction and asks who owned or operated that facility before a transition.\",\n    \"specialized_retrieval_text\": \"Who owned or operated the facility identified by the attraction mentioned in the question, during the period before the specified transition?\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "alfworld||step||step_000042",
+        "optimized_trigger": "In a task to pick up, heat, and place a target in a receptacle, the requested target is held, but heating has not been confirmed.",
+        "specialized_retrieval_text": "Task: Pick up the requested target, heat it, and place it in the destination receptacle. Event: The target has been picked up. Observation: The target is currently held, with no confirmation that it has been heated."
+      },
+      {
+        "card_key": "search_qa||task||task_000001",
+        "optimized_trigger": "A question identifies a person through a work and asks for another person connected to that person through an event or production.",
+        "specialized_retrieval_text": "Who is the other person linked through an event or production to the person identified by a particular work?"
+      },
+      {
+        "card_key": "search_qa||task||task_000002",
+        "optimized_trigger": "A question describes an intermediate person and asks for an organization or another attribute associated with that person.",
+        "specialized_retrieval_text": "Which organization or other associated attribute is asked for about the person described in the question?"
+      },
+      {
+        "card_key": "search_qa||task||task_000003",
+        "optimized_trigger": "A question asks who contributed a specific component of a collaborative work.",
+        "specialized_retrieval_text": "Who contributed the specified part of a work created by multiple collaborators?"
+      },
+      {
+        "card_key": "search_qa||task||task_000004",
+        "optimized_trigger": "A question identifies a facility through an attraction and asks who owned or operated that facility before a transition.",
+        "specialized_retrieval_text": "Who owned or operated the facility identified by the attraction mentioned in the question, during the period before the specified transition?"
+      }
+    ]
+  },
+  {
+    "batch_idx": 14,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5281,
+      "completion_tokens": 395,
+      "total_tokens": 5676
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000005\",\n    \"optimized_trigger\": \"A question asks who a biography is about and describes that person by their occupation.\",\n    \"specialized_retrieval_text\": \"Who is this biography about? The question describes the biography's subject using an occupational role.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000006\",\n    \"optimized_trigger\": \"An informally worded question asks about timing and includes a phrase that could be the title of a creative work.\",\n    \"specialized_retrieval_text\": \"A casually phrased 'when' question includes wording that might name a creative work.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000007\",\n    \"optimized_trigger\": \"A question identifies an officeholder through an indirect clue and asks when that person first held an office.\",\n    \"specialized_retrieval_text\": \"When did this person first hold the office? The question identifies the officeholder indirectly through a clue.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000008\",\n    \"optimized_trigger\": \"A question identifies a person through an invention and asks for a personal attribute, while sources name both an inventor and a later developer.\",\n    \"specialized_retrieval_text\": \"The question asks for a personal detail about someone identified through an invention, and the sources name both the inventor and a person who later developed it.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000009\",\n    \"optimized_trigger\": \"A question identifies an entity through a named work or distinguishing descriptive clues.\",\n    \"specialized_retrieval_text\": \"The question uses the title of a work or distinctive descriptive clues to identify the entity it is asking about.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000005",
+        "optimized_trigger": "A question asks who a biography is about and describes that person by their occupation.",
+        "specialized_retrieval_text": "Who is this biography about? The question describes the biography's subject using an occupational role."
+      },
+      {
+        "card_key": "search_qa||task||task_000006",
+        "optimized_trigger": "An informally worded question asks about timing and includes a phrase that could be the title of a creative work.",
+        "specialized_retrieval_text": "A casually phrased 'when' question includes wording that might name a creative work."
+      },
+      {
+        "card_key": "search_qa||task||task_000007",
+        "optimized_trigger": "A question identifies an officeholder through an indirect clue and asks when that person first held an office.",
+        "specialized_retrieval_text": "When did this person first hold the office? The question identifies the officeholder indirectly through a clue."
+      },
+      {
+        "card_key": "search_qa||task||task_000008",
+        "optimized_trigger": "A question identifies a person through an invention and asks for a personal attribute, while sources name both an inventor and a later developer.",
+        "specialized_retrieval_text": "The question asks for a personal detail about someone identified through an invention, and the sources name both the inventor and a person who later developed it."
+      },
+      {
+        "card_key": "search_qa||task||task_000009",
+        "optimized_trigger": "A question identifies an entity through a named work or distinguishing descriptive clues.",
+        "specialized_retrieval_text": "The question uses the title of a work or distinctive descriptive clues to identify the entity it is asking about."
+      }
+    ]
+  },
+  {
+    "batch_idx": 15,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5291,
+      "completion_tokens": 375,
+      "total_tokens": 5666
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000010\",\n    \"optimized_trigger\": \"An identification question combines a distinctive identifier or event description with a broad quantitative clue.\",\n    \"specialized_retrieval_text\": \"Which entity matches both a distinctive identifier or described event and a broad numerical clue?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000011\",\n    \"optimized_trigger\": \"A question asks for a character's name in a work whose title could refer to multiple productions.\",\n    \"specialized_retrieval_text\": \"What is the character's name in the specified work, when the title could identify more than one production?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000012\",\n    \"optimized_trigger\": \"A question asks for an attribute of a named person's relative.\",\n    \"specialized_retrieval_text\": \"What is the requested fact about a relative of the person named in the question?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000013\",\n    \"optimized_trigger\": \"A question asks for a geographic comparison of entities based on their places of origin.\",\n    \"specialized_retrieval_text\": \"How do the entities compare on the requested geographic dimension, using the places they originated from?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000014\",\n    \"optimized_trigger\": \"An attribute question names a person whose name may refer to multiple people and provides distinguishing biographical clues.\",\n    \"specialized_retrieval_text\": \"What is the requested attribute of the named person, when multiple people may share that name and the question includes biographical details that distinguish the intended person?\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000010",
+        "optimized_trigger": "An identification question combines a distinctive identifier or event description with a broad quantitative clue.",
+        "specialized_retrieval_text": "Which entity matches both a distinctive identifier or described event and a broad numerical clue?"
+      },
+      {
+        "card_key": "search_qa||task||task_000011",
+        "optimized_trigger": "A question asks for a character's name in a work whose title could refer to multiple productions.",
+        "specialized_retrieval_text": "What is the character's name in the specified work, when the title could identify more than one production?"
+      },
+      {
+        "card_key": "search_qa||task||task_000012",
+        "optimized_trigger": "A question asks for an attribute of a named person's relative.",
+        "specialized_retrieval_text": "What is the requested fact about a relative of the person named in the question?"
+      },
+      {
+        "card_key": "search_qa||task||task_000013",
+        "optimized_trigger": "A question asks for a geographic comparison of entities based on their places of origin.",
+        "specialized_retrieval_text": "How do the entities compare on the requested geographic dimension, using the places they originated from?"
+      },
+      {
+        "card_key": "search_qa||task||task_000014",
+        "optimized_trigger": "An attribute question names a person whose name may refer to multiple people and provides distinguishing biographical clues.",
+        "specialized_retrieval_text": "What is the requested attribute of the named person, when multiple people may share that name and the question includes biographical details that distinguish the intended person?"
+      }
+    ]
+  },
+  {
+    "batch_idx": 16,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5280,
+      "completion_tokens": 374,
+      "total_tokens": 5654,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000015\",\n    \"optimized_trigger\": \"The question asks which of a set of named candidates most recently achieved a specified distinction.\",\n    \"specialized_retrieval_text\": \"Which of the named candidates achieved the specified distinction most recently?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000016\",\n    \"optimized_trigger\": \"The question asks who authored a named work without explicitly specifying the work's medium.\",\n    \"specialized_retrieval_text\": \"Who wrote or created the work with this title? The question names the work but does not explicitly state its medium.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000017\",\n    \"optimized_trigger\": \"The question asks for the governing authority of an entity identified through a person's affiliation.\",\n    \"specialized_retrieval_text\": \"What authority governs the entity with which the person is affiliated? The person's affiliation identifies the entity whose governing authority is requested.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000018\",\n    \"optimized_trigger\": \"The question asks for a geographic association of a named subject's specialized attribute.\",\n    \"specialized_retrieval_text\": \"What geographic place is associated with the specialized attribute of the named subject?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000019\",\n    \"optimized_trigger\": \"The question asks for an attribute of an entity identified by its relationship to a named subject.\",\n    \"specialized_retrieval_text\": \"What is the requested attribute of the entity related to the named subject? The relationship to that subject identifies the entity the question is asking about.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000015",
+        "optimized_trigger": "The question asks which of a set of named candidates most recently achieved a specified distinction.",
+        "specialized_retrieval_text": "Which of the named candidates achieved the specified distinction most recently?"
+      },
+      {
+        "card_key": "search_qa||task||task_000016",
+        "optimized_trigger": "The question asks who authored a named work without explicitly specifying the work's medium.",
+        "specialized_retrieval_text": "Who wrote or created the work with this title? The question names the work but does not explicitly state its medium."
+      },
+      {
+        "card_key": "search_qa||task||task_000017",
+        "optimized_trigger": "The question asks for the governing authority of an entity identified through a person's affiliation.",
+        "specialized_retrieval_text": "What authority governs the entity with which the person is affiliated? The person's affiliation identifies the entity whose governing authority is requested."
+      },
+      {
+        "card_key": "search_qa||task||task_000018",
+        "optimized_trigger": "The question asks for a geographic association of a named subject's specialized attribute.",
+        "specialized_retrieval_text": "What geographic place is associated with the specialized attribute of the named subject?"
+      },
+      {
+        "card_key": "search_qa||task||task_000019",
+        "optimized_trigger": "The question asks for an attribute of an entity identified by its relationship to a named subject.",
+        "specialized_retrieval_text": "What is the requested attribute of the entity related to the named subject? The relationship to that subject identifies the entity the question is asking about."
+      }
+    ]
+  },
+  {
+    "batch_idx": 17,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5268,
+      "completion_tokens": 385,
+      "total_tokens": 5653,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000020\",\n    \"optimized_trigger\": \"An ownership question names a property associated with multiple clubs, operators, or governing bodies.\",\n    \"specialized_retrieval_text\": \"Who owns the named property? The property is associated with several clubs, operators, or governing bodies.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000021\",\n    \"optimized_trigger\": \"A question asks both how long a person pursued an activity and in what capacity they pursued it.\",\n    \"specialized_retrieval_text\": \"For how long did the person pursue the activity, and what was their role or capacity in that activity? The question requests both duration and capacity.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000022\",\n    \"optimized_trigger\": \"A question asks which location within a subject's geographic range matches an ordinal or historical clue.\",\n    \"specialized_retrieval_text\": \"Which location in the subject's geographic range fits the specified ordinal position or historical clue?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000023\",\n    \"optimized_trigger\": \"An award question specifies both an event edition and a particular award subcategory.\",\n    \"specialized_retrieval_text\": \"An award question names a specific edition of an event and an exact award subcategory within that edition.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000024\",\n    \"optimized_trigger\": \"A question asks what medium or category is shared by named works whose titles are ambiguous.\",\n    \"specialized_retrieval_text\": \"What medium or category do these named works have in common? The titles can refer to more than one work.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000020",
+        "optimized_trigger": "An ownership question names a property associated with multiple clubs, operators, or governing bodies.",
+        "specialized_retrieval_text": "Who owns the named property? The property is associated with several clubs, operators, or governing bodies."
+      },
+      {
+        "card_key": "search_qa||task||task_000021",
+        "optimized_trigger": "A question asks both how long a person pursued an activity and in what capacity they pursued it.",
+        "specialized_retrieval_text": "For how long did the person pursue the activity, and what was their role or capacity in that activity? The question requests both duration and capacity."
+      },
+      {
+        "card_key": "search_qa||task||task_000022",
+        "optimized_trigger": "A question asks which location within a subject's geographic range matches an ordinal or historical clue.",
+        "specialized_retrieval_text": "Which location in the subject's geographic range fits the specified ordinal position or historical clue?"
+      },
+      {
+        "card_key": "search_qa||task||task_000023",
+        "optimized_trigger": "An award question specifies both an event edition and a particular award subcategory.",
+        "specialized_retrieval_text": "An award question names a specific edition of an event and an exact award subcategory within that edition."
+      },
+      {
+        "card_key": "search_qa||task||task_000024",
+        "optimized_trigger": "A question asks what medium or category is shared by named works whose titles are ambiguous.",
+        "specialized_retrieval_text": "What medium or category do these named works have in common? The titles can refer to more than one work."
+      }
+    ]
+  },
+  {
+    "batch_idx": 18,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5291,
+      "completion_tokens": 375,
+      "total_tokens": 5666,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000025\",\n    \"optimized_trigger\": \"A question asks who holds the record for the greatest number of achievements in a category.\",\n    \"specialized_retrieval_text\": \"Who has the most achievements in the specified category, or who holds the record for the highest achievement total in that category?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000026\",\n    \"optimized_trigger\": \"A question asks for an attribute of a relative of a named person.\",\n    \"specialized_retrieval_text\": \"The factual question names a person and asks for information about that person's relative, with the requested attribute belonging to the relative.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000027\",\n    \"optimized_trigger\": \"A question asks for a geographic feature near a city associated with a transport facility.\",\n    \"specialized_retrieval_text\": \"Which geographic feature is near the city linked to the transport facility mentioned in the question?\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000028\",\n    \"optimized_trigger\": \"A question asks who originated a technology, and the sources describe multiple contributors or milestones.\",\n    \"specialized_retrieval_text\": \"Who invented or originated the technology? The available sources describe several contributors or multiple milestones in its development.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000029\",\n    \"optimized_trigger\": \"A casting question asks for the performer of a character identified by that character's relationship to another character.\",\n    \"specialized_retrieval_text\": \"Who plays the character described through a relationship to another character in the production?\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000025",
+        "optimized_trigger": "A question asks who holds the record for the greatest number of achievements in a category.",
+        "specialized_retrieval_text": "Who has the most achievements in the specified category, or who holds the record for the highest achievement total in that category?"
+      },
+      {
+        "card_key": "search_qa||task||task_000026",
+        "optimized_trigger": "A question asks for an attribute of a relative of a named person.",
+        "specialized_retrieval_text": "The factual question names a person and asks for information about that person's relative, with the requested attribute belonging to the relative."
+      },
+      {
+        "card_key": "search_qa||task||task_000027",
+        "optimized_trigger": "A question asks for a geographic feature near a city associated with a transport facility.",
+        "specialized_retrieval_text": "Which geographic feature is near the city linked to the transport facility mentioned in the question?"
+      },
+      {
+        "card_key": "search_qa||task||task_000028",
+        "optimized_trigger": "A question asks who originated a technology, and the sources describe multiple contributors or milestones.",
+        "specialized_retrieval_text": "Who invented or originated the technology? The available sources describe several contributors or multiple milestones in its development."
+      },
+      {
+        "card_key": "search_qa||task||task_000029",
+        "optimized_trigger": "A casting question asks for the performer of a character identified by that character's relationship to another character.",
+        "specialized_retrieval_text": "Who plays the character described through a relationship to another character in the production?"
+      }
+    ]
+  },
+  {
+    "batch_idx": 19,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5293,
+      "completion_tokens": 392,
+      "total_tokens": 5685
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||task||task_000030\",\n    \"optimized_trigger\": \"A question asks which named candidate meets several descriptive conditions.\",\n    \"specialized_retrieval_text\": \"The factual question names candidates and asks which one matches all of several descriptive clues.\"\n  },\n  {\n    \"card_key\": \"search_qa||task||task_000031\",\n    \"optimized_trigger\": \"An identification question combines a precise biographical attribute with a relationship to another person.\",\n    \"specialized_retrieval_text\": \"The question asks who matches both a specific biographical detail and a stated relationship to another person.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000001\",\n    \"optimized_trigger\": \"Retrieved passages explicitly identify the requested work and support its relevant connection, and repeated searches return the same evidence.\",\n    \"specialized_retrieval_text\": \"The retrieved snippets explicitly name the work asked for and substantiate the connection relevant to the question; repeated queries keep returning the same evidence.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000002\",\n    \"optimized_trigger\": \"A prior search used an incorrect entity name or an ambiguous attribute phrase despite earlier evidence identifying the entity.\",\n    \"specialized_retrieval_text\": \"Earlier retrieved evidence identifies the entity, but a subsequent search query used the wrong entity name or ambiguous wording for the attribute.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000003\",\n    \"optimized_trigger\": \"The evidence identifies the requested work but establishes the person's contribution only to an associated component.\",\n    \"specialized_retrieval_text\": \"The question asks for a work, and the retrieved evidence identifies it, but the documented credit for the person covers only an associated component of that work.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||task||task_000030",
+        "optimized_trigger": "A question asks which named candidate meets several descriptive conditions.",
+        "specialized_retrieval_text": "The factual question names candidates and asks which one matches all of several descriptive clues."
+      },
+      {
+        "card_key": "search_qa||task||task_000031",
+        "optimized_trigger": "An identification question combines a precise biographical attribute with a relationship to another person.",
+        "specialized_retrieval_text": "The question asks who matches both a specific biographical detail and a stated relationship to another person."
+      },
+      {
+        "card_key": "search_qa||step||step_000001",
+        "optimized_trigger": "Retrieved passages explicitly identify the requested work and support its relevant connection, and repeated searches return the same evidence.",
+        "specialized_retrieval_text": "The retrieved snippets explicitly name the work asked for and substantiate the connection relevant to the question; repeated queries keep returning the same evidence."
+      },
+      {
+        "card_key": "search_qa||step||step_000002",
+        "optimized_trigger": "A prior search used an incorrect entity name or an ambiguous attribute phrase despite earlier evidence identifying the entity.",
+        "specialized_retrieval_text": "Earlier retrieved evidence identifies the entity, but a subsequent search query used the wrong entity name or ambiguous wording for the attribute."
+      },
+      {
+        "card_key": "search_qa||step||step_000003",
+        "optimized_trigger": "The evidence identifies the requested work but establishes the person's contribution only to an associated component.",
+        "specialized_retrieval_text": "The question asks for a work, and the retrieved evidence identifies it, but the documented credit for the person covers only an associated component of that work."
+      }
+    ]
+  },
+  {
+    "batch_idx": 20,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5264,
+      "completion_tokens": 435,
+      "total_tokens": 5699
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000004\",\n    \"optimized_trigger\": \"Retrieved passages already establish the attribute or event requested by the question in its relevant context.\",\n    \"specialized_retrieval_text\": \"The question asks for an attribute or event, and the current retrieved snippets already establish that attribute or event in the context relevant to the question.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000005\",\n    \"optimized_trigger\": \"Broad searches for a ranking return general summaries without identifying the rank requested by the question.\",\n    \"specialized_retrieval_text\": \"The question asks about a specific rank, but broad ranking queries return only general summaries, and the current search results do not identify the requested ranking position.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000006\",\n    \"optimized_trigger\": \"Repeated searches for an intermediate person in a multi-hop question return general pages without identifying that person.\",\n    \"specialized_retrieval_text\": \"The question requires identifying a person as an intermediate step, but repeated searches for that person keep returning general pages that do not establish who the person is.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000008\",\n    \"optimized_trigger\": \"The question asks which of two candidates satisfies a comparison, and the evidence supplies the attributes needed to compare both candidates.\",\n    \"specialized_retrieval_text\": \"The question asks which of two candidates meets a comparison criterion, and the current retrieved snippets provide the relevant attributes for both candidates.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000010\",\n    \"optimized_trigger\": \"The evidence lists members of a group, and the question asks for an attribute of the member paired with an explicitly named member.\",\n    \"specialized_retrieval_text\": \"The current retrieved snippets list a group's members. The question explicitly names one member and asks for an attribute of the other member paired with that named member.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000004",
+        "optimized_trigger": "Retrieved passages already establish the attribute or event requested by the question in its relevant context.",
+        "specialized_retrieval_text": "The question asks for an attribute or event, and the current retrieved snippets already establish that attribute or event in the context relevant to the question."
+      },
+      {
+        "card_key": "search_qa||step||step_000005",
+        "optimized_trigger": "Broad searches for a ranking return general summaries without identifying the rank requested by the question.",
+        "specialized_retrieval_text": "The question asks about a specific rank, but broad ranking queries return only general summaries, and the current search results do not identify the requested ranking position."
+      },
+      {
+        "card_key": "search_qa||step||step_000006",
+        "optimized_trigger": "Repeated searches for an intermediate person in a multi-hop question return general pages without identifying that person.",
+        "specialized_retrieval_text": "The question requires identifying a person as an intermediate step, but repeated searches for that person keep returning general pages that do not establish who the person is."
+      },
+      {
+        "card_key": "search_qa||step||step_000008",
+        "optimized_trigger": "The question asks which of two candidates satisfies a comparison, and the evidence supplies the attributes needed to compare both candidates.",
+        "specialized_retrieval_text": "The question asks which of two candidates meets a comparison criterion, and the current retrieved snippets provide the relevant attributes for both candidates."
+      },
+      {
+        "card_key": "search_qa||step||step_000010",
+        "optimized_trigger": "The evidence lists members of a group, and the question asks for an attribute of the member paired with an explicitly named member.",
+        "specialized_retrieval_text": "The current retrieved snippets list a group's members. The question explicitly names one member and asks for an attribute of the other member paired with that named member."
+      }
+    ]
+  },
+  {
+    "batch_idx": 21,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5270,
+      "completion_tokens": 416,
+      "total_tokens": 5686,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000011\",\n    \"optimized_trigger\": \"Retrieved passages identify a work's creator but do not establish the attribute requested about that creator.\",\n    \"specialized_retrieval_text\": \"The question asks for an attribute of a work's creator. Current retrieved snippets establish who created the work, but do not establish the creator's requested attribute.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000012\",\n    \"optimized_trigger\": \"A retrieved passage identifies both participants in a contest and explicitly states which participant defeated the other.\",\n    \"specialized_retrieval_text\": \"Current retrieved text names both contest participants and explicitly says who beat whom, establishing the winner and the defeated opponent.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000014\",\n    \"optimized_trigger\": \"A present-tense ranking question has retrieved only historical accounts of entities holding the requested position.\",\n    \"specialized_retrieval_text\": \"The question asks who or what currently holds a particular ranking position. Current search results contain only historical accounts of entities holding that position.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000015\",\n    \"optimized_trigger\": \"The question asks whether two entities share an attribute, but retrieved evidence covers only one of the two entities.\",\n    \"specialized_retrieval_text\": \"The question compares two entities to determine whether they have the same attribute. Current retrieved snippets provide evidence about only one entity.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000017\",\n    \"optimized_trigger\": \"The question asks when an event occurred, and the evidence explicitly provides a complete date for that event.\",\n    \"specialized_retrieval_text\": \"The question asks when the event happened. Current retrieved text explicitly states the event's full date, including day, month, and year.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000011",
+        "optimized_trigger": "Retrieved passages identify a work's creator but do not establish the attribute requested about that creator.",
+        "specialized_retrieval_text": "The question asks for an attribute of a work's creator. Current retrieved snippets establish who created the work, but do not establish the creator's requested attribute."
+      },
+      {
+        "card_key": "search_qa||step||step_000012",
+        "optimized_trigger": "A retrieved passage identifies both participants in a contest and explicitly states which participant defeated the other.",
+        "specialized_retrieval_text": "Current retrieved text names both contest participants and explicitly says who beat whom, establishing the winner and the defeated opponent."
+      },
+      {
+        "card_key": "search_qa||step||step_000014",
+        "optimized_trigger": "A present-tense ranking question has retrieved only historical accounts of entities holding the requested position.",
+        "specialized_retrieval_text": "The question asks who or what currently holds a particular ranking position. Current search results contain only historical accounts of entities holding that position."
+      },
+      {
+        "card_key": "search_qa||step||step_000015",
+        "optimized_trigger": "The question asks whether two entities share an attribute, but retrieved evidence covers only one of the two entities.",
+        "specialized_retrieval_text": "The question compares two entities to determine whether they have the same attribute. Current retrieved snippets provide evidence about only one entity."
+      },
+      {
+        "card_key": "search_qa||step||step_000017",
+        "optimized_trigger": "The question asks when an event occurred, and the evidence explicitly provides a complete date for that event.",
+        "specialized_retrieval_text": "The question asks when the event happened. Current retrieved text explicitly states the event's full date, including day, month, and year."
+      }
+    ]
+  },
+  {
+    "batch_idx": 22,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5304,
+      "completion_tokens": 429,
+      "total_tokens": 5733,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000018\",\n    \"optimized_trigger\": \"Retrieved evidence establishes whether each entity in the question satisfies the same stated condition.\",\n    \"specialized_retrieval_text\": \"The question asks whether multiple entities satisfy a shared condition, and the retrieved snippets establish whether each entity meets that condition.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000019\",\n    \"optimized_trigger\": \"The question asks for a relationship or event, and a retrieved passage names that relationship or event along with its participants.\",\n    \"specialized_retrieval_text\": \"The requested answer is the name of a relationship or event. A retrieved snippet names it and also names the participants involved.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000020\",\n    \"optimized_trigger\": \"Search results match a distinctive component title but have not yet established which parent work contains that component.\",\n    \"specialized_retrieval_text\": \"The retrieved results match the distinctive title of a component, but the snippets do not yet establish the parent work to which it belongs.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000021\",\n    \"optimized_trigger\": \"Repeated search results explicitly match both a work's title and its distinguishing description and identify the creator requested by the question.\",\n    \"specialized_retrieval_text\": \"The question asks who created a work. Repeated retrieved results explicitly match its title and distinguishing description and name the requested creator.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000022\",\n    \"optimized_trigger\": \"Evidence names several entities connected to the subject, and the question asks for the other entity besides the one identified by a distinguishing clue.\",\n    \"specialized_retrieval_text\": \"The retrieved snippets name several entities connected to the question's subject. The question gives a distinguishing clue identifying one of those entities and asks for the other entity besides that one.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000018",
+        "optimized_trigger": "Retrieved evidence establishes whether each entity in the question satisfies the same stated condition.",
+        "specialized_retrieval_text": "The question asks whether multiple entities satisfy a shared condition, and the retrieved snippets establish whether each entity meets that condition."
+      },
+      {
+        "card_key": "search_qa||step||step_000019",
+        "optimized_trigger": "The question asks for a relationship or event, and a retrieved passage names that relationship or event along with its participants.",
+        "specialized_retrieval_text": "The requested answer is the name of a relationship or event. A retrieved snippet names it and also names the participants involved."
+      },
+      {
+        "card_key": "search_qa||step||step_000020",
+        "optimized_trigger": "Search results match a distinctive component title but have not yet established which parent work contains that component.",
+        "specialized_retrieval_text": "The retrieved results match the distinctive title of a component, but the snippets do not yet establish the parent work to which it belongs."
+      },
+      {
+        "card_key": "search_qa||step||step_000021",
+        "optimized_trigger": "Repeated search results explicitly match both a work's title and its distinguishing description and identify the creator requested by the question.",
+        "specialized_retrieval_text": "The question asks who created a work. Repeated retrieved results explicitly match its title and distinguishing description and name the requested creator."
+      },
+      {
+        "card_key": "search_qa||step||step_000022",
+        "optimized_trigger": "Evidence names several entities connected to the subject, and the question asks for the other entity besides the one identified by a distinguishing clue.",
+        "specialized_retrieval_text": "The retrieved snippets name several entities connected to the question's subject. The question gives a distinguishing clue identifying one of those entities and asks for the other entity besides that one."
+      }
+    ]
+  },
+  {
+    "batch_idx": 23,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5313,
+      "completion_tokens": 444,
+      "total_tokens": 5757,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000023\",\n    \"optimized_trigger\": \"Retrieved evidence about a facility distinguishes the municipality where it is physically located from the metropolitan area it serves or the organization that operates it.\",\n    \"specialized_retrieval_text\": \"Current retrieved snippets about a facility distinguish its actual municipality from the metro area it serves or its operating organization.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000024\",\n    \"optimized_trigger\": \"Retrieved dates refer to a related milestone, such as popularization, but do not establish the origin event requested by the question.\",\n    \"specialized_retrieval_text\": \"The question asks when something originated, but the retrieved snippets give dates for a related milestone, such as popularization, without establishing the requested origin.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000025\",\n    \"optimized_trigger\": \"Retrieved evidence identifies both an original creator and a later contributor who held the same creative role.\",\n    \"specialized_retrieval_text\": \"The retrieved snippets name the person who originally created a work and another person who later contributed in that same creative role.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000026\",\n    \"optimized_trigger\": \"Retrieved passages link a performer to several productions, and a role description in one production closely matches the question, even if there may be a name discrepancy.\",\n    \"specialized_retrieval_text\": \"The retrieved biography or passages list several productions for a performer. One production has a role description closely matching the question, though the names may differ.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000027\",\n    \"optimized_trigger\": \"Retrieved results mention several intermediate entities, but a distinguishing clue identifies which entity requires a downstream attribute lookup.\",\n    \"specialized_retrieval_text\": \"The search results mention multiple entities that could be an intermediate step in answering the question. A distinguishing clue identifies which entity's attribute still needs to be looked up.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000023",
+        "optimized_trigger": "Retrieved evidence about a facility distinguishes the municipality where it is physically located from the metropolitan area it serves or the organization that operates it.",
+        "specialized_retrieval_text": "Current retrieved snippets about a facility distinguish its actual municipality from the metro area it serves or its operating organization."
+      },
+      {
+        "card_key": "search_qa||step||step_000024",
+        "optimized_trigger": "Retrieved dates refer to a related milestone, such as popularization, but do not establish the origin event requested by the question.",
+        "specialized_retrieval_text": "The question asks when something originated, but the retrieved snippets give dates for a related milestone, such as popularization, without establishing the requested origin."
+      },
+      {
+        "card_key": "search_qa||step||step_000025",
+        "optimized_trigger": "Retrieved evidence identifies both an original creator and a later contributor who held the same creative role.",
+        "specialized_retrieval_text": "The retrieved snippets name the person who originally created a work and another person who later contributed in that same creative role."
+      },
+      {
+        "card_key": "search_qa||step||step_000026",
+        "optimized_trigger": "Retrieved passages link a performer to several productions, and a role description in one production closely matches the question, even if there may be a name discrepancy.",
+        "specialized_retrieval_text": "The retrieved biography or passages list several productions for a performer. One production has a role description closely matching the question, though the names may differ."
+      },
+      {
+        "card_key": "search_qa||step||step_000027",
+        "optimized_trigger": "Retrieved results mention several intermediate entities, but a distinguishing clue identifies which entity requires a downstream attribute lookup.",
+        "specialized_retrieval_text": "The search results mention multiple entities that could be an intermediate step in answering the question. A distinguishing clue identifies which entity's attribute still needs to be looked up."
+      }
+    ]
+  },
+  {
+    "batch_idx": 24,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5311,
+      "completion_tokens": 452,
+      "total_tokens": 5763,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000028\",\n    \"optimized_trigger\": \"A candidate organization matches the location clue, but retrieved evidence has not established a relationship between the person and that organization.\",\n    \"specialized_retrieval_text\": \"The question includes a location clue, and retrieved snippets identify a candidate organization that fits that location, but do not link the person to that organization.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000031\",\n    \"optimized_trigger\": \"Retrieved evidence identifies related product models whose original launch dates do not match the question's introduction-date clue.\",\n    \"specialized_retrieval_text\": \"The question gives a date when a product was introduced. Retrieved snippets identify related product models, but their original launch dates differ from the date in the question.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000032\",\n    \"optimized_trigger\": \"Retrieved evidence places the subject in a municipality, while the question asks for the administrative area enclosing that municipality.\",\n    \"specialized_retrieval_text\": \"The question asks which enclosing administrative area contains the subject. Retrieved snippets locate the subject in a municipality, providing a different administrative level from the one requested.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000036\",\n    \"optimized_trigger\": \"Retrieved evidence matches an answer choice's distinguishing description but names the entity differently from that choice.\",\n    \"specialized_retrieval_text\": \"The question provides answer choices. Retrieved snippets describe an entity with the distinguishing features of one choice, but use a different name for that entity than the choice does.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000037\",\n    \"optimized_trigger\": \"Search results identify a production matching the requested medium and affiliation, while the question identifies the performer through another work.\",\n    \"specialized_retrieval_text\": \"The question introduces a performer by naming one work and asks for another production with a specified medium and affiliation. Search results identify a production that matches both the requested medium and affiliation.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000028",
+        "optimized_trigger": "A candidate organization matches the location clue, but retrieved evidence has not established a relationship between the person and that organization.",
+        "specialized_retrieval_text": "The question includes a location clue, and retrieved snippets identify a candidate organization that fits that location, but do not link the person to that organization."
+      },
+      {
+        "card_key": "search_qa||step||step_000031",
+        "optimized_trigger": "Retrieved evidence identifies related product models whose original launch dates do not match the question's introduction-date clue.",
+        "specialized_retrieval_text": "The question gives a date when a product was introduced. Retrieved snippets identify related product models, but their original launch dates differ from the date in the question."
+      },
+      {
+        "card_key": "search_qa||step||step_000032",
+        "optimized_trigger": "Retrieved evidence places the subject in a municipality, while the question asks for the administrative area enclosing that municipality.",
+        "specialized_retrieval_text": "The question asks which enclosing administrative area contains the subject. Retrieved snippets locate the subject in a municipality, providing a different administrative level from the one requested."
+      },
+      {
+        "card_key": "search_qa||step||step_000036",
+        "optimized_trigger": "Retrieved evidence matches an answer choice's distinguishing description but names the entity differently from that choice.",
+        "specialized_retrieval_text": "The question provides answer choices. Retrieved snippets describe an entity with the distinguishing features of one choice, but use a different name for that entity than the choice does."
+      },
+      {
+        "card_key": "search_qa||step||step_000037",
+        "optimized_trigger": "Search results identify a production matching the requested medium and affiliation, while the question identifies the performer through another work.",
+        "specialized_retrieval_text": "The question introduces a performer by naming one work and asks for another production with a specified medium and affiliation. Search results identify a production that matches both the requested medium and affiliation."
+      }
+    ]
+  },
+  {
+    "batch_idx": 25,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5302,
+      "completion_tokens": 418,
+      "total_tokens": 5720,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000038\",\n    \"optimized_trigger\": \"Search results identify the parent organization or mission of a named component but do not establish the requested quantity at the parent level.\",\n    \"specialized_retrieval_text\": \"Current retrieved snippets show which organization or mission the named component belongs to, but do not establish the quantity the question asks for about that parent organization or mission.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000039\",\n    \"optimized_trigger\": \"Retrieved installment counts distinguish content already released from content announced for a future installment.\",\n    \"specialized_retrieval_text\": \"Current retrieved snippets give installment counts and distinguish already released content from content announced for a future installment.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000041\",\n    \"optimized_trigger\": \"A name lookup has resolved an abbreviated brand to an explicitly stated full institutional name.\",\n    \"specialized_retrieval_text\": \"The name lookup results explicitly state the full institutional name corresponding to the abbreviated brand being looked up.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000042\",\n    \"optimized_trigger\": \"The question asks for the next recurring event, and search results distinguish a scheduled edition with a confirmed host from a later edition whose host remains unresolved.\",\n    \"specialized_retrieval_text\": \"The question asks about the next occurrence of a recurring event. Current retrieved snippets identify a scheduled edition with a confirmed host and distinguish it from a later edition whose host has not been settled.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000043\",\n    \"optimized_trigger\": \"Retrieved biographies describe one subject with a specific occupation and another through several professional activities.\",\n    \"specialized_retrieval_text\": \"Current biographical snippets name a specific occupation for one subject and describe several professional activities for the other subject.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000038",
+        "optimized_trigger": "Search results identify the parent organization or mission of a named component but do not establish the requested quantity at the parent level.",
+        "specialized_retrieval_text": "Current retrieved snippets show which organization or mission the named component belongs to, but do not establish the quantity the question asks for about that parent organization or mission."
+      },
+      {
+        "card_key": "search_qa||step||step_000039",
+        "optimized_trigger": "Retrieved installment counts distinguish content already released from content announced for a future installment.",
+        "specialized_retrieval_text": "Current retrieved snippets give installment counts and distinguish already released content from content announced for a future installment."
+      },
+      {
+        "card_key": "search_qa||step||step_000041",
+        "optimized_trigger": "A name lookup has resolved an abbreviated brand to an explicitly stated full institutional name.",
+        "specialized_retrieval_text": "The name lookup results explicitly state the full institutional name corresponding to the abbreviated brand being looked up."
+      },
+      {
+        "card_key": "search_qa||step||step_000042",
+        "optimized_trigger": "The question asks for the next recurring event, and search results distinguish a scheduled edition with a confirmed host from a later edition whose host remains unresolved.",
+        "specialized_retrieval_text": "The question asks about the next occurrence of a recurring event. Current retrieved snippets identify a scheduled edition with a confirmed host and distinguish it from a later edition whose host has not been settled."
+      },
+      {
+        "card_key": "search_qa||step||step_000043",
+        "optimized_trigger": "Retrieved biographies describe one subject with a specific occupation and another through several professional activities.",
+        "specialized_retrieval_text": "Current biographical snippets name a specific occupation for one subject and describe several professional activities for the other subject."
+      }
+    ]
+  },
+  {
+    "batch_idx": 26,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5287,
+      "completion_tokens": 420,
+      "total_tokens": 5707,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000044\",\n    \"optimized_trigger\": \"A passage explicitly gives the date requested for a facility, while nearby evidence describes the complex that contains that facility.\",\n    \"specialized_retrieval_text\": \"The question asks for a facility's date. A retrieved passage explicitly states that date for the facility, while nearby snippets describe the larger complex containing it.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000045\",\n    \"optimized_trigger\": \"Repeated search results correct an identity guessed in the query and explicitly establish the contribution being asked about.\",\n    \"specialized_retrieval_text\": \"The search query includes a guessed identity. Repeated retrieved results correct that identity and explicitly state the requested contribution.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000046\",\n    \"optimized_trigger\": \"Evidence directly identifies the requested location and the region containing it.\",\n    \"specialized_retrieval_text\": \"The question asks for a location, and the retrieved evidence directly names both that location and its enclosing region.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000047\",\n    \"optimized_trigger\": \"Search results distinguish the championship played in the calendar year specified in the question from the championship for the season labeled with that year.\",\n    \"specialized_retrieval_text\": \"The question names a championship and a year. Retrieved results distinguish the championship held during that calendar year from the championship associated with the season bearing the same year.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000048\",\n    \"optimized_trigger\": \"Recent search results concern unrelated entities with the target's name, while earlier evidence concerns the intended entity.\",\n    \"specialized_retrieval_text\": \"The latest retrieved snippets are about unrelated namesakes of the target entity, while earlier retrieved evidence is about the entity intended by the question.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000044",
+        "optimized_trigger": "A passage explicitly gives the date requested for a facility, while nearby evidence describes the complex that contains that facility.",
+        "specialized_retrieval_text": "The question asks for a facility's date. A retrieved passage explicitly states that date for the facility, while nearby snippets describe the larger complex containing it."
+      },
+      {
+        "card_key": "search_qa||step||step_000045",
+        "optimized_trigger": "Repeated search results correct an identity guessed in the query and explicitly establish the contribution being asked about.",
+        "specialized_retrieval_text": "The search query includes a guessed identity. Repeated retrieved results correct that identity and explicitly state the requested contribution."
+      },
+      {
+        "card_key": "search_qa||step||step_000046",
+        "optimized_trigger": "Evidence directly identifies the requested location and the region containing it.",
+        "specialized_retrieval_text": "The question asks for a location, and the retrieved evidence directly names both that location and its enclosing region."
+      },
+      {
+        "card_key": "search_qa||step||step_000047",
+        "optimized_trigger": "Search results distinguish the championship played in the calendar year specified in the question from the championship for the season labeled with that year.",
+        "specialized_retrieval_text": "The question names a championship and a year. Retrieved results distinguish the championship held during that calendar year from the championship associated with the season bearing the same year."
+      },
+      {
+        "card_key": "search_qa||step||step_000048",
+        "optimized_trigger": "Recent search results concern unrelated entities with the target's name, while earlier evidence concerns the intended entity.",
+        "specialized_retrieval_text": "The latest retrieved snippets are about unrelated namesakes of the target entity, while earlier retrieved evidence is about the entity intended by the question."
+      }
+    ]
+  },
+  {
+    "batch_idx": 27,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5300,
+      "completion_tokens": 426,
+      "total_tokens": 5726,
+      "prompt_tokens_details": {
+        "cached_tokens": 4352
+      }
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000050\",\n    \"optimized_trigger\": \"The question asks about a new installment, and retrieved evidence identifies a relevant installment and its release on a specific platform.\",\n    \"specialized_retrieval_text\": \"The question concerns a new installment. Current retrieved snippets identify a relevant installment and give release information specific to a platform.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000051\",\n    \"optimized_trigger\": \"The current lookup returns unrelated entities with the same name or literal matches to descriptive wording instead of the intended entity.\",\n    \"specialized_retrieval_text\": \"Current search results concern unrelated namesakes or pages that literally match descriptive words in the query, rather than the entity the question means.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000052\",\n    \"optimized_trigger\": \"Repeated searches for a specific item return related versions or later uses without identifying the participant requested by the question.\",\n    \"specialized_retrieval_text\": \"Multiple searches for the specific item keep retrieving nearby versions or subsequent uses, and the requested participant remains unresolved.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000053\",\n    \"optimized_trigger\": \"Broad searches using geography and population have not identified the target place, and the question names another place with a direct relationship to it.\",\n    \"specialized_retrieval_text\": \"Geographic and population searches have not resolved which place answers the question. The question explicitly names another place that has a direct relationship to the target.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000054\",\n    \"optimized_trigger\": \"The target entity has been identified, but broad performance search results do not include the quantity requested by the question.\",\n    \"specialized_retrieval_text\": \"The entity in the question is resolved. Current broad performance results omit the specific numerical quantity the question asks for.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000050",
+        "optimized_trigger": "The question asks about a new installment, and retrieved evidence identifies a relevant installment and its release on a specific platform.",
+        "specialized_retrieval_text": "The question concerns a new installment. Current retrieved snippets identify a relevant installment and give release information specific to a platform."
+      },
+      {
+        "card_key": "search_qa||step||step_000051",
+        "optimized_trigger": "The current lookup returns unrelated entities with the same name or literal matches to descriptive wording instead of the intended entity.",
+        "specialized_retrieval_text": "Current search results concern unrelated namesakes or pages that literally match descriptive words in the query, rather than the entity the question means."
+      },
+      {
+        "card_key": "search_qa||step||step_000052",
+        "optimized_trigger": "Repeated searches for a specific item return related versions or later uses without identifying the participant requested by the question.",
+        "specialized_retrieval_text": "Multiple searches for the specific item keep retrieving nearby versions or subsequent uses, and the requested participant remains unresolved."
+      },
+      {
+        "card_key": "search_qa||step||step_000053",
+        "optimized_trigger": "Broad searches using geography and population have not identified the target place, and the question names another place with a direct relationship to it.",
+        "specialized_retrieval_text": "Geographic and population searches have not resolved which place answers the question. The question explicitly names another place that has a direct relationship to the target."
+      },
+      {
+        "card_key": "search_qa||step||step_000054",
+        "optimized_trigger": "The target entity has been identified, but broad performance search results do not include the quantity requested by the question.",
+        "specialized_retrieval_text": "The entity in the question is resolved. Current broad performance results omit the specific numerical quantity the question asks for."
+      }
+    ]
+  },
+  {
+    "batch_idx": 28,
+    "status": "ok",
+    "attempt": 1,
+    "usage": {
+      "prompt_tokens": 5325,
+      "completion_tokens": 452,
+      "total_tokens": 5777
+    },
+    "raw_content": "[\n  {\n    \"card_key\": \"search_qa||step||step_000055\",\n    \"optimized_trigger\": \"Search results identify the production matching the question's clues, but the question asks which character a performer played.\",\n    \"specialized_retrieval_text\": \"The question asks for the character played by a performer. Retrieved snippets identify the production that matches the clues, resolving the production context for the requested role.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000056\",\n    \"optimized_trigger\": \"Search results associate multiple performers with an ambiguous title, and one passage explicitly connects a candidate to both that title and the career total requested by the question.\",\n    \"specialized_retrieval_text\": \"The question requests a performer's career total using an ambiguous title as a clue. Retrieved snippets show multiple performers associated with the title, with one passage explicitly linking a candidate to that title and stating the requested career total.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000057\",\n    \"optimized_trigger\": \"Voice-cast search results distinguish a production's original cast from the cast of a language-specific dub.\",\n    \"specialized_retrieval_text\": \"Retrieved voice-cast snippets distinguish the production's original voice performers from performers credited in a particular language dub.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000058\",\n    \"optimized_trigger\": \"Search results link an item to its parent collection but do not establish the release attribution requested by the question.\",\n    \"specialized_retrieval_text\": \"The question asks for an item's release attribution. Retrieved snippets identify the parent collection containing the item, but do not establish the requested release credit.\"\n  },\n  {\n    \"card_key\": \"search_qa||step||step_000059\",\n    \"optimized_trigger\": \"A search phrased with an informal event description returns competitions whose format or participant category differs from the event requested.\",\n    \"specialized_retrieval_text\": \"The search query uses an informal description of the requested event, and retrieved competition snippets concern a different event format or participant category.\"\n  }\n]",
+    "parsed": [
+      {
+        "card_key": "search_qa||step||step_000055",
+        "optimized_trigger": "Search results identify the production matching the question's clues, but the question asks which character a performer played.",
+        "specialized_retrieval_text": "The question asks for the character played by a performer. Retrieved snippets identify the production that matches the clues, resolving the production context for the requested role."
+      },
+      {
+        "card_key": "search_qa||step||step_000056",
+        "optimized_trigger": "Search results associate multiple performers with an ambiguous title, and one passage explicitly connects a candidate to both that title and the career total requested by the question.",
+        "specialized_retrieval_text": "The question requests a performer's career total using an ambiguous title as a clue. Retrieved snippets show multiple performers associated with the title, with one passage explicitly linking a candidate to that title and stating the requested career total."
+      },
+      {
+        "card_key": "search_qa||step||step_000057",
+        "optimized_trigger": "Voice-cast search results distinguish a production's original cast from the cast of a language-specific dub.",
+        "specialized_retrieval_text": "Retrieved voice-cast snippets distinguish the production's original voice performers from performers credited in a particular language dub."
+      },
+      {
+        "card_key": "search_qa||step||step_000058",
+        "optimized_trigger": "Search results link an item to its parent collection but do not establish the release attribution requested by the question.",
+        "specialized_retrieval_text": "The question asks for an item's release attribution. Retrieved snippets identify the parent collection containing the item, but do not establish the requested release credit."
+      },
+      {
+        "card_key": "search_qa||step||step_000059",
+        "optimized_trigger": "A search phrased with an informal event description returns competitions whose format or participant category differs from the event requested.",
+        "specialized_retrieval_text": "The search query uses an informal description of the requested event, and retrieved competition snippets concern a different event format or participant category."
+      }
+    ]
+  }
+]

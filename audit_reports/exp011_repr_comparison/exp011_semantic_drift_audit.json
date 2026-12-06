@@ -1,0 +1,1017 @@
+[
+  {
+    "card_key": "webshop||task||task_000001",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves required attributes, selectable options, and price limit."
+  },
+  {
+    "card_key": "webshop||task||task_000002",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves multiple selectable options and price limit."
+  },
+  {
+    "card_key": "webshop||task||task_000003",
+    "c_status": "faithful",
+    "c_note": "Shopping context preserves the goal's exact variant labels and potentially similar alternatives.",
+    "d_status": "faithful",
+    "d_note": "Preserves exact requested variant labels and the possibility of visually similar alternatives."
+  },
+  {
+    "card_key": "webshop||task||task_000009",
+    "c_status": "faithful",
+    "c_note": "Preserves distinguishing requirement, selectable options, and budget; licensing remains illustrative.",
+    "d_status": "faithful",
+    "d_note": "Preserves distinguishing requirement, requested options, and budget; licensing remains an example."
+  },
+  {
+    "card_key": "webshop||task||task_000010",
+    "c_status": "faithful",
+    "c_note": "Preserves unusual variant label, product type, and budget.",
+    "d_status": "faithful",
+    "d_note": "Preserves requested product type, unusual variant label, and budget."
+  },
+  {
+    "card_key": "webshop||task||task_000012",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Required option selections and stated budget preserve the original shopping constraints."
+  },
+  {
+    "card_key": "webshop||task||task_000013",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves multiple specified option selections and price limit."
+  },
+  {
+    "card_key": "webshop||task||task_000014",
+    "c_status": "faithful",
+    "c_note": "Preserves multiple required selectable options and budget.",
+    "d_status": "faithful",
+    "d_note": "Preserves multiple required option selections and stated budget."
+  },
+  {
+    "card_key": "webshop||step||step_000001",
+    "c_status": "faithful",
+    "c_note": "Preserves affordable current result and plausible title match for product and compatibility.",
+    "d_status": "faithful",
+    "d_note": "Search results framing preserves the visible affordable candidate and plausible product and compatibility title match."
+  },
+  {
+    "card_key": "webshop||step||step_000002",
+    "c_status": "faithful",
+    "c_note": "Preserves current product affordability and availability of requested choices in option controls.",
+    "d_status": "faithful",
+    "d_note": "Item page framing preserves current product affordability and requested choices in option controls."
+  },
+  {
+    "card_key": "webshop||step||step_000003",
+    "c_status": "faithful",
+    "c_note": "Preserves the required choice being absent from the current item's option controls.",
+    "d_status": "faithful",
+    "d_note": "Preserves the missing required option choice and current product context."
+  },
+  {
+    "card_key": "webshop||step||step_000004",
+    "c_status": "faithful",
+    "c_note": "Preserves item suitability, all requested options clicked, and unchanged page text.",
+    "d_status": "faithful",
+    "d_note": "Preserves every applicability condition, including completed option clicks and unchanged visible text."
+  },
+  {
+    "card_key": "webshop||step||step_000005",
+    "c_status": "faithful",
+    "c_note": "Preserves visible product links and the alternative conditions of absent target or ineffective click.",
+    "d_status": "faithful",
+    "d_note": "Preserves the results context and both alternative click-target failure conditions."
+  },
+  {
+    "card_key": "webshop||step||step_000006",
+    "c_status": "faithful",
+    "c_note": "Preserves suitability, exact requested labels being visible, and unchanged text after clicking.",
+    "d_status": "faithful",
+    "d_note": "Preserves all conditions concerning product suitability, exact labels, and unchanged text."
+  },
+  {
+    "card_key": "webshop||step||step_000008",
+    "c_status": "faithful",
+    "c_note": "Preserves the visible Search page and preceding return from a product.",
+    "d_status": "faithful",
+    "d_note": "Preserves the Search page state and return-from-product sequence."
+  },
+  {
+    "card_key": "webshop||step||step_000009",
+    "c_status": "faithful",
+    "c_note": "Preserves affordability, partial matches across results, and inclusion of unrelated product types.",
+    "d_status": "faithful",
+    "d_note": "Preserves within-budget results matching different goal components, including unrelated types."
+  },
+  {
+    "card_key": "webshop||step||step_000010",
+    "c_status": "faithful",
+    "c_note": "Preserves affordability and requested choices displayed across multiple option groups.",
+    "d_status": "faithful",
+    "d_note": "Preserves the product's budget fit and requested choices spanning more than one option group."
+  },
+  {
+    "card_key": "webshop||step||step_000013",
+    "c_status": "faithful",
+    "c_note": "Preserves visible titles matching different goal components and explicit contradictions of required attributes.",
+    "d_status": "faithful",
+    "d_note": "Preserves differing title matches and explicit attribute conflicts with requirements."
+  },
+  {
+    "card_key": "webshop||step||step_000014",
+    "c_status": "faithful",
+    "c_note": "Preserves visible requested controls, including compound labels or wording differing from guessed targets.",
+    "d_status": "faithful",
+    "d_note": "Preserves requested choices and both specified label forms."
+  },
+  {
+    "card_key": "webshop||step||step_000015",
+    "c_status": "faithful",
+    "c_note": "Preserves all requested labels being visible and unchanged item page text after clicks.",
+    "d_status": "faithful",
+    "d_note": "Preserves complete requested-label visibility and unchanged text following label clicks."
+  },
+  {
+    "card_key": "webshop||step||step_000017",
+    "c_status": "faithful",
+    "c_note": "Preserves the Search-only page state and return from a product.",
+    "d_status": "faithful",
+    "d_note": "Preserves the Search-only page state and return from a product page."
+  },
+  {
+    "card_key": "webshop||step||step_000019",
+    "c_status": "faithful",
+    "c_note": "Preserves plausible matches alongside higher-ranked products with conflicting titles or excessive prices.",
+    "d_status": "faithful",
+    "d_note": "Preserves search results, plausible matches, higher ranking, and title or budget conflicts."
+  },
+  {
+    "card_key": "webshop||step||step_000022",
+    "c_status": "faithful",
+    "c_note": "Preserves affordability, differing attribute matches, requested unit amount, and variant mismatch.",
+    "d_status": "faithful",
+    "d_note": "Preserves affordable results matching different attributes and a unit-matching listing displaying the wrong variant."
+  },
+  {
+    "card_key": "webshop||step||step_000025",
+    "c_status": "faithful",
+    "c_note": "Preserves the explicit option and an alternative that better matches descriptive wording.",
+    "d_status": "faithful",
+    "d_note": "Preserves item-page options and the distinction between explicit requirements and stronger descriptive overlap."
+  },
+  {
+    "card_key": "webshop||step||step_000026",
+    "c_status": "faithful",
+    "c_note": "Preserves the Search-only state, including unchanged pages after search attempts.",
+    "d_status": "faithful",
+    "d_note": "Preserves the Search-only state without requiring previous unsuccessful searches."
+  },
+  {
+    "card_key": "webshop||step||step_000027",
+    "c_status": "faithful",
+    "c_note": "Preserves the Search page, preceding unsuccessful inspection, and ability to shorten the query.",
+    "d_status": "faithful",
+    "d_note": "Preserves all three conditions: Search page, unsuccessful inspection, and a query that can be shortened."
+  },
+  {
+    "card_key": "alfworld||task||task_000001",
+    "c_status": "faithful",
+    "c_note": "Preserves the goal of examining a target object under a lamp.",
+    "d_status": "faithful",
+    "d_note": "Rephrases examining as looking at while preserving the target and lamp requirement."
+  },
+  {
+    "card_key": "alfworld||task||task_000002",
+    "c_status": "faithful",
+    "c_note": "Preserves both cooling the object and placing it at a destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves the required cooling and destination placement."
+  },
+  {
+    "card_key": "alfworld||task||task_000003",
+    "c_status": "faithful",
+    "c_note": "Preserves heating the target and placing it at a destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves both required goal components: heating and destination placement."
+  },
+  {
+    "card_key": "alfworld||task||task_000004",
+    "c_status": "faithful",
+    "c_note": "Preserves cleaning the target and placing it at a destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves both required goal components: cleaning and destination placement."
+  },
+  {
+    "card_key": "alfworld||task||task_000007",
+    "c_status": "faithful",
+    "c_note": "Preserves cleaning, specified object type, and destination placement.",
+    "d_status": "faithful",
+    "d_note": "Preserves cleaning the requested object type and placing it at the requested destination."
+  },
+  {
+    "card_key": "alfworld||task||task_000008",
+    "c_status": "faithful",
+    "c_note": "Preserves heating, specified object type, and destination placement.",
+    "d_status": "faithful",
+    "d_note": "Preserves heating the requested object type and placing it at the requested destination."
+  },
+  {
+    "card_key": "alfworld||task||task_000009",
+    "c_status": "faithful",
+    "c_note": "Preserves placement of the specified object type at the goal destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves the requested object type and destination placement."
+  },
+  {
+    "card_key": "alfworld||task||task_000012",
+    "c_status": "faithful",
+    "c_note": "Preserves the required heated state and specified destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves the requirement for a heated object at the requested destination."
+  },
+  {
+    "card_key": "alfworld||task||task_000013",
+    "c_status": "faithful",
+    "c_note": "Distinct objects expresses two instances; specified type and shared destination remain intact.",
+    "d_status": "faithful",
+    "d_note": "Preserves two separate instances of the requested type at one destination."
+  },
+  {
+    "card_key": "alfworld||task||task_000015",
+    "c_status": "faithful",
+    "c_note": "Preserves cooling the target and placing it at the goal destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves target cooling and destination placement; in or on reflects receptacle placement."
+  },
+  {
+    "card_key": "alfworld||task||task_000016",
+    "c_status": "faithful",
+    "c_note": "Preserves all applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Looking at the specified object under a lamp preserves the examination requirement."
+  },
+  {
+    "card_key": "alfworld||task||task_000017",
+    "c_status": "faithful",
+    "c_note": "Preserves the specified object type and destination placement.",
+    "d_status": "faithful",
+    "d_note": "Preserves requested object type and placement at the destination."
+  },
+  {
+    "card_key": "alfworld||task||task_000018",
+    "c_status": "faithful",
+    "c_note": "Preserves cleaning the requested object type and delivering it to the destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves cleaning and delivering the same requested object to the destination."
+  },
+  {
+    "card_key": "alfworld||step||step_000001",
+    "c_status": "faithful",
+    "c_note": "Preserves prior target pickup and outstanding heating requirement.",
+    "d_status": "faithful",
+    "d_note": "Preserves target pickup and the continuing need for heating."
+  },
+  {
+    "card_key": "alfworld||step||step_000002",
+    "c_status": "addition",
+    "c_note": "Adds a requirement that the task involve looking at the object under the lamp.",
+    "d_status": "addition",
+    "d_note": "Adds a requirement that the task involve looking at the object under the lamp."
+  },
+  {
+    "card_key": "alfworld||step||step_000003",
+    "c_status": "addition",
+    "c_note": "Adds subsequent placement in a receptacle as a task requirement.",
+    "d_status": "addition",
+    "d_note": "Adds subsequent placement in a requested receptacle as a task requirement."
+  },
+  {
+    "card_key": "alfworld||step||step_000004",
+    "c_status": "addition",
+    "c_note": "Adds subsequent placement in a receptacle as a task requirement.",
+    "d_status": "addition",
+    "d_note": "Adds subsequent placement in a requested receptacle as a task requirement."
+  },
+  {
+    "card_key": "alfworld||step||step_000005",
+    "c_status": "addition",
+    "c_note": "Restricts applicability to simple pick-and-place tasks; original also covers complex tasks with only delivery remaining.",
+    "d_status": "addition",
+    "d_note": "Adds a pick-and-place task specification where the original requires only held status and delivery remaining."
+  },
+  {
+    "card_key": "alfworld||step||step_000006",
+    "c_status": "addition",
+    "c_note": "Adds looking at the target as the task objective beyond bringing it under the required lamp.",
+    "d_status": "addition",
+    "d_note": "Adds looking at the target as the task objective beyond bringing it under the required lamp."
+  },
+  {
+    "card_key": "alfworld||step||step_000007",
+    "c_status": "faithful",
+    "c_note": "Preserves successful heating and the fridge as the requested destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful heating and placement in the requested fridge."
+  },
+  {
+    "card_key": "alfworld||step||step_000008",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cleaning and continued possession of the cleaned target.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cleaning and continued possession of the cleaned target."
+  },
+  {
+    "card_key": "alfworld||step||step_000012",
+    "c_status": "faithful",
+    "c_note": "Preserves successful heating and continued possession of the heated target.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful heating and continued possession of the heated target."
+  },
+  {
+    "card_key": "alfworld||step||step_000013",
+    "c_status": "faithful",
+    "c_note": "Preserves the two-object task, held requested object, and unfinished delivery.",
+    "d_status": "faithful",
+    "d_note": "Preserves the two-object task, held requested object, and unfinished delivery."
+  },
+  {
+    "card_key": "alfworld||step||step_000014",
+    "c_status": "addition",
+    "c_note": "Specifies looking at the target as the lighting objective, narrowing the original unspecified lighting goal.",
+    "d_status": "addition",
+    "d_note": "Specifies looking at the target as the lighting objective, narrowing the original unspecified lighting goal."
+  },
+  {
+    "card_key": "alfworld||step||step_000015",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cooling and continued possession of the same cooled target.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cooling and continued possession of the same cooled target."
+  },
+  {
+    "card_key": "alfworld||step||step_000016",
+    "c_status": "faithful",
+    "c_note": "Preserves placement of one matching target and the outstanding need for a second distinct instance.",
+    "d_status": "faithful",
+    "d_note": "Preserves the placed matching object and the need for a second distinct matching object."
+  },
+  {
+    "card_key": "alfworld||step||step_000017",
+    "c_status": "faithful",
+    "c_note": "Preserves possession, placement-only intent, and an appliance destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves the held target, appliance destination, and placement-only goal."
+  },
+  {
+    "card_key": "alfworld||step||step_000018",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cooling, possession, and required microwave delivery.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cooling, possession of the cooled target, and outstanding microwave delivery."
+  },
+  {
+    "card_key": "alfworld||step||step_000019",
+    "c_status": "faithful",
+    "c_note": "Preserves the two-object task, held target, and another matching object already at the destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves the two-object placement goal and both objects' respective locations."
+  },
+  {
+    "card_key": "alfworld||step||step_000020",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cooling and the requested microwave destination without adding possession.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cooling and microwave placement as the requested destination."
+  },
+  {
+    "card_key": "alfworld||step||step_000021",
+    "c_status": "faithful",
+    "c_note": "Preserves the activated required lamp and absence of the requested type among observed nearby objects.",
+    "d_status": "addition",
+    "d_note": "Adds an explicit goal of looking at the object using the lamp."
+  },
+  {
+    "card_key": "alfworld||step||step_000023",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cooling, possession, and required microwave placement.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cooling, possession of that target, and microwave placement."
+  },
+  {
+    "card_key": "alfworld||step||step_000034",
+    "c_status": "faithful",
+    "c_note": "Preserves successful cleaning and continued possession of the same cleaned target.",
+    "d_status": "faithful",
+    "d_note": "Preserves successful cleaning and continued possession of the cleaned target."
+  },
+  {
+    "card_key": "alfworld||step||step_000036",
+    "c_status": "faithful",
+    "c_note": "Preserves confirmed heating, continued possession, and the requested fridge destination.",
+    "d_status": "faithful",
+    "d_note": "Preserves confirmed heating, continued possession of the heated target, and fridge placement."
+  },
+  {
+    "card_key": "alfworld||step||step_000037",
+    "c_status": "addition",
+    "c_note": "Adds a requirement that the task involve examining an object under the lamp.",
+    "d_status": "addition",
+    "d_note": "Adds a requirement that the task involve looking at the object using the lamp."
+  },
+  {
+    "card_key": "alfworld||step||step_000038",
+    "c_status": "addition",
+    "c_note": "Restricts applicability to two-object placement tasks; the original does not specify the total required count.",
+    "d_status": "addition",
+    "d_note": "Requires placing exactly two matching objects, whereas the original only requires needing a distinct second object."
+  },
+  {
+    "card_key": "alfworld||step||step_000039",
+    "c_status": "addition",
+    "c_note": "Adds a task requirement to place the heated object in a receptacle.",
+    "d_status": "addition",
+    "d_note": "Adds a goal-receptacle placement requirement absent from the original trigger."
+  },
+  {
+    "card_key": "alfworld||step||step_000040",
+    "c_status": "faithful",
+    "c_note": "Preserves the two-object task, held matching object, and pending delivery.",
+    "d_status": "faithful",
+    "d_note": "Preserves the two-object placement task and the held object's undelivered state."
+  },
+  {
+    "card_key": "alfworld||step||step_000041",
+    "c_status": "addition",
+    "c_note": "Adds a two-object placement task requirement absent from the original trigger.",
+    "d_status": "addition",
+    "d_note": "Adds a two-object placement task requirement while retaining the held and visibly present distinct matches."
+  },
+  {
+    "card_key": "alfworld||step||step_000042",
+    "c_status": "addition",
+    "c_note": "Adds a task requirement to place the target in a receptacle after heating.",
+    "d_status": "addition",
+    "d_note": "Adds a destination-receptacle placement requirement absent from the original trigger."
+  },
+  {
+    "card_key": "search_qa||task||task_000001",
+    "c_status": "faithful",
+    "c_note": "Preserves identification through a work and the requested person's connection through an event or production.",
+    "d_status": "faithful",
+    "d_note": "Preserves the work-based identification and event-or-production link to another person."
+  },
+  {
+    "card_key": "search_qa||task||task_000002",
+    "c_status": "faithful",
+    "c_note": "Preserves the described intermediate person and requested associated organization or attribute.",
+    "d_status": "faithful",
+    "d_note": "Preserves asking for an associated organization or attribute of the described person."
+  },
+  {
+    "card_key": "search_qa||task||task_000003",
+    "c_status": "faithful",
+    "c_note": "Preserves the request for the contributor of a specific component of a collaborative work.",
+    "d_status": "faithful",
+    "d_note": "Preserves the specified contribution and the work's collaborative nature."
+  },
+  {
+    "card_key": "search_qa||task||task_000004",
+    "c_status": "faithful",
+    "c_note": "Preserves attraction-based facility identification, ownership or operation, and the period before a transition.",
+    "d_status": "faithful",
+    "d_note": "Preserves the facility identification, requested roles, and pre-transition time boundary."
+  },
+  {
+    "card_key": "search_qa||task||task_000005",
+    "c_status": "faithful",
+    "c_note": "Preserves biography subject identification and the occupational description.",
+    "d_status": "faithful",
+    "d_note": "Preserves the question about a biography's subject and its occupational clue."
+  },
+  {
+    "card_key": "search_qa||task||task_000006",
+    "c_status": "faithful",
+    "c_note": "Preserves informal phrasing, timing inquiry, and a possible creative work title.",
+    "d_status": "faithful",
+    "d_note": "Preserves the informal timing question and wording potentially naming a creative work."
+  },
+  {
+    "card_key": "search_qa||task||task_000007",
+    "c_status": "faithful",
+    "c_note": "Preserves indirect officeholder identification and the question about first holding office.",
+    "d_status": "faithful",
+    "d_note": "Preserves indirect identification and earliest office tenure inquiry."
+  },
+  {
+    "card_key": "search_qa||task||task_000008",
+    "c_status": "faithful",
+    "c_note": "Preserves invention-based identification, personal attribute inquiry, and both attribution roles in sources.",
+    "d_status": "faithful",
+    "d_note": "Preserves the personal attribute request and sources identifying both inventor and later developer."
+  },
+  {
+    "card_key": "search_qa||task||task_000009",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves identification through a named work or distinguishing descriptive clues."
+  },
+  {
+    "card_key": "search_qa||task||task_000010",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves entity identification combining a distinctive identifier or event description with a broad quantitative clue."
+  },
+  {
+    "card_key": "search_qa||task||task_000011",
+    "c_status": "faithful",
+    "c_note": "Preserves character name inquiry and title ambiguity across productions.",
+    "d_status": "faithful",
+    "d_note": "Preserves the requested character name and potentially ambiguous production title."
+  },
+  {
+    "card_key": "search_qa||task||task_000012",
+    "c_status": "faithful",
+    "c_note": "Identical applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves the attribute request concerning a named person's relative."
+  },
+  {
+    "card_key": "search_qa||task||task_000013",
+    "c_status": "faithful",
+    "c_note": "Preserves geographic comparison of entities through their places of origin.",
+    "d_status": "faithful",
+    "d_note": "Preserves comparison along a geographic dimension using entities' origins."
+  },
+  {
+    "card_key": "search_qa||task||task_000014",
+    "c_status": "faithful",
+    "c_note": "Preserves the attribute inquiry, potentially shared name, and distinguishing biographical clues.",
+    "d_status": "faithful",
+    "d_note": "Preserves name ambiguity, supplied biographical disambiguation, and the requested personal attribute."
+  },
+  {
+    "card_key": "search_qa||task||task_000015",
+    "c_status": "faithful",
+    "c_note": "Preserves named candidates, specified distinction, and most recent achievement comparison.",
+    "d_status": "faithful",
+    "d_note": "Preserves the candidate set, distinction, and recency comparison."
+  },
+  {
+    "card_key": "search_qa||task||task_000016",
+    "c_status": "faithful",
+    "c_note": "Preserves authorship inquiry, named work, and unspecified medium.",
+    "d_status": "faithful",
+    "d_note": "Preserves the authorship question and absence of an explicitly identified medium."
+  },
+  {
+    "card_key": "search_qa||task||task_000017",
+    "c_status": "faithful",
+    "c_note": "Retains the original applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Preserves affiliation as the means of identifying the entity whose governing authority is requested."
+  },
+  {
+    "card_key": "search_qa||task||task_000018",
+    "c_status": "faithful",
+    "c_note": "Retains the original applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Preserves the geographic association inquiry targeting the named subject's specialized attribute."
+  },
+  {
+    "card_key": "search_qa||task||task_000019",
+    "c_status": "faithful",
+    "c_note": "Preserves relationship-based entity identification and the request for that entity's attribute.",
+    "d_status": "faithful",
+    "d_note": "Explicitly retains the relationship as identifying the target entity and requests its attribute."
+  },
+  {
+    "card_key": "search_qa||task||task_000020",
+    "c_status": "faithful",
+    "c_note": "Preserves the ownership question and property's association with several relevant organizations.",
+    "d_status": "faithful",
+    "d_note": "Preserves the named property, ownership inquiry, and multiple organizational associations."
+  },
+  {
+    "card_key": "search_qa||task||task_000021",
+    "c_status": "faithful",
+    "c_note": "Preserves the joint request for activity duration and capacity.",
+    "d_status": "faithful",
+    "d_note": "Preserves both requested dimensions: duration and role or capacity in the activity."
+  },
+  {
+    "card_key": "search_qa||task||task_000022",
+    "c_status": "faithful",
+    "c_note": "Preserves selection within the subject's geographic range using an ordinal or historical clue.",
+    "d_status": "faithful",
+    "d_note": "Preserves geographic range membership and the alternative ordinal or historical clue."
+  },
+  {
+    "card_key": "search_qa||task||task_000023",
+    "c_status": "faithful",
+    "c_note": "Preserves the award question's specified event edition and particular subcategory.",
+    "d_status": "faithful",
+    "d_note": "Preserves both the specific event edition and award subcategory."
+  },
+  {
+    "card_key": "search_qa||task||task_000024",
+    "c_status": "faithful",
+    "c_note": "Preserves ambiguous named works and the inquiry about their shared medium or category.",
+    "d_status": "faithful",
+    "d_note": "Preserves title ambiguity and the request for a common medium or category."
+  },
+  {
+    "card_key": "search_qa||task||task_000025",
+    "c_status": "faithful",
+    "c_note": "Preserves the request for the category's record holder by achievement count.",
+    "d_status": "faithful",
+    "d_note": "Both formulations preserve the maximum achievement total within the specified category."
+  },
+  {
+    "card_key": "search_qa||task||task_000026",
+    "c_status": "faithful",
+    "c_note": "Preserves the named person, family relationship, and requested attribute.",
+    "d_status": "faithful",
+    "d_note": "Preserves that the requested attribute belongs to the named person's relative."
+  },
+  {
+    "card_key": "search_qa||task||task_000027",
+    "c_status": "faithful",
+    "c_note": "Preserves the geographic feature, proximity, and city association with a transport facility.",
+    "d_status": "faithful",
+    "d_note": "Preserves the geographic feature near the city linked to the transport facility."
+  },
+  {
+    "card_key": "search_qa||task||task_000028",
+    "c_status": "faithful",
+    "c_note": "Preserves the technology originator question and multiple contributors or milestones in sources.",
+    "d_status": "faithful",
+    "d_note": "Preserves both the origination question and the source ambiguity involving contributors or milestones."
+  },
+  {
+    "card_key": "search_qa||task||task_000029",
+    "c_status": "faithful",
+    "c_note": "Makes the casting request explicit while preserving identification through another character's relationship.",
+    "d_status": "faithful",
+    "d_note": "Preserves the performer request and relational identification of the character."
+  },
+  {
+    "card_key": "search_qa||task||task_000030",
+    "c_status": "faithful",
+    "c_note": "Preserves candidate selection based on several descriptive conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves selection among named candidates using the full conjunction of descriptive clues."
+  },
+  {
+    "card_key": "search_qa||task||task_000031",
+    "c_status": "faithful",
+    "c_note": "Retains the original applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Preserves identification through both a specific biographical detail and an interpersonal relationship."
+  },
+  {
+    "card_key": "search_qa||step||step_000001",
+    "c_status": "faithful",
+    "c_note": "Preserves explicit work identification, supported connection, and repeated evidence across searches.",
+    "d_status": "faithful",
+    "d_note": "Preserves all three conditions: explicit identification, substantiated connection, and repetitive search evidence."
+  },
+  {
+    "card_key": "search_qa||step||step_000002",
+    "c_status": "faithful",
+    "c_note": "Retains the original applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Preserves earlier entity identification followed by a wrong name or ambiguous attribute query."
+  },
+  {
+    "card_key": "search_qa||step||step_000003",
+    "c_status": "faithful",
+    "c_note": "Retains the original applicability conditions verbatim.",
+    "d_status": "faithful",
+    "d_note": "Preserves identification of the requested work and evidence limiting the person's contribution to an associated component."
+  },
+  {
+    "card_key": "search_qa||step||step_000004",
+    "c_status": "faithful",
+    "c_note": "Preserves established evidence for the requested attribute or event in its relevant context.",
+    "d_status": "faithful",
+    "d_note": "Preserves evidentiary sufficiency and relevance to the requested attribute or event."
+  },
+  {
+    "card_key": "search_qa||step||step_000005",
+    "c_status": "faithful",
+    "c_note": "Preserves broad ranking searches yielding summaries without the requested rank.",
+    "d_status": "faithful",
+    "d_note": "Preserves the missing specific ranking position despite broad search results."
+  },
+  {
+    "card_key": "search_qa||step||step_000006",
+    "c_status": "faithful",
+    "c_note": "Multi-hop wording makes the intermediate person's role explicit without substantively changing applicability.",
+    "d_status": "faithful",
+    "d_note": "Preserves repeated unsuccessful searches for an intermediate person and general results."
+  },
+  {
+    "card_key": "search_qa||step||step_000008",
+    "c_status": "faithful",
+    "c_note": "Preserves a comparison between two candidates with evidence supplying both candidates' relevant attributes.",
+    "d_status": "faithful",
+    "d_note": "Preserves the comparison question and available attributes for both candidates."
+  },
+  {
+    "card_key": "search_qa||step||step_000010",
+    "c_status": "faithful",
+    "c_note": "Preserves all original conditions concerning group membership, the named member, and the paired member's attribute.",
+    "d_status": "faithful",
+    "d_note": "Preserves listed group members and the requested attribute of the member paired with the named member."
+  },
+  {
+    "card_key": "search_qa||step||step_000011",
+    "c_status": "faithful",
+    "c_note": "Preserves established creator identity and missing evidence for the requested creator attribute.",
+    "d_status": "faithful",
+    "d_note": "Preserves the distinction between identifying the creator and establishing the requested attribute."
+  },
+  {
+    "card_key": "search_qa||step||step_000012",
+    "c_status": "faithful",
+    "c_note": "Preserves identification of both contest participants and an explicit defeat relationship.",
+    "d_status": "faithful",
+    "d_note": "Preserves both participants and the explicitly established winner and defeated opponent."
+  },
+  {
+    "card_key": "search_qa||step||step_000014",
+    "c_status": "faithful",
+    "c_note": "Preserves a present-tense ranking question supported only by historical accounts.",
+    "d_status": "faithful",
+    "d_note": "Preserves the mismatch between a current ranking request and exclusively historical results."
+  },
+  {
+    "card_key": "search_qa||step||step_000015",
+    "c_status": "faithful",
+    "c_note": "Preserves the shared-attribute comparison and evidence covering only one entity.",
+    "d_status": "faithful",
+    "d_note": "Preserves the two-entity attribute comparison with evidence available for only one side."
+  },
+  {
+    "card_key": "search_qa||step||step_000017",
+    "c_status": "faithful",
+    "c_note": "Preserves the event-timing question and explicitly supported complete date.",
+    "d_status": "faithful",
+    "d_note": "Clarifies a full date as day, month, and year while preserving the original applicability."
+  },
+  {
+    "card_key": "search_qa||step||step_000018",
+    "c_status": "faithful",
+    "c_note": "Preserves evidence establishing whether every entity satisfies the shared condition.",
+    "d_status": "faithful",
+    "d_note": "Preserves the multiple entities, shared condition, and evidence establishing each entity's qualification."
+  },
+  {
+    "card_key": "search_qa||step||step_000019",
+    "c_status": "faithful",
+    "c_note": "Preserves the requested relationship or event and the passage naming it alongside its participants.",
+    "d_status": "faithful",
+    "d_note": "Preserves both the requested answer type and evidence naming it and its participants."
+  },
+  {
+    "card_key": "search_qa||step||step_000020",
+    "c_status": "faithful",
+    "c_note": "Preserves the distinctive component title match and unresolved parent work.",
+    "d_status": "faithful",
+    "d_note": "Preserves results matching the distinctive component title without establishing its parent work."
+  },
+  {
+    "card_key": "search_qa||step||step_000021",
+    "c_status": "faithful",
+    "c_note": "Preserves repeated explicit matches on title and distinguishing description identifying the requested creator.",
+    "d_status": "faithful",
+    "d_note": "Preserves repeated results matching both identifying features and naming the requested creator."
+  },
+  {
+    "card_key": "search_qa||step||step_000022",
+    "c_status": "faithful",
+    "c_note": "Preserves several connected entities and the request for the entity other than the clue-identified one.",
+    "d_status": "faithful",
+    "d_note": "Preserves the connected entities, distinguishing clue, and request excluding the identified entity."
+  },
+  {
+    "card_key": "search_qa||step||step_000023",
+    "c_status": "faithful",
+    "c_note": "Preserves the distinction between physical municipality and either service area or operating organization.",
+    "d_status": "faithful",
+    "d_note": "Preserves facility evidence distinguishing its actual municipality from its service area or operator."
+  },
+  {
+    "card_key": "search_qa||step||step_000024",
+    "c_status": "faithful",
+    "c_note": "Preserves related milestone dates and the unresolved requested origin event.",
+    "d_status": "faithful",
+    "d_note": "Preserves the origin timing question and milestone dates that fail to establish the requested origin."
+  },
+  {
+    "card_key": "search_qa||step||step_000025",
+    "c_status": "faithful",
+    "c_note": "Preserves evidence identifying an original creator and a later contributor in the same role.",
+    "d_status": "faithful",
+    "d_note": "Preserves the original creator, later contributor, and shared creative role."
+  },
+  {
+    "card_key": "search_qa||step||step_000026",
+    "c_status": "faithful",
+    "c_note": "Preserves several productions, a closely matching role description, and a possible name discrepancy.",
+    "d_status": "faithful",
+    "d_note": "Preserves the performer's multiple productions and matching role description despite potentially differing names."
+  },
+  {
+    "card_key": "search_qa||step||step_000027",
+    "c_status": "faithful",
+    "c_note": "Preserves multiple intermediate entities and the clue identifying the entity needing a downstream attribute lookup.",
+    "d_status": "faithful",
+    "d_note": "Preserves multiple candidate intermediate entities and clue-based identification of the entity requiring an attribute lookup."
+  },
+  {
+    "card_key": "search_qa||step||step_000028",
+    "c_status": "faithful",
+    "c_note": "Preserves the location match and absence of evidence linking the person to the organization.",
+    "d_status": "faithful",
+    "d_note": "Preserves the candidate's location match and missing person-to-organization link."
+  },
+  {
+    "card_key": "search_qa||step||step_000031",
+    "c_status": "faithful",
+    "c_note": "Preserves related product models and original launch dates conflicting with the introduction clue.",
+    "d_status": "faithful",
+    "d_note": "Preserves the mismatch between related models' original launch dates and the question's introduction date."
+  },
+  {
+    "card_key": "search_qa||step||step_000032",
+    "c_status": "faithful",
+    "c_note": "Preserves municipality-level evidence and the request for its enclosing administrative area.",
+    "d_status": "faithful",
+    "d_note": "Preserves the distinction between the evidenced municipality and requested enclosing administrative area."
+  },
+  {
+    "card_key": "search_qa||step||step_000036",
+    "c_status": "faithful",
+    "c_note": "Preserves matching distinguishing descriptions and differing names between evidence and an answer choice.",
+    "d_status": "faithful",
+    "d_note": "Preserves the choice-description match and alternate entity name in the evidence."
+  },
+  {
+    "card_key": "search_qa||step||step_000037",
+    "c_status": "faithful",
+    "c_note": "Preserves the matching production's medium and affiliation and the performer's introduction through another work.",
+    "d_status": "faithful",
+    "d_note": "Makes the other-work relationship explicit while preserving the matching medium and affiliation."
+  },
+  {
+    "card_key": "search_qa||step||step_000038",
+    "c_status": "faithful",
+    "c_note": "Preserves identification of the component's parent and lack of the requested parent-level quantity.",
+    "d_status": "faithful",
+    "d_note": "Preserves the established parent relationship and missing quantity about that parent."
+  },
+  {
+    "card_key": "search_qa||step||step_000039",
+    "c_status": "faithful",
+    "c_note": "Preserves installment counts distinguishing released content from content announced for a future installment.",
+    "d_status": "faithful",
+    "d_note": "Preserves both installment counts and the distinction between released and future announced content."
+  },
+  {
+    "card_key": "search_qa||step||step_000041",
+    "c_status": "faithful",
+    "c_note": "Exactly preserves the original applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves explicit resolution of the abbreviated brand to its full institutional name."
+  },
+  {
+    "card_key": "search_qa||step||step_000042",
+    "c_status": "faithful",
+    "c_note": "Preserves the next-event question and distinction between confirmed scheduled hosting and unresolved later hosting.",
+    "d_status": "faithful",
+    "d_note": "Preserves the recurring-event request and both editions' contrasting host-confirmation states."
+  },
+  {
+    "card_key": "search_qa||step||step_000043",
+    "c_status": "faithful",
+    "c_note": "Exactly preserves the original applicability conditions.",
+    "d_status": "faithful",
+    "d_note": "Preserves one subject's specific occupation and the other's description through several professional activities."
+  },
+  {
+    "card_key": "search_qa||step||step_000044",
+    "c_status": "faithful",
+    "c_note": "Preserves the explicit facility date and nearby evidence about its containing complex.",
+    "d_status": "faithful",
+    "d_note": "Preserves the requested facility's explicit date and nearby evidence about the larger containing complex."
+  },
+  {
+    "card_key": "search_qa||step||step_000045",
+    "c_status": "faithful",
+    "c_note": "Preserves repeated results correcting the query's guessed identity and explicitly establishing the requested contribution.",
+    "d_status": "faithful",
+    "d_note": "Preserves the guessed identity, repeated correction, and explicit evidence of the requested contribution."
+  },
+  {
+    "card_key": "search_qa||step||step_000046",
+    "c_status": "faithful",
+    "c_note": "Preserves direct evidence identifying both the requested location and its enclosing region.",
+    "d_status": "faithful",
+    "d_note": "Preserves direct evidence naming the requested location together with its enclosing region."
+  },
+  {
+    "card_key": "search_qa||step||step_000047",
+    "c_status": "faithful",
+    "c_note": "Preserves the distinction between the queried calendar year's championship and that year's season championship.",
+    "d_status": "faithful",
+    "d_note": "Preserves results distinguishing calendar-year championships from championships associated with the identically labeled season."
+  },
+  {
+    "card_key": "search_qa||step||step_000048",
+    "c_status": "faithful",
+    "c_note": "Preserves recent unrelated namesake results contrasted with earlier evidence about the intended entity.",
+    "d_status": "faithful",
+    "d_note": "Preserves the temporal contrast and the distinction between unrelated namesakes and the intended entity."
+  },
+  {
+    "card_key": "search_qa||step||step_000050",
+    "c_status": "faithful",
+    "c_note": "Preserves the new-installment question and evidence identifying a relevant installment with a platform-specific release.",
+    "d_status": "faithful",
+    "d_note": "Preserves the new-installment context and retrieved evidence identifying an installment and its platform-specific release."
+  },
+  {
+    "card_key": "search_qa||step||step_000051",
+    "c_status": "faithful",
+    "c_note": "Preserves both lookup failure alternatives: unrelated namesakes and literal descriptive matches replacing the intended entity.",
+    "d_status": "faithful",
+    "d_note": "Preserves current results matching unrelated namesakes or descriptive wording instead of the intended entity."
+  },
+  {
+    "card_key": "search_qa||step||step_000052",
+    "c_status": "faithful",
+    "c_note": "Preserves repeated item searches retrieving adjacent versions or later uses while leaving the requested participant unresolved.",
+    "d_status": "faithful",
+    "d_note": "Preserves repeated searches, adjacent versions or subsequent uses, and the unresolved requested participant."
+  },
+  {
+    "card_key": "search_qa||step||step_000053",
+    "c_status": "faithful",
+    "c_note": "Preserves unsuccessful broad geographic and population searches plus a named place directly related to the target.",
+    "d_status": "omission",
+    "d_note": "Drops the requirement that the unsuccessful geographic and population searches were broad."
+  },
+  {
+    "card_key": "search_qa||step||step_000054",
+    "c_status": "faithful",
+    "c_note": "Preserves the resolved target entity and broad performance results missing the requested quantity.",
+    "d_status": "faithful",
+    "d_note": "Preserves entity resolution and omission of the requested quantity from broad performance results."
+  },
+  {
+    "card_key": "search_qa||step||step_000055",
+    "c_status": "faithful",
+    "c_note": "Preserves identified production context and the question's request for a performer's character.",
+    "d_status": "faithful",
+    "d_note": "Preserves identified production context and the requested character attribution."
+  },
+  {
+    "card_key": "search_qa||step||step_000056",
+    "c_status": "faithful",
+    "c_note": "Preserves title ambiguity, multiple performers, and a passage linking one candidate to title and requested total.",
+    "d_status": "faithful",
+    "d_note": "Preserves all conditions, including the passage establishing both the title association and requested career total."
+  },
+  {
+    "card_key": "search_qa||step||step_000057",
+    "c_status": "faithful",
+    "c_note": "Preserves the distinction between original production cast and language-specific dubbing cast.",
+    "d_status": "faithful",
+    "d_note": "Preserves the original-versus-language-specific voice-cast distinction."
+  },
+  {
+    "card_key": "search_qa||step||step_000058",
+    "c_status": "faithful",
+    "c_note": "Preserves the parent-collection link and missing evidence for the requested release attribution.",
+    "d_status": "faithful",
+    "d_note": "Preserves identification of the item's parent collection without establishing the requested release credit."
+  },
+  {
+    "card_key": "search_qa||step||step_000059",
+    "c_status": "faithful",
+    "c_note": "Preserves informal query wording and results mismatching the requested format or participant category.",
+    "d_status": "faithful",
+    "d_note": "Preserves the informal event description and retrieved competitions with a different format or participant category."
+  }
+]
