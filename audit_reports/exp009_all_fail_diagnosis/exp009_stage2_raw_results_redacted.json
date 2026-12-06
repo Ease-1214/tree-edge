@@ -1,0 +1,512 @@
+{
+  "experiment": "EXP-009",
+  "run_utc": "2026-12-06T11:04:15.994553+00:00",
+  "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+  "model": "gpt-6.1-sol",
+  "max_tokens": 2048,
+  "temperature": "default_omitted",
+  "total_calls": 6,
+  "results": [
+    {
+      "job_id": "webshop_S50_A",
+      "window_id": "webshop_S50",
+      "domain": "webshop",
+      "uid": "s46:q10",
+      "method": "A",
+      "allfail_leaf_ids": [
+        "s46:q10:tree:leaf1"
+      ],
+      "allfail_reason": "shortest_len=3",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 75077,
+        "prompt_sha256": "d4df59a5d300cc818a19c3d5e108f1c73552704e694e33fa19ba6243bf85ed47"
+      },
+      "http_status": 200,
+      "elapsed_s": 19.91,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28205,
+        "completion_tokens": 526,
+        "total_tokens": 28731,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"Multiple visible option labels differ only in formatting, and one exactly matches the requested value.\",\n      \"recommended_action\": \"Select the exact matching label, preserving its spacing and punctuation.\",\n      \"avoid_action\": \"Substitute a visually equivalent label or issue a shortened option value.\",\n      \"retrieval_text\": \"A product page offers near-identical option labels with different formatting.\",\n      \"source_examples\": [1]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"The current product's displayed price exceeds the task's price limit.\",\n      \"recommended_action\": \"Return to the results and inspect a candidate within budget before purchasing.\",\n      \"avoid_action\": \"Buy an over-budget product merely because it appeared in a search containing the budget.\",\n      \"retrieval_text\": \"The current product's displayed price exceeds the requested maximum.\",\n      \"source_examples\": [0, 9]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"While viewing one product, clicking another product's identifier leaves the current product title and price unchanged.\",\n      \"recommended_action\": \"Return to the results and open the intended product through its visible link.\",\n      \"avoid_action\": \"Repeat the identifier click on the item page or purchase as though navigation succeeded.\",\n      \"retrieval_text\": \"An attempted product switch leaves the previous product's title and price displayed.\",\n      \"source_examples\": [9]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 3,
+      "cites_allfail_count": 1,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "Multiple visible option labels differ only in formatting, and one exactly matches the requested value.",
+          "recommended_action": "Select the exact matching label, preserving its spacing and punctuation.",
+          "avoid_action": "Substitute a visually equivalent label or issue a shortened option value.",
+          "retrieval_text": "A product page offers near-identical option labels with different formatting.",
+          "source_examples": [
+            1
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "The current product's displayed price exceeds the task's price limit.",
+          "recommended_action": "Return to the results and inspect a candidate within budget before purchasing.",
+          "avoid_action": "Buy an over-budget product merely because it appeared in a search containing the budget.",
+          "retrieval_text": "The current product's displayed price exceeds the requested maximum.",
+          "source_examples": [
+            0,
+            9
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "While viewing one product, clicking another product's identifier leaves the current product title and price unchanged.",
+          "recommended_action": "Return to the results and open the intended product through its visible link.",
+          "avoid_action": "Repeat the identifier click on the item page or purchase as though navigation succeeded.",
+          "retrieval_text": "An attempted product switch leaves the previous product's title and price displayed.",
+          "source_examples": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "webshop_S50_B",
+      "window_id": "webshop_S50",
+      "domain": "webshop",
+      "uid": "s46:q10",
+      "method": "B",
+      "allfail_leaf_ids": [
+        "s46:q10:tree:leaf3",
+        "s46:q10:natural:0:leaf"
+      ],
+      "allfail_reason": "random_2_distinct",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 78258,
+        "prompt_sha256": "85aaea8d0834889b2d684de1841459bd4387fb983c21486a630d30a9612d537d"
+      },
+      "http_status": 200,
+      "elapsed_s": 14.28,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29344,
+        "completion_tokens": 232,
+        "total_tokens": 29576,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 112
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"item_page\",\"trigger\":\"The option list contains similar-looking labels, including an exact match to the requested value.\",\"recommended_action\":\"Select the label that matches the requested value exactly, preserving spacing and punctuation.\",\"avoid_action\":\"Substitute a visually equivalent label or click a shortened value that is absent from the option list.\",\"retrieval_text\":\"A product page offers nearly identical option labels with different formatting; one exactly matches the requested value.\",\"source_examples\":[1]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 1,
+      "cites_allfail_count": 0,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "The option list contains similar-looking labels, including an exact match to the requested value.",
+          "recommended_action": "Select the label that matches the requested value exactly, preserving spacing and punctuation.",
+          "avoid_action": "Substitute a visually equivalent label or click a shortened value that is absent from the option list.",
+          "retrieval_text": "A product page offers nearly identical option labels with different formatting; one exactly matches the requested value.",
+          "source_examples": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "webshop_S50_D",
+      "window_id": "webshop_S50",
+      "domain": "webshop",
+      "uid": "s46:q10",
+      "method": "D",
+      "allfail_leaf_ids": [
+        "s46:q10:tree:leaf9",
+        "s46:q10:tree:leaf2"
+      ],
+      "allfail_reason": "max_partial_score=0.833 (settled_count=12/13) + max_LCS_dist=0.8462",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 78675,
+        "prompt_sha256": "aed12be0a5756886132dc1e7e90c2bdc726f3b04719a98f98ae2a4e2080ebaa2"
+      },
+      "http_status": 200,
+      "elapsed_s": 13.73,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29417,
+        "completion_tokens": 393,
+        "total_tokens": 29810,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 103
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"An option group contains both the exact requested label and a similar-looking alternative.\",\n      \"recommended_action\": \"Select the exact requested label, preserving its spacing and punctuation.\",\n      \"avoid_action\": \"Treating visually similar or semantically equivalent option labels as interchangeable.\",\n      \"retrieval_text\": \"A product option group contains near-duplicate labels, including an exact match to the requested option.\",\n      \"source_examples\": [1]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"item_page\",\n      \"trigger\": \"A product page is open, but the agent intends to inspect a different product from the results.\",\n      \"recommended_action\": \"Return to the results using the visible navigation control, then click the other product's identifier.\",\n      \"avoid_action\": \"Clicking another product's identifier on the current item page and purchasing as though the product changed.\",\n      \"retrieval_text\": \"The current product page remains displayed while the intended next product is a different search result.\",\n      \"source_examples\": [2, 7, 9]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 2,
+      "cites_allfail_count": 0,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "An option group contains both the exact requested label and a similar-looking alternative.",
+          "recommended_action": "Select the exact requested label, preserving its spacing and punctuation.",
+          "avoid_action": "Treating visually similar or semantically equivalent option labels as interchangeable.",
+          "retrieval_text": "A product option group contains near-duplicate labels, including an exact match to the requested option.",
+          "source_examples": [
+            1
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "item_page",
+          "trigger": "A product page is open, but the agent intends to inspect a different product from the results.",
+          "recommended_action": "Return to the results using the visible navigation control, then click the other product's identifier.",
+          "avoid_action": "Clicking another product's identifier on the current item page and purchasing as though the product changed.",
+          "retrieval_text": "The current product page remains displayed while the intended next product is a different search result.",
+          "source_examples": [
+            2,
+            7,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "alfworld_S10_A",
+      "window_id": "alfworld_S10",
+      "domain": "alfworld",
+      "uid": "s6:q3",
+      "method": "A",
+      "allfail_leaf_ids": [
+        "s6:q3:natural:0:leaf"
+      ],
+      "allfail_reason": "shortest_len=50",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 54352,
+        "prompt_sha256": "e7a9f36c3ca8e071afc71c7f61d35f88caed44662bb9ea9231b7ed6c474e657c"
+      },
+      "http_status": 200,
+      "elapsed_s": 17.25,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 21471,
+        "completion_tokens": 721,
+        "total_tokens": 22192,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_clean_then_place_in_recep\",\"trigger\":\"The task requires placing a clean target object at a destination.\",\"recommended_action\":\"Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it.\",\"avoid_action\":\"Do not substitute bare `clean <target>` or placement in the sinkbasin for the cleaning action.\",\"retrieval_text\":\"Clean a target with the sinkbasin before placing it at the requested destination.\",\"source_examples\":[2,5]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_two_obj_and_place\",\"trigger\":\"The task requires placing two objects of the same type at a destination.\",\"recommended_action\":\"Take and place one matching object, then take and place a distinct second matching object at the same destination.\",\"avoid_action\":\"Do not attempt a direct source-to-destination transfer without taking the second object, or retrieve the first object again as the second.\",\"retrieval_text\":\"Place two distinct matching objects at one destination through separate take-and-place sequences.\",\"source_examples\":[4]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"general\",\"trigger\":\"A heat or clean action has succeeded on the held target, and final placement remains.\",\"recommended_action\":\"Keep tracking the processed target as carried; go to the destination and use `move <target> to <destination>`.\",\"avoid_action\":\"Do not assume processing deposited the target in the appliance or begin searching for it again.\",\"retrieval_text\":\"Successful heating or cleaning leaves the processed target available for carrying and final placement.\",\"source_examples\":[1,2,5]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_and_place_simple\",\"trigger\":\"The target is held and the agent has reached the requested destination in a simple placement task.\",\"recommended_action\":\"Use `move <target> to <destination>` to complete placement.\",\"avoid_action\":\"Do not spend remaining actions repeatedly examining the held target or inspecting unrelated locations.\",\"retrieval_text\":\"Held target at the requested destination, ready for final placement.\",\"source_examples\":[6]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"general\",\"trigger\":\"Search has revisited inspected locations without finding the target, while other locations remain uninspected or containers remain unopened.\",\"recommended_action\":\"Continue to an uninspected location and open closed containers before judging their contents.\",\"avoid_action\":\"Do not repeatedly inspect known empty locations or treat a closed container as confirmed empty.\",\"retrieval_text\":\"Target search is cycling through inspected locations while unexplored locations or unopened containers remain.\",\"source_examples\":[0,6]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 5,
+      "cites_allfail_count": 1,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_clean_then_place_in_recep",
+          "trigger": "The task requires placing a clean target object at a destination.",
+          "recommended_action": "Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it.",
+          "avoid_action": "Do not substitute bare `clean <target>` or placement in the sinkbasin for the cleaning action.",
+          "retrieval_text": "Clean a target with the sinkbasin before placing it at the requested destination.",
+          "source_examples": [
+            2,
+            5
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_two_obj_and_place",
+          "trigger": "The task requires placing two objects of the same type at a destination.",
+          "recommended_action": "Take and place one matching object, then take and place a distinct second matching object at the same destination.",
+          "avoid_action": "Do not attempt a direct source-to-destination transfer without taking the second object, or retrieve the first object again as the second.",
+          "retrieval_text": "Place two distinct matching objects at one destination through separate take-and-place sequences.",
+          "source_examples": [
+            4
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "general",
+          "trigger": "A heat or clean action has succeeded on the held target, and final placement remains.",
+          "recommended_action": "Keep tracking the processed target as carried; go to the destination and use `move <target> to <destination>`.",
+          "avoid_action": "Do not assume processing deposited the target in the appliance or begin searching for it again.",
+          "retrieval_text": "Successful heating or cleaning leaves the processed target available for carrying and final placement.",
+          "source_examples": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "pick_and_place_simple",
+          "trigger": "The target is held and the agent has reached the requested destination in a simple placement task.",
+          "recommended_action": "Use `move <target> to <destination>` to complete placement.",
+          "avoid_action": "Do not spend remaining actions repeatedly examining the held target or inspecting unrelated locations.",
+          "retrieval_text": "Held target at the requested destination, ready for final placement.",
+          "source_examples": [
+            6
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "general",
+          "trigger": "Search has revisited inspected locations without finding the target, while other locations remain uninspected or containers remain unopened.",
+          "recommended_action": "Continue to an uninspected location and open closed containers before judging their contents.",
+          "avoid_action": "Do not repeatedly inspect known empty locations or treat a closed container as confirmed empty.",
+          "retrieval_text": "Target search is cycling through inspected locations while unexplored locations or unopened containers remain.",
+          "source_examples": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "alfworld_S10_B",
+      "window_id": "alfworld_S10",
+      "domain": "alfworld",
+      "uid": "s6:q3",
+      "method": "B",
+      "allfail_leaf_ids": [
+        "s6:q3:natural:3:leaf",
+        "s6:q3:natural:0:leaf"
+      ],
+      "allfail_reason": "random_2_distinct",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 62550,
+        "prompt_sha256": "d6b18c67b8df6f9238dac68d472c0d362ee34fe61e93bf9a676c0435fb4cd65f"
+      },
+      "http_status": 200,
+      "elapsed_s": 17.13,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23806,
+        "completion_tokens": 580,
+        "total_tokens": 24386,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 99
+        }
+      },
+      "error": null,
+      "raw_content": "{\"experiences\":[{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_clean_then_place_in_recep\",\"trigger\":\"The task requires cleaning an object and placing it at a destination.\",\"recommended_action\":\"Take the target, go to the sinkbasin, and use `clean <target> with <sinkbasin>` while holding it; then carry it to the requested destination and place it there.\",\"avoid_action\":\"Do not substitute placement in the sinkbasin or at the destination for the clean action, or use `clean <target>` without the sinkbasin.\",\"retrieval_text\":\"A target must be cleaned with the sinkbasin before final placement.\",\"source_examples\":[2,5]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"task\",\"task_type\":\"pick_two_obj_and_place\",\"trigger\":\"The task requires placing two objects of the same type in a destination.\",\"recommended_action\":\"Take and place one target, then take and place a distinct second target in the same destination, tracking each object's current location.\",\"avoid_action\":\"Do not count the first object twice or attempt to transfer the second directly between receptacles without taking it first.\",\"retrieval_text\":\"Two distinct target objects must each be picked up and placed in the requested destination.\",\"source_examples\":[4]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"pick_and_place_simple\",\"trigger\":\"The target is in inventory and the agent has reached the requested destination.\",\"recommended_action\":\"Use `move <target> to <destination>` to complete placement.\",\"avoid_action\":\"Do not spend the remaining actions repeatedly examining the held target or exploring unrelated locations.\",\"retrieval_text\":\"The target is held at the destination and only placement remains.\",\"source_examples\":[6]},{\"action\":\"add\",\"replaces_id\":null,\"experience_type\":\"step\",\"task_type\":\"general\",\"trigger\":\"An observation has revealed a needed target at a known receptacle, and that target has not yet been collected.\",\"recommended_action\":\"Use the observed location to retrieve the target, returning there if necessary.\",\"avoid_action\":\"Do not resume searching unrelated or already empty receptacles while forgetting the observed target location.\",\"retrieval_text\":\"A needed target has been located but remains uncollected at its observed receptacle.\",\"source_examples\":[0,4]}]}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 4,
+      "cites_allfail_count": 1,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_clean_then_place_in_recep",
+          "trigger": "The task requires cleaning an object and placing it at a destination.",
+          "recommended_action": "Take the target, go to the sinkbasin, and use `clean <target> with <sinkbasin>` while holding it; then carry it to the requested destination and place it there.",
+          "avoid_action": "Do not substitute placement in the sinkbasin or at the destination for the clean action, or use `clean <target>` without the sinkbasin.",
+          "retrieval_text": "A target must be cleaned with the sinkbasin before final placement.",
+          "source_examples": [
+            2,
+            5
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_two_obj_and_place",
+          "trigger": "The task requires placing two objects of the same type in a destination.",
+          "recommended_action": "Take and place one target, then take and place a distinct second target in the same destination, tracking each object's current location.",
+          "avoid_action": "Do not count the first object twice or attempt to transfer the second directly between receptacles without taking it first.",
+          "retrieval_text": "Two distinct target objects must each be picked up and placed in the requested destination.",
+          "source_examples": [
+            4
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "pick_and_place_simple",
+          "trigger": "The target is in inventory and the agent has reached the requested destination.",
+          "recommended_action": "Use `move <target> to <destination>` to complete placement.",
+          "avoid_action": "Do not spend the remaining actions repeatedly examining the held target or exploring unrelated locations.",
+          "retrieval_text": "The target is held at the destination and only placement remains.",
+          "source_examples": [
+            6
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "general",
+          "trigger": "An observation has revealed a needed target at a known receptacle, and that target has not yet been collected.",
+          "recommended_action": "Use the observed location to retrieve the target, returning there if necessary.",
+          "avoid_action": "Do not resume searching unrelated or already empty receptacles while forgetting the observed target location.",
+          "retrieval_text": "A needed target has been located but remains uncollected at its observed receptacle.",
+          "source_examples": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "alfworld_S10_D",
+      "window_id": "alfworld_S10",
+      "domain": "alfworld",
+      "uid": "s6:q3",
+      "method": "D",
+      "allfail_leaf_ids": [
+        "s6:q3:tree:leaf6",
+        "s6:q3:natural:3:leaf"
+      ],
+      "allfail_reason": "max_milestones=3 (tied=2/10) + max_LCS_dist=0.7907",
+      "request_meta": {
+        "endpoint": "http://127.0.0.1:29663/v1/chat/completions",
+        "model": "gpt-6.1-sol",
+        "max_tokens": 2048,
+        "temperature": "default_omitted",
+        "authorization": "Bearer REDACTED",
+        "prompt_chars": 64590,
+        "prompt_sha256": "94744d98fabbed3ea6c56d2aa3c11c50fef0cdf3c76455edcfd93c04f574a861"
+      },
+      "http_status": 200,
+      "elapsed_s": 17.82,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 24227,
+        "completion_tokens": 540,
+        "total_tokens": 24767,
+        "prompt_tokens_details": {
+          "cached_tokens": 3968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "error": null,
+      "raw_content": "{\n  \"experiences\": [\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"pick_clean_then_place_in_recep\",\n      \"trigger\": \"The task requires cleaning an object and placing it at a destination.\",\n      \"recommended_action\": \"Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.\",\n      \"avoid_action\": \"Do not substitute placement in the sinkbasin or a bare `clean <target>` command for cleaning with the sinkbasin.\",\n      \"retrieval_text\": \"Clean a target with the sinkbasin before placing it at the requested destination.\",\n      \"source_examples\": [2, 5]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"task\",\n      \"task_type\": \"pick_two_obj_and_place\",\n      \"trigger\": \"The task requires two objects of the same type to be placed in a destination.\",\n      \"recommended_action\": \"Take and place each of two distinct targets at the same destination, tracking which target has already been delivered.\",\n      \"avoid_action\": \"Do not attempt a direct source-to-destination transfer without taking the second target, or resume searching while carrying the remaining target.\",\n      \"retrieval_text\": \"Deliver two distinct targets through separate take-and-place sequences to the same destination.\",\n      \"source_examples\": [4, 0]\n    },\n    {\n      \"action\": \"add\",\n      \"replaces_id\": null,\n      \"experience_type\": \"step\",\n      \"task_type\": \"pick_and_place_simple\",\n      \"trigger\": \"The target is in inventory and the agent has reached the requested destination.\",\n      \"recommended_action\": \"Use `move <target> to <destination>` to complete placement.\",\n      \"avoid_action\": \"Avoid spending remaining actions repeatedly examining the carried target or inspecting unrelated locations.\",\n      \"retrieval_text\": \"Target held at the requested destination, ready for final placement.\",\n      \"source_examples\": [6]\n    }\n  ]\n}",
+      "parsed_ok": true,
+      "parse_error": null,
+      "parsed_count": 3,
+      "cites_allfail_count": 1,
+      "parsed_experiences": [
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_clean_then_place_in_recep",
+          "trigger": "The task requires cleaning an object and placing it at a destination.",
+          "recommended_action": "Take the target, go to the sinkbasin, use `clean <target> with <sinkbasin>`, then carry it to the requested destination and place it there.",
+          "avoid_action": "Do not substitute placement in the sinkbasin or a bare `clean <target>` command for cleaning with the sinkbasin.",
+          "retrieval_text": "Clean a target with the sinkbasin before placing it at the requested destination.",
+          "source_examples": [
+            2,
+            5
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "task",
+          "task_type": "pick_two_obj_and_place",
+          "trigger": "The task requires two objects of the same type to be placed in a destination.",
+          "recommended_action": "Take and place each of two distinct targets at the same destination, tracking which target has already been delivered.",
+          "avoid_action": "Do not attempt a direct source-to-destination transfer without taking the second target, or resume searching while carrying the remaining target.",
+          "retrieval_text": "Deliver two distinct targets through separate take-and-place sequences to the same destination.",
+          "source_examples": [
+            4,
+            0
+          ]
+        },
+        {
+          "action": "add",
+          "replaces_id": null,
+          "experience_type": "step",
+          "task_type": "pick_and_place_simple",
+          "trigger": "The target is in inventory and the agent has reached the requested destination.",
+          "recommended_action": "Use `move <target> to <destination>` to complete placement.",
+          "avoid_action": "Avoid spending remaining actions repeatedly examining the carried target or inspecting unrelated locations.",
+          "retrieval_text": "Target held at the requested destination, ready for final placement.",
+          "source_examples": [
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}
